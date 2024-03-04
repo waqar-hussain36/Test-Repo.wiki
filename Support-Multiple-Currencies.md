@@ -1,7 +1,5 @@
 # Support Multiple Currencies  
-Mpower admin can add add supported token  
-'enabledForMpower' flag. This flag grants Mpower administrators the ability to toggle the token's availability, enabling or disabling it as necessary.  
-
+We have implemented a flag named 'enabledForMpower'. This flag provides Mpower administrators with the capability to adjust the availability of the token, enabling or disabling it as required
 Name: Enable & disable token  
 Method: post  
 URL 
