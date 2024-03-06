@@ -1,0 +1,231 @@
+After this update, the admin can enable/disable tokens(native & erc20) from the admin portal for MPower for both the SAHAL & GATE.IO mini app.   
+## BASE URLs  
+### GraphQL APIs  
+**Base URL**  
+**Production**
+```
+https://shariah.mrhb.network/graphql
+```  
+**Staging**
+```
+https://shariah-staging.mrhb.network/graphql
+```  
+### REST APIs  
+**Base URL**  
+**Production**
+```
+https://api-sahal.mrhb.network/
+```  
+**Staging**
+```
+https://api-sahal-v2-staging.mrhb.network/
+```  
+# Admin Portal 
+## SAHAL APP   
+In the following section of the admin portal, the admin can enable/disable tokens for MPower for any chain.  
+![image](https://github.com/Marhaba-DeFi/sahal_wallet_be/assets/43530508/9c50cd72-a710-476b-af32-6aca1caf9f13)    
+### Mutation  
+```
+mutation {
+  UpdateShariahToken(args:{id:363,sahalSupportedChains:[{chainId:1, decimals:18, address:"0x00..." isMoonPayEnabled:false,enabledForMpower:true}]}){
+    name
+    sahalSupportedChains
+    ....
+  }
+}
+```  
+**Param**  
+```
+enabledForMpower: boolean
+```  
+**Response**  
+```
+{
+  "data": {
+    "UpdateShariahToken": {
+      "name": "stride",
+      "sahalSupportedChains": [
+        {
+          "chainId": 60,
+          "address": "0x00...",
+          "decimals": 18,
+          "isMoonPayEnabled": false,
+          "enabledForMpower": true
+        }
+      ]
+    }
+  }
+}
+```  
+NOTE: By default, all tokens will be disabled for MPower on all chains.  
+## GATE MINI APP   
+In the following section of the admin portal, the admin can enable/disable tokens for MPower for the gate mini app.  
+![image](https://github.com/Marhaba-DeFi/sahal_wallet_be/assets/43530508/e82081cc-39ff-498e-8654-0034ba0c666b)  
+### API  
+```
+{{baseUrl}}/sahalinfo
+```  
+**Method**  
+POST  
+**Payload**  
+```
+gateCurrencies:'USDT,BTC,ETH'
+```  
+**Response**  
+```
+{
+    "message": "sahal info updated",
+    "data": {
+        "sahalInfo": {
+            "id": 1,
+            "iosVersion": "2.13.2",
+            "androidVersion": "2.13.2",
+            "androidStoreUrl": "https://play.google.com/store/apps/details?id=sahal.wallet.app",
+            "iosStoreUrl": "https://apps.apple.com/us/app/sahal-wallet/id1602366920",
+            "referralBaseLink": "https://mrhb.network/",
+            "referralUriPrefix": "https://mrhb.network/",
+            "sahalReferralDescription": "saha referal description",
+           "gateCurrencies": "USDT,USDC",
+            ......
+        }
+    },
+    "status": 200
+}
+```  
+# USER PORTAL  
+using rest APIs we can fetch the MPower-enabled tokens for SAHAL & GATE Mini app  
+## MPower enabled tokens for Sahal  
+**API**  
+```
+{{baseUrl}}/supported/tokens
+```  
+**Method**  
+GET  
+**Param**  
+```
+enabledForMpower:boolean
+```  
+**Response**  
+```
+{
+    "message": "Success",
+    "data": {
+        "tokens": [
+            {
+                "id": 117,
+                "name": "WRAPPED BNB",
+                "symbol": "WBNB",
+                "unit": null,
+                "blockChain": 10009000,
+                "ercType": null,
+                "decimals": 18,
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/7192.png",
+                "address": "0x442f7f22b1ee2c842beaff52880d4573e9201158",
+                "isSystemToken": true,
+                "isNativeToken": false,
+                "isEnabled": true,
+                "enabledForMpower":true
+                .....
+            }
+        ]
+    },
+    "status": 200
+}
+```  
+## MPower enabled tokens for Gate mini app  
+**API**  
+```
+{{baseUrl}}/sahalinfo
+```  
+**Method**  
+GET  
+**Response**  
+```
+{
+    "message": "sahal info",
+    "data": {
+        "sahalInfo": {
+            "id": 1,
+            "iosVersion": "2.13.2",
+            "androidVersion": "2.13.2",
+            "androidStoreUrl": "https://play.google.com/store/apps/details?id=sahal.wallet.app",
+            "iosStoreUrl": "https://apps.apple.com/us/app/sahal-wallet/id1602366920",
+            "referralBaseLink": "https://mrhb.network/",
+            "referralUriPrefix": "https://mrhb.network/",
+            "sahalReferralDescription": "saha referal description",
+            "minBalanceForReferral": "0.1",
+            "referralBalanceHoldingDays": "0.0104",
+            "tokenDisableDays": "0",
+            "privacyPolicy": "privacy policy for sahal wallet.",
+            "termsAndConditions": "termsAndConditions",
+            "platformSwapFee": "0",
+            "maxPlatformSwapFee": "5",
+            "gateCurrencies": "USDT,USDC",
+            "gateMerchantId": "14476815",
+            "createdAt": "2022-06-24T07:45:46.305Z",
+            "updatedAt": "2024-03-04T14:41:44.559Z"
+        }
+    },
+    "status": 200
+}
+```  
+## MPower Order Response  
+**Pre-Order Response**  
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        ......
+        "conversionRate": "MINIAPP",
+        "orderCost": 0.1,
+        ......
+    },
+    "status": 200
+}
+```  
+**Order History Response**  
+```
+will update 
+```  
+# Price of Tokens  
+we will use coins manager API to get the latest price of tokens and we store the price conversion rate (conversionRate) and converted amount (token amount as orderCost) in the database for each MPower order entry.  
+### GraphQL API     
+**Base URL**  
+**Staging**
+```
+https://shariah-staging.mrhb.network/graphql
+```  
+**Query**  
+```
+query { CryptoTokens(symbol:"BNB"){
+    price
+    symbol
+  }
+}
+```
+**Response:**  
+```
+{
+  "data": {
+    "CryptoTokens": [
+      {
+        "price": 388.848315609702,
+        "symbol": "bnb"
+      }
+    ]
+  }
+}
+``` 
+
+# GATE MINI APP ORDER SETTINGS  
+Gate mini app order will be valid for 5 minutes after the initiation of the order. If the user doesn’t pay within 5 minutes then the order will be expired and the user have to re-initiate the order.  
+
+# SAHAL MINI APP  
+We need to implement the pre-order feature in the SAHAL user app to support multi-currencies effectively. This functionality will enable users to place orders in advance.  
+## For unstable token  
+Sahal mini app order will be valid for 5 minutes after the initiation of the order. If the user doesn’t pay within 5 minutes then the order will be expired and the user have to re-initiate the order. If user pay us after 5 mins then will we refund to the user immediately.  
+## For stable token  
+For stable tokens, there will be no expiry. Once the user initiates the transaction, we will wait for 1 hour to receive confirmation of the transaction. If the transaction is not confirmed within 1 hour, we will initiate a refund to the user.  
+## APIs
+We have to support the existing APIs as well.
+
