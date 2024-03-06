@@ -222,10 +222,163 @@ Gate mini app order will be valid for 5 minutes after the initiation of the orde
 
 # SAHAL MINI APP  
 We need to implement the pre-order feature in the SAHAL user app to support multi-currencies effectively. This functionality will enable users to place orders in advance.  
+## Placed an order on SAHAL and the order type is AIRTIME  
+**Method:**  
+PUT  
+**API**  
+```
+{{baseUrl}}/reloadly/place/pre/order
+```  
+**Param**  
+```
+{
+    "orderType":"AIRTIME",
+    "walletAddr":"0x7746ccf58C633514cBBe6CA1302C180d1F2E2a5A",
+    "amount":1,
+    "userApp":"SAHAL",
+    "blockChain":60,
+    "recipientPhone":"+923464960368",
+    "itemId":353,
+    "tokenId":131,
+    "countryCode":"pk",
+    "currency":"usdt"
+    
+}
+
+```  
+**Response**  
+```
+{
+"message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+"data": {
+"reloadlyOrder": {
+"orderId": 683,
+"convenienceFee": 0.5,
+"orderCost": "1.4998924",
+"totalAmount": 1.5,
+"walletAddr": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
+"userApp": "SAHAL",
+"orderStatus": "PRE ORDER",
+"orderType": "AIRTIME",
+"blockChain": 60,
+"item": {
+"operatorId": 353,
+"name": "Telenor Pakistan",
+"countryCode": "pk",
+"isEnabled": true,
+"platformFee": 0.5,
+"platformFeePercentage": 0,
+"category": "TOPUP",
+…….
+"tokenId": {
+"id": 131,
+"name": "tether",
+"symbol": "usdt",
+"blockChain": 60,
+"decimals": 6,
+"logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+"address": "0x32c79f4bbe6aff6c733c8ed1d36b44d6f0aaac1e"
+}
+}
+},
+"status": 200
+}
+```
+## Placed an order on SAHAL and the order type is GIFT CARD  
+**Method**  
+PUT  
+**API**  
+```
+{{baseUrl}}/reloadly/place/pre/order
+```  
+**Param**  
+```
+{
+    "orderType":"GIFT CARD",
+    "walletAddr":"0x7746ccf58C633514cBBe6CA1302C180d1F2E2a5A",
+    "amount":1,
+    "userApp":"SAHAL",
+    "blockChain":60,
+    "itemId":3,
+    "tokenId":131,
+    "countryCode":"pk",
+    "currency":"usdt",
+    "quantity":2
+    
+}
+
+```  
+**Response**  
+```
+{
+"message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+"data": {
+"reloadlyOrder": {
+"orderId": 686,
+"convenienceFee": 1.2,
+"orderCost": "3.19943904",
+"totalAmount": 3.2,
+"walletAddr": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
+"userApp": "SAHAL",
+"orderStatus": "PRE ORDER",
+"orderType": "GIFT CARD",
+"blockChain": 60,
+"item": {
+"productId": 3,
+"name": "Amazon France",
+"countryCode": "fr",
+"isEnabled": true,
+"platformFee": 0.5,
+"platformFeePercentage": 0,
+"category": "GIFT CARD",
+……...
+},
+"tokenId": {
+"id": 131,
+"name": "tether",
+"symbol": "usdt",
+"blockChain": 60,
+"decimals": 6,
+"logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+"address": "0x32c79f4bbe6aff6c733c8ed1d36b44d6f0aaac1e"
+}
+}
+},
+"status": 200
+}
+```  
+When a pre-order is placed successfully, in response user gets the above calculated values and by using them user can proceed to order. 
+ 
+**After completing the transaction, the user will confirm it using this API.**  
+**Method**  
+PUT  
+**API**  
+```
+{{baseUrl}}/reloadly/order/update
+```  
+**Param**  
+```
+{
+    "orderId":680,
+    "txHash":"0x52704ed0ae01c72bdaf8c0ad953ecb054857442645fe3eee524894b9bd88621f"
+}
+```
+**Response:**
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        "order": {
+            "id": 680,
+            "orderStatus": "AWAITING CONFIRMATOIN",
+            "txHash": "0x52704ed0ae01c72bdaf8c0ad953ecb054857442645fe3eee524894b9bd88621f"
+        }
+    },
+    "status": 200
+}
+```
 ## For unstable token  
 Sahal mini app order will be valid for 5 minutes after the initiation of the order. If the user doesn’t pay within 5 minutes then the order will be expired and the user have to re-initiate the order. If user pay us after 5 mins then will we refund to the user immediately.  
 ## For stable token  
 For stable tokens, there will be no expiry. Once the user initiates the transaction, we will wait for 1 hour to receive confirmation of the transaction. If the transaction is not confirmed within 1 hour, we will initiate a refund to the user.  
-## APIs
-We have to support the existing APIs as well.
 
