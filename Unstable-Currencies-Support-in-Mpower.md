@@ -233,16 +233,12 @@ PUT
 ```
 {
     "orderType":"AIRTIME",
-    "walletAddr":"0x7746ccf58C633514cBBe6CA1302C180d1F2E2a5A",
     "amount":1,
     "userApp":"SAHAL",
     "blockChain":60,
-    "recipientPhone":"+923464960368",
     "itemId":353,
     "tokenId":131,
-    "countryCode":"pk",
     "currency":"usdt"
-    
 }
 
 ```  
@@ -295,7 +291,6 @@ PUT
 ```
 {
     "orderType":"GIFT CARD",
-    "walletAddr":"0x7746ccf58C633514cBBe6CA1302C180d1F2E2a5A",
     "amount":1,
     "userApp":"SAHAL",
     "blockChain":60,
@@ -304,7 +299,6 @@ PUT
     "countryCode":"pk",
     "currency":"usdt",
     "quantity":2
-    
 }
 
 ```  
