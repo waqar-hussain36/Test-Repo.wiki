@@ -218,11 +218,259 @@ query { CryptoTokens(symbol:"BNB"){
 ``` 
 
 # GATE MINI APP ORDER SETTINGS  
-Gate mini app order will be valid for 5 minutes after the initiation of the order. If the user doesn’t pay within 5 minutes then the order will be expired and the user have to re-initiate the order.  
-
+Gate mini app order will be valid for 5 minutes after the initiation of the order. If the user doesn’t pay within 5 minutes, the order will expire and the user must re-initiate the order.  
+As we are now supporting multiple currencies you will get the selected token details dynamically from the backend  
+after initiating the order for Gate you will get the following response  
+### Gift Cards & Topups  
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        "prepayId": "200625946595692544",
+        "terminalType": "MINIAPP",
+        "expireTime": 1709794851429,
+        "gateTradeNo": 2718087783,
+        "conversionRate": 1,
+        "orderCost": 1.5,
+        "convenienceFee": 0.5,
+        "totalAmount": 1.5,
+        "currency": "USDT",
+        "tokenId": {
+            "name": "tether",
+            "symbol": "usdt",
+            "decimals": 6,
+            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+            "isStableToken": true
+        }
+    },
+    "status": 200
+}
+```  
+there is a new object added with currency details named as tokenId to show the currency details, coversionRate is added and orderCost is added to show the worth of the order in the selected currency and the previous totalAmount attribute will have the worth in USD.  
+**NOTE:** In the Gate preorder response **currency** attribute is deprecated and removed in the future release so use the tokenId to show currency details.  
+Reloadly order history will have the following response for the Gate order  
+```
+{
+    "message": "Order transactions",
+    "data": {
+        "orderTxs": [
+            {
+                "id": 719,
+                "txHash": "200625946595692544",
+                "blockChain": null,
+                "operatorId": 353,
+                "amount": 1,
+                "countryCode": "pk",
+                "recipientPhone": "+923464960368",
+                "productId": null,
+                "unitPrice": null,
+                "quantity": null,
+                "totalAmount": 1.5,
+                "convenienceFee": 0.5,
+                "reloadlyTransactionId": null,
+                "pinDetail": null,
+                "orderStatus": "AWAITING CONFIRMATOIN",
+                "orderType": "AIRTIME",
+                "category": null,
+                "gasFee": "0",
+                "amountReceived": "0",
+                "localCurrencyRate": "270",
+                "userApp": "GATE",
+                "gateTradeNo": "2718087783",
+                "conversionRate": 1,
+                "orderCost": 1.5,
+                "createdAt": "2024-03-07T01:55:53.302Z",
+                "tokenId": {
+                    "name": "tether",
+                    "symbol": "usdt",
+                    "decimals": 6,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png"
+                },
+                "oprId": {
+                    "name": "Telenor Pakistan",
+                    "operator": {
+                        "id": 353,
+                        "operatorId": 353,
+                        "name": "Telenor Pakistan",
+                        "bundle": false,
+                        "data": false,
+                        "pin": false,
+                        "supportsLocalAmounts": true,
+                        "supportsGeographicalRechargePlans": false,
+                        "denominationType": "RANGE",
+                        "senderCurrencyCode": "USD",
+                        "senderCurrencySymbol": "$",
+                        "destinationCurrencyCode": "PKR",
+                        "destinationCurrencySymbol": "₨",
+                        "commission": 4,
+                        "internationalDiscount": 4,
+                        "localDiscount": 0,
+                        "mostPopularAmount": 15,
+                        "mostPopularLocalAmount": null,
+                        "minAmount": 0.61,
+                        "maxAmount": 30,
+                        "localMinAmount": 100,
+                        "localMaxAmount": 5000,
+                        "country": {
+                            "isoName": "PK",
+                            "name": "Pakistan"
+                        },
+                        "fx": {
+                            "rate": 270,
+                            "currencyCode": "PKR"
+                        },
+                        "logoUrls": [
+                            "https://s3.amazonaws.com/rld-operator/f4e48433-f54b-4821-9640-fb93e2d77a33-size-2.png",
+                            "https://s3.amazonaws.com/rld-operator/f4e48433-f54b-4821-9640-fb93e2d77a33-size-1.png",
+                            "https://s3.amazonaws.com/rld-operator/f4e48433-f54b-4821-9640-fb93e2d77a33-size-3.png"
+                        ],
+                        "fixedAmounts": [],
+                        "fixedAmountsDescriptions": {},
+                        "localFixedAmounts": [],
+                        "localFixedAmountsDescriptions": {},
+                        "suggestedAmounts": [
+                            1,
+                            5,
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "suggestedAmountsMap": {
+                            "1": 270,
+                            "5": 1350,
+                            "10": 2700,
+                            "15": 4050,
+                            "20": 5400,
+                            "25": 6750,
+                            "30": 8100
+                        },
+                        "fees": {
+                            "international": 0,
+                            "local": 0,
+                            "localPercentage": 0,
+                            "internationalPercentage": 0
+                        },
+                        "geographicalRechargePlans": [],
+                        "promotions": [],
+                        "status": "ACTIVE"
+                    }
+                },
+                "prodId": null
+            }
+          ]
+    }
+}
+```   
+### Sahal eSim  
+**Initiate order API response**  
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        "order": {
+            "convenienceFee": 0,
+            "itemCost": 4.14,
+            "totalAmount": 4.14,
+            "conversionRate": 1,
+            "orderCost": 4.14,
+            "walletAddr": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
+            "userApp": "GATE",
+            "orderStatus": "AWAITING CONFIRMATOIN",
+            "id": 560,
+            "gasFee": "0",
+            "pkgId": {
+                "id": 489,
+                "name": "eSIM, 1GB, 7 Days, Pakistan, Unthrottled",
+                "price": 4.14,
+                "dataQuantity": 1,
+                "dataUnit": "GB",
+                "voiceQuantity": 0,
+                "voiceUnit": null,
+                "smsQuantity": 0,
+                "pkgValidity": 7,
+                "pkgValidityUnit": "DAY",
+                "pkgType": "DATA ONLY",
+                "provider": "GLOESIM",
+                "coverage": "LOCAL"
+            },
+            "tokenId": {
+                "id": 131,
+                "name": "tether",
+                "symbol": "usdt",
+                "blockChain": 60,
+                "decimals": 6,
+                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                "address": "0x32c79f4bbe6aff6c733c8ed1d36b44d6f0aaac1e"
+            },
+            "gate": {
+                "prepayId": "200655822761496576",
+                "terminalType": "MINIAPP",
+                "expireTime": 1709801974591,
+                "gateTradeNo": 1972872516,
+                "currency": "USDT"
+            }
+        }
+    },
+    "status": 200
+}
+```  
+**History response**  
+```
+{
+    "message": "Esims order history",
+    "data": {
+        "ordersHistory": {
+            "id": 560,
+            "txHash": "200655822761496576",
+            "blockChain": null,
+            "itemCost": 4.14,
+            "totalAmount": 4.14,
+            "convenienceFee": 0,
+            "walletAddr": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
+            "orderStatus": "AWAITING CONFIRMATOIN",
+            "gasFee": "0",
+            "amountReceived": "0",
+            "refundHash": null,
+            "userApp": "GATE",
+            "bundleId": null,
+            "conversionRate": 1,
+            "orderCost": 4.14,
+            "createdAt": "2024-03-07T03:54:36.335Z",
+            "pkgId": {
+                "id": 489,
+                "name": "eSIM, 1GB, 7 Days, Pakistan, Unthrottled",
+                "price": 4.14,
+                "coverage": "LOCAL",
+                "countryIds": null,
+                "countryId": {
+                    "name": "Pakistan",
+                    "isoCode": "pk",
+                    "flagUrl": "https://flagcdn.com/w80/pk.png"
+                }
+            },
+            "tokenId": {
+                "id": 131,
+                "name": "tether",
+                "symbol": "usdt",
+                "blockChain": 60,
+                "decimals": 6,
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                "address": "0x32c79f4bbe6aff6c733c8ed1d36b44d6f0aaac1e"
+            },
+            "esimId": null
+        }
+    },
+    "status": 200
+}
+```
 # SAHAL MINI APP  
 We need to implement the pre-order feature in the SAHAL user app to support multi-currencies effectively. This functionality will enable users to place orders in advance.  
-## Placed an order on SAHAL and the order type is AIRTIME  
+A new attribute added itemId, now no need to pass operatorId and productId separately in the case of AIRTIME and GIFT CARD.  
+## Placed a pre-order on SAHAL and the order type is AIRTIME  
+
+In the case of AIRTIME, no quantity is required, it is considered default as 1.  
 **Method:**  
 PUT  
 **API**  
@@ -280,7 +528,8 @@ PUT
 "status": 200
 }
 ```
-## Placed an order on SAHAL and the order type is GIFT CARD  
+## Placed a pre-order on SAHAL and the order type is GIFT CARD  
+In the case of gift cards, quantity will be required   
 **Method**  
 PUT  
 **API**  
