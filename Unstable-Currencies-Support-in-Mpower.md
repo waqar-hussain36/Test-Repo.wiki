@@ -185,7 +185,103 @@ GET
 ```  
 **Order History Response**  
 ```
-will update 
+{
+"message": "Order transactions",
+"data": {
+"orderTxs": [
+{
+"id": 718,
+"txHash": "200623776815124480",
+"blockChain": null,
+"operatorId": 353,
+"amount": 1,
+"countryCode": "pk",
+"recipientPhone": "+923464960368",
+"productId": null,
+"unitPrice": null,
+"quantity": null,
+"totalAmount": 1.5,
+"convenienceFee": 0.5,
+"reloadlyTransactionId": null,
+"pinDetail": null,
+"orderStatus": "FAILED",
+"orderType": "AIRTIME",
+"category": null,
+"gasFee": "0",
+"amountReceived": "0",
+"localCurrencyRate": "270",
+"userApp": "GATE",
+"gateTradeNo": "3308196832",
+"conversionRate": 1,
+"orderCost": 1.5,
+"createdAt": "2024-03-07T01:47:16.008Z",
+"tokenId": {
+"name": "tether",
+"symbol": "usdt",
+"decimals": 18,
+"logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png"
+},
+"oprId": {
+"name": "Telenor Pakistan",
+"operator": {
+"id": 353,
+"operatorId": 353,
+"name": "Telenor Pakistan",
+
+}
+},
+{
+"id": 717,
+"txHash": "200622168710582272",
+"blockChain": null,
+"operatorId": 353,
+"amount": 1,
+"countryCode": "pk",
+"recipientPhone": "+923464960368",
+"productId": null,
+"unitPrice": null,
+"quantity": null,
+"totalAmount": 1.5,
+"convenienceFee": 0.5,
+"reloadlyTransactionId": null,
+"pinDetail": null,
+"orderStatus": "FAILED",
+"orderType": "AIRTIME",
+"category": null,
+"gasFee": "0",
+"amountReceived": "0",
+"localCurrencyRate": "270",
+"userApp": "GATE",
+"gateTradeNo": "3272656659",
+"conversionRate": 1,
+"orderCost": 1.5,
+"createdAt": "2024-03-07T01:40:52.589Z",
+"tokenId": {
+"name": "tether",
+"symbol": "usdt",
+"decimals": 18,
+"logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png"
+},
+"oprId": {
+"name": "Telenor Pakistan",
+"operator": {
+"id": 353,
+"operatorId": 353,
+"name": "Telenor Pakistan",
+"bundle": false,
+"data": false,
+"pin": false,
+"supportsLocalAmounts": true,
+"supportsGeographicalRechargePlans": false,
+"denominationType": "RANGE",
+"senderCurrencyCode": "USD",
+}
+}
+]
+},
+"status": 200
+}
+
 ```  
 # Price of Tokens  
 we will use coins manager API to get the latest price of tokens and we store the price conversion rate (conversionRate) and converted amount (token amount as orderCost) in the database for each MPower order entry.  
