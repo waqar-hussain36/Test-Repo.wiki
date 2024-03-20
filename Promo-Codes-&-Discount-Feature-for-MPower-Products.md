@@ -164,7 +164,9 @@ In the case of the SAHAL user app order registered on our backend, the initial s
 # Initiate esim Order (preorder) for both sahal & gate user app   
 To make the esim order placement simple and easy from the frontend apps, we ensure that most of the responses are consistent for both eSIM and Reloadly orders.   
 We added three new attributes in the response of pree order orderCostInUsd, totalDiscountInUsd, and originalOrderCost.     
-**NOTE:** In the Gate & Sahal preorder response **pkgId** object and **totalAmount** attribute are deprecated and removed in the future release so use the **item** object and **orderCost** attribute for esim pre-order.
+**NOTE:1** In the Gate & Sahal preorder response **pkgId** object and **totalAmount** attribute are deprecated and removed in the future release so use the **item** object and **orderCost** attribute for esim pre-order.   
+**NOTE:2** In the Sahal preorder payload **tokenAddress & blockChain** attributes are deprecated and removed in the future release so use the **tokenId** for esim pre-order.  
+
 ## SAHAL  
 **API**  
 ```
@@ -174,12 +176,14 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
 **Payload** 
 ```
 {
+   {
     "pkgId":10,
     "userApp":"SAHAL",
     "walletAddr":"0x7746ccf58C633514cBBe6CA1302C180d1F2E2a5A",
-    "currency":"usdt",
-    "tokenAddress":"0xdac17f958d2ee523a2206206994597c13d831ec7",
-    "blockChain":60
+    "tokenAddress":"0xdac17f958d2ee523a2206206994597c13d831ec7",  //deprecated
+    "blockChain":60, // deprecated
+    "tokenId":138
+}
 }
 ```
 ## Response:
@@ -188,13 +192,13 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
     "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
     "data": {
         "order": {
-            "id": 670,
+            "id": 677,
             "convenienceFee": 0,
             "itemCost": 45.172,
-            "totalAmount": 45.172,
-            "orderCost": 45.172,
-            "orderCostInUsd": 45.172,
-            "totalDiscountInUsd": 0,
+            "totalAmount": 42.68754,
+            "orderCost": 42.68754,
+            "orderCostInUsd": 42.68754,
+            "totalDiscountInUsd": 2.48446,
             "originalOrderCost": 45.172,
             "conversionRate": 1,
             "walletAddr": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
@@ -216,7 +220,7 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
                 "provider": "GLOESIM",
                 "coverage": "LOCAL",
                 "discount": 0,
-                "discountPercentage": 0
+                "discountPercentage": 5.5
             },
             "item": {
                 "id": 10,
@@ -233,18 +237,18 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
                 "provider": "GLOESIM",
                 "coverage": "LOCAL",
                 "discount": 0,
-                "discountPercentage": 0,
+                "discountPercentage": 5.5,
                 "platformFee": 0,
                 "platformFeePercentage": 0
             },
             "tokenId": {
-                "id": 131,
-                "name": "tether",
-                "symbol": "usdt",
-                "blockChain": 60,
+                "id": 138,
+                "name": "usd coin",
+                "symbol": "usdc",
+                "blockChain": 10009000,
                 "decimals": 18,
-                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
-                "address": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                "address": "0x9b1f84ffc341ad7a8f8fd679b0a69ee178c2613f"
             }
         }
     },
@@ -263,9 +267,7 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
     "pkgId":10,
     "userApp":"GATE",
     "walletAddr":"0x7746ccf58C633514cBBe6CA1302C180d1F2E2a5A",
-    "currency":"usdt",
-    "tokenAddress":"0xdac17f958d2ee523a2206206994597c13d831ec7",
-    "blockChain":60
+    "currency":"usdt"
 }
 ```
 ## Response:
