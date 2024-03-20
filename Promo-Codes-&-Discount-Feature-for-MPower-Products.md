@@ -343,9 +343,10 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
     "status": 200
 }
 ```
-# Discount  
-## Admin Portal  
-Admin will be able to set the discount & discount percentage for any product or operator using the admin portal. Default value for both will be 0.  
+#Update products and operators in bulk and add discount percentage    
+## Admin Portal   
+Admin will be able to set the discount percentage for any product, operator or esim pakage using the admin portal. Default value will be 0.  
+Admin can update items (products/operators) in bulk without the item's name. the item name will not be updated in bulk, it's updated one by one. 
 ### Products  
 **API**  
 ```
@@ -355,9 +356,9 @@ Admin will be able to set the discount & discount percentage for any product or 
 **Payload**  
 ```
 {
-    "productId":3128,
-    "discount":2, // discount in USD
-    "discountPercentage":2.5, // discount percentage i.e. 2.5%
+    "productIds":[3,4,3128],
+    "discountPercentage":2.5,
+    "rank":3
 }
 ```  
 **Response**  
@@ -365,27 +366,62 @@ Admin will be able to set the discount & discount percentage for any product or 
 {
     "message": "Success",
     "data": {
-        "product": {
-            "productId": 3128,
-            "name": "Free Fire 100 + 10 Diamond PK",
-            "countryCode": "pk",
-            "isEnabled": true,
-            "platformFee": 2,
-            "platformFeePercentage": 0,
-            "category": "GIFT CARD",
-            "product": {
+        "products": [
+            {
                 "productId": 3128,
-               ..........
-                }
+                "name": "Free Fire 100 + 10 Diamond PK",
+                "countryCode": "pk",
+                "isEnabled": true,
+                "platformFee": 2,
+                "platformFeePercentage": 0,
+                "category": "GIFT CARD",
+                "product": {
+                    "productId": 3128,
+                    "productName": "Free Fire 100 + 10 Diamond PK",
+                  ......
+                },
+                "allowedCountries": "Pakistan",
+                "restrictedCountries": "USA,India,Israeel",
+                "rank": 3,
+                "discountPercentage": 2.5,
+                "createdAt": "2023-09-20T19:00:15.668Z",
+                "updatedAt": "2024-03-20T08:52:24.585Z"
             },
-            "allowedCountries": "Pakistan",
-            "restrictedCountries": "USA,India,Israeel",
-            "rank": 0,
-            "discount": 2,
-            "discountPercentage": 2.5,
-            "createdAt": "2023-09-20T19:00:15.668Z",
-            "updatedAt": "2024-03-20T05:07:34.534Z"
-        }
+            {
+                "productId": 3,
+                "name": "Amazon France",
+                "countryCode": "fr",
+                "isEnabled": true,
+                "platformFee": 0.5,
+                "platformFeePercentage": 0,
+                "category": "GIFT CARD",
+                "product": {
+                    "productId": 3,
+                    "productName": "Amazon France",
+                .......
+                },
+                "allowedCountries": null,
+                "restrictedCountries": null,
+                "rank": 3,
+                "discountPercentage": 2.5,
+                "createdAt": "2023-09-20T09:29:29.594Z",
+                "updatedAt": "2024-03-20T08:52:24.585Z"
+            },
+            {
+                "productId": 4,
+                "name": "Amazon Spain",
+                "countryCode": "es",
+                "isEnabled": true,
+                .......
+                },
+                "allowedCountries": null,
+                "restrictedCountries": null,
+                "rank": 3,
+                "discountPercentage": 2.5,
+                "createdAt": "2023-09-20T09:29:29.594Z",
+                "updatedAt": "2024-03-20T08:52:24.585Z"
+            }
+        ]
     },
     "status": 200
 }
@@ -399,9 +435,9 @@ Admin will be able to set the discount & discount percentage for any product or 
 **Payload**  
 ```
 {
-    "operatorId":3,
-    "discount":2, // discount in USD
-    "discountPercentage":2.5, // discount percentage i.e. 2.5%
+    "operatorIds":[3,4,6,7],
+    "rank":2,
+    "discountPercentage":2.5
 }
 ```  
 **Response**  
@@ -409,29 +445,96 @@ Admin will be able to set the discount & discount percentage for any product or 
 {
     "message": "Success",
     "data": {
-        "operator": {
-            "operatorId": 3,
-            "name": "Etisalat Afghanistan",
-            "countryCode": "af",
-            "isEnabled": true,
-            "platformFee": 0.5,
-            "platformFeePercentage": 0,
-            "category": "TOPUP",
-            "operator": {
-                "id": 3,
+        "operators": [
+            {
                 "operatorId": 3,
                 "name": "Etisalat Afghanistan",
-               ............
-                "status": "ACTIVE"
+                "countryCode": "af",
+                "isEnabled": true,
+                "platformFee": 0.5,
+                "platformFeePercentage": 0,
+                "category": "TOPUP",
+                "operator": {
+                    "id": 3,
+                    "operatorId": 3,
+                    "name": "Etisalat Afghanistan",
+                   .......
+                    "status": "ACTIVE"
+                },
+                "allowedCountries": "Pakistan",
+                "restrictedCountries": "USA,India,Israeel",
+                "rank": 2,
+                "discountPercentage": 2.5,
+                "createdAt": "2023-08-29T03:24:19.854Z",
+                "updatedAt": "2024-03-20T08:54:45.602Z"
             },
-            "allowedCountries": "Pakistan",
-            "restrictedCountries": "USA,India,Israeel",
-            "rank": 2,
-            "discount": 2,
-            "discountPercentage": 2.5,
-            "createdAt": "2023-08-29T03:24:19.854Z",
-            "updatedAt": "2024-03-20T05:12:07.424Z"
-        }
+            {
+                "operatorId": 4,
+                "name": "Roshan Afghanistan",
+                "countryCode": "af",
+                "isEnabled": true,
+                "platformFee": 0.5,
+                "platformFeePercentage": 0,
+                "category": "TOPUP",
+                "operator": {
+                    "id": 4,
+                    "operatorId": 4,
+                    "name": "Roshan Afghanistan",
+                 .......
+                    "status": "ACTIVE"
+                },
+                "allowedCountries": null,
+                "restrictedCountries": null,
+                "rank": 2,
+                "discountPercentage": 2.5,
+                "createdAt": "2023-08-29T03:25:00.608Z",
+                "updatedAt": "2024-03-20T08:54:45.602Z"
+            },
+            {
+                "operatorId": 7,
+                "name": "Ooredoo Algeria",
+                "countryCode": "dz",
+                "isEnabled": true,
+                "platformFee": 0.5,
+                "platformFeePercentage": 0,
+                "category": "TOPUP",
+                "operator": {
+                    "id": 7,
+                    "operatorId": 7,
+                    "name": "Ooredoo Algeria",
+                   ........
+                    "status": "ACTIVE"
+                },
+                "allowedCountries": null,
+                "restrictedCountries": null,
+                "rank": 2,
+                "discountPercentage": 2.5,
+                "createdAt": "2023-08-29T03:25:00.608Z",
+                "updatedAt": "2024-03-20T08:54:45.602Z"
+            },
+            {
+                "operatorId": 6,
+                "name": "Mobilis Algeria",
+                "countryCode": "dz",
+                "isEnabled": true,
+                "platformFee": 0.5,
+                "platformFeePercentage": 0,
+                "category": "TOPUP",
+                "operator": {
+                    "id": 6,
+                    "operatorId": 6,
+                    "name": "Mobilis Algeria",
+                   ........
+                    "status": "ACTIVE"
+                },
+                "allowedCountries": null,
+                "restrictedCountries": null,
+                "rank": 2,
+                "discountPercentage": 2.5,
+                "createdAt": "2023-08-29T03:24:19.854Z",
+                "updatedAt": "2024-03-20T08:54:45.602Z"
+            }
+        ]
     },
     "status": 200
 }
@@ -445,9 +548,9 @@ Admin will be able to set the discount & discount percentage for any product or 
 **Payload**  
 ```
 {
-    "id":4,
-    "discount":2, // discount in USD
-    "discountPercentage":2.5, // discount percentage i.e. 2.5%
+    "ids":[4, 5,10],
+    "discountPercentage":5.5,
+    "rank": 6
 }
 ```  
 **Response**  
@@ -455,40 +558,66 @@ Admin will be able to set the discount & discount percentage for any product or 
 {
     "message": "Success",
     "data": {
-        "package": {
-            "id": 4,
-            "pkgId": "9af0eee3-98ff-41c5-9646-e1f506938db9",
-            "name": "eSIM, 5GB, 30 Days, Andorra, Unthrottled",
-            "originalPrice": 37.85,
-            "commission": 5,
-            "price": 43.5275,
-            "dataQuantity": 5,
-            "dataUnit": "GB",
-            "voiceQuantity": 0,
-            "voiceUnit": null,
-            "smsQuantity": 0,
-            "pkgValidity": 30,
-            "pkgValidityUnit": "DAY",
-            "pkgType": "DATA ONLY",
-            "provider": "GLOESIM",
-            "isEnabled": true,
-            "platformFee": 1.123,
-            "platformFeePercentage": 0.45,
-            "coverage": "LOCAL",
-            "rank": 2,
-            "countryIds": null,
-            "discount": 2.5,
-            "discountPercentage": 2,
-            "createdAt": "2024-01-24T03:41:43.950Z",
-            "updatedAt": "2024-03-20T05:14:54.108Z"
-        }
+        "pakages": [
+            {
+                "id": 4,
+                "pkgId": "9af0eee3-98ff-41c5-9646-e1f506938db9",
+                "name": "eSIM, 5GB, 30 Days, Andorra, Unthrottled",
+                "originalPrice": 37.85,
+                "commission": 5,
+                "price": 43.5275,
+                "dataQuantity": 5,
+                "dataUnit": "GB",
+                .......
+                "coverage": "LOCAL",
+                "rank": 6,
+                "countryIds": null,
+                "discountPercentage": 5.5,
+                "createdAt": "2024-01-24T03:41:43.950Z",
+                "updatedAt": "2024-03-20T08:58:59.206Z"
+            },
+            {
+                "id": 5,
+                "pkgId": "9af0ef03-6682-4c32-b7ae-ea929ff8e9ea",
+                "name": "eSIM, 10GB, 30 Days, Andorra, Unthrottled",
+                "originalPrice": 67.8,
+                "commission": 15,
+                "price": 77.97,
+                "dataQuantity": 10,
+                "dataUnit": "GB",
+              .......
+                "coverage": "LOCAL",
+                "rank": 6,
+                "countryIds": null,
+                "discountPercentage": 5.5,
+                "createdAt": "2024-01-24T03:41:43.950Z",
+                "updatedAt": "2024-03-20T08:58:59.206Z"
+            },
+            {
+                "id": 10,
+                "pkgId": "9af0ef21-c35d-4c8f-84e7-30c720ad0d0a",
+                "name": "eSIM, 20GB, 30 Days, United Arab Emirates, Unthrottled",
+                "originalPrice": 39.28,
+                "commission": 15,
+                "price": 45.172,
+                "dataQuantity": 20,
+                "dataUnit": "GB",
+               ......
+                "coverage": "LOCAL",
+                "rank": 6,
+                "countryIds": null,
+                "discountPercentage": 5.5,
+                "createdAt": "2024-01-24T03:41:49.382Z",
+                "updatedAt": "2024-03-20T08:58:59.206Z"
+            }
+        ]
     },
     "status": 200
 }
 ``` 
 ## User Portal  
-user apps will get information on discounts & discount percentages with product listing. discounted price will be computed at backend and sent in response to the pre-order   
-**Product Listing Response**  
+user apps will get information on discount percentages with product listing. discounted price will be computed at backend and sent in response to the pre-order   
+**Product Listing Response**   
 ```
 {
 	"message": "Success",
@@ -496,7 +625,6 @@ user apps will get information on discounts & discount percentages with product 
         "products": [
             {
                 "productId": 17628,
-                "discount": 1,
                 "discountPercentage": 0,
                 ............
                 "product": {
@@ -523,7 +651,6 @@ user apps will get information on discounts & discount percentages with product 
             {
                 "operatorId": 1010,
                 "name": "Zong Pakistan Data",
-                "discount": 0,
                 "discountPercentage": 0,
                 .................
                 "operator": {
@@ -548,7 +675,6 @@ user apps will get information on discounts & discount percentages with product 
             {
                 "id": 488,
                 "name": "eSIM, 1GB, 7 Days, Pakistan, Unthrottled",
-                "discount": 0,
                 "discountPercentage": 0,
                 ..........
                 "countryId": {
