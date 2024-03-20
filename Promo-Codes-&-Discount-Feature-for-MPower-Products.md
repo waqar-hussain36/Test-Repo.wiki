@@ -380,7 +380,70 @@ will update here
 ```  
 **Response**  
 ```
-will update here
+{
+    "message": "Success",
+    "data": {
+        "product": {
+            "productId": 3128,
+            "name": "Free Fire 100 + 10 Diamond PK",
+            "countryCode": "pk",
+            "isEnabled": true,
+            "platformFee": 2,
+            "platformFeePercentage": 0,
+            "category": "GIFT CARD",
+            "product": {
+                "productId": 3128,
+                "productName": "Free Fire 100 + 10 Diamond PK",
+                "global": false,
+                "supportsPreOrder": true,
+                "senderFee": 0,
+                "senderFeePercentage": 0,
+                "discountPercentage": 2,
+                "denominationType": "FIXED",
+                "recipientCurrencyCode": "USD",
+                "minRecipientDenomination": null,
+                "maxRecipientDenomination": null,
+                "senderCurrencyCode": "USD",
+                "minSenderDenomination": null,
+                "maxSenderDenomination": null,
+                "fixedRecipientDenominations": [
+                    1
+                ],
+                "fixedSenderDenominations": [
+                    1
+                ],
+                "fixedRecipientToSenderDenominationsMap": {
+                    "1.0": 1
+                },
+                "metadata": {},
+                "logoUrls": [
+                    "https://cdn.reloadly.com/giftcards/c722d3a0-3e51-421e-a30a-51680a40e6ae.jpg"
+                ],
+                "brand": {
+                    "brandId": 22,
+                    "brandName": "Free Fire"
+                },
+                "country": {
+                    "isoName": "PK",
+                    "name": "Pakistan",
+                    "flagUrl": "https://s3.amazonaws.com/rld-flags/pk.svg"
+                },
+                "redeemInstruction": {
+                    "concise": "Redeem the Free Fire code online at https://shop.garena.sg/app",
+                    "verbose": "Only Player ID & Nickname is needed for Garena Free Fire Diamonds top-up. You may stay logged in throughout the transaction, once the top-up is completed, you will receive the Diamonds in your Garena Free Fire account. &#13;Please enter your Player ID & Nickname correctly to avoid delay on Diamonds top-up. &#13;Follow these simple steps to get your diamonds by redeeming the Free Fire code online: https://shop.garena.sg/app &#13;-Select Free Fire &#13;-Log into your account either through linked social media or by entering your Player ID. &#13;-Select Garena Voucher &#13;-Enter the code you received from us. &#13;-The diamonds will then be visible in your Free Fire account."
+                }
+            },
+            "allowedCountries": "Pakistan",
+            "restrictedCountries": "USA,India,Israeel",
+            "rank": 0,
+            "discount": 2,
+            "discountPercentage": 2.5,
+            "createdAt": "2023-09-20T19:00:15.668Z",
+            "updatedAt": "2024-03-20T05:07:34.534Z"
+        }
+    },
+    "status": 200
+}
 ```  
 ### Sahal eSims  
 **API**  
