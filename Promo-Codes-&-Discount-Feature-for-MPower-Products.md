@@ -1,5 +1,7 @@
 To make the order placement simple and easy from the frontend apps, we also need to introduce the **pre-order** feature for the reloadly orders. It will make the order placement much easier. All the calculations will be done on the backend and frontend apps will get the final cost of the order that the user has to pay to proceed with the order.  
 In the existing implemented flow we are getting different parameters from frontend based on the order type (GIFT CARD & AIRTIME), but to make it easy & simple we will get the same attributes for both types and manage on the backend.  
+We added four new attributes in response orderCostInUsd, totalDiscountInUsd, originalOrderCost, and itemCost, item cost will be the original price of the product and operator.    
+**NOTE:** In the Gate & Sahal preorder response **totalAmount** attribute is deprecated and removed in the future release so use the **orderCost** attribute for reloadly pre-order.
 # Initiate Order (preorder) for both sahal & gate user app  
 ## AIRTIME  
 **API**  
@@ -25,11 +27,15 @@ In the existing implemented flow we are getting different parameters from fronte
 {
     "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
     "data": {
-        "id": 852,
+        "id": 1102,
         "convenienceFee": 0.5,
         "conversionRate": 1,
-        "orderCost": 2.9,
-        "totalAmount": 2.9,
+        "orderCost": 2.625,
+        "totalAmount": 2.625,
+        "orderCostInUsd": 2.625,
+        "itemCost": 2.5,
+        "totalDiscountInUsd": 0.375,
+        "originalOrderCost": 3,
         "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
         "userApp": "SAHAL",
         "orderStatus": "PRE ORDER",
@@ -42,13 +48,13 @@ In the existing implemented flow we are getting different parameters from fronte
             "blockChain": 966,
             "decimals": 18,
             "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
-            "address": "0x56ed240d2857192846c299c4036dbc54769cf8f8"
+            "address": "0xa8ce8aee21bc2a48a5ef670afcc9274c7bbbc035"
         },
         "item": {
             "id": 3,
             "name": "Etisalat Afghanistan",
-            "discount": 0,
-            "discountPercentage": 0,
+            "discount": 2,
+            "discountPercentage": 5,
             "countryCode": "af",
             "platformFee": 0.5,
             "platformFeePercentage": 0,
@@ -82,14 +88,18 @@ In the existing implemented flow we are getting different parameters from fronte
 {
     "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
     "data": {
-        "id": 854,
-        "convenienceFee": 1.2,
+       "id": 1103,
+        "convenienceFee": 0.5,
         "conversionRate": 1,
-        "orderCost": 1.8896,
-        "totalAmount": 1.8896,
+        "orderCost": 2.625,
+        "totalAmount": 2.625,
+        "orderCostInUsd": 2.625,
+        "itemCost": 2.5,
+        "totalDiscountInUsd": 0.375,
+        "originalOrderCost": 3,
         "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
         "userApp": "GATE",
-        "orderStatus": "AWAITING CONFIRMATOIN",
+        "orderStatus": "PRE ORDER",
         "orderType": "GIFT CARD",
         "tokenId": {
             "id": 161,
@@ -152,8 +162,9 @@ In the case of the SAHAL user app order registered on our backend, the initial s
 }
 ```    
 # Initiate esim Order (preorder) for both sahal & gate user app   
-To make the esim order placement simple and easy from the frontend apps, we ensure that most of the responses are consistent for both eSIM and Reloadly orders.  
-**NOTE:** In the Gate & Sahal preorder response **pkgId** object is deprecated and removed in the future release so use the **item** object for package, operator and product details.
+To make the esim order placement simple and easy from the frontend apps, we ensure that most of the responses are consistent for both eSIM and Reloadly orders.   
+We added three new attributes in the response of pree order orderCostInUsd, totalDiscountInUsd, and originalOrderCost.     
+**NOTE:** In the Gate & Sahal preorder response **pkgId** object and **totalAmount** attribute are deprecated and removed in the future release so use the **item** object and **orderCost** attribute for esim pre-order.
 ## SAHAL  
 **API**  
 ```
@@ -177,16 +188,19 @@ To make the esim order placement simple and easy from the frontend apps, we ensu
     "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
     "data": {
         "order": {
+            "id": 670,
             "convenienceFee": 0,
             "itemCost": 45.172,
             "totalAmount": 45.172,
-            "conversionRate": 1,
             "orderCost": 45.172,
+            "orderCostInUsd": 45.172,
+            "totalDiscountInUsd": 0,
+            "originalOrderCost": 45.172,
+            "conversionRate": 1,
             "walletAddr": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
             "userApp": "SAHAL",
             "orderStatus": "PRE ORDER",
             "blockChain": 60,
-            "id": 639,
             "pkgId": {
                 "id": 10,
                 "name": "eSIM, 20GB, 30 Days, United Arab Emirates, Unthrottled",
@@ -219,7 +233,9 @@ To make the esim order placement simple and easy from the frontend apps, we ensu
                 "provider": "GLOESIM",
                 "coverage": "LOCAL",
                 "discount": 0,
-                "discountPercentage": 0
+                "discountPercentage": 0,
+                "platformFee": 0,
+                "platformFeePercentage": 0
             },
             "tokenId": {
                 "id": 131,
@@ -258,15 +274,18 @@ To make the esim order placement simple and easy from the frontend apps, we ensu
     "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
     "data": {
         "order": {
+            "id": 671,
             "convenienceFee": 0,
             "itemCost": 45.172,
             "totalAmount": 45.172,
-            "conversionRate": 1,
             "orderCost": 45.172,
+            "orderCostInUsd": 45.172,
+            "totalDiscountInUsd": 0,
+            "originalOrderCost": 45.172,
+            "conversionRate": 1,
             "walletAddr": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
             "userApp": "GATE",
             "orderStatus": "AWAITING CONFIRMATOIN",
-            "id": 642,
             "pkgId": {
                 "id": 10,
                 "name": "eSIM, 20GB, 30 Days, United Arab Emirates, Unthrottled",
@@ -299,22 +318,24 @@ To make the esim order placement simple and easy from the frontend apps, we ensu
                 "provider": "GLOESIM",
                 "coverage": "LOCAL",
                 "discount": 0,
-                "discountPercentage": 0
+                "discountPercentage": 0,
+                "platformFee": 0,
+                "platformFeePercentage": 0
             },
             "tokenId": {
-                "id": 161,
+                "id": 169,
                 "name": "tether",
                 "symbol": "usdt",
-                "blockChain": 10000025,
+                "blockChain": 966,
                 "decimals": 18,
                 "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
-                "address": "0x66e428c3f67a68878562e79a0234c1f83c208770"
+                "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f"
             },
             "gate": {
-                "prepayId": "202837924693151744",
+                "prepayId": "205302952604209152",
                 "terminalType": "MINIAPP",
-                "expireTime": 1710322228971,
-                "gateTradeNo": 3721353448,
+                "expireTime": 1710909935754,
+                "gateTradeNo": 3956771932,
                 "currency": "USDT"
             }
         }
