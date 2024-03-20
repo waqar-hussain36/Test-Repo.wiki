@@ -452,7 +452,39 @@ Admin will be able to set the discount & discount percentage for any product or 
 ```  
 **Response**  
 ```
-will update here
+{
+    "message": "Success",
+    "data": {
+        "package": {
+            "id": 4,
+            "pkgId": "9af0eee3-98ff-41c5-9646-e1f506938db9",
+            "name": "eSIM, 5GB, 30 Days, Andorra, Unthrottled",
+            "originalPrice": 37.85,
+            "commission": 5,
+            "price": 43.5275,
+            "dataQuantity": 5,
+            "dataUnit": "GB",
+            "voiceQuantity": 0,
+            "voiceUnit": null,
+            "smsQuantity": 0,
+            "pkgValidity": 30,
+            "pkgValidityUnit": "DAY",
+            "pkgType": "DATA ONLY",
+            "provider": "GLOESIM",
+            "isEnabled": true,
+            "platformFee": 1.123,
+            "platformFeePercentage": 0.45,
+            "coverage": "LOCAL",
+            "rank": 2,
+            "countryIds": null,
+            "discount": 2.5,
+            "discountPercentage": 2,
+            "createdAt": "2024-01-24T03:41:43.950Z",
+            "updatedAt": "2024-03-20T05:14:54.108Z"
+        }
+    },
+    "status": 200
+}
 ``` 
 ## User Portal  
 user apps will get information on discounts & discount percentages with product listing. discounted price will be computed at backend and sent in response to the pre-order   
