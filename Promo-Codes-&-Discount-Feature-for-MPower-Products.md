@@ -53,7 +53,6 @@ We added four new attributes in response orderCostInUsd, totalDiscountInUsd, ori
         "item": {
             "id": 3,
             "name": "Etisalat Afghanistan",
-            "discount": 2,
             "discountPercentage": 5,
             "countryCode": "af",
             "platformFee": 0.5,
@@ -113,7 +112,6 @@ We added four new attributes in response orderCostInUsd, totalDiscountInUsd, ori
         "item": {
             "id": 3,
             "name": "Amazon France",
-            "discount": 2,
             "discountPercentage": 2.3,
             "countryCode": "fr",
             "platformFee": 0.5,
@@ -236,7 +234,6 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
                 "pkgType": "DATA ONLY",
                 "provider": "GLOESIM",
                 "coverage": "LOCAL",
-                "discount": 0,
                 "discountPercentage": 5.5,
                 "platformFee": 0,
                 "platformFeePercentage": 0
@@ -302,7 +299,6 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
                 "pkgType": "DATA ONLY",
                 "provider": "GLOESIM",
                 "coverage": "LOCAL",
-                "discount": 0,
                 "discountPercentage": 0
             },
             "item": {
@@ -319,7 +315,6 @@ We added three new attributes in the response of pree order orderCostInUsd, tota
                 "pkgType": "DATA ONLY",
                 "provider": "GLOESIM",
                 "coverage": "LOCAL",
-                "discount": 0,
                 "discountPercentage": 0,
                 "platformFee": 0,
                 "platformFeePercentage": 0
