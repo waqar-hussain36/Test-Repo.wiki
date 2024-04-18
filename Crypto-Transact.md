@@ -1,5 +1,5 @@
 This endpoint facilitates crypto transactions on the Binance Smart Chain (BNB) for third-party users. Authorization to perform transactions is granted through an API key provided by our service.   
-# Initiate transaction  
+# Transaction broadcasting  
 **API**  
 ```
 {{baseUrl}}/crypto/transact/
@@ -8,7 +8,7 @@ This endpoint facilitates crypto transactions on the Binance Smart Chain (BNB) f
 **Payload**  
 ```
 {
-    "tokenId":140,
+    "tokenId":140, 
     "amount":14,
     "receiverAddress":"0x2fF29d0Ff5EA1769daB506D5F4664c315b530B27"
 }   
