@@ -1,7 +1,9 @@
 To make the order placement simple and easy from the frontend apps, we also need to introduce the **pre-order** feature for the reloadly orders. It will make the order placement much easier. All the calculations will be done on the backend and frontend apps will get the final cost of the order that the user has to pay to proceed with the order.  
 In the existing implemented flow we are getting different parameters from frontend based on the order type (GIFT CARD & AIRTIME), but to make it easy & simple we will get the same attributes for both types and manage on the backend.  
 We added four new attributes in response orderCostInUsd, totalDiscountInUsd, originalOrderCost, and itemCost, item cost will be the original price of the product and operator.    
-**NOTE:** In the Gate & Sahal preorder response **totalAmount** attribute is deprecated and removed in the future release so use the **orderCost** attribute for reloadly pre-order.
+**NOTE:** In the Gate & Sahal preorder response **totalAmount** attribute is deprecated and removed in the future release so use the **orderCost** attribute for reloadly pre-order.  
+**promo code**  
+To apply promo code needs to pass promo code in params
 # Initiate Order (preorder) for both sahal & gate user app  
 ## AIRTIME  
 **API**  
@@ -19,7 +21,8 @@ We added four new attributes in response orderCostInUsd, totalDiscountInUsd, ori
 	"walletAddr":"0x30aD323136e7Bd732cdbD7662E0bb9ff430C4aFC",
 	"userApp":"SAHAL" || "GATE",
 	"tokenId":133, // required if userApp is SAHAL
-	"currency":"usdt" // required if userApp is GATE
+	"currency":"usdt" // required if userApp is GATE,
+        "promoCode":"happy eid"
 }
 ```  
 **Response**  
@@ -688,7 +691,7 @@ user apps will get information on discount percentages with product listing. dis
 ```  
 # Promo Codes  
 ## Admin Portal  
-Admin will be able to create, activate/deactivate promo codes and then assign to products, operators & esims.  
+Admin can create, activate/deactivate promo codes and then assign them to products, operators & esims.  
 ### Create Promo Code  
 **API**  
 ```
@@ -803,36 +806,262 @@ Admin will be able to create, activate/deactivate promo codes and then assign to
 }
 ``` 
 ### Assign Promo Code to Products/Operators/eSims  
-Update API (of products/operators/packages) will used to assign the promo codes
-**param**
-```
-promoCodeId:4
-```  
-## User Portal  
-There will be an API to validate the promo code and promo code will be sent with the order details to get a discount.  
-### Validate Promo Code  
+Update API (of products/operators/packages) will used to assign the promo codes  
+### Products  
 **API**  
 ```
-{{baseUrl}}/mpower/validate/promo/code
+{{baseUrl}}/admin/reloadly/product
 ```  
-**Method** GET  
+**Method:** PUT  
+**param**
+```
+{
+    "productIds":[3,4,3128],
+    "promoCodeId":11
+}
+```  
+**Response**
+```
+{
+    "message": "Success",
+    "data": {
+        "products": [
+            {
+                "productId": 4,
+                "name": "Amazon Spain",
+                "countryCode": "es",
+                "isEnabled": true,
+                "promoCodeId": 11
+                ...........
+            },
+            {
+                "productId": 3128,
+                "name": "Free Fire 100 + 10 Diamond PK",
+                "countryCode": "pk",
+                "isEnabled": true,
+                "promoCodeId": 11
+                ..........
+            },
+            {
+                "productId": 3,
+                "name": "Amazon France",
+                "countryCode": "fr",
+                "isEnabled": true,
+                "promoCodeId": 11
+                ...........
+            }
+        ]
+    },
+    "status": 200
+}
+```
+### Operators  
+**API**  
+```
+{{baseUrl}}/admin/reloadly/operator
+```  
+**Method:** PUT  
+**param**
+```
+{
+    "operatorIds":[3,4],
+    "promoCodeId":16
+}
+```  
+**Response**
+```
+{
+    "message": "Success",
+    "data": {
+        "operators": [
+            {
+                "operatorId": 4,
+                "name": "Roshan Afghanistan",
+                "countryCode": "af",
+                "isEnabled": true,
+               ..........
+                "promoCodeId": 16
+            },
+            {
+                "operatorId": 3,
+                "name": "Etisalat Afghanistan",
+                "countryCode": "af",
+                "isEnabled": true,
+              .............
+                "promoCodeId": 16
+            }
+        ]
+    },
+    "status": 200
+}
+```
+### Esims  
+**API**  
+```
+{{baseUrl}}/admin/esim/package
+```  
+**Method:** PUT  
+**param**
+```
+{
+    "ids":[88,408],
+    "promoCodeId":16
+}
+```  
+**Response**
+```
+{
+    "message": "Success",
+    "data": {
+        "pakages": [
+            {
+                "id": 88,
+                "pkgId": "9af0ef04-47f9-4731-891e-3ee7a7f449f4",
+                "name": "eSIM, 10GB, 30 Days, Belarus, Unthrottled",
+               ............
+                "promoCodeId": 16
+            },
+            {
+                "id": 408,
+                "pkgId": "9af0eed5-d6c6-40a0-ba49-7318a2fedbb2",
+                "name": "eSIM, 3GB, 30 Days, Myanmar, Unthrottled",
+                ..........
+                "promoCodeId": 16
+            }
+        ]
+    },
+    "status": 200
+}
+```
+## User Portal  
+When a user submits a pre-order request, they can include a promo code in the parameters. If the promo code is valid and offers a higher discount percentage than the item's existing discount, it will be applied. Otherwise, the item's default discount will be applied.   
+### Reloadly Order
+**API**  
+```
+{{baseUrl}}/reloadly/request/order
+```  
+**Method** POST  
 **Params**  
 ```
 {
-  "promoCode":"zgm"
+    "orderType":"AIRTIME",
+    "walletAddr":"0x30aD323136e7Bd732cdbD7662E0bb9ff430C4aFC",
+    "amount":5,
+    "userApp":"SAHAL",
+    "itemId":3,
+    "tokenId": 192,
+    "recipientPhone":"+923357510404",
+    "currency":"usdt",
+    "promoCode":" happy eid"
 }
 ```  
 **Response**  
 ```
 {
-    "message": "Promo code",
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
     "data": {
-        "promoCode":{
-                "code":"zgm",
-                "isValid":true
-            }
+        "id": 1678,
+        "convenienceFee": 0.2,
+        "conversionRate": 1,
+        "orderCost": 4.875,
+        "totalAmount": 4.875,
+        "orderCostInUsd": 4.875,
+        "itemCost": 5,
+        "discountedItemCost": 4.675,
+        "totalDiscountInUsd": 0.325,
+        "discountPercentage": 6.5,
+        "originalOrderCost": 5.2,
+        "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
+        "userApp": "SAHAL",
+        "orderStatus": "PRE ORDER",
+        "orderType": "AIRTIME",
+        "blockChain": 20000714,
+        "tokenId": {
+            "id": 192,
+            "name": "tether",
+            ........
+            "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+            "address": "0xccf333f913cc3de37b05de0087489907265ef524"
+        },
+        "item": {
+            "id": 3,
+            "name": "Etisalat Afghanistan",
+            .......
+        },
+        "promoCode": {
+            "id": 16,
+            "promoCode": "happy eid",
+            "discountPercentage": 6.5
+        }
     },
     "status": 200
 }
 ```  
-
+### Esim Order
+**API**  
+```
+{{baseUrl}}/esim/purchase/package
+```  
+**Method** POST  
+**Params**  
+```
+{
+    "pkgId":88,
+    "userApp":"SAHAL",
+    "walletAddr":"0xc9b874cc735793b7DBeC07fBc047E6810cD731c7",
+    "tokenAddress":"0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "blockChain":20000714,
+    "tokenId":140,
+    "currency":"btc",
+    "promoCode":"happy eid"
+}
+```  
+**Response**  
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        "order": {
+            "id": 795,
+            "convenienceFee": 0,
+            "itemCost": 74.6005,
+            "discountedItemCost": 69.7514675,
+            "totalAmount": 69.75146749999999,
+            "orderCost": 69.7514675,
+            "orderCostInUsd": 69.75146749999999,
+            "totalDiscountInUsd": 4.8490325,
+            "discountPercentage": 6.5,
+            "originalOrderCost": 74.6005,
+            "conversionRate": 1,
+            "walletAddr": "0xc9b874cc735793b7dbec07fbc047e6810cd731c7",
+            "userApp": "SAHAL",
+            "orderStatus": "PRE ORDER",
+            "blockChain": 20000714,
+            "pkgId": {
+                "id": 88,
+                "name": "eSIM, 10GB, 30 Days, Belarus, Unthrottled",
+                "price": 74.6005,
+                ............
+            },
+            "item": {
+                "id": 88,
+                "name": "eSIM, 10GB, 30 Days, Belarus, Unthrottled",
+                "price": 74.6005,
+                ..............
+            },
+            "tokenId": {
+                "id": 140,
+                "name": "usd coin",
+               .............
+                "address": "0xcbce63206e25077c8903cbb1ab76b10ebcecf595"
+            },
+            "promoCode": {
+                "id": 16,
+                "promoCode": "happy eid",
+                "discountPercentage": 6.5
+            }
+        }
+    },
+    "status": 200
+}
+``` 
