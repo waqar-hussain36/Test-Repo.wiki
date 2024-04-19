@@ -21,8 +21,7 @@ To apply promo code needs to pass promo code in params
 	"walletAddr":"0x30aD323136e7Bd732cdbD7662E0bb9ff430C4aFC",
 	"userApp":"SAHAL" || "GATE",
 	"tokenId":133, // required if userApp is SAHAL
-	"currency":"usdt" // required if userApp is GATE,
-        "promoCode":"happy eid"
+	"currency":"usdt" // required if userApp is GATE
 }
 ```  
 **Response**  
@@ -933,7 +932,7 @@ Update API (of products/operators/packages) will used to assign the promo codes
     "status": 200
 }
 ```
-## User Portal  
+# User Portal  
 When a user submits a pre-order request, they can include a promo code in the parameters. If the promo code is valid and offers a higher discount percentage than the item's existing discount, it will be applied. Otherwise, the item's default discount will be applied.   
 ### Reloadly Order
 **API**  
@@ -1065,3 +1064,109 @@ When a user submits a pre-order request, they can include a promo code in the pa
     "status": 200
 }
 ``` 
+## Update Pre-Order Request 
+We offer an API for applying promo codes on the summary screen. When users enter a valid promo code, they receive an updated response.  
+## Update pre-orders  
+* **Reloadly Order**  
+**API**  
+```
+{{baseUrl}}/reloadly/pre/order/update
+```  
+**Method** PUT  
+**Params**  
+```
+{
+    "orderId":"1709",
+    "promoCode":"happy eid"
+}
+```  
+**Response**  
+```
+{
+    "message": "Your pre order request updated successfully",
+    "data": {
+        "orderResponse": {
+            "id": 1709,
+            "convenienceFee": 0.4448,
+            "conversionRate": 1,
+            "orderCost": 10.1192,
+            "totalAmount": 10.1192,
+            "orderCostInUsd": 10.1192,
+            "itemCost": 11.12,
+            "discountedItemCost": 10.3972,
+            "totalDiscountInUsd": 1.4456,
+            "discountPercentage": 6.5,
+            "originalOrderCost": 11.5648,
+            "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
+            "userApp": "SAHAL",
+            "orderStatus": "PRE ORDER",
+            "orderType": "AIRTIME",
+            "blockChain": 20000714,
+            "orderExpiredAt": null,
+            "tokenId": {
+                .........
+            },
+            "promoCode": {
+                "id": 16,
+                "promoCode": "happy eid",
+                "discountPercentage": 6.5
+            },
+            "item": {
+               ......
+            }
+        }
+    },
+    "status": 200
+}
+```
+* **Esim Order**  
+**API**  
+```
+{{baseUrl}}/esim/pre/order/update
+```  
+**Method** PUT  
+**Params**  
+```
+{
+    "orderId":"817",
+    "promoCode":"happy eid"
+}
+```  
+**Response**  
+```
+{
+    "message": "Your pre order request updated successfully",
+    "data": {
+        "orderResponse": {
+            "id": 817,
+            "convenienceFee": 0,
+            "conversionRate": 1,
+            "orderCost": 69.7514675,
+            "totalAmount": 69.7514675,
+            "orderCostInUsd": 69.7514675,
+            "itemCost": 74.6005,
+            "discountedItemCost": 69.7514675,
+            "totalDiscountInUsd": 4.8490325,
+            "discountPercentage": 6.5,
+            "originalOrderCost": 74.6005,
+            "walletAddr": "0xc9b874cc735793b7dbec07fbc047e6810cd731c7",
+            "userApp": "SAHAL",
+            "orderStatus": "PRE ORDER",
+            "blockChain": 20000714,
+            "orderExpiredAt": null,
+            "tokenId": {
+                .........
+            },
+            "promoCode": {
+                "id": 16,
+                "promoCode": "happy eid",
+                "discountPercentage": 6.5
+            },
+            "item": {
+               ......
+            }
+        }
+    },
+    "status": 200
+}
+```
