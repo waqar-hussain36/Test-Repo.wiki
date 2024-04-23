@@ -367,7 +367,7 @@ To make the order placement simple and easy from the frontend apps, we introduce
 * We added three new attributes in the response of pree order **orderCostInUsd**, **totalDiscountInUsd**, and **originalOrderCost**.     
 * In the Sahal preorder payload **tokenAddress & blockChain** attributes are deprecated and removed in the future release so use the **tokenId** for esim pre-order.
 * If the user app is GATE, **currency** information will be required.
-* Additionally, note that the **totalAmount** attribute in Sahal pre-order responses is deprecated and will be removed in future releases. Please use the **orderCost** attribute for eSIM pre-orders.  
+* In the Gate & Sahal preorder response **pkgId** object and **totalAmount** attribute are deprecated and removed in the future release so use the **item** object and **orderCost** attribute for esim pre-order. 
 ## SAHAL  
 **API**  
 ```
@@ -418,7 +418,7 @@ To make the order placement simple and easy from the frontend apps, we introduce
                 "platformFee": 0,
                 "platformFeePercentage": 0
             },
-            "pkgId": {
+            "pkgId": {  // deprecated
                 "id": 10,
                 "name": "eSIM, 20GB, 30 Days, United Arab Emirates, Unthrottled",
                 "price": 45.172,
@@ -489,7 +489,7 @@ To make the order placement simple and easy from the frontend apps, we introduce
                 "platformFee": 0,
                 "platformFeePercentage": 0
             },
-            "pkgId": {
+            "pkgId": { // depricated
                 "id": 10,
                 "name": "eSIM, 20GB, 30 Days, United Arab Emirates, Unthrottled",
                 "price": 45.172,
