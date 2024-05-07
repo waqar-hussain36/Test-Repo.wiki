@@ -76,7 +76,7 @@ API key will be provided to the user manually. use that API key in headers for a
 }
 ```
 # Transaction receipt   
-The trxReceipt object includes details such as the block hash, block number, contract address, cumulative gas used, sender address (from), gas price, gas used, transaction hash, and more. Additionally, it provides an array of logs associated with the transaction, each containing details like the address, data, topics, transaction hash, and transaction index. The **status** field indicates the status of the transaction (1 for success, 0 for failure), and the to field specifies the recipient address  
+The trxReceipt object includes details such as the block hash, block number, contract address, cumulative gas used, sender address (from), gas price, gas used, transaction hash, and more. Additionally, it provides an array of logs associated with the transaction, each containing details like the address, data, topics, transaction hash, and transaction index. The **status** field indicates the status of the transaction (1 for success, 0 for failure). 
 **API**  
 ```
 {{baseUrl}}/crypto/transfer/receipt
