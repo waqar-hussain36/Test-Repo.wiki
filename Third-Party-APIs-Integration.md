@@ -14,10 +14,11 @@ We also support BTC for Sahal pre-orders. In the event of a successful order, we
 
 **Free Plan**  
 The free plan provides us with 50 million API credits and 330 credits/sec for one endpoint, which will be sufficient now a moment if it's used just for backend purposes. We only utilize one QuickNode endpoint, consuming 10 credits per request.    
-**Paid Plan**    
-We use QuickNode solely to retrieve BTC transaction details for confirming transaction statuses at the time of inserting transaction history. At the moment, we are using the paid plan.  
-The paid plan provides us with 100 million API credits/mo and 550 credits/sec for two endpoint. The price of the monthly plan is $10.
+**Paid Plan**  
+The paid plan provides us with 100 million API credits/mo and 550 credits/sec for two endpoint. The price of the monthly plan is $10. At the moment, we are using the paid plan  
 Visit Quicknode website for more pricing detail  [Quicknode](https://www.quicknode.com/pricing)   
+**Insert Transaction History**    
+We use QuickNode to retrieve BTC transaction details for confirming transactions status at the time of inserting transaction history.    
 When we insert transactions into our history, some of them are not found from QuickNode. In such cases, we check BlockCypher. If the transaction is found, we insert it into our history otherwise, we decline it.
 ## Enhancing Reliability with Dual Sources
 By using both BlockCypher and QuickNode, we make sure our transaction history is reliable and complete, keeping our records accurate and current all the time.    
