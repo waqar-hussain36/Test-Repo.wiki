@@ -1,32 +1,29 @@
-# Blockcypher  
-We've chosen BlockCypher as our trusted solution for handling Bitcoin transactions in our application.  
-* **Robust Infrastructure:** BlockCypher offers a robust infrastructure ensuring reliable and stable processing of Bitcoin transactions.  
-* **Comprehensive APIs:** BlockCypher's APIs cover a wide range of functionalities including transaction creation, monitoring, and retrieval of transaction details. 
-## Utilizing BlockCypher for Bitcoin Transaction Management in Our Application
-We've integrated BlockCypher into our application to manage Bitcoin transactions efficiently and securely, particularly focusing on three key areas: failure order refunds, payment confirmation, and transaction history management.  
-## Failure Order Refunds  
+# Blockcypher    
+**Free Plan**   
+The free plan provides us 1000 requests per day, 100 requests per hour, and 3 requests per second. At the moment, we are using the free plan.    
+**Paid Plan**  
+The paid plan provides us 5000 Requests Per Day,500 Requests Per Hour and 5 Requests Per Second. The prices of the monthly plan is $100/mo.  
+Visit Blockcypher website for more pricing detail  [Blockcypher](https://www.blockcypher.com/pricing.html)      
+## Utilizing BlockCypher for Bitcoin Transaction in Our Application  
+We've integrated BlockCypher into our application, focusing on three key areas: failure order refunds, payment confirmation, and transaction history management.  
+## Failure Order Refunds    
 We utilize Blockcypher APIs for Bitcoin (BTC) refunds in the event of order failures. Throughout this process, we employ various APIs, including those for checking wallet balances, estimating gas fees, and creating and sending transactions. Following a successful transaction, we proceed to confirm its status using Blockcypher API to determine whether it was successful or not.  
-## Payment Confirmation  
+## Payment Confirmation    
 We also support BTC for Sahal pre-orders. In the event of a successful order, we utilize the Blockcypher API for payment confirmation. Payment confirmation is verified through a cron job, ensuring that confirmations are equal to or greater than 6.  
-# QuickNood  
-QuickNode provides comprehensive transaction data, including block confirmations, transaction IDs (TXIDs), inputs, outputs, and timestamps, enabling developers to gain valuable insights into Bitcoin transactions.  
-## Transaction History Management  
-Maintaining a comprehensive record of transaction history is vital for transparency and accountability. With QuickNood, we can retrieve detailed transaction data, including block confirmations, to update transaction statuses accurately.  
-## Handling Missing Transactions
-When we insert transactions into our history, some of them are not found using QuickNode. In such cases, we check BlockCypher. If the transaction is found, we insert it into our history; otherwise, we decline it.
+# QuickNode    
+
+**Free Plan**  
+The free plan provides us with 50 million API credits and 330 credits/sec for one endpoint, which will be sufficient now a moment if it's used just for backend purposes. We only utilize one QuickNode endpoint, consuming 10 credits per request.    
+**Paid Plan**    
+We use QuickNode solely to retrieve BTC transaction details for confirming transaction statuses at the time of inserting transaction history. At the moment, we are using the paid plan.  
+The paid plan provides us with 100 million API credits/mo and 550 credits/sec for two endpoint. The price of the monthly plan is $10.
+Visit Quicknode website for more pricing detail  [Quicknode](https://www.quicknode.com/pricing)   
+When we insert transactions into our history, some of them are not found from QuickNode. In such cases, we check BlockCypher. If the transaction is found, we insert it into our history; otherwise, we decline it.
 ## Enhancing Reliability with Dual Sources
-By leveraging both BlockCypher and QuickNode, we enhance the reliability and completeness of our transaction history management, ensuring that our records are accurate and up-to-date at all times.  
-# Moralis  
-By leveraging Moralis in our application, we streamline blockchain integration and enhance our application's functionality with features such as NFT retrieval and real-time event synchronization. Moralis's managed infrastructure, comprehensive features, and ease of use empower us to build powerful blockchain-powered applications efficiently and effectively.  
+By using both BlockCypher and QuickNode, we make sure our transaction history is reliable and complete, keeping our records accurate and current all the time.    
+# Moralis   
 
-**Fetching NFTs from Moralis**
-We utilize Moralis to fetch NFTs (Non-Fungible Tokens) associated with a specific wallet address. By querying Moralis's NFT API endpoint, we retrieve detailed information about NFTs, including their attributes and metadata.  
-
-**Syncing Supported Tokens with Moralis Streams**  
-To keep our application updated with the latest token transfer events, we sync supported tokens with Moralis streams. This involves configuring Moralis stream settings with relevant token information, such as contract addresses and event topics.  
-
-**Retrieving Moralis Supported EVM Tokens**  
-We retrieve a list of EVM-compatible tokens supported by Moralis, filtering them based on chains supported by our application. This ensures that we only sync tokens supported by both Moralis and our application.  
-
-**Configuring Moralis Stream**  
-We generate a Moralis stream configuration object tailored to our application's requirements, including event topics and token filters. This configuration is used to subscribe to relevant blockchain events and update our application in real-time.
+**Fetching NFTs from Moralis**  
+We utilize Moralis to fetch NFTs (Non-Fungible Tokens) associated with a specific wallet address. By querying Moralis's NFT API endpoint, we retrieve detailed information about NFTs, including their attributes and metadata.   
+**Syncing Supported Tokens address with Moralis Streams**  
+To keep our application updated with the latest token address, we sync supported tokens address with Moralis streams. This involves configuring Moralis stream settings with relevant token information, such as contract addresses.  
