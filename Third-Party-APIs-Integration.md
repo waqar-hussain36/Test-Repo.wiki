@@ -7,7 +7,7 @@ We've integrated BlockCypher into our application to manage Bitcoin transactions
 ## Failure Order Refunds  
 We utilize Blockcypher APIs for Bitcoin (BTC) refunds in the event of order failures. Throughout this process, we employ various APIs, including those for checking wallet balances, estimating gas fees, and creating and sending transactions. Following a successful transaction, we proceed to confirm its status using Blockcypher API to determine whether it was successful or not.  
 ## Payment Confirmation  
-We also support BTC payments for Sahal pre-orders. In the event of a successful order, we utilize the Blockcypher API for payment confirmation. Payment confirmation is verified through a cron job, ensuring that confirmations are equal to or greater than 6.  
+We also support BTC for Sahal pre-orders. In the event of a successful order, we utilize the Blockcypher API for payment confirmation. Payment confirmation is verified through a cron job, ensuring that confirmations are equal to or greater than 6.  
 # QuickNood  
 QuickNode provides comprehensive transaction data, including block confirmations, transaction IDs (TXIDs), inputs, outputs, and timestamps, enabling developers to gain valuable insights into Bitcoin transactions.  
 ## Transaction History Management  
