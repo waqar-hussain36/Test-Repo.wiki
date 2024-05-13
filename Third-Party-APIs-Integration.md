@@ -10,7 +10,7 @@ We've integrated BlockCypher into our application, focusing on three key areas: 
 We utilize Blockcypher APIs for Bitcoin (BTC) refunds in the event of order failures. Throughout this process, we employ various APIs, including those for checking wallet balances, estimating gas fees, and creating and sending transactions. Following a successful transaction, we proceed to confirm its status using Blockcypher API to determine whether it was successful or not.  
 ## Payment Confirmation    
 We also support BTC for Sahal pre-orders. In the event of a successful order, we utilize the Blockcypher API for payment confirmation. Payment confirmation is verified through a cron job, ensuring that confirmations are equal to or greater than 6.  
-# QuickNode    
+# Quicknode    
 
 **Free Plan**  
 The free plan provides us with 50 million API credits and 330 credits/sec for one endpoint, which will be sufficient now a moment if it's used just for backend purposes. We only utilize one QuickNode endpoint, consuming 10 credits per request.    
