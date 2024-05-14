@@ -19,8 +19,8 @@ The paid plan provides us with 100 million API credits/mo and 550 credits/sec fo
 Visit Quicknode website for more pricing detail  [Quicknode](https://www.quicknode.com/pricing)   
 **Insert Transaction History**    
 We use QuickNode to retrieve BTC transaction details for confirming transactions status at the time of inserting transaction history.    
-When we insert transactions into our history, some of them are not found from QuickNode. In such cases, we check BlockCypher. If the transaction is found, we insert it into our history otherwise, we decline it.
-## Reason for using QuickNode:   
+When we insert transactions into our history, some of them are not found from QuickNode. In such cases, we check BlockCypher. If the transaction is found, we insert it into our history otherwise, we decline it.  
+**Reason for using QuickNode **   
 Due to the limited request rate of BlockCypher, as mentioned above, all request rates are consumed when used for the confirmation of inserting transaction history. Therefore, we utilize QuickNode for this purpose.   
 ## Enhancing Reliability with Dual Sources
 By using both BlockCypher and QuickNode, we make sure our transaction history is reliable and complete, keeping our records accurate and current all the time.    
