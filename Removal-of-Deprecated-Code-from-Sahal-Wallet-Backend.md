@@ -1,6 +1,7 @@
 We will remove deprecated code from the Sahal Wallet backend, including endpoints, objects, and attributes.      
 # Mpower Section    
-## Reloadly Module   
+## Reloadly Module  
+## Order placement 
 This endpoint was deprecated and is now removed       
 **API**
 ```
@@ -11,10 +12,11 @@ Replaced with this API
 **API**
 ```
 {{baseUrl}}/reloadly/request/order
-```
+``` 
+Some attributes from this API are removed and some updated as mention below.  
 **Removed attributes from pre order response**  
 
-* **amount** is removed and replace with **unitPrice**   
+* **amount** is removed and replace with **itemCost**   
 * **totalAmount** is removedand replaced with **orderCostInUsd**  
 * **currency** is removed from gate order response object    
 
