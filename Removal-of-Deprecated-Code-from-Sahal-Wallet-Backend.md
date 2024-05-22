@@ -1,67 +1,73 @@
-We will remove deprecated code from the Sahal Wallet backend, including endpoints, objects, and attributes.      
+We will remove deprecated code from the Sahal Wallet backend, including endpoints, objects, and attributes.    
 # Mpower Section    
 ## Reloadly Module  
-## Order placement 
-This endpoint was deprecated and is now removed       
-**API**
+### Pre Order placement 
+This endpoint was deprecated and is not further proceed      
+**Method:** POST        
+**API**    
 ```
 {{baseUrl}}/reloadly/place/order
-```
+```  
+**Upper end point is replaced with this API**   
+This endpoint retrieves the updated pre order response    
 **Method:** POST  
-Replaced with this API  
-**API**
-```
-{{baseUrl}}/reloadly/request/order
+**API**  
 ``` 
-Some attributes from this API are removed and some updated as mention below.  
-**Removed attributes from pre order response**  
+{{baseUrl}}/reloadly/request/order
+```  
+**Removed attributes from the pre order response**   
 
 * **amount** is removed and replace with **itemCost**   
 * **totalAmount** is removedand replaced with **orderCostInUsd**  
 * **currency** is removed from gate order response object    
 
-### Order listing for user  
-**Method:** GET 
-**API**
+### Order listing for user   
+This endpoint retrieves the updated order listing for the user    
+**Method:** GET      
+**API**  
 ```
 {{baseUrl}}/reloadly/order/txs 
 ```
-**Removed attributes from order listing response**  
+**Removed attributes from order listing response**    
 
-* **amount** is removed and replace with **itemCost**  
+* **amount** is removed and replace with **itemCost**    
 * **operatorId** and **productId** are removed please used them from **oprId** and **prodId** object  
 * **totalAmount** is removed and replace with **orderCostInUsd**    
 
-### Order listing for admin  
-**Method:** GET   
-**API**
+### Order listing for admin    
+This endpoint retrieves the updated order listing for the admin    
+**Method:** GET     
+**API**  
 ```
 {{baseUrl}}/admin/reloadly/orders   
 ```    
-### Removed attributes from order listing response 
-* **amount** is removed and replace with **itemCost**  
-* **unitPrice** is removed please use **itemCost** at this place
+### Removed attributes from order listing response     
+* **amount** is removed and replace with **itemCost**    
+* **unitPrice** is removed please use **itemCost** at this place  
 * **totalAmount** is removed and replace with **orderCostInUsd**  
 ## Esim Module    
-**Method:** POST   
-**API**
+### Purchase package 
+This endpoint retrieves the updated pre order response    
+**Method:** POST     
+**API**  
 ```
-{{baseUrl}}/esim/purchase/package
+{{baseUrl}}/esim/purchase/package 
 ```    
 **Removed attributes from esim pre order response**    
  
 * **totalAmount** is removed and replace with **orderCostInUsd**   
 * **currency** is removed from gate order response object   
-* **pkgId** object is removed  and replaced with item object  
+* **pkgId** object is removed  and replaced with item object    
    
-**Removed attributes from payload**    
+**Removed attributes from payload**     
 
 * **tokenAddress** and **blockChain** fields are removed and replaced with **tokenId**   
-* The **tokenId** field, which was previously optional, is now required    
+* The **tokenId** field, which was previously optional, is now required     
 
 ### Esim order history for user  
-**Method:** GET 
-**API**
+This endpoint retrieves the updated order history       
+**Method:** GET    
+**API**  
 ```
 {{baseUrl}}/esim/orders/history
 ```
@@ -69,8 +75,9 @@ Some attributes from this API are removed and some updated as mention below.
 
 * **totalAmount** is removed and replace with **orderCostInUsd**   
 ### Esim order history for admin  
-**Method:** GET 
-**API**
+This endpoint retrieves the updated order history   
+**Method:** GET   
+**API**  
 ```
 {{baseUrl}}/admin/esim/orders
 ```
