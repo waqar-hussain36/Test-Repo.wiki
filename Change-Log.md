@@ -1,6 +1,5 @@
-# 23-05-2024        
-## Reloadly Module   
-We will remove deprecated code from the Sahal Wallet backend, including endpoints, objects, and attributes. 
+# 23-05-2024             
+## Reloadly Module    
 ### Pre Order placement   
 ### Removed   
 This endpoint was deprecated and is not further available      
