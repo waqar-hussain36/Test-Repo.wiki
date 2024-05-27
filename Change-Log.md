@@ -27,11 +27,11 @@ This endpoint is used to place pre order
 * orderCostInUsd  
 ### Changed    
 **Change in the response**   
-* **amount** is removed and replace with **itemCost**   
-* **totalAmount** is removedand replaced with **orderCostInUsd**       
+* **amount** is removed and replaced with **itemCost**   
+* **totalAmount** is removed and replaced with **orderCostInUsd**       
 
 ### Order listing for user   
-This endpoint is used to retrieves the order listing for the user   
+This endpoint is used to retrieve the order listing for the user   
 **Method:** GET      
 **API**  
 ```
@@ -49,12 +49,12 @@ This endpoint is used to retrieves the order listing for the user
 * orderCostInUsd   
 ### Changed  
 **Change in the response** 
-* **amount** is removed and replace with **itemCost**    
-* **operatorId** and **productId** are removed please used them from **oprId** and **prodId** object  
-* **totalAmount** is removed and replace with **orderCostInUsd**    
+* **amount** is removed and replaced with **itemCost**    
+* **operatorId** and **productId** are removed please use them from **oprId** and **prodId** object  
+* **totalAmount** is removed and replaced with **orderCostInUsd**    
 
 ### Order listing for admin    
-This endpoint is used to retrieves the order listing for the admin    
+This endpoint is used to retrieve the order listing for the admin    
 **Method:** GET     
 **API**  
 ```
@@ -71,9 +71,9 @@ This endpoint is used to retrieves the order listing for the admin
 * orderCostInUsd   
 ### Changed 
 **Change in the response**   
-* **amount** is removed and replace with **itemCost**    
-* **unitPrice** is removed please use **itemCost** at this place  
-* **totalAmount** is removed and replace with **orderCostInUsd**  
+* **amount** is removed and replaced with **itemCost**    
+* **unitPrice** is removed pleased use **itemCost** at this place  
+* **totalAmount** is removed and replaced with **orderCostInUsd**  
 ## Esim Module    
 ### Purchase package 
 This endpoint is used to place pre order     
@@ -100,14 +100,14 @@ This endpoint is used to place pre order
 * tokenId
 ### Changed 
 **Change in the response**   
-* **totalAmount** is removed and replace with **orderCostInUsd**
+* **totalAmount** is removed and replaced with **orderCostInUsd**
 
 **Change in the payload**  
 * **tokenAddress** and **blockChain** fields are removed and replaced with **tokenId**   
 * The **tokenId** field, which was previously optional, is now required     
 
 ### Esim order history for user  
-This endpoint is used to retrieves the order history for user               
+This endpoint is used to retrieve the order history for user               
 **Method:** GET    
 **API**  
 ```
@@ -121,9 +121,9 @@ Following attributes have been added to the order history response
 * orderCostInUsd 
 ### Changed   
 **Change in the response**   
-* **totalAmount** is removed and replace with **orderCostInUsd**   
+* **totalAmount** is removed and replaced with **orderCostInUsd**   
 ### Esim order history for admin  
-This endpoint is used to retrieves the order history for admin    
+This endpoint is used to retrieve the order history for admin    
 **Method:** GET   
 **API**  
 ```
@@ -137,10 +137,10 @@ Following attributes have been added to the order history response
 * orderCostInUsd
 ### Changed   
 **Change in the response** 
-* **totalAmount** is removed and replace with **orderCostInUsd**   
+* **totalAmount** is removed and replaced with **orderCostInUsd**   
 ## Supported Chain Module   
 ### Get supported chains for wallet
-This endpoint is used to retrieves the supported chains for wallet    
+This endpoint is used to retrieve the supported chains for wallet    
   **Method:** GET   
 **API**  
 ```
@@ -161,7 +161,14 @@ This endpoint is used to retrieves the system supported tokens
 **Following attributes have been removed from the payload of the supported tokens API**    
 * version 
 * enabledForReloadly  
-## Tramsaction History Module   
+### Added  
+Following attributes have been added to the supported tokens response     
+* enabledForMpower  
+
+**Following attributes have been added to the supported tokens params**         
+* enabledForMpower   
+
+## Transaction History Module   
 ### Insert transaction history  
 ### Removed   
 These endpoints were deprecated and are not available further               
@@ -186,7 +193,7 @@ These endpoints were deprecated and are not available further
 **Change in the endpoints**  
 * These endpoints **{{baseUrl}}/transaction/history/btc/insert** and **{{baseUrl}}/transaction/history/insert** have been removed and replaced with this endpoint **{{baseUrl}}/transaction/history/bulk/insert**     
 ### Get transaction history   
-This end point is used to retrieves the transaction history          
+This end point is used to retrieve the transaction history          
 **Method:** GET            
 **API**    
 ```
