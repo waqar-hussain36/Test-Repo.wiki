@@ -10,17 +10,17 @@ This endpoint was deprecated and is not further available
 ```  
 ### Added  
 **The above endpoint is replaced with this API**    
-This endpoint is used to place pre order       
+This endpoint is used to place pre-order       
 **Method:** POST  
 **API**  
 ``` 
 {{baseUrl}}/reloadly/request/order
 ```      
 ### Removed  
-**Following deprecated attributes have been removed from pre order response** 
+**Following deprecated attributes have been removed from the pre-order response** 
 * amount
 * totalAmount
-* currency is removed from gate order response object   
+* currency is removed from the gate order response object   
 ### Added    
 **Following attributes have been added to the pre-order response**     
 * itemCost
@@ -38,7 +38,7 @@ This endpoint is used to retrieve the order listing for the user
 {{baseUrl}}/reloadly/order/txs 
 ```
 ### Removed  
-**Following deprecated attributes have been removed from order listing response**  
+**Following deprecated attributes have been removed from the order listing response**  
 * amount
 * operatorId
 * productId
@@ -61,7 +61,7 @@ This endpoint is used to retrieve the order listing for the admin
 {{baseUrl}}/admin/reloadly/orders   
 ```    
 ### Removed   
-**Following deprecated attributes have been removed from order listing response**     
+**Following deprecated attributes have been removed from the order listing response**     
 * amount
 * unitPrice
 * totalAmount   
@@ -76,14 +76,14 @@ This endpoint is used to retrieve the order listing for the admin
 * **totalAmount** is removed and replaced with **orderCostInUsd**  
 ## Esim Module    
 ### Purchase package 
-This endpoint is used to place pre order     
+This endpoint is used to place pre-order     
 **Method:** POST     
 **API**  
 ```
 {{baseUrl}}/esim/purchase/package 
 ```     
 ### Removed   
-**Following deprecated attributes have been removed from esim pre order response**      
+**Following deprecated attributes have been removed from esim pre-order response**      
 * totalAmount
 * currency is removed from gate order response object
 * pkgId object is removed  and replaced with item object 
@@ -92,7 +92,7 @@ This endpoint is used to place pre order
 * tokenAddress
 * blockChain
 ### Added  
-**Following attributes have been added to the pre order response**      
+**Following attributes have been added to the pre-order response**      
 * orderCostInUsd  
 * tokenId   
 
@@ -107,7 +107,7 @@ This endpoint is used to place pre order
 * The **tokenId** field, which was previously optional, is now required     
 
 ### Esim order history for user  
-This endpoint is used to retrieve the order history for user               
+This endpoint is used to retrieve the order history of the user               
 **Method:** GET    
 **API**  
 ```
@@ -123,7 +123,7 @@ Following attributes have been added to the order history response
 **Change in the response**   
 * **totalAmount** is removed and replaced with **orderCostInUsd**   
 ### Esim order history for admin  
-This endpoint is used to retrieve the order history for admin    
+This endpoint is used to retrieve the order history for the admin    
 **Method:** GET   
 **API**  
 ```
@@ -140,7 +140,7 @@ Following attributes have been added to the order history response
 * **totalAmount** is removed and replaced with **orderCostInUsd**   
 ## Supported Chain Module   
 ### Get supported chains for wallet
-This endpoint is used to retrieve the supported chains for wallet    
+This endpoint is used to retrieve the supported chains for the wallet    
   **Method:** GET   
 **API**  
 ```
@@ -151,7 +151,7 @@ This endpoint is used to retrieve the supported chains for wallet
 * version    
 ## Supported Token Module   
 ### Get system supported tokens  
-This endpoint is used to retrieves the system supported tokens       
+This endpoint is used to retrieve the system-supported tokens       
 **Method:** GET   
 **API**  
 ```
@@ -162,7 +162,7 @@ This endpoint is used to retrieves the system supported tokens
 * version 
 * enabledForReloadly  
 ### Added  
-Following attributes have been added to the supported tokens response     
+Following attributes have been added to the supported token's response     
 * enabledForMpower  
 
 **Following attributes have been added to the supported tokens params**         
@@ -200,5 +200,5 @@ This end point is used to retrieve the transaction history
 {{baseUrl}}/transaction/history
 ```  
 ### Removed   
-**Following attributes have been removed from the payload of the transaction history for user**   
+**Following attributes have been removed from the payload of the transaction history for the user**   
 * version
