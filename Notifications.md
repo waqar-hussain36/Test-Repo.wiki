@@ -1,3 +1,12 @@
+# How It Works   
+Our system uses Firebase Cloud Messaging (FCM) to send notifications. Here’s how the process works.   
+## User Registration   
+During the user registration process, we collect the Firebase Cloud Messaging (FCM) token from the frontend. This token is unique to each device and user.   
+## Storing FCM Tokens   
+The collected FCM tokens are securely stored in our database, associated with the respective user accounts.   
+## Sending Notifications   
+When a notification needs to be sent, our system retrieves the relevant FCM tokens from the database.   
+Using Firebase, we then send the notification to all specified devices associated with the users.   
 # Transaction notifications  
 Our system manages and sends notifications to users based on the status of their transactions. Users are notified twice for each transaction, once when the transaction status is **pending** and again when the transaction status is **confirmed**. The detailed process is as follows.   
 ## Pending Transaction Notification   
@@ -25,7 +34,7 @@ Our system manages and sends five types of notifications to users based on the s
 **Message:** Your payment has been refunded. The amount will be credited back to your crypto wallet soon.    
 **Trigger:** Sent when the refund process for a failed order is initiated.    
 # Get notifications  
-Our system provides an API to get notifications related to user and global notifications.   
+Our system provides an API to get user-specific and promotional notifications.   
 **API:**  
 ```
 {{baseUrl}}/notifications/
@@ -120,7 +129,7 @@ Our system provides an API to update notifications status.
 }
 ```
 # Send notification globally  
-Our system provides an API for administrators to send notifications globally to all users.  
+Our system provides an API for administrators to send promotional notifications to all users.  
 **API**    
 ```
 {{baseUrl}}/notifications/admin/send
@@ -141,4 +150,3 @@ Our system provides an API for administrators to send notifications globally to 
     "status": 200
 }
 ```
-     
