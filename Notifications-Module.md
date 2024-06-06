@@ -35,6 +35,14 @@ Our system manages and sends users five types of notifications based on their or
 **Trigger:** Sent when the refund process for a failed order is initiated.    
 # Get Notifications  
 Our system provides an API to get user-specific and promotional notifications.   
+**Identification of notifications**   
+If the notification scope is set to **Global**, it indicates that the notification is promotional. Conversely, if the scope is **Individual**, it signifies a direct notification.   
+**Promotional notification**  
+If a user ID is not included in the promotional notification, it means that the notification is still unread by that specific user. Once the user reads the promotional message, and the frontend request is received at the backend to update the notification status, their user ID is added to the userIds array of the promotional notification.  
+**Individual notification**   
+For individual notifications, we identify them based on the status of the **isRead** field   
+* If **isRead** is set to **true**, it means the user has read the notification.   
+* If **isRead** is set to **false**, it means the user has not read the notification yet.  
 **API:**  
 ```
 {{baseUrl}}/notifications/
@@ -77,15 +85,7 @@ isRead: boolean //optional
 }
 ```
 # Update Notifications Status  
-Our system provides an API to update notifications status.   
-**Identification of notifications**   
-If the notification scope is set to **Global**, it indicates that the notification is promotional. Conversely, if the scope is **Individual**, it signifies a direct notification.   
-**Promotional notification**  
-If a user ID is not included in the promotional notification, it means that the notification is still unread by that specific user. Once the user reads the promotional message, and the frontend request is received at the backend to update the notification status, their user ID is added to the userIds array of the promotional notification.  
-**Individual notification**   
-For individual notifications, we identify them based on the status of the **isRead** field   
-* If **isRead** is set to **true**, it means the user has read the notification.   
-* If **isRead** is set to **false**, it means the user has not read the notification yet.   
+Our system provides an API to update notifications status.     
 **API**  
 ```
 {{baseUrl}}/notifications/
