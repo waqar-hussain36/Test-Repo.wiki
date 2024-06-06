@@ -1,12 +1,12 @@
 # How It Works   
-Our system uses Firebase Cloud Messaging (FCM) to send notifications. Here’s how the process works.   
+Our system uses Firebase Cloud Messaging (FCM) to send notifications. Here's how the process works.   
 ## User registration   
-During the user registration process, we collect the Firebase Cloud Messaging (FCM) token from the frontend. This token is unique to each device.   
-## Storing fcm tokens   
-The collected FCM tokens are securely stored in our database, associated with the respective user accounts.   
+During the user registration, we collect the Firebase Cloud Messaging (FCM) token from the frontend. This token is unique to each device.   
+## Storing FCM tokens   
+The collected FCM tokens are securely stored in our database, and associated with the respective user accounts.   
 ## Sending notifications   
 When a notification needs to be sent, our system retrieves the relevant FCM tokens from the database.   
-Using Firebase, we then send the notification to all specified devices associated with the users.   
+Using Firebase, we then notify all specified devices associated with the users.   
 # Transaction Notifications  
 Our system manages and sends notifications to users based on the status of their transactions. Users are notified twice for each transaction, once when the transaction status is **pending** and again when the transaction status is **confirmed**. The detailed process is as follows.   
 ## Pending transaction notification   
@@ -17,7 +17,7 @@ Our system manages and sends notifications to users based on the status of their
 * The existing notification content in the database is replaced with this new content.
 * The notification is then sent to the related users.
 # Mpower Notifications   
-Our system manages and sends five types of notifications to users based on the status of their orders. Notifications are sent at various stages of the order process, ensuring users are kept informed in real time. These notifications are saved in the database to maintain a persistent record. Below is the detailed process:   
+Our system manages and sends users five types of notifications based on their orders' status. Notifications are sent at various stages of the order process, ensuring users are informed in real time. These notifications are saved in the database to maintain a persistent record. Below is the detailed process:   
 ## Order awaiting confirmation alert   
 **Message:** Your order has been received and is currently awaiting confirmation from the blockchain network.   
 **Trigger:** Sent when the order is initially received and is awaiting blockchain confirmation.   
@@ -77,7 +77,15 @@ isRead: boolean //optional
 }
 ```
 # Update Notifications Status  
-Our system provides an API to update notifications status.  
+Our system provides an API to update notifications status.   
+**Identification of notification**   
+If the notification scope is set to **Global**, it indicates that the notification is promotional. Conversely, if the scope is **Individual**, it signifies a direct notification.   
+**Promotional notifications**  
+If a user ID is not included in the promotional notification, it means that the notification is still unread by that specific user. Once the user reads the promotional message, and the frontend request is received at the backend to update the notification status, their user ID is added to the userIds array of the promotional notification.  
+**Individual notification**   
+For individual notifications, we identify them based on the status of the **isRead** field   
+* If **isRead** is set to **true**, it means the user has read the notification.   
+* If **isRead** is set to **false**, it means the user has not read the notification yet.   
 **API**  
 ```
 {{baseUrl}}/notifications/
