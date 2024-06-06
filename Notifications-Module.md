@@ -43,6 +43,7 @@ If a user ID is not included in the promotional notification, it means that the 
 For individual notifications, we identify them based on the status of the **isRead** field   
 * If **isRead** is set to **true**, it means the user has read the notification.   
 * If **isRead** is set to **false**, it means the user has not read the notification yet.  
+
 **API:**  
 ```
 {{baseUrl}}/notifications/
@@ -51,7 +52,7 @@ For individual notifications, we identify them based on the status of the **isRe
 **Params**   
 ```
 id: number, //optional
-isRead: boolean //optional
+isRead: boolean //optional and is not applied to **Global** notifications
 ```
 **Response**  
 ```
