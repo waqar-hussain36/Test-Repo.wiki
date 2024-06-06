@@ -65,7 +65,9 @@ isRead: boolean //optional
                 "content": "This notification is being sent for testing process only",
                 "isRead": false,
                 "scope": "Global",
-                "userIds": null,
+                "userIds": [
+                    "4916817854"
+                ], 
                 "createdAt": "2024-06-03T08:14:50.716Z"
             },
             {
@@ -74,9 +76,7 @@ isRead: boolean //optional
                 "content": "You have received 3,000 USDC with transaction status PENDING on chain Ethereum to 0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc wallet",
                 "isRead": true,
                 "scope": "Individual",
-                "userIds": [
-                    "4916817854"
-                ],
+                "userIds": null,
                 "createdAt": "2024-05-30T23:51:51.797Z"
             }
         ]
@@ -111,9 +111,7 @@ Our system provides an API to update notifications status.
                 "isRead": true,
                 "scope": "Individual",
                 "masterPubKey": "0b6f07c81173e5b4bd431f83e989c3601f33d0b30be2cfe558b8f7a97dc18270",
-                "userIds": [
-                    "4916817854"
-                ],
+                "userIds":null,
                 "createdAt": "2024-05-30T23:51:51.797Z",
                 "updatedAt": "2024-06-04T05:16:33.918Z"
             },
@@ -125,9 +123,7 @@ Our system provides an API to update notifications status.
                 "isRead": true,
                 "scope": "Individual",
                 "masterPubKey": "0b6f07c81173e5b4bd431f83e989c3601f33d0b30be2cfe558b8f7a97dc18270",
-                "userIds": [
-                    "4916817854"
-                ],
+                "userIds": null,
                 "createdAt": "2024-06-03T06:53:26.767Z",
                 "updatedAt": "2024-06-04T05:16:33.918Z"
             }
