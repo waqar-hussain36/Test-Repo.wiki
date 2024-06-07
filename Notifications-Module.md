@@ -52,7 +52,7 @@ For individual notifications, we identify them based on the status of the **isRe
 **Params**   
 ```
 id: number, //optional
-isRead: boolean //optional and is not applied to **Global** notifications
+isRead: boolean //optional and is not applied to Global notifications
 ```
 **Response**  
 ```
