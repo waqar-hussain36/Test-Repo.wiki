@@ -322,3 +322,72 @@ Initially, our system supported swaps and bridges at the front end. Now, we are 
 ### Arbitrum UNISWAP to fantom FRAX SHARE token   
 **Number of routes**: 1                            
 **Number of steps:** each route has 1 step  
+## Arbitrum to Optimism       
+### Arbitrum native token to optimism native token  
+**Number of routes**: 5                              
+**Number of steps:** each route has 2 step 
+### Arbitrum native token to optimism TETHER token  
+**Number of routes**: 7                                
+**Number of steps:** each route has 2 step
+### Arbitrum PANCAKESWAP to optimism TETHER token   
+**Number of routes**: No route found  
+## Optimism to Ethereum        
+### Optimism native token to ethereum native token  
+**Number of routes**: 5                              
+**Number of steps:** each route has 1 step 
+### Optimism native token to ethereum CHAINLINK token  
+**Number of routes**: 5                                
+**Number of steps:** each route has 2 step
+### Optimism TETHER to ethereum HUSD token   
+**Number of routes**: 1                              
+**Number of steps:** each route has 1 step  
+## Optimism to BNB        
+### Optimism native token to BNB native token  
+**Number of routes**: 3                              
+**Number of steps:** each route has 2 step 
+### Optimism native token to BNB LITECOIN token  
+**Number of routes**: 3                                
+**Number of steps:** each route has 2 step
+### Optimism TETHER to BNB BINANCE USD token   
+**Number of routes**: 1                              
+**Number of steps:** each route has 1 step  
+## Optimism to Polygon        
+### Optimism native token to polygon native token  
+**Number of routes**: 6                                
+**Number of steps:** each route has 2 step 
+### Optimism native token to polygon ANKR token  
+**Number of routes**: 8                                
+**Number of steps:** each route has 2 step
+### Optimism USD COIN to polygon RENDER token   
+**Number of routes**: 2                              
+**Number of steps:** each route has 1 step  
+## Optimism to Avalanche        
+### Optimism native token to avalanche native token  
+**Number of routes**: 3                                  
+**Number of steps:** each route has 2 step 
+### Optimism native token to avalanche WRAPPED BNB token  
+**Number of routes**: No route found  
+### Optimism USD COIN to avalanche BINANCE USD token   
+**Number of routes**: 2                              
+**Number of steps:** each route has 1 step  
+## Optimism to Fantom        
+### Optimism native token to fantom native token  
+**Number of routes**: 1                                  
+**Number of steps:** each route has 1 step 
+### Optimism native token to fantom FRAX SHARE token  
+**Number of routes**: No route found  
+### Optimism TETHER to fantom FRAX SHARE token   
+**Number of routes**: 2                              
+**Number of steps:** each route has 1 step  
+## Optimism to Arbitrum          
+### Optimism native token to arbitrum native token  
+**Number of routes**: 7                                  
+**Number of steps:** each route has 2 step 
+### Optimism native token to arbitrum MAGIC token  
+**Number of routes**: 6                               
+**Number of steps:** each route has 2 step  
+### Optimism TETHER to arbitrum UNISWAP token    
+**Number of routes**: No route found  
+### Optimism TETHER to arbitrum PANCAKESWAP token    
+**Number of routes**: 1                                 
+**Number of steps:** each route has 1 step   
