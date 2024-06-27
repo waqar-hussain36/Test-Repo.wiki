@@ -183,4 +183,29 @@ Initially, our system supported swaps and bridges at the front end. Now, we are 
 **Number of steps:** each route has 1 step 
 ### Polygon ANKR to optimism native token  
  **Number of routes**: 1                       
-**Number of steps:** each route has 1 step
+**Number of steps:** each route has 1 step  
+## Avalanche to Ethereum    
+### Avalanche native token to ethereum native token  
+**Number of routes**: No route found  
+### Avalanche native token to ethereum native token  
+**Number of routes**: 2                 
+**Number of steps:** each route has 1 step 
+### Avalanche WRAPPED BNB to ethereum HUSD token  
+ **Number of routes**: 1                       
+**Number of steps:** each route has 1 step   
+### Avalanche WRAPPED BNB to ethereum CHAINLINK token  
+ **Number of routes**: No route found    
+## Avalanche to BNB    
+### Avalanche native token to BNB native token  
+**Number of routes**: 1                 
+**Number of steps:** each route has 1 step 
+### Avalanche WRAPPED BNB to BNB EOS token  
+ **Number of routes**: 1                       
+**Number of steps:** each route has 1 step   
+## Avalanche to Fantom    
+### Avalanche native token to fantom native token  
+**Number of routes**: 1                 
+**Number of steps:** each route has 1 step 
+### Avalanche FRAX SHARE to BNB FRAX SHARE token  
+ **Number of routes**: 1                       
+**Number of steps:** each route has 1 step 
