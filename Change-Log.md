@@ -217,7 +217,7 @@ This endpoint is used to insert transaction history
 * blockChain  
 * walletAddress   
 **Added**     
-**Following attributes are added in the payload** 
+**Following attributes have been added in the payload** 
 * tokenId
 * gasFeeTokenId
 * gasFee
