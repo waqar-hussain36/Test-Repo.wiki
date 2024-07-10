@@ -229,7 +229,8 @@ This endpoint is used to insert transaction history
     "insertionSecret":"Z%4fgm2O&2@",
    "bulkTxns": [
     {
-      "protocol":"lifi",
+      "protocol":"life",
+      "type":"swap",
       "tokenId":51,
       "gasFeeTokenId":52,
       "gasFee":376577888,
@@ -246,7 +247,7 @@ This endpoint is used to insert transaction history
 ```
  ### Changed   
 **Change in the payload**     
-* **tokenAddress** and **blockChain** are deprecated and replaced with **tokenId**   
+* **tokenAddress** and **blockChain** are deprecated, removed outside the insert bulk transaction payload, and moved inside the bulk transaction replacing with **tokenId**. Now we take **tokenId** and **walletAddress** with each transaction.
 
 ## Reloadly Module    
 ### Update Order Payment Info   
