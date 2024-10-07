@@ -28,7 +28,7 @@ marketCap: enum(Low to high, High to low)
 {
   "data": {
     "PortfolioTokens": {
-      "total": 667,
+      "total": 2,
       "PortfolioTokens": [
         {
           "id": 897,
