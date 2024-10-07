@@ -3,7 +3,7 @@ We are introducing a new feature in the Sahal App called Portfolio Tokens with a
 ## API Enhancements:  
 
 * **Token List:** Fetch the top 2000 tokens from CoinMarketCap.  
-* **Filtering: **Add filters for token status: Compliant, Non-compliant, Not screened yet.  
+* **Filtering:** Add filters for token status: Compliant, Non-compliant, Not screened yet.  
 * **Sorting Options:**    
     * Price in USD (Low to High, High to Low) for 1 hour, 24 hours, and 7 days.   
     * Market Cap (Low to High, High to Low).  
