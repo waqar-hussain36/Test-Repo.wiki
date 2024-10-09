@@ -48,8 +48,7 @@ pageNum = number
           "total_supply": 19764540,
           "website": "https://bitcoin.org/",
           "explorer": null,
-          "status": "APPROVED",
-          "cmcId": 1
+          "status": "APPROVED"
         }
       ]
     }
