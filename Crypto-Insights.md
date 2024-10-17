@@ -11,15 +11,14 @@ CryptoInsights()
 ```
 {
 id: number
-name: string
 symbol: string
 search: string  // search by symbol and name
-sortBy enum // possible enums (percent_change_1h, percent_change_24h, percent_change_7d, percent_change_30d,percent_change_60d, percent_change_90d, price, market_cap, circulating_supply, total_supply, max_supply,)
-orderBy: enum // possible enums (ASC,DESC)
-status :enum // possible enums(PENDING,APPROVED,REJECTED)
+sortBy enum // possible enums values (percent_change_1h, percent_change_24h, percent_change_7d, percent_change_30d,percent_change_60d, percent_change_90d, price, market_cap, circulating_supply, total_supply, max_supply, review_status)
+chainName: enum // possible enums values (Ethereum, BNB, Polygon, Avalanche, Cronos, Fantom, Bitcoin, Arbitrum, Optimism)
+orderBy: enum // possible enums values (ASC, DESC)
+status :enum // possible enums values (PENDING, APPROVED, REJECTED)
 pageSize = number // default 10
 pageNum = number // default 0
-
 }
 ```
 **Response:**  
