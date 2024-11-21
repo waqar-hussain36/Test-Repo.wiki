@@ -1,6 +1,6 @@
 # Sahal BE changes  
 A detailed module-wise document about Sahal BE changes for Solana implementation.  
-## Supported Chains:   
+## Supported Chains     
 * First of all we need to add the Solana chain to the supported chains.    
 * Second we need to write a cron job to fetch the latest gas price for this chain.   
 ### Effected endpoints   
