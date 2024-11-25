@@ -69,22 +69,3 @@ These endpoints are used for token balances and user-enabled token balances with
 ## Mpower     
 * We need to implement an auto payment confirmation cron job for Solana for Mpower orders.   
 * We need to implement an auto refund cron job for Solana.   
-
-# Crypto Coin Manager Changes    
-## Coin manager API   
-**Shariah-Tokens**
-### Effected endpoints   
-```
-AddNewShariahToken   
-UpdateShariahToken
-```
-These endpoints are used to add and update Shariah tokens by admin currently we support EVM and BTC we need to handle these endpoints properly for Solana and in the Sahel BE.    
-**Crypto-matrice**
-### Effected endpoints   
-```
-CryptoInsights
-```
-This endpoint for the Solana chain needs to be updated.      
-## Crypto coin manager  
-**Shariah-Tokens**   
-We need to update the cron job to fetch the latest tokens from CMC and add the Solana chain to the supported chains.   
