@@ -1,6 +1,6 @@
 # Esim Purchase Bundles   
 We currently support Esim purchase bundles exclusively for **data-only**, as this was previously the only option provided by Glosim. However, with Glosim now offering support for **data-voice-sms**, we are expanding our offerings to include both **data-only** bundles and **data-voice-sms** bundles. These **data-voice-sms** bundles are currently available in limited quantities for specific regions and globally.    
-The following APIs are utilized for eSIM bundle purchases:   
+The following APIs are utilized for Esim bundle purchases:   
 ## Fetch Esim supported countries   
 **API:**
 ```
@@ -127,7 +127,7 @@ pageNum : number // optional and default: 0
 }
 ```
 ## Purchase package  
-This endpoint is used to place eSIM orders for both data-only and data-voice-sms bundles.   
+This endpoint is used to place Esim pre-orders for both data-only and data-voice-sms bundles.   
 **API:**
 ```
 {{baseUrl}}/esim/purchase/package
@@ -138,7 +138,7 @@ This endpoint is used to place eSIM orders for both data-only and data-voice-sms
 pkgId: number // required
 userApp: enum // required and possible enums are (GATE,SAHAL)
 walletAddr:: string // required
-currency: string // required if iser app is GATE
+currency: string // required if user app is GATE
 tokenId: number // required if user app is SAHAL
 promoCode: string // optional
 ```
@@ -215,8 +215,8 @@ promoCode: string // optional
     "status": 200
 }
 ```  
-## Apply promocode   
-This API is used to apply a promo code after placing a pre-order.   
+## Apply promo code   
+This API is used to apply a promo code after placing a pre-order.      
 **API:**
 ```
 {{baseUrl}}/esim/preorder
@@ -306,7 +306,7 @@ promoCode: string // required
     "status": 200
 }
 ```
-## Payment confirmation  
+## Payment confirmation     
 **API:**
 ```
 {{baseUrl}}/esim/order/update
@@ -514,7 +514,7 @@ pageNum : number // optional and default: 0
 }
 ```
 ## Device compatibility 
-This endpoint is used to check a device's Esim compatibility 
+This endpoint is used to verify whether a device is compatible with Esim        
 **API:**
 ```
 {{baseUrl}}/esim/device/compatible
@@ -539,7 +539,7 @@ imei: string //required
 }
 ```
 ## Network coverage 
-This endpoint is used to check the Esim-supported networks available in different countries.   
+This endpoint is used to check the Esim-supported networks available in different countries.        
 **API:**
 ```
 {{baseUrl}}/esim/network/coverage
