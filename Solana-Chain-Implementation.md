@@ -96,12 +96,13 @@ version: number // optional, When a version parameter is passed, commodity token
 ```
 **Method:** POST  
 Initially, we collect all wallet addresses in a comma-separated array under the **walletAddresses** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddressInfo** attribute with version 2 to log out specific addresses.   
-**Note:** **Version** and **walletAddresses** will be removed after Monir release.    
+**Note:** **Version** and **walletAddresses** will be removed after Minor release.    
 **Payload:**     
 ```
 {
-    "walletAddresses":["0x235de0c7c2a963dabf4736255866c57ac53bf917"], // deprecated and will be removed after minor release
+    "walletAddresses":["0x235de0c7c2a963dabf4736255866c57ac53bf917"], // required if version !=2 and deprecated and will be removed after minor release
     "version":2, // will be removed after minor release
+    // required if version = 2
     "walletAddressInfo":[
         {
             "walletAddress":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDm",
