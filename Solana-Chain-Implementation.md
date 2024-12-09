@@ -1,6 +1,6 @@
-# Sahal BE changes  
-A detailed module-wise document about Sahal BE development and integration Solana chain.  
-## Supported Addresses    
+# Sahal BE changes   
+A detailed module-wise document about Sahal BE development and integration for the Solana chain.    
+## Supported Addresses      
 ### Add public address    
 **API:**  
 ```
