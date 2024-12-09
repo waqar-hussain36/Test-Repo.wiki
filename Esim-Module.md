@@ -504,6 +504,7 @@ pageNum : number // optional and default: 0
                 "status": "Installed",
                 "initialVoiceQuantity": "Unlimited",
                 "remVoiceQuantity": "Unlimited",
+                "initialVoiceUnit": "MINUTES",
                 "remVoiceUnit": "MINUTES",
                 "initialSmsQuantity": "Unlimited",
                 "remSmsQuantity": "Unlimited"
