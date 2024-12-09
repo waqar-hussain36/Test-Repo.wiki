@@ -95,7 +95,9 @@ version: number // optional, When a version parameter is passed, commodity token
 {{baseUrl}}/user/logout
 ```
 **Method:** POST  
-Initially, we collect all wallet addresses in a comma-separated array under the **walletAddresses** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddressInfo** attribute with version 2 to log out specific addresses.   
+* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddresses** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddressInfo** attribute with version 2 to log out specific addresses.   
+* Possible values for **chainType** enums are (evm, svm, btc)   
+
 **Note:** **Version** and **walletAddresses** will be removed after Minor release.    
 **Payload:**     
 ```
@@ -220,7 +222,9 @@ Initially, we collect all wallet addresses in a comma-separated array under the 
 {{baseUrl}}/user/token
 ```
 **Method:** GET  
-Initially, we collect all wallet addresses in a comma-separated array under the **walletAddress** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute with version 2 to get user enabled tokens along with specific addresses.  
+* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddress** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute with version 2 to get user enabled tokens along with specific addresses.  
+* Possible values for **chainType** enums are (evm, svm, btc)    
+
 **Note:** **Version** and **walletAddress** will be removed after Monir release.    
 **Params:**
 ```
@@ -373,7 +377,9 @@ blockChain: enum //required and possible enums are (60,20000714,966,10009000,100
 {{baseUrl}}/transaction/history
 ```
 **Method:** GET    
-Initially, we collect all wallet addresses and contact addresses in a comma-separated array under the **walletAddress and contactAddresses** attributes. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses and contactAddressesInfo** attributes with version 2 to get transaction history along with specific addresses.   
+* Initially, we collect all wallet addresses and contact addresses in a comma-separated array under the **walletAddress and contactAddresses** attributes. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses and contactAddressesInfo** attributes with version 2 to get transaction history along with specific addresses.   
+* Possible values for **chainType** enums are (evm, svm, btc)   
+
 **Note:** **Version, walletAddress and contactAddresses** will be removed after Monir release.     
 **Params:**
 ```
