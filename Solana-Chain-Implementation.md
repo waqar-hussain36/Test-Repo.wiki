@@ -35,16 +35,16 @@ A detailed module-wise document about Sahal BE development and integration for t
 ```
 ## Supported Tokens    
 ### Get system supported tokens    
-**API:**  
-```
-{{baseUrl}}/supported/tokens
-```
-**Method:** GET  
 **Versioning**
 ```
 When version =1 commodity tokens are also included in the listing
 When version =2 commodity and SVM tokens are also included in the listing
 ```
+**API:**  
+```
+{{baseUrl}}/supported/tokens
+```
+**Method:** GET  
 **Params:**   
 ```
 blockChains: enum // optional and possible enums are (60,20000714,966,10009000,10000025,10000250,0,10042221,10000070,501)
@@ -449,8 +449,8 @@ pageSize: number // optional
 * SVM to BTC
 * SVM to EVM
 * BTC to EVM
-* BTC to SVM
-**API:**  
+* BTC to SVM      
+**API:**     
 ```
 {{baseUrl}}/swap/quote
 ```
