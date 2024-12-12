@@ -789,8 +789,10 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
 }
 ```
 
-### Build transaction    
-Retrieve steps from the GET routes API and generate the payload for the built-in transaction API   
+### Build transaction   
+
+**Retrieve steps from the get routes API and provide them in the built transaction API payload**   
+
 **API:**  
 ```
 {{baseUrl}}/swap/transactions
