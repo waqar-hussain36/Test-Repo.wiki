@@ -457,8 +457,8 @@ pageSize: number // optional
 **Method:** GET   
 **Params:**   
 ```
-fromToken: number // required 
-toToken: number // required 
+fromToken: number // required token id
+toToken: number // required token id
 fromAddress: string //required
 toAddress: string // optional and will be required in the case of cross-ecosystem
 amount : number // required
@@ -473,26 +473,26 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
         "routes": [
             {
                 "protocol": "lifi",
-                "fromAmount": "5000000",
-                "fromAmountUSD": "1.1320",
+                "fromAmount": "1000000",
+                "fromAmountUSD": "0.9992",
                 "fromToken": {
-                    "symbol": "SOL",
-                    "decimals": 9,
-                    "chainId": 1151111081099710,
-                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                    "blockChain": 501
-                },
-                "toToken": {
                     "symbol": "USDT",
                     "decimals": 6,
                     "chainId": 1151111081099710,
                     "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
                     "blockChain": 501
                 },
-                "toAmount": "1135246",
-                "toAmountMin": "1129570",
-                "toAmountUSD": "1.1351",
-                "gasCostUSD": 0.495992992,
+                "toToken": {
+                    "symbol": "SOL",
+                    "decimals": 9,
+                    "chainId": 1151111081099710,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                    "blockChain": 501
+                },
+                "toAmount": "4347231",
+                "toAmountMin": "434723",
+                "toAmountUSD": "1.0085",
+                "gasCostUSD": 0.5064721744,
                 "tags": [
                     "RECOMMENDED",
                     "CHEAPEST",
@@ -502,7 +502,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                 "steps": [
                     {
                         "type": "lifi",
-                        "id": "4e72ea8d-0aa3-4dce-87f8-841440184981:0",
+                        "id": "e4a2dd21-0540-4cd8-9935-80a0e94bd4c7:0",
                         "tool": "jupiter",
                         "toolDetails": {
                             "key": "jupiter",
@@ -511,17 +511,6 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                         },
                         "action": {
                             "fromToken": {
-                                "address": "11111111111111111111111111111111",
-                                "chainId": 1151111081099710,
-                                "symbol": "SOL",
-                                "decimals": 9,
-                                "name": "SOL",
-                                "coinKey": "SOL",
-                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                "priceUSD": "226.4"
-                            },
-                            "fromAmount": "5000000",
-                            "toToken": {
                                 "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                 "chainId": 1151111081099710,
                                 "symbol": "USDT",
@@ -529,43 +518,54 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                 "name": "USDT",
                                 "coinKey": "USDT",
                                 "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
-                                "priceUSD": "0.999912"
+                                "priceUSD": "0.999181"
+                            },
+                            "fromAmount": "1000000",
+                            "toToken": {
+                                "address": "11111111111111111111111111111111",
+                                "chainId": 1151111081099710,
+                                "symbol": "SOL",
+                                "decimals": 9,
+                                "name": "SOL",
+                                "coinKey": "SOL",
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                                "priceUSD": "231.98"
                             },
                             "fromChainId": 1151111081099710,
                             "toChainId": 1151111081099710,
-                            "slippage": 0.005,
+                            "slippage": 0.9,
                             "fromAddress": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
                             "toAddress": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd"
                         },
                         "estimate": {
                             "tool": "jupiter",
                             "approvalAddress": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
-                            "toAmountMin": "1129570",
-                            "toAmount": "1135246",
-                            "fromAmount": "5000000",
+                            "toAmountMin": "434723",
+                            "toAmount": "4347231",
+                            "fromAmount": "1000000",
                             "feeCosts": [
                                 {
                                     "name": "LIFI Fixed Fee",
                                     "description": "Fixed LIFI fee, independent of any other fee",
                                     "token": {
-                                        "address": "11111111111111111111111111111111",
+                                        "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                         "chainId": 1151111081099710,
-                                        "symbol": "SOL",
-                                        "decimals": 9,
-                                        "name": "SOL",
-                                        "coinKey": "SOL",
-                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "226.4"
+                                        "symbol": "USDT",
+                                        "decimals": 6,
+                                        "name": "USDT",
+                                        "coinKey": "USDT",
+                                        "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+                                        "priceUSD": "0.999181"
                                     },
-                                    "amount": "7500",
-                                    "amountUSD": "0.0017",
+                                    "amount": "1500",
+                                    "amountUSD": "0.0015",
                                     "percentage": "0.0015",
                                     "included": true
                                 },
                                 {
                                     "included": false,
                                     "amount": "2039280",
-                                    "amountUSD": "0.461692992",
+                                    "amountUSD": "0.4730721744",
                                     "description": "A deposit needed to open a new token account, paid in native SOL. This deposit can be refunded when the account is closed.",
                                     "name": "Rent Exemption Deposit",
                                     "percentage": "0",
@@ -577,7 +577,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                         "name": "SOL",
                                         "coinKey": "SOL",
                                         "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "226.4"
+                                        "priceUSD": "231.98"
                                     }
                                 }
                             ],
@@ -588,7 +588,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                     "estimate": "144000",
                                     "limit": "144000",
                                     "amount": "144000",
-                                    "amountUSD": "0.0326",
+                                    "amountUSD": "0.0334",
                                     "token": {
                                         "address": "11111111111111111111111111111111",
                                         "chainId": 1151111081099710,
@@ -597,49 +597,49 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                         "name": "SOL",
                                         "coinKey": "SOL",
                                         "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "226.4"
+                                        "priceUSD": "231.98"
                                     }
                                 }
                             ],
                             "executionDuration": 5,
-                            "fromAmountUSD": "1.1320",
-                            "toAmountUSD": "1.1351"
+                            "fromAmountUSD": "0.9992",
+                            "toAmountUSD": "1.0085"
                         },
                         "includedSteps": [
                             {
-                                "id": "0be414db-7283-4b68-b613-4928ac19f51a",
+                                "id": "00f3a289-c44c-4c68-b9b3-938caeebc126",
                                 "type": "protocol",
                                 "action": {
                                     "fromChainId": 1151111081099710,
-                                    "fromAmount": "5000000",
+                                    "fromAmount": "1000000",
                                     "fromToken": {
-                                        "address": "11111111111111111111111111111111",
+                                        "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                         "chainId": 1151111081099710,
-                                        "symbol": "SOL",
-                                        "decimals": 9,
-                                        "name": "SOL",
-                                        "coinKey": "SOL",
-                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "226.4"
+                                        "symbol": "USDT",
+                                        "decimals": 6,
+                                        "name": "USDT",
+                                        "coinKey": "USDT",
+                                        "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+                                        "priceUSD": "0.999181"
                                     },
                                     "toChainId": 1151111081099710,
                                     "toToken": {
-                                        "address": "11111111111111111111111111111111",
+                                        "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                         "chainId": 1151111081099710,
-                                        "symbol": "SOL",
-                                        "decimals": 9,
-                                        "name": "SOL",
-                                        "coinKey": "SOL",
-                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "226.4"
+                                        "symbol": "USDT",
+                                        "decimals": 6,
+                                        "name": "USDT",
+                                        "coinKey": "USDT",
+                                        "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+                                        "priceUSD": "0.999181"
                                     },
-                                    "slippage": 0.005,
+                                    "slippage": 0.9,
                                     "fromAddress": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd"
                                 },
                                 "estimate": {
-                                    "fromAmount": "5000000",
-                                    "toAmount": "4992500",
-                                    "toAmountMin": "4992500",
+                                    "fromAmount": "1000000",
+                                    "toAmount": "998500",
+                                    "toAmountMin": "998500",
                                     "tool": "feeCollection",
                                     "approvalAddress": "0x0000000000000000000000000000000000000000",
                                     "gasCosts": [
@@ -649,7 +649,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                             "estimate": "130000",
                                             "limit": "169000",
                                             "amount": "130000",
-                                            "amountUSD": "0.0294",
+                                            "amountUSD": "0.0302",
                                             "token": {
                                                 "address": "11111111111111111111111111111111",
                                                 "chainId": 1151111081099710,
@@ -658,7 +658,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                                 "name": "SOL",
                                                 "coinKey": "SOL",
                                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                                "priceUSD": "226.4"
+                                                "priceUSD": "231.98"
                                             }
                                         }
                                     ],
@@ -667,17 +667,17 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                             "name": "LIFI Fixed Fee",
                                             "description": "Fixed LIFI fee, independent of any other fee",
                                             "token": {
-                                                "address": "11111111111111111111111111111111",
+                                                "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                                 "chainId": 1151111081099710,
-                                                "symbol": "SOL",
-                                                "decimals": 9,
-                                                "name": "SOL",
-                                                "coinKey": "SOL",
-                                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                                "priceUSD": "226.4"
+                                                "symbol": "USDT",
+                                                "decimals": 6,
+                                                "name": "USDT",
+                                                "coinKey": "USDT",
+                                                "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+                                                "priceUSD": "0.999181"
                                             },
-                                            "amount": "7500",
-                                            "amountUSD": "0.0017",
+                                            "amount": "1500",
+                                            "amountUSD": "0.0015",
                                             "percentage": "0.0015",
                                             "included": true
                                         }
@@ -692,23 +692,12 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                 }
                             },
                             {
-                                "id": "93e003e3-9aed-4ab1-adb5-5c04a66d9fb7",
+                                "id": "cff6b01f-c987-4e8a-a382-9fa850a17ed0",
                                 "type": "swap",
                                 "action": {
                                     "fromChainId": 1151111081099710,
-                                    "fromAmount": "4992500",
+                                    "fromAmount": "998500",
                                     "fromToken": {
-                                        "address": "11111111111111111111111111111111",
-                                        "chainId": 1151111081099710,
-                                        "symbol": "SOL",
-                                        "decimals": 9,
-                                        "name": "SOL",
-                                        "coinKey": "SOL",
-                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "226.4"
-                                    },
-                                    "toChainId": 1151111081099710,
-                                    "toToken": {
                                         "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                         "chainId": 1151111081099710,
                                         "symbol": "USDT",
@@ -716,14 +705,25 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                         "name": "USDT",
                                         "coinKey": "USDT",
                                         "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
-                                        "priceUSD": "0.999912"
+                                        "priceUSD": "0.999181"
                                     },
-                                    "slippage": 0.005,
+                                    "toChainId": 1151111081099710,
+                                    "toToken": {
+                                        "address": "11111111111111111111111111111111",
+                                        "chainId": 1151111081099710,
+                                        "symbol": "SOL",
+                                        "decimals": 9,
+                                        "name": "SOL",
+                                        "coinKey": "SOL",
+                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                                        "priceUSD": "231.98"
+                                    },
+                                    "slippage": 0.9,
                                     "fromAddress": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd"
                                 },
                                 "estimate": {
                                     "tool": "jupiter",
-                                    "fromAmount": "4992500",
+                                    "fromAmount": "998500",
                                     "executionDuration": 5,
                                     "gasCosts": [
                                         {
@@ -741,7 +741,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                                 "name": "SOL",
                                                 "coinKey": "SOL",
                                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                                "priceUSD": "226.4"
+                                                "priceUSD": "231.98"
                                             }
                                         }
                                     ],
@@ -749,7 +749,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                         {
                                             "included": false,
                                             "amount": "2039280",
-                                            "amountUSD": "0.461692992",
+                                            "amountUSD": "0.4730721744",
                                             "description": "A deposit needed to open a new token account, paid in native SOL. This deposit can be refunded when the account is closed.",
                                             "name": "Rent Exemption Deposit",
                                             "percentage": "0",
@@ -761,15 +761,15 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                                 "name": "SOL",
                                                 "coinKey": "SOL",
                                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                                "priceUSD": "226.4"
+                                                "priceUSD": "231.98"
                                             }
                                         }
                                     ],
                                     "approvalAddress": "1111111111111111111111111111111111111111111",
-                                    "toAmount": "1135246",
-                                    "toAmountMin": "1129570",
-                                    "fromAmountUSD": "1.1303",
-                                    "toAmountUSD": "1.1296"
+                                    "toAmount": "4347231",
+                                    "toAmountMin": "434723",
+                                    "fromAmountUSD": "0.9977",
+                                    "toAmountUSD": "0.1008"
                                 },
                                 "tool": "jupiter",
                                 "toolDetails": {
@@ -789,7 +789,8 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
 }
 ```
 
-### Build transaction  
+### Build transaction    
+Retrieve steps from the GET routes API and generate the payload for the built-in transaction API   
 **API:**  
 ```
 {{baseUrl}}/swap/transactions
@@ -802,7 +803,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
     "payload": [
                     {
                         "type": "lifi",
-                        "id": "38c6fd54-4bb4-4bbe-83d7-d5fe1a28facb:0",
+                        "id": "e4a2dd21-0540-4cd8-9935-80a0e94bd4c7:0",
                         "tool": "jupiter",
                         "toolDetails": {
                             "key": "jupiter",
@@ -811,17 +812,6 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                         },
                         "action": {
                             "fromToken": {
-                                "address": "11111111111111111111111111111111",
-                                "chainId": 1151111081099710,
-                                "symbol": "SOL",
-                                "decimals": 9,
-                                "name": "SOL",
-                                "coinKey": "SOL",
-                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                "priceUSD": "225.06"
-                            },
-                            "fromAmount": "5000000",
-                            "toToken": {
                                 "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                 "chainId": 1151111081099710,
                                 "symbol": "USDT",
@@ -829,7 +819,18 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                 "name": "USDT",
                                 "coinKey": "USDT",
                                 "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
-                                "priceUSD": "1.001"
+                                "priceUSD": "0.999181"
+                            },
+                            "fromAmount": "1000000",
+                            "toToken": {
+                                "address": "11111111111111111111111111111111",
+                                "chainId": 1151111081099710,
+                                "symbol": "SOL",
+                                "decimals": 9,
+                                "name": "SOL",
+                                "coinKey": "SOL",
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                                "priceUSD": "231.98"
                             },
                             "fromChainId": 1151111081099710,
                             "toChainId": 1151111081099710,
@@ -840,32 +841,32 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                         "estimate": {
                             "tool": "jupiter",
                             "approvalAddress": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
-                            "toAmountMin": "112759",
-                            "toAmount": "1127590",
-                            "fromAmount": "5000000",
+                            "toAmountMin": "434723",
+                            "toAmount": "4347231",
+                            "fromAmount": "1000000",
                             "feeCosts": [
                                 {
                                     "name": "LIFI Fixed Fee",
                                     "description": "Fixed LIFI fee, independent of any other fee",
                                     "token": {
-                                        "address": "11111111111111111111111111111111",
+                                        "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                         "chainId": 1151111081099710,
-                                        "symbol": "SOL",
-                                        "decimals": 9,
-                                        "name": "SOL",
-                                        "coinKey": "SOL",
-                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "225.06"
+                                        "symbol": "USDT",
+                                        "decimals": 6,
+                                        "name": "USDT",
+                                        "coinKey": "USDT",
+                                        "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+                                        "priceUSD": "0.999181"
                                     },
-                                    "amount": "7500",
-                                    "amountUSD": "0.0017",
+                                    "amount": "1500",
+                                    "amountUSD": "0.0015",
                                     "percentage": "0.0015",
                                     "included": true
                                 },
                                 {
                                     "included": false,
                                     "amount": "2039280",
-                                    "amountUSD": "0.4589603568",
+                                    "amountUSD": "0.4730721744",
                                     "description": "A deposit needed to open a new token account, paid in native SOL. This deposit can be refunded when the account is closed.",
                                     "name": "Rent Exemption Deposit",
                                     "percentage": "0",
@@ -877,7 +878,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                         "name": "SOL",
                                         "coinKey": "SOL",
                                         "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "225.06"
+                                        "priceUSD": "231.98"
                                     }
                                 }
                             ],
@@ -888,7 +889,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                     "estimate": "144000",
                                     "limit": "144000",
                                     "amount": "144000",
-                                    "amountUSD": "0.0324",
+                                    "amountUSD": "0.0334",
                                     "token": {
                                         "address": "11111111111111111111111111111111",
                                         "chainId": 1151111081099710,
@@ -897,49 +898,49 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                         "name": "SOL",
                                         "coinKey": "SOL",
                                         "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "225.06"
+                                        "priceUSD": "231.98"
                                     }
                                 }
                             ],
                             "executionDuration": 5,
-                            "fromAmountUSD": "1.1253",
-                            "toAmountUSD": "1.1287"
+                            "fromAmountUSD": "0.9992",
+                            "toAmountUSD": "1.0085"
                         },
                         "includedSteps": [
                             {
-                                "id": "72ef17c4-8ada-427f-a743-ca4af79fd344",
+                                "id": "00f3a289-c44c-4c68-b9b3-938caeebc126",
                                 "type": "protocol",
                                 "action": {
                                     "fromChainId": 1151111081099710,
-                                    "fromAmount": "5000000",
+                                    "fromAmount": "1000000",
                                     "fromToken": {
-                                        "address": "11111111111111111111111111111111",
+                                        "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                         "chainId": 1151111081099710,
-                                        "symbol": "SOL",
-                                        "decimals": 9,
-                                        "name": "SOL",
-                                        "coinKey": "SOL",
-                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "225.06"
+                                        "symbol": "USDT",
+                                        "decimals": 6,
+                                        "name": "USDT",
+                                        "coinKey": "USDT",
+                                        "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+                                        "priceUSD": "0.999181"
                                     },
                                     "toChainId": 1151111081099710,
                                     "toToken": {
-                                        "address": "11111111111111111111111111111111",
+                                        "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                         "chainId": 1151111081099710,
-                                        "symbol": "SOL",
-                                        "decimals": 9,
-                                        "name": "SOL",
-                                        "coinKey": "SOL",
-                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "225.06"
+                                        "symbol": "USDT",
+                                        "decimals": 6,
+                                        "name": "USDT",
+                                        "coinKey": "USDT",
+                                        "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+                                        "priceUSD": "0.999181"
                                     },
                                     "slippage": 0.9,
                                     "fromAddress": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd"
                                 },
                                 "estimate": {
-                                    "fromAmount": "5000000",
-                                    "toAmount": "4992500",
-                                    "toAmountMin": "4992500",
+                                    "fromAmount": "1000000",
+                                    "toAmount": "998500",
+                                    "toAmountMin": "998500",
                                     "tool": "feeCollection",
                                     "approvalAddress": "0x0000000000000000000000000000000000000000",
                                     "gasCosts": [
@@ -949,7 +950,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                             "estimate": "130000",
                                             "limit": "169000",
                                             "amount": "130000",
-                                            "amountUSD": "0.0293",
+                                            "amountUSD": "0.0302",
                                             "token": {
                                                 "address": "11111111111111111111111111111111",
                                                 "chainId": 1151111081099710,
@@ -958,7 +959,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                                 "name": "SOL",
                                                 "coinKey": "SOL",
                                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                                "priceUSD": "225.06"
+                                                "priceUSD": "231.98"
                                             }
                                         }
                                     ],
@@ -967,17 +968,17 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                             "name": "LIFI Fixed Fee",
                                             "description": "Fixed LIFI fee, independent of any other fee",
                                             "token": {
-                                                "address": "11111111111111111111111111111111",
+                                                "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                                 "chainId": 1151111081099710,
-                                                "symbol": "SOL",
-                                                "decimals": 9,
-                                                "name": "SOL",
-                                                "coinKey": "SOL",
-                                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                                "priceUSD": "225.06"
+                                                "symbol": "USDT",
+                                                "decimals": 6,
+                                                "name": "USDT",
+                                                "coinKey": "USDT",
+                                                "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+                                                "priceUSD": "0.999181"
                                             },
-                                            "amount": "7500",
-                                            "amountUSD": "0.0017",
+                                            "amount": "1500",
+                                            "amountUSD": "0.0015",
                                             "percentage": "0.0015",
                                             "included": true
                                         }
@@ -992,23 +993,12 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                 }
                             },
                             {
-                                "id": "bd180bf7-d3f7-4a74-b2e0-e9406f0cb283",
+                                "id": "cff6b01f-c987-4e8a-a382-9fa850a17ed0",
                                 "type": "swap",
                                 "action": {
                                     "fromChainId": 1151111081099710,
-                                    "fromAmount": "4992500",
+                                    "fromAmount": "998500",
                                     "fromToken": {
-                                        "address": "11111111111111111111111111111111",
-                                        "chainId": 1151111081099710,
-                                        "symbol": "SOL",
-                                        "decimals": 9,
-                                        "name": "SOL",
-                                        "coinKey": "SOL",
-                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                        "priceUSD": "225.06"
-                                    },
-                                    "toChainId": 1151111081099710,
-                                    "toToken": {
                                         "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                                         "chainId": 1151111081099710,
                                         "symbol": "USDT",
@@ -1016,14 +1006,25 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                         "name": "USDT",
                                         "coinKey": "USDT",
                                         "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
-                                        "priceUSD": "1.001"
+                                        "priceUSD": "0.999181"
+                                    },
+                                    "toChainId": 1151111081099710,
+                                    "toToken": {
+                                        "address": "11111111111111111111111111111111",
+                                        "chainId": 1151111081099710,
+                                        "symbol": "SOL",
+                                        "decimals": 9,
+                                        "name": "SOL",
+                                        "coinKey": "SOL",
+                                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                                        "priceUSD": "231.98"
                                     },
                                     "slippage": 0.9,
                                     "fromAddress": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd"
                                 },
                                 "estimate": {
                                     "tool": "jupiter",
-                                    "fromAmount": "4992500",
+                                    "fromAmount": "998500",
                                     "executionDuration": 5,
                                     "gasCosts": [
                                         {
@@ -1041,7 +1042,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                                 "name": "SOL",
                                                 "coinKey": "SOL",
                                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                                "priceUSD": "225.06"
+                                                "priceUSD": "231.98"
                                             }
                                         }
                                     ],
@@ -1049,7 +1050,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                         {
                                             "included": false,
                                             "amount": "2039280",
-                                            "amountUSD": "0.4589603568",
+                                            "amountUSD": "0.4730721744",
                                             "description": "A deposit needed to open a new token account, paid in native SOL. This deposit can be refunded when the account is closed.",
                                             "name": "Rent Exemption Deposit",
                                             "percentage": "0",
@@ -1061,15 +1062,15 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                                                 "name": "SOL",
                                                 "coinKey": "SOL",
                                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                                                "priceUSD": "225.06"
+                                                "priceUSD": "231.98"
                                             }
                                         }
                                     ],
                                     "approvalAddress": "1111111111111111111111111111111111111111111",
-                                    "toAmount": "1127590",
-                                    "toAmountMin": "112759",
-                                    "fromAmountUSD": "1.1236",
-                                    "toAmountUSD": "0.1129"
+                                    "toAmount": "4347231",
+                                    "toAmountMin": "434723",
+                                    "fromAmountUSD": "0.9977",
+                                    "toAmountUSD": "0.1008"
                                 },
                                 "tool": "jupiter",
                                 "toolDetails": {
@@ -1093,16 +1094,6 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
             "protocol": "lifi",
             "approvalRequired": [],
             "fromToken": {
-                "address": "11111111111111111111111111111111",
-                "chainId": 1151111081099710,
-                "symbol": "SOL",
-                "decimals": 9,
-                "name": "SOL",
-                "coinKey": "SOL",
-                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                "priceUSD": "225.06"
-            },
-            "toToken": {
                 "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
                 "chainId": 1151111081099710,
                 "symbol": "USDT",
@@ -1110,10 +1101,20 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
                 "name": "USDT",
                 "coinKey": "USDT",
                 "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
-                "priceUSD": "1.001"
+                "priceUSD": "0.999181"
+            },
+            "toToken": {
+                "address": "11111111111111111111111111111111",
+                "chainId": 1151111081099710,
+                "symbol": "SOL",
+                "decimals": 9,
+                "name": "SOL",
+                "coinKey": "SOL",
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                "priceUSD": "231.98"
             },
             "txReq": {
-                "data": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQALFD8a4niCRYXdW9GZeM37E/WiVygKEIHsFyigvE7j3UIwHoxPq4mUSUyPHlwSh0RbKRfWDEPHmqlZFi9dYABZjTICO2B8x6Qd6di4eGExt38//83xvcZdTf2mKwFrH55d3BKmRVIj5tskp4vHR8XCrzbCauwaw1HPJzH/ku6bcxe7cTN9kd8r51/xwc6IwfXwKTzn7kVi9u4+BF+gf6rTEd1WdzRYdfSIFrvqY+VHkMzKx2zWH38U06/6r93MSOJKpO2N0i32wDKRMooPmooVGt5aN0HV7WanJ5FafYbPUOppuWAHLiOc/Mv6GlQhe1gJ8rzDMqpkOvkPdMc4HC2VIpvb7Xs1RIr8qssGfZ5MxuxsI7mRfUzyouUOffAzh6JnOCg9DdKCNU/vCuOw4ifTfNicomb7F93498t8zvvk69xVBqfVFxjHdMkoVmOYaR1etoteuKObS21cc1VbIQAAAAABYj4LZPQpZqHim3kYMDMTCFcP762KOy/VfAjkPPeoWQMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACMlyWPTiSJ8bs9ECkUjg2DC1oTmdr/EIQEjnvY2+n4WQbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpzgEOYK/tsicXvWMZL1QUWj+WWjO7gtLHAp6yzh4ggmQEedVb8jHAbu50xW7OaBUH/bGy3qP0jlECsc2iVrwTj5qAC/9MhzaIlsIPwUBz6/HLWqN1/oH+Tb3IK6Tft154tD/6J/XX9kp0wJsfKVh53ksJqzbfyd1RSzIap7OM5ej7EOss4VVKWb9KhbBZOQMlM6awRgWAaPWiV8MqDCfLGQoJAgoLCQB1Oj6VZzfXAAwABQLAXBUADAAJA0ANAwAAAAAADQIAAQwCAAAATB0AAAAAAAAOBgACACINDwEBDQIAAgwCAAAA9C1MAAAAAAAPAQIBEQ4GAAMAEA0PAQERMw8SAAIEBQMiEBERExEqDyssEgQgBiEHIxIkFAYIFRYXDxgZGhsRJRIIBRwdHh8mJygpDyzBIJszQdacgQIDAAAAAGQAARpkAQI5ZAID9C1MAAAAAAB9OREAAAAAACgjAA8DAgAAAQkDWHNoGXu8V04FYpYsVCl05eM7k2SGK5k1FU5d3z6HcRAIHGoVGBYXGmkDEBtsWX05K6qoNBpFvohhQGiBxG4ZEV+GAgS6FrxyNTh9k9oEHggKGwUCCQEDB80GB4k074aeoU4PZVq+MWo8TIg1aAI3gdQLJIhHkp6pAg4NAwsRCg=="
+                "data": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQALFD8a4niCRYXdW9GZeM37E/WiVygKEIHsFyigvE7j3UIwBVcdF9lftxu+RfTF0gCCX2Fg8El1vGZizQeUu5418NQSpkVSI+bbJKeLx0fFwq82wmrsGsNRzycx/5Lum3MXuwI7YHzHpB3p2Lh4YTG3fz//zfG9xl1N/aYrAWsfnl3cO7sAR2gDS0+R1HXkqqjr0Wo3+auYeJQtq0il4DAumgiiHZpJZ1Uy9xq1yiOta3BcBOI7Dv+jmETs0W7Leny+Au3lmUk+AGboT02FkLff2iWDfHa8/ybUT6mxDB6GLfUghVqK1IiaBXAGIagA/r0hxN1Ges6Ep4BZMiVxS30pzgjfsLhf7Ff9NofcPgIyAbMytm5ggTyKwmR+JqgXUXARVSg9DdKCNU/vCuOw4ifTfNicomb7F93498t8zvvk69xVBqfVFxjHdMkoVmOYaR1etoteuKObS21cc1VbIQAAAAABYj4LZPQpZqHim3kYMDMTCFcP762KOy/VfAjkPPeoWQMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+FkejE+riZRJTI8eXBKHRFspF9YMQ8eaqVkWL11gAFmNMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkEedVb8jHAbu50xW7OaBUH/bGy3qP0jlECsc2iVrwTj09LbA5BCP0qaiR46uCsxZ2yG7Tt9RHBYs9gLR4MCQH7tD/6J/XX9kp0wJsfKVh53ksJqzbfyd1RSzIap7OM5egaZu5bJcKt+jwtg+joGLL5z7lnKJmendq7wCpEWMCbGAgJAgoLCQCge5jUUIPXAAwABQLxtwYADAAJA0iPCQAAAAAADQYAAQ4sDxABARAEAiwBAAoM3AUAAAAAAAAGDQYAAwAmDxABARE9EBIAAgQFAywmERETEScYJxkaBAYtLBsnEhAQKCcHES4cBggdHh8gISIjJCUSLxARESkqFBUIBRYXEisQES3BIJszQdacgQcDAAAAJmQAARNkAQISAWQCA2Q8DwAAAAAALVdCAAAAAAAoIwAQAwMAAAEJA8H6IzjCISU5n0xKHiocvZsbu6SQhDvAH+28mT7gSfwLBB0bFRkGKJH6EhgWaUgkZ9/ZRwEqAIDSna40+Y9hacBiwMARfu9XTeHxPWoEmJZZlwRYXGtqirxQrBuVKdpIfxMlxzNkjYukq+jfpbxtlFoiMhCvDcgKMTg5NjMuNy0wNAA="
             }
         }
     ],
@@ -1130,7 +1131,7 @@ order: enum // optional and possible enums are (Preferred, Rapid, Economical)
 **Params:**   
 ```
 protocol: enum // required and possible enums are (lifi, letsexchange, socket)
-txHash: string // required
+txHash: string // required e.g 5Mtjycdap9YHsCjHUQ19GAAANmEVxtZiXhkgMf88J5yb34HWoJyQgcbXTPwq6ybAjtyeKTJMHPJWntfkfZZNYpQH
 fromChain: enum // required and possible enums are (60, 20000714, 966, 10009000, 10000025, 10000250, 0, 10042221, 10000070, 501)
 toChain: enum // optional and possible enums are (60, 20000714, 966, 10009000, 10000025, 10000250, 0, 10042221, 10000070, 501)
 ```
@@ -1143,27 +1144,27 @@ toChain: enum // optional and possible enums are (60, 20000714, 966, 10009000, 1
         "substatus": "COMPLETED",
         "remarks": "COMPLETED",
         "sending": {
-            "txHash": "0x15a1b64506787bc7ae2ef3fd494e3e5fe35fb9f0396a8f587b57c2dfbc8372d6",
-            "txLink": "https://bscscan.com/tx/0x15a1b64506787bc7ae2ef3fd494e3e5fe35fb9f0396a8f587b57c2dfbc8372d6",
-            "amount": "10000000000000000",
-            "chainId": 56,
+            "txHash": "5Mtjycdap9YHsCjHUQ19GAAANmEVxtZiXhkgMf88J5yb34HWoJyQgcbXTPwq6ybAjtyeKTJMHPJWntfkfZZNYpQH",
+            "txLink": "https://explorer.solana.com/tx/5Mtjycdap9YHsCjHUQ19GAAANmEVxtZiXhkgMf88J5yb34HWoJyQgcbXTPwq6ybAjtyeKTJMHPJWntfkfZZNYpQH",
+            "amount": "1000000",
+            "chainId": 1151111081099710,
             "token": {
-                "address": "0x0000000000000000000000000000000000000000",
-                "chainId": 56,
-                "symbol": "BNB",
-                "name": "BNB"
+                "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+                "chainId": 1151111081099710,
+                "symbol": "USDT",
+                "name": "USDT"
             }
         },
         "receiving": {
-            "txHash": "0xf3e85b1e5927b9e388c39d5a327c585f3752775014a7770ff4084cf910f1579d",
-            "txLink": "https://polygonscan.com/tx/0xf3e85b1e5927b9e388c39d5a327c585f3752775014a7770ff4084cf910f1579d",
-            "amount": "10095601280555823590",
-            "chainId": 137,
+            "txHash": "5Mtjycdap9YHsCjHUQ19GAAANmEVxtZiXhkgMf88J5yb34HWoJyQgcbXTPwq6ybAjtyeKTJMHPJWntfkfZZNYpQH",
+            "txLink": "https://explorer.solana.com/tx/5Mtjycdap9YHsCjHUQ19GAAANmEVxtZiXhkgMf88J5yb34HWoJyQgcbXTPwq6ybAjtyeKTJMHPJWntfkfZZNYpQH",
+            "amount": "4335890",
+            "chainId": 1151111081099710,
             "token": {
-                "address": "0x0000000000000000000000000000000000000000",
-                "chainId": 137,
-                "symbol": "MATIC",
-                "name": "MATIC"
+                "address": "11111111111111111111111111111111",
+                "chainId": 1151111081099710,
+                "symbol": "SOL",
+                "name": "SOL"
             }
         }
     },
