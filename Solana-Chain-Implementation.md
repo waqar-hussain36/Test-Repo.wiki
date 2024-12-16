@@ -1173,3 +1173,91 @@ toChain: enum // optional and possible enums are (60, 20000714, 966, 10009000, 1
     "status": 200
 }
 ```
+
+## NFTs  
+### Get nfts     
+* ** **Version** will be removed after the Minor release      
+* Possible chain types are (evm, svm, btc)   
+* **Note:** btc type is not supported for nft, so please avoid passing in the payload
+
+**API:**   
+```
+{{baseUrl}}/supported/addresses/nfts   
+```
+**Method:** GET       
+**Params:**   
+```
+version: number // optional
+address: string // deprecated and will be required if version !=2
+walletAddresses: [{}] // required if version = 2 , e.g [{"walletAddress":"0xfD45742D17Eef5Fa754364253807989C675b6e17","chainType":"evm"},{"walletAddress":"DAdmbuHd5Viw7bhtpLCYHxq2pf655GHAkaU3AS5JwJff","chainType":"svm"}]
+blockChain: enum // optional and possible enums are (60,20000714,966,10009000,10000025,10000250,0,10042221,10000070,501)
+cursor: string //optional
+pageNumber: number //optional and default 0
+pageSize: number //optional and default 20
+```  
+**Response:**
+```
+{
+    "message": "Nfts",
+    "data": {
+        "cursor": null,
+        "nfts": [
+            {
+                "tokenAddress": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
+                "tokenId": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
+                "quantity": "1",
+                "tokenType": "metadata",
+                "name": "Claynosaurz",
+                "symbol": "DINO",
+                "tokenUri": "https://arweave.net/IDngljzpsO7VCikNFD7V6kbuFXkUkEr6RLrJNRMHTss/3103.json",
+                "metadata": {
+                    "tokenId": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
+                    "imageUrl": "https://nftstorage.link/ipfs/bafybeia6djkwwi2r6ttrj72ksyltabcvuccub26zrfblherc57s2357sva/3102.gif",
+                    "tokenUri": "https://arweave.net/IDngljzpsO7VCikNFD7V6kbuFXkUkEr6RLrJNRMHTss/3103.json",
+                    "tokenName": "Claynosaurz #3103",
+                    "description": "Claynosaurz is a collection of 10,000 3D animated NFTs. Helmed by a team of leading animation and game industry artists, Claynosaurz aims to rewrite the narrative on how successful IP can be built out of web3. With massive potential for scaling, the Genesis collection is an all access pass to our Universe.",
+                    "attributes": "[{\"trait_type\":\"Edition\",\"value\":\"First\"},{\"trait_type\":\"Species\",\"value\":\"Stego\"},{\"trait_type\":\"Skin\",\"value\":\"Mirage\"},{\"trait_type\":\"Color\",\"value\":\"Volcanic\"},{\"trait_type\":\"Motion\",\"value\":\"Walk\"},{\"trait_type\":\"Mood\",\"value\":\"Scared\"},{\"trait_type\":\"Background\",\"value\":\"Sky\"},{\"trait_type\":\"Layer Count\",\"value\":\"3\"},{\"trait_type\":\"Back\",\"value\":\"On\"},{\"trait_type\":\"Belly\",\"value\":\"On\"},{\"trait_type\":\"Pattern\",\"value\":\"On\"},{\"trait_type\":\"Details\",\"value\":\"Off\"}]",
+                    "blockChain": 501,
+                    "contractAddress": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
+                    "createdAt": "2024-12-16T05:03:28.623Z"
+                },
+                "tokenMetadata": {
+                    "tokenId": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
+                    "imageUrl": "https://nftstorage.link/ipfs/bafybeia6djkwwi2r6ttrj72ksyltabcvuccub26zrfblherc57s2357sva/3102.gif",
+                    "tokenUri": "https://arweave.net/IDngljzpsO7VCikNFD7V6kbuFXkUkEr6RLrJNRMHTss/3103.json",
+                    "tokenName": "Claynosaurz #3103",
+                    "description": "Claynosaurz is a collection of 10,000 3D animated NFTs. Helmed by a team of leading animation and game industry artists, Claynosaurz aims to rewrite the narrative on how successful IP can be built out of web3. With massive potential for scaling, the Genesis collection is an all access pass to our Universe.",
+                    "attributes": "[{\"trait_type\":\"Edition\",\"value\":\"First\"},{\"trait_type\":\"Species\",\"value\":\"Stego\"},{\"trait_type\":\"Skin\",\"value\":\"Mirage\"},{\"trait_type\":\"Color\",\"value\":\"Volcanic\"},{\"trait_type\":\"Motion\",\"value\":\"Walk\"},{\"trait_type\":\"Mood\",\"value\":\"Scared\"},{\"trait_type\":\"Background\",\"value\":\"Sky\"},{\"trait_type\":\"Layer Count\",\"value\":\"3\"},{\"trait_type\":\"Back\",\"value\":\"On\"},{\"trait_type\":\"Belly\",\"value\":\"On\"},{\"trait_type\":\"Pattern\",\"value\":\"On\"},{\"trait_type\":\"Details\",\"value\":\"Off\"}]",
+                    "blockChain": 501,
+                    "contractAddress": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
+                    "createdAt": "2024-12-16T05:03:28.623Z"
+                }
+            },
+            {
+                "tokenAddress": "0xe2b4f5054917dcb475f3367b46e939448f71989b",
+                "tokenId": "0",
+                "quantity": "1",
+                "tokenType": "ERC1155",
+                "name": "# mySHIBA.us",
+                "symbol": "Airdrop",
+                "tokenUri": "https://ipfs.moralis.io:2053/ipfs/QmaWiQRfDdpirLd3Lah5D6q5Cy1uZTLC2Uhpk8YmEqzzMu/0000000000000000000000000000000000000000000000000000000000000000.json",
+                "tokenMetadata": {
+                    "tokenId": "0",
+                    "imageUrl": "https://cloudflare-ipfs.com/ipfs/QmPTvA477DYfBtXdombJ5ubbUECGXHBNaDuwGsEGJZNoyE",
+                    "tokenUri": "https://ipfs.moralis.io:2053/ipfs/QmaWiQRfDdpirLd3Lah5D6q5Cy1uZTLC2Uhpk8YmEqzzMu/0000000000000000000000000000000000000000000000000000000000000000.json",
+                    "tokenName": "Visit mySHIBA.us to claim rewards",
+                    "description": "Visit mySHIBA.us to claim rewards",
+                    "attributes": null,
+                    "blockChain": 20000714,
+                    "contractAddress": "0xe2b4f5054917dcb475f3367b46e939448f71989b",
+                    "createdAt": "2024-12-15T08:25:53.240Z"
+                }
+            }
+        ],
+        "total": 2
+    },
+    "status": 200
+}
+```
+
+
