@@ -1176,9 +1176,9 @@ toChain: enum // optional and possible enums are (60, 20000714, 966, 10009000, 1
 
 ## NFTs  
 ### Get nfts     
-* ** **Version** will be removed after the Minor release      
-* Possible chain types are (evm, svm, btc)   
-* **Note:** btc type is not supported for nft, so please avoid passing in the payload
+* **Version** will be removed after the Minor release      
+* Possible chain types are (evm, svm)   
+* **Note:** BTC chain doesn’t have NFTs support, so don’t send the BTC wallet address to the list NFTs
 
 **API:**   
 ```
@@ -1260,4 +1260,80 @@ pageSize: number //optional and default 20
 }
 ```
 
+## Sahal Info   
+### Get sahal info    
 
+**Note:** If platformFee is 0 in solanaConfig object then there is no need to add second instruction in the gas supponserd transaction.   
+
+**API:**   
+```
+{{baseUrl}}/sahalinfo
+```
+**Method:** GET       
+**Params:**  
+```
+onlyAppVersion: boolean // optional and default false
+```
+**Responses:**   
+* Response if onlyAppVersion : true    
+```
+{
+    "message": "sahal info",
+    "data": {
+        "sahalInfo": {
+            "iosVersion": "3.01.25",
+            "androidVersion": "3.01.25",
+            "androidStoreUrl": "https://play.google.com/store/apps/details?id=sahal.wallet.app",
+            "iosStoreUrl": "https://apps.apple.com/us/app/sahal-wallet/id1602366920"
+        }
+    },
+    "status": 200
+}
+```
+
+* Response if onlyAppVersion : false    
+ ```
+{
+    "message": "sahal info",
+    "data": {
+        "sahalInfo": {
+            "id": 1,
+            "iosVersion": "3.01.25",
+            "androidVersion": "3.01.25",
+            "androidStoreUrl": "https://play.google.com/store/apps/details?id=sahal.wallet.app",
+            "iosStoreUrl": "https://apps.apple.com/us/app/sahal-wallet/id1602366920",
+            "referralBaseLink": "https://mrhb.network/",
+            "referralUriPrefix": "https://mrhb.network/",
+            "sahalReferralDescription": "<p>Sahal referral description</p>",
+            "minBalanceForReferral": "0.1",
+            "referralBalanceHoldingDays": "0.0104",
+            "tokenDisableDays": "0",
+            "privacyPolicy": "privacy policy for sahal wallet.",
+            "termsAndConditions": "<p>terms and conditions for Sahal wallet</p>",
+            "platformSwapFee": "0.5",
+            "maxPlatformSwapFee": "5",
+            "gateCurrencies": "USDT,ETH,BTC",
+            "gateMerchantId": "144768100",
+            "bitcoinBlockHash": "0000000000000000000185829566b70dee928a8a610c3807ad2a30b4c0f1b78a",
+            "lifiSwapFee": "0",
+            "isUnderMaintenance": false,
+            "maintenanceDescription": "Sahal Wallet will be under maintenance for 30 to 60 minutes today at 6 P.M ",
+            "emplifaiUrl": "https://api.studio.thegraph.com/query/49464/lh-subgraph/version/latest",
+            "appsStatus": {
+                "mpower": true,
+                "tijarx": false,
+                "miro": true,
+                "emplifai": false
+            },
+            "solConfig": {
+                "feeReceiver": "7jQ6JoHeWxvXncorS2HYNJdA5ud1yT9bBh23XuRF3WUQ",
+                "feePayer": "EFcZTAvMDQvDHdFTBK18VPMzuF61DTpmmHhcuDZfmbEp",
+                "platformFee": 1
+            },
+            "createdAt": "2022-06-24T02:45:46.305Z",
+            "updatedAt": "2024-12-17T06:50:21.936Z"
+        }
+    },
+    "status": 200
+}
+```
