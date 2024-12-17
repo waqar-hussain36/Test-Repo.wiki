@@ -1291,7 +1291,7 @@ onlyAppVersion: boolean // optional and default false
 }
 ```
 
-* Response if onlyAppVersion : false    
+* Response if onlyAppVersion : false or no provide in the params.       
  ```
 {
     "message": "sahal info",
