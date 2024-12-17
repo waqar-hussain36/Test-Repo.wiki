@@ -1263,7 +1263,7 @@ pageSize: number //optional and default 20
 ## Sahal Info   
 ### Get sahal info    
 
-**Note:** If platformFee is 0 in solanaConfig object then there is no need to add second instruction in the gas supponserd transaction.   
+**Note:** If platformFee is 0 in solConfig object then there is no need to add second instruction in the gas-sponsored transaction.   
 
 **API:**   
 ```
@@ -1291,7 +1291,7 @@ onlyAppVersion: boolean // optional and default false
 }
 ```
 
-* Response if onlyAppVersion : false or no provide in the params.       
+* Response if onlyAppVersion : false or not provided in the params.       
  ```
 {
     "message": "sahal info",
