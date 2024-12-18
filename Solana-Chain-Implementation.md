@@ -1200,7 +1200,6 @@ pageSize: number //optional and default 20
 {
     "message": "Nfts",
     "data": {
-        "cursor": null,
         "nfts": [
             {
                 "tokenAddress": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
@@ -1216,10 +1215,59 @@ pageSize: number //optional and default 20
                     "tokenUri": "https://arweave.net/IDngljzpsO7VCikNFD7V6kbuFXkUkEr6RLrJNRMHTss/3103.json",
                     "tokenName": "Claynosaurz #3103",
                     "description": "Claynosaurz is a collection of 10,000 3D animated NFTs. Helmed by a team of leading animation and game industry artists, Claynosaurz aims to rewrite the narrative on how successful IP can be built out of web3. With massive potential for scaling, the Genesis collection is an all access pass to our Universe.",
-                    "attributes": "[{\"trait_type\":\"Edition\",\"value\":\"First\"},{\"trait_type\":\"Species\",\"value\":\"Stego\"},{\"trait_type\":\"Skin\",\"value\":\"Mirage\"},{\"trait_type\":\"Color\",\"value\":\"Volcanic\"},{\"trait_type\":\"Motion\",\"value\":\"Walk\"},{\"trait_type\":\"Mood\",\"value\":\"Scared\"},{\"trait_type\":\"Background\",\"value\":\"Sky\"},{\"trait_type\":\"Layer Count\",\"value\":\"3\"},{\"trait_type\":\"Back\",\"value\":\"On\"},{\"trait_type\":\"Belly\",\"value\":\"On\"},{\"trait_type\":\"Pattern\",\"value\":\"On\"},{\"trait_type\":\"Details\",\"value\":\"Off\"}]",
+                    "attributes": [
+                        {
+                            "trait_type": "Edition",
+                            "value": "First"
+                        },
+                        {
+                            "trait_type": "Species",
+                            "value": "Stego"
+                        },
+                        {
+                            "trait_type": "Skin",
+                            "value": "Mirage"
+                        },
+                        {
+                            "trait_type": "Color",
+                            "value": "Volcanic"
+                        },
+                        {
+                            "trait_type": "Motion",
+                            "value": "Walk"
+                        },
+                        {
+                            "trait_type": "Mood",
+                            "value": "Scared"
+                        },
+                        {
+                            "trait_type": "Background",
+                            "value": "Sky"
+                        },
+                        {
+                            "trait_type": "Layer Count",
+                            "value": "3"
+                        },
+                        {
+                            "trait_type": "Back",
+                            "value": "On"
+                        },
+                        {
+                            "trait_type": "Belly",
+                            "value": "On"
+                        },
+                        {
+                            "trait_type": "Pattern",
+                            "value": "On"
+                        },
+                        {
+                            "trait_type": "Details",
+                            "value": "Off"
+                        }
+                    ],
                     "blockChain": 501,
                     "contractAddress": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
-                    "createdAt": "2024-12-16T05:03:28.623Z"
+                    "createdAt": "2024-12-18T12:38:54.079Z"
                 },
                 "tokenMetadata": {
                     "tokenId": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
@@ -1227,34 +1275,63 @@ pageSize: number //optional and default 20
                     "tokenUri": "https://arweave.net/IDngljzpsO7VCikNFD7V6kbuFXkUkEr6RLrJNRMHTss/3103.json",
                     "tokenName": "Claynosaurz #3103",
                     "description": "Claynosaurz is a collection of 10,000 3D animated NFTs. Helmed by a team of leading animation and game industry artists, Claynosaurz aims to rewrite the narrative on how successful IP can be built out of web3. With massive potential for scaling, the Genesis collection is an all access pass to our Universe.",
-                    "attributes": "[{\"trait_type\":\"Edition\",\"value\":\"First\"},{\"trait_type\":\"Species\",\"value\":\"Stego\"},{\"trait_type\":\"Skin\",\"value\":\"Mirage\"},{\"trait_type\":\"Color\",\"value\":\"Volcanic\"},{\"trait_type\":\"Motion\",\"value\":\"Walk\"},{\"trait_type\":\"Mood\",\"value\":\"Scared\"},{\"trait_type\":\"Background\",\"value\":\"Sky\"},{\"trait_type\":\"Layer Count\",\"value\":\"3\"},{\"trait_type\":\"Back\",\"value\":\"On\"},{\"trait_type\":\"Belly\",\"value\":\"On\"},{\"trait_type\":\"Pattern\",\"value\":\"On\"},{\"trait_type\":\"Details\",\"value\":\"Off\"}]",
+                    "attributes": [
+                        {
+                            "trait_type": "Edition",
+                            "value": "First"
+                        },
+                        {
+                            "trait_type": "Species",
+                            "value": "Stego"
+                        },
+                        {
+                            "trait_type": "Skin",
+                            "value": "Mirage"
+                        },
+                        {
+                            "trait_type": "Color",
+                            "value": "Volcanic"
+                        },
+                        {
+                            "trait_type": "Motion",
+                            "value": "Walk"
+                        },
+                        {
+                            "trait_type": "Mood",
+                            "value": "Scared"
+                        },
+                        {
+                            "trait_type": "Background",
+                            "value": "Sky"
+                        },
+                        {
+                            "trait_type": "Layer Count",
+                            "value": "3"
+                        },
+                        {
+                            "trait_type": "Back",
+                            "value": "On"
+                        },
+                        {
+                            "trait_type": "Belly",
+                            "value": "On"
+                        },
+                        {
+                            "trait_type": "Pattern",
+                            "value": "On"
+                        },
+                        {
+                            "trait_type": "Details",
+                            "value": "Off"
+                        }
+                    ],
                     "blockChain": 501,
                     "contractAddress": "4zHVVeEN5vLjhBdFzcLkKGVeaCJCRFurSYvgr429STeH",
-                    "createdAt": "2024-12-16T05:03:28.623Z"
-                }
-            },
-            {
-                "tokenAddress": "0xe2b4f5054917dcb475f3367b46e939448f71989b",
-                "tokenId": "0",
-                "quantity": "1",
-                "tokenType": "ERC1155",
-                "name": "# mySHIBA.us",
-                "symbol": "Airdrop",
-                "tokenUri": "https://ipfs.moralis.io:2053/ipfs/QmaWiQRfDdpirLd3Lah5D6q5Cy1uZTLC2Uhpk8YmEqzzMu/0000000000000000000000000000000000000000000000000000000000000000.json",
-                "tokenMetadata": {
-                    "tokenId": "0",
-                    "imageUrl": "https://cloudflare-ipfs.com/ipfs/QmPTvA477DYfBtXdombJ5ubbUECGXHBNaDuwGsEGJZNoyE",
-                    "tokenUri": "https://ipfs.moralis.io:2053/ipfs/QmaWiQRfDdpirLd3Lah5D6q5Cy1uZTLC2Uhpk8YmEqzzMu/0000000000000000000000000000000000000000000000000000000000000000.json",
-                    "tokenName": "Visit mySHIBA.us to claim rewards",
-                    "description": "Visit mySHIBA.us to claim rewards",
-                    "attributes": null,
-                    "blockChain": 20000714,
-                    "contractAddress": "0xe2b4f5054917dcb475f3367b46e939448f71989b",
-                    "createdAt": "2024-12-15T08:25:53.240Z"
+                    "createdAt": "2024-12-18T12:38:54.079Z"
                 }
             }
         ],
-        "total": 2
+        "total": 1
     },
     "status": 200
 }
@@ -1314,7 +1391,7 @@ onlyAppVersion: boolean // optional and default false
             "maxPlatformSwapFee": "5",
             "gateCurrencies": "USDT,ETH,BTC",
             "gateMerchantId": "144768100",
-            "bitcoinBlockHash": "0000000000000000000185829566b70dee928a8a610c3807ad2a30b4c0f1b78a",
+            "bitcoinBlockHash": "000000000000000000021247deffdda2732bc501312f27169fca030f02c92415",
             "lifiSwapFee": "0",
             "isUnderMaintenance": false,
             "maintenanceDescription": "Sahal Wallet will be under maintenance for 30 to 60 minutes today at 6 P.M ",
@@ -1326,14 +1403,195 @@ onlyAppVersion: boolean // optional and default false
                 "emplifai": false
             },
             "solConfig": {
-                "feeReceiver": "7jQ6JoHeWxvXncorS2HYNJdA5ud1yT9bBh23XuRF3WUQ",
-                "feePayer": "EFcZTAvMDQvDHdFTBK18VPMzuF61DTpmmHhcuDZfmbEp",
-                "platformFee": 1
+                "feeReceiver": "EFcZTAvMDQvDHdFTBK18VPMzuF61DTpmmHhcuDZfmbEp",
+                "feePayer": "7jQ6JoHeWxvXncorS2HYNJdA5ud1yT9bBh23XuRF3WUQ",
+                "platformFee": 0.01,
+                "gasRelayerFee": 0.01
             },
             "createdAt": "2022-06-24T02:45:46.305Z",
-            "updatedAt": "2024-12-17T06:50:21.936Z"
+            "updatedAt": "2024-12-18T13:01:40.646Z"
         }
     },
     "status": 200
+}
+```  
+
+# Solana   
+## Gas relayer transaction request  
+In the Solana gas relayer transaction the gas fee is paid by the platform and deducted from the user in any spl token. The transaction is sent on behalf of the user and the required fee (native Solana) is paid by the platform.   
+ 
+* **Note:** The platform fee is incorporated into the transaction fee     
+* Amount to send to the fee receiver wallet: estimatedTxFee + platformFee    
+Formula to calculate platform fee   
+```
+const platformFee = (gasRelayerFee / currentTokenPrice) * 10 ** suportedToken.decimals
+```
+**API:**   
+```
+{{baseUrl}}/solana/gas/relayer/tx
+```
+**Method:** POST        
+**Payload:**  
+```
+{ 
+// The serialized transaction in Base64 format
+"serializedTxBase64":"AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+wCdN1LQtDkLdqhm7dFVu3X5SwMaHVMt2JiBeZuZVdBAgfj5UPoufL53Nvfw+Q00encMb4Hl6P+biqGD8ASYAAgEBBj8a4niCRYXdW9GZeM37E/WiVygKEIHsFyigvE7j3UIw2IFlmY6lQVl9SLq8eieAXYCXVGXo2g4u4HlMG97i9t9DDrkmLhMMgqmSpZQVNglEXYmwXSeIU9aOIIJEAMVUWY+UJv391AhVBOgq0C04Z6gHhHavIYzGeQK4+ljRPllPyl1uiySd5ZRJ43QPoZACfjnlMNoyrNYdW8lR0fWo4rYG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqYKr4rXMnPUB15qrjKnWG8k/i6SbXEatbU3iAAlNKWE8AgUDAwQBCQOAlpgAAAAAAAUDAwIBCQNQwwAAAAAAAA=="
+}
+```
+**Responses:**   
+```
+{
+    "message": "Success",
+    "data": {
+        "txHash": "5qcGV5tumQqVLEcppSXyXmJK4TXwv4VRPX24KRGFTFUgYWDuxsyhub7QYUDr7i9Uv2A2kc5xcfMv5PMHjLKf48Ar"
+    },
+    "status": 200
+}
+```
+### Here are examples of transactions:   
+* **Solana native transfer**   
+```
+async function solanaNativeTransfer() {
+    try {
+        const fromPrivateKey = ''
+        const fromWallet = Keypair.fromSecretKey(Uint8Array.from(bs58.decode(fromPrivateKey)))
+        const recipientPublicKey = new PublicKey('cEcuxaa9DByv3WKfaRiMEyqJTMFYuSJChsDrQB95dwh')
+        const feePayer = new PublicKey('7jQ6JoHeWxvXncorS2HYNJdA5ud1yT9bBh23XuRF3WUQ')
+        const feeReceiver = new PublicKey('EFcZTAvMDQvDHdFTBK18VPMzuF61DTpmmHhcuDZfmbEp')
+
+        // Amount to send in lamports (1 SOL = 1,000,000,000 lamports)
+        const amountToSend = 100000000 // Sending 0.1 SOL
+
+        // Create the transaction
+        const transaction = new Transaction().add(
+            SystemProgram.transfer({
+                fromPubkey: fromWallet.publicKey,
+                toPubkey: recipientPublicKey,
+                lamports: amountToSend,
+            })
+        )
+
+        // add instructions for fee receiver 
+        transaction.add(
+            SystemProgram.transfer({
+                fromPubkey: fromWallet.publicKey,
+                toPubkey: feeReceiver,
+                lamports: 10000,  // platform fee will be included
+            })
+        )
+
+        // Fetch recent blockhash
+        const { blockhash } = await connection.getLatestBlockhash()
+        transaction.recentBlockhash = blockhash
+        transaction.feePayer = feePayer // Set fee payer here
+        // Sign with Wallet A
+        transaction.partialSign(fromWallet)
+        // Serialize the transaction to Base64
+        const serializedTransaction = transaction.serialize({ requireAllSignatures: false })
+        // await this.gasSupponserdTx(serializedTransaction)
+        console.log("Serialized Transaction:", serializedTransaction.toString('base64'))
+
+        return serializedTransaction
+    } catch (error) {
+        throw error
+    }
+}
+```
+
+* **Spl tokens transfer**  
+```
+async function SolanaSpltokenTransfer() {
+    try {
+        const fromPrivateKey = ''
+        const toWallet = new PublicKey('cEcuxaa9DByv3WKfaRiMEyqJTMFYuSJChsDrQB95dwh')
+        const fromWallet = Keypair.fromSecretKey(Uint8Array.from(bs58.decode(fromPrivateKey)))
+        const mintAddrPubKey = new PublicKey('Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr')
+        const feePayer = new PublicKey('7jQ6JoHeWxvXncorS2HYNJdA5ud1yT9bBh23XuRF3WUQ')
+        const feeReceiver = new PublicKey('EFcZTAvMDQvDHdFTBK18VPMzuF61DTpmmHhcuDZfmbEp')
+
+        // Get associated token addresses
+        const transaction = new Transaction()
+
+        //Get associated token addresses and Ensure associated token accounts exist
+        const fromTokenAccount = await appendTokenIfNotExist(
+            transaction,
+            fromWallet.publicKey,
+            fromWallet.publicKey,
+            mintAddrPubKey
+        )
+        const toTokenAccount = await appendTokenIfNotExist(
+            transaction,
+            fromWallet.publicKey,
+            toWallet,
+            mintAddrPubKey
+        )
+        const feePayerTokenAccount = await appendTokenIfNotExist(
+            transaction,
+            fromWallet.publicKey,
+            feeReceiver,
+            mintAddrPubKey
+        )
+
+        // Add transfer instruction for SPL token transfer
+        transaction.add(
+            createTransferInstruction(
+                fromTokenAccount,
+                toTokenAccount,
+                fromWallet.publicKey, // Authority (needs to sign)
+                10000000, // Amount to transfer in lamports
+                [],
+                TOKEN_PROGRAM_ID
+            )
+        )
+
+        // Add gas fee transfer instruction
+        const gasFee = 15000 // Gas fee in USDC lamports
+        transaction.add(
+            createTransferInstruction(
+                fromTokenAccount,
+                feePayerTokenAccount,
+                fromWallet.publicKey, // Authority (needs to sign)
+                gasFee,
+                [],
+                TOKEN_PROGRAM_ID
+            )
+        )
+
+        // Set fee payer
+        transaction.feePayer = feePayer
+        // Fetch recent blockhash
+        const { blockhash } = await connection.getLatestBlockhash()
+        transaction.recentBlockhash = blockhash
+        // fetch estimated tx fee
+        const estimatedFeeInLamports = (await connection.getFeeForMessage(transaction.compileMessage()))
+            .value
+
+        // Sign with `fromWallet` (required for SPL transfers)
+        transaction.partialSign(fromWallet)
+        // Serialize the transaction and send to the backend
+        const serializedTransaction = transaction.serialize({ requireAllSignatures: false }).toString('base64')
+        console.log(serializedTransaction);
+    } catch (error) {
+        throw error
+    }
+}
+
+async function appendTokenIfNotExist(
+    transaction,
+    fromPubKey,
+    toPubKey,
+    mintPubKey
+) {
+    try {
+        const associatedToken = await getAssociatedTokenAddress(mintPubKey, toPubKey)
+
+        const tokenAccountInfo = await connection.getAccountInfo(associatedToken)
+        if (!tokenAccountInfo) {
+            transaction.add(createAssociatedTokenAccountInstruction(fromPubKey, associatedToken, toPubKey, mintPubKey))
+        }
+        return associatedToken
+    } catch (error) {
+        this.sharedService.sendError(error, this.gasSupponserd.name)
+    }
 }
 ```
