@@ -1416,8 +1416,8 @@ onlyAppVersion: boolean // optional and default false
 }
 ```  
 
-# Solana   
-## Gas relayer transaction request  
+## Solana   
+### Gas relayer transaction request    
 In the Solana gas relayer transaction the gas fee is paid by the platform and deducted from the user in any spl token. The transaction is sent on behalf of the user and the required fee (native Solana) is paid by the platform.   
  
 * **Note:** The platform fee is incorporated into the transaction fee     
