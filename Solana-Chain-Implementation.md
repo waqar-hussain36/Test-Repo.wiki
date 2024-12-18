@@ -1421,10 +1421,11 @@ onlyAppVersion: boolean // optional and default false
 In the Solana gas relayer transaction the gas fee is paid by the platform and deducted from the user in any spl token. The transaction is sent on behalf of the user and the required fee (native Solana) is paid by the platform.   
  
 * **Note:** The platform fee is incorporated into the transaction fee     
-* Amount to send to the fee receiver wallet: estimatedTxFee + platformFee    
-Formula to calculate platform fee   
+* Amount to send to the fee receiver wallet: **estimatedTxFee + platformFee**    
+
+**Formula to calculate the platform fee**   
 ```
-const platformFee = (gasRelayerFee / currentTokenPrice) * 10 ** suportedToken.decimals
+const platformFee = (gasRelayerFee / currentTokenPrice) * 10 ** tokenDecimals
 ```
 **API:**   
 ```
@@ -1449,7 +1450,7 @@ const platformFee = (gasRelayerFee / currentTokenPrice) * 10 ** suportedToken.de
 }
 ```
 ### Here are examples of transactions:   
-* **Solana native transfer**   
+* **Native transfer**   
 ```
 async function solanaNativeTransfer() {
     try {
