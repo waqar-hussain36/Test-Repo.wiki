@@ -1,4 +1,4 @@
-# Esim Purchase Bundles   
+# Esim Purchase Bundles    
 We currently support Esim purchase bundles exclusively for **data-only**, as this was previously the only option provided by Glosim. However, with Glosim now offering support for **data-voice-sms**, we are expanding our offerings to include both **data-only** bundles and **data-voice-sms** bundles. These **data-voice-sms** bundles are currently available in limited quantities for specific regions and globally.    
 The following APIs are utilized for Esim bundle purchases:   
 ## Fetch Esim supported countries   
