@@ -230,7 +230,7 @@ version: number // optional.
 * Initially, we collect all wallet addresses in a comma-separated array under the **walletAddress** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute with version 2 to get user enabled tokens along with specific addresses.  
 * Possible values for **chainType** enums are (evm, svm, btc)    
 
-**Note:** **Version** and **walletAddress** will be removed after Monir release.    
+**Note:** **Version** and **walletAddress** will be removed after Minor release.    
 **Params:**
 ```
 version: number // optional 
@@ -1595,5 +1595,848 @@ async function appendTokenIfNotExist(
     } catch (error) {
         this.sharedService.sendError(error, this.gasSupponserd.name)
     }
+}
+```
+## Esim  
+### Purchase package     
+This endpoint is used to place Esim pre-orders for both data-only and data-voice-sms bundles.   
+**API:**
+```
+{{baseUrl}}/esim/purchase/package
+```
+**Method:** POST  
+**Body Params:**
+```
+pkgId: number // required
+userApp: enum // required and possible enums are (GATE,SAHAL)
+walletAddr:: string // required
+currency: string // required if user app is GATE
+tokenId: number // required if user app is SAHAL
+promoCode: string // optional
+```
+
+**Payload example:**
+```
+{
+    "pkgId":406190,
+    "userApp":"SAHAL",
+    "walletAddr":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+    "tokenId":214
+    // "currency":"usdt"
+}
+```
+**Response:**   
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        "order": {
+            "id": 1037,
+            "convenienceFee": 0,
+            "conversionRate": 211.42792145,
+            "orderCost": 0.02344298,
+            "totalAmount": 4.9565,
+            "orderCostInUsd": 4.9565,
+            "itemCost": 4.9565,
+            "discountedItemCost": 4.9565,
+            "totalDiscountInUsd": 0,
+            "discountPercentage": 0,
+            "originalOrderCost": 0.02344298,
+            "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+            "userApp": "SAHAL",
+            "orderStatus": "PRE ORDER",
+            "orderType": null,
+            "blockChain": 501,
+            "orderExpiredAt": 1734594498207,
+            "locationCode": null,
+            "tokenId": {
+                "id": 214,
+                "name": "solana",
+                "symbol": "sol",
+                "blockChain": 501,
+                "decimals": 9,
+                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                "address": "0x0000000000dead"
+            },
+            "pkgId": {
+                "id": 406190,
+                "name": "1GB Den Global Data for 30 days",
+                "price": 4.9565,
+                "dataQuantity": 1,
+                "dataUnit": "GB",
+                "voiceQuantity": 0,
+                "voiceUnit": "MINUTES",
+                "smsQuantity": 0,
+                "pkgValidity": 30,
+                "pkgValidityUnit": "DAY",
+                "pkgType": "DATA ONLY",
+                "provider": "GLOESIM",
+                "coverage": "GLOBAL",
+                "discountPercentage": 0,
+                "platformFee": 0,
+                "platformFeePercentage": 0
+            },
+            "item": {
+                "id": 406190,
+                "name": "1GB Den Global Data for 30 days",
+                "price": 4.9565,
+                "dataQuantity": 1,
+                "dataUnit": "GB",
+                "voiceQuantity": 0,
+                "voiceUnit": "MINUTES",
+                "smsQuantity": 0,
+                "pkgValidity": 30,
+                "pkgValidityUnit": "DAY",
+                "pkgType": "DATA ONLY",
+                "provider": "GLOESIM",
+                "coverage": "GLOBAL",
+                "discountPercentage": 0,
+                "platformFee": 0,
+                "platformFeePercentage": 0
+            }
+        }
+    },
+    "status": 200
+}
+```  
+## Apply promo code   
+This API is used to apply a promo code after placing a pre-order.      
+**API:**
+```
+{{baseUrl}}/esim/preorder
+```
+**Method:** PUT  
+**Body Params:**
+```
+orderId: number // required
+promoCode: string // required
+```  
+**payload example:**
+```
+{
+    "orderId":1037,
+    "promoCode":"new test"
+}
+```
+**Response:**
+```
+{
+    "message": "Your pre order request updated successfully",
+    "data": {
+        "order": {
+            "id": 1037,
+            "convenienceFee": 0,
+            "conversionRate": 211.42792145,
+            "orderCost": 0.02191918,
+            "totalAmount": 4.6343275,
+            "orderCostInUsd": 4.6343275,
+            "itemCost": 4.9565,
+            "discountedItemCost": 4.6343275,
+            "totalDiscountInUsd": 0.3221725,
+            "discountPercentage": 6.5,
+            "originalOrderCost": 0.02344298,
+            "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+            "userApp": "SAHAL",
+            "orderStatus": "PRE ORDER",
+            "orderType": null,
+            "blockChain": 501,
+            "orderExpiredAt": 1734594498207,
+            "locationCode": null,
+            "tokenId": {
+                "id": 214,
+                "name": "solana",
+                "symbol": "sol",
+                "blockChain": 501,
+                "decimals": 9,
+                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                "address": "0x0000000000dead"
+            },
+            "pkgId": {
+                "id": 406190,
+                "name": "1GB Den Global Data for 30 days",
+                "price": 4.9565,
+                "dataQuantity": 1,
+                "dataUnit": "GB",
+                "voiceQuantity": 0,
+                "voiceUnit": "MINUTES",
+                "smsQuantity": 0,
+                "pkgValidity": 30,
+                "pkgValidityUnit": "DAY",
+                "pkgType": "DATA ONLY",
+                "provider": "GLOESIM",
+                "coverage": "GLOBAL",
+                "discountPercentage": 0,
+                "platformFee": 0,
+                "platformFeePercentage": 0
+            },
+            "item": {
+                "id": 406190,
+                "name": "1GB Den Global Data for 30 days",
+                "price": 4.9565,
+                "dataQuantity": 1,
+                "dataUnit": "GB",
+                "voiceQuantity": 0,
+                "voiceUnit": "MINUTES",
+                "smsQuantity": 0,
+                "pkgValidity": 30,
+                "pkgValidityUnit": "DAY",
+                "pkgType": "DATA ONLY",
+                "provider": "GLOESIM",
+                "coverage": "GLOBAL",
+                "discountPercentage": 0,
+                "platformFee": 0,
+                "platformFeePercentage": 0
+            },
+            "promoCode": {
+                "id": 33,
+                "promoCode": "new test",
+                "discountPercentage": 6.5
+            }
+        }
+    },
+    "status": 200
+}
+```
+## Payment confirmation     
+**API:**
+```
+{{baseUrl}}/esim/order/update
+```
+**Method:** PUT  
+**Body Params:**
+```
+orderId: number // required
+txHash: string // required
+```  
+**payload example:**
+```
+{
+    "orderId":1037,
+    "txHash":"3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb"
+}
+```
+**Response:**
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        "order": {
+            "id": 1030,
+            "orderStatus": "AWAITING CONFIRMATION",
+            "txHash": "3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb"
+        }
+    },
+    "status": 200
+}
+```
+### Order history     
+* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddr** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute to get the user's order history.
+
+* Possible values for **chainType** enums are (evm, svm, btc)    
+* **Note:** **walletAddr** will be removed after the Minor        
+
+**API:**
+```
+{{baseUrl}}/esim/orders/history
+```
+**Method:** GET    
+**Params:**  
+```
+id: number //optional
+walletAddr: string[] //optional, deprecated, and will be removed after a minor release. please use **walletAddresses** at this place.
+walletAddresses: [{}] // optional e.g [{"walletAddress":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd","chainType":"svm"},......]
+blockChain: enum //optional and possible enums are (60, 20000714, 966, 10009000, 10000025, 10000250, 0, 10042221, 10000070, 501)
+orderStatus: enum //optional and possible enums are (PRE ORDER, AWAITING CONFIRMATION, INPROGRESS, PENDING, SUCCESS, FAILED, REFUND INPROGRESS, REFUNDED, REFUND FAILED)
+userApp: enum //optional and possible enums are (SAHAL, GATE)
+pageSize: number // optional and default: 10
+pageNum : number // optional and default: 0
+```
+**Responsees:**  
+**Response for data-only pkg**   
+```
+{
+    "message": "Esims order history",
+    "data": {
+        "ordersHistory": {
+            "id": 1025,
+            "txHash": "0x0a64107119c9e8185e216882a7ee3e36d4aa05d8799205300ef11b39acef0c22",
+            "blockChain": 60,
+            "itemCost": 4.9565,
+            "totalAmount": 4.9565,
+            "convenienceFee": 0,
+            "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
+            "orderStatus": "SUCCESS",
+            "gasFee": "109778413677910",
+            "amountReceived": "4956500000000000000",
+            "refundHash": null,
+            "userApp": "SAHAL",
+            "bundleId": "01a51d73-70b0-45b7-a227-2d4e3ec2ccd2",
+            "conversionRate": 1,
+            "orderCost": 4.9565,
+            "discountPercentage": 0,
+            "orderCostInUsd": 4.9565,
+            "createdAt": "2024-12-06T05:21:42.450Z",
+            "pkgId": {
+                "id": 406190,
+                "name": "1GB Den Global Data for 30 days",
+                "price": 4.9565,
+                "pkgType": "DATA ONLY",
+                "coverage": "GLOBAL",
+                "countryId": null,
+                "countries": [
+                    {
+                        "id": 11336,
+                        "name": "Bahamas",
+                        "isoCode": "bs",
+                        "flagUrl": "https://flagcdn.com/w80/bs.png"
+                    },
+                  ..........................
+                ]
+            },
+            "tokenId": {
+                "id": 131,
+                "name": "tether",
+                "symbol": "usdt",
+                "blockChain": 60,
+                "decimals": 18,
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                "address": "0x559abc72c6f18eea58a8e963e483c921c47d39d3"
+            },
+            "esimId": {
+                "id": 376,
+                "simId": "01a51d73-70b0-45b7-a227-2d4e3ec2lprd3",
+                "iccid": "894310816100400000",
+                "qrCode": "",
+                "smdpAddress": "",
+                "activationId": "",
+                "status": "REQUESTED"
+            },
+            "gasFeeToken": null,
+            "bundleDetails": {
+                "id": "97f59350-ccd1-49d5-8619-9b8f4d40053b",
+                "pkgId": 87297,
+                "simId": 370,
+                "package": "eSIM, 1GB, 7 Days, Pakistan, Unthrottled",
+                "initialDataQuantity": 1,
+                "initialDataUnit": "GB",
+                "remDataQuantity": 0.8709,
+                "remDataUnit": "GB",
+                "dateCreated": "2024-01-05 12:21:08",
+                "dateActivated": "2024-01-05 16:22:54",
+                "dateExpiry": "2024-01-12 16:22:54",
+                "activated": true,
+                "status": "Installed"
+            }
+        }
+    },
+    "status": 200
+}
+```
+**Response for data-voice-sms** 
+```
+{
+    "message": "Esims order history",
+    "data": {
+        "ordersHistory": {
+            "id": 1024,
+            "txHash": "0xee9eca067b6530826239aae029f289dbaad39531ded3e46d328baca3368eb7e9",
+            "blockChain": 60,
+            "itemCost": 33.3615,
+            "totalAmount": 33.3615,
+            "convenienceFee": 0,
+            "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
+            "orderStatus": "SUCCESS",
+            "gasFee": "119375472903536",
+            "amountReceived": "33361500000000000000",
+            "refundHash": null,
+            "userApp": "SAHAL",
+            "bundleId": "01a51d73-70b0-45b7-a227-2d4e3ec2ccd2",
+            "conversionRate": 1,
+            "orderCost": 33.3615,
+            "discountPercentage": 0,
+            "orderCostInUsd": 33.3615,
+            "createdAt": "2024-12-06T04:57:36.655Z",
+            "pkgId": {
+                "id": 517592,
+                "name": "50GB & Unlimited Minutes",
+                "price": 33.3615,
+                "pkgType": "DATA VOICE SMS",
+                "coverage": "GLOBAL",
+                "countryId": null,
+                "countries": [
+                    {
+                        "id": 32,
+                        "name": "Croatia",
+                        "isoCode": "hr",
+                        "flagUrl": "https://flagcdn.com/w80/hr.png"
+                    },
+                   ..........................
+                ]
+            },
+            "tokenId": {
+                "id": 131,
+                "name": "tether",
+                "symbol": "usdt",
+                "blockChain": 60,
+                "decimals": 18,
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                "address": "0x559abc72c6f18eea58a8e963e483c921c47d39d3"
+            },
+            "esimId": {
+                "id": 375,
+                "simId": "01a51d73-70b0-45b7-a227-2d4e3ec2lprd3",
+                "iccid": "894310816100400000",
+                "qrCode": "",
+                "smdpAddress": "",
+                "activationId": "",
+                "status": "REQUESTED"
+            },
+            "gasFeeToken": null,
+            "bundleDetails": {
+                "id": "97f59350-ccd1-49d5-8619-9b8f4d40053b",
+                "pkgId": 87297,
+                "simId": 370,
+                "package": "eSIM, 1GB, 7 Days, Pakistan, Unthrottled",
+                "initialDataQuantity": 1,
+                "initialDataUnit": "GB",
+                "remDataQuantity": 0.8709,
+                "remDataUnit": "GB",
+                "dateCreated": "2024-01-05 12:21:08",
+                "dateActivated": "2024-01-05 16:22:54",
+                "dateExpiry": "2024-01-12 16:22:54",
+                "activated": true,
+                "status": "Installed",
+                "initialVoiceQuantity": "Unlimited",
+                "remVoiceQuantity": "Unlimited",
+                "initialVoiceUnit": "MINUTES",
+                "remVoiceUnit": "MINUTES",
+                "initialSmsQuantity": "Unlimited",
+                "remSmsQuantity": "Unlimited"
+            }
+        }
+    },
+    "status": 200
+}
+```
+
+## Reloadly   
+### Request pre-order           
+**API:**
+```
+{{baseUrl}}/reloadly/request/order
+```
+**Method:** POST  
+**Body Params:**
+```
+orderType: enum // required and possible enums are (AIRTIME,GIFT CARD)
+quantity: number // optional and will be considered if orderType is GIFT CARD, default: 1
+amount: number // required
+recipientPhone: string // required
+userApp: enum // required and possible enums are (GATE,SAHAL)
+walletAddr:: string // required
+currency: string // required if user app is GATE
+tokenId: number // required if user app is SAHAL
+itemId: number // required
+promoCode: string // optional
+locationCode: string // optional
+```
+
+**Payload example:**
+```
+{
+    "orderType":"AIRTIME",
+    "amount":0.13,
+    "recipientPhone":"+923087510404",
+    "walletAddr":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+    "userApp":"SAHAL",
+    "itemId":724,
+    "tokenId":214
+}
+
+
+```
+**Response:**   
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        "id": 2904,
+        "convenienceFee": 1.0013,
+        "conversionRate": 210.3238825,
+        "orderCost": 0.00537267,
+        "totalAmount": 1.13,
+        "orderCostInUsd": 1.13,
+        "itemCost": 0.13,
+        "discountedItemCost": 0.1287,
+        "totalDiscountInUsd": 0.0013,
+        "discountPercentage": 1,
+        "originalOrderCost": 0.00537885,
+        "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+        "userApp": "SAHAL",
+        "orderStatus": "PRE ORDER",
+        "orderType": "AIRTIME",
+        "blockChain": 501,
+        "orderExpiredAt": 1734596557832,
+        "locationCode": null,
+        "tokenId": {
+            "id": 214,
+            "name": "solana",
+            "symbol": "sol",
+            "blockChain": 501,
+            "decimals": 9,
+            "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+            "address": "0x0000000000dead"
+        },
+        "item": {
+            "id": 724,
+            "name": "Africell Gambia Data",
+            "discountPercentage": 1,
+            "countryCode": "gm",
+            "platformFee": 1,
+            "platformFeePercentage": 1,
+            "category": "DATA"
+        }
+    },
+    "status": 200
+}
+```  
+## Apply promo code   
+This API is used to apply a promo code after placing a pre-order.      
+**API:**
+```
+{{baseUrl}}/reloadly/preorder
+```
+**Method:** PUT  
+**Body Params:**
+```
+orderId: number // required
+promoCode: string // required
+```  
+**payload example:**
+```
+{
+    "orderId":"2904",
+    "promoCode":"new test"
+}
+```
+**Response:**
+```
+{
+    "message": "Your pre order request updated successfully",
+    "data": {
+        "id": 2904,
+        "convenienceFee": 1.0013,
+        "conversionRate": 210.3238825,
+        "orderCost": 0.00533867,
+        "totalAmount": 1.12285,
+        "orderCostInUsd": 1.12285,
+        "itemCost": 0.13,
+        "discountedItemCost": 0.12155,
+        "totalDiscountInUsd": 0.00845,
+        "discountPercentage": 6.5,
+        "originalOrderCost": 0.00537885,
+        "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+        "userApp": "SAHAL",
+        "orderStatus": "PRE ORDER",
+        "orderType": "AIRTIME",
+        "blockChain": 501,
+        "orderExpiredAt": 1734596557832,
+        "locationCode": null,
+        "tokenId": {
+            "id": 214,
+            "name": "solana",
+            "symbol": "sol",
+            "blockChain": 501,
+            "decimals": 9,
+            "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+            "address": "0x0000000000dead"
+        },
+        "item": {
+            "id": 724,
+            "name": "Africell Gambia Data",
+            "discountPercentage": 1,
+            "countryCode": "gm",
+            "platformFee": 1,
+            "platformFeePercentage": 1,
+            "category": "DATA"
+        },
+        "promoCode": {
+            "id": 33,
+            "promoCode": "new test",
+            "discountPercentage": 6.5
+        }
+    },
+    "status": 200
+}
+```
+## Payment confirmation     
+**API:**
+```
+{{baseUrl}}/reloadly/order/update
+```
+**Method:** PUT  
+**Body Params:**
+```
+orderId: number // required
+txHash: string // required
+```  
+**payload example:**
+```
+{
+    "orderId":2904,
+    "txHash":"3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb"
+}
+```
+**Response:**
+```
+{
+    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
+    "data": {
+        "order": {
+            "id": 2904,
+            "orderStatus": "AWAITING CONFIRMATION",
+            "txHash": "3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb"
+        }
+    },
+    "status": 200
+}
+```
+### Order history     
+* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddr** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute to get the user's order history.
+
+* Possible values for **chainType** enums are (evm, svm, btc)    
+* **Note:** **walletAddr** will be removed after the Minor        
+
+**API:**
+```
+{{baseUrl}}/reloadly/order/txs
+```
+**Method:** GET    
+**Params:**  
+```
+id: number //optional
+walletAddr: string[] //optional, deprecated, and will be removed after a minor release. please use **walletAddresses** at this place.
+walletAddresses: [{}] // optional e.g [{"walletAddress":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd","chainType":"svm"},......]
+blockChain: enum //optional and possible enums are (60, 20000714, 966, 10009000, 10000025, 10000250, 0, 10042221, 10000070, 501)
+orderType: enum // optional and possible enums are (AIRTIME,GIFT CARD)
+category: enum // optional and possible enums are (PAYMENT CARD,TRAVEL,FOOD & RESTAURANT,GAMING,FINANCE,SHOPPING,ENTERTAINMENT,GIFT CARD)
+pageSize: number // optional and default: 10
+pageNum : number // optional and default: 0
+```
+**Responsees:**    
+```
+{
+    "message": "Order transactions",
+    "data": {
+        "orderTxs": [
+            {
+                "id": 2904,
+                "txHash": "3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb",
+                "blockChain": 501,
+                "operatorId": 724,
+                "amount": 0.13,
+                "countryCode": "gm",
+                "recipientPhone": "+923087510404",
+                "productId": null,
+                "unitPrice": null,
+                "quantity": null,
+                "totalAmount": 1.12285,
+                "convenienceFee": 1.0013,
+                "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                "reloadlyTransactionId": null,
+                "pinDetail": null,
+                "orderStatus": "AWAITING CONFIRMATION",
+                "orderType": "AIRTIME",
+                "category": null,
+                "gasFee": null,
+                "amountReceived": "0",
+                "localCurrencyRate": "59.661499",
+                "userApp": "SAHAL",
+                "gateTradeNo": null,
+                "conversionRate": 210.3238825,
+                "orderCost": 0.00533867,
+                "discountPercentage": 6.5,
+                "orderCostInUsd": 1.12285,
+                "itemCost": 0.13,
+                "locationCode": null,
+                "createdAt": "2024-12-19T08:17:37.853Z",
+                "tokenId": {
+                    "name": "solana",
+                    "symbol": "sol",
+                    "decimals": 9,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png"
+                },
+                "oprId": {
+                    "name": "Africell Gambia Data",
+                    "operator": {
+                        "id": 724,
+                        "operatorId": 724,
+                        "name": "Africell Gambia Data",
+                        "bundle": false,
+                        "data": true,
+                        "pin": false,
+                        "comboProduct": false,
+                        "supportsLocalAmounts": true,
+                        "supportsGeographicalRechargePlans": false,
+                        "denominationType": "FIXED",
+                        "senderCurrencyCode": "USD",
+                        "senderCurrencySymbol": "$",
+                        "destinationCurrencyCode": "GMD",
+                        "destinationCurrencySymbol": "GMD",
+                        "commission": 5,
+                        "internationalDiscount": 5,
+                        "localDiscount": 0,
+                        "mostPopularAmount": 27.15,
+                        "mostPopularLocalAmount": 17,
+                        "minAmount": null,
+                        "maxAmount": null,
+                        "localMinAmount": null,
+                        "localMaxAmount": null,
+                        "country": {
+                            "isoName": "GM",
+                            "name": "Gambia"
+                        },
+                        "fx": {
+                            "rate": 59.661499,
+                            "currencyCode": "GMD"
+                        },
+                        "logoUrls": [
+                            "https://s3.amazonaws.com/rld-operator/7fb67da3-7829-41fe-a431-aae5cd1fa46b-size-3.png",
+                            "https://s3.amazonaws.com/rld-operator/7fb67da3-7829-41fe-a431-aae5cd1fa46b-size-2.png",
+                            "https://s3.amazonaws.com/rld-operator/7fb67da3-7829-41fe-a431-aae5cd1fa46b-size-1.png"
+                        ],
+                        "fixedAmounts": [
+                            0.13,
+                            0.28,
+                            0.44,
+                            0.49,
+                            0.75,
+                            0.94,
+                            1.51,
+                            1.83,
+                            2.43,
+                            3,
+                            4.19,
+                            4.34,
+                            8.3,
+                            9.64,
+                            12.57,
+                            12.91,
+                            16.26,
+                            21.79,
+                            27.07,
+                            27.15
+                        ],
+                        "fixedAmountsDescriptions": {
+                            "0.13": "20MB",
+                            "0.28": "40MB",
+                            "0.44": "50MB",
+                            "0.49": "80MB",
+                            "0.75": "100MB",
+                            "0.94": "150MB",
+                            "1.51": "200MB",
+                            "1.83": "300MB",
+                            "2.43": "500MB",
+                            "3.00": "750MB",
+                            "4.19": "1GB",
+                            "4.34": "1.5GB",
+                            "8.30": "2GB",
+                            "9.64": "3GB",
+                            "12.57": "4GB",
+                            "12.91": "5GB",
+                            "16.26": "8GB",
+                            "21.79": "10GB",
+                            "27.07": "12GB",
+                            "27.15": "13GB"
+                        },
+                        "localFixedAmounts": [
+                            8,
+                            17,
+                            26,
+                            29,
+                            45,
+                            56,
+                            90,
+                            109,
+                            145,
+                            179,
+                            250,
+                            259,
+                            495,
+                            575,
+                            750,
+                            770,
+                            970,
+                            1300,
+                            1615,
+                            1620
+                        ],
+                        "localFixedAmountsDescriptions": {
+                            "8.00": "20MB",
+                            "17.00": "40MB",
+                            "26.00": "50MB",
+                            "29.00": "80MB",
+                            "45.00": "100MB",
+                            "56.00": "150MB",
+                            "90.00": "200MB",
+                            "109.00": "300MB",
+                            "145.00": "500MB",
+                            "179.00": "750MB",
+                            "250.00": "1GB",
+                            "259.00": "1.5GB",
+                            "495.00": "2GB",
+                            "575.00": "3GB",
+                            "750.00": "4GB",
+                            "770.00": "5GB",
+                            "970.00": "8GB",
+                            "1300.00": "10GB",
+                            "1615.00": "12GB",
+                            "1620.00": "13GB"
+                        },
+                        "suggestedAmounts": [],
+                        "suggestedAmountsMap": {
+                            "0.13": 8,
+                            "0.28": 17,
+                            "0.44": 26,
+                            "0.49": 29,
+                            "0.75": 45,
+                            "0.94": 56,
+                            "1.51": 90,
+                            "1.83": 109,
+                            "2.43": 145,
+                            "3.00": 179,
+                            "4.19": 250,
+                            "4.34": 259,
+                            "8.30": 495,
+                            "9.64": 575,
+                            "12.57": 750,
+                            "12.91": 770,
+                            "16.26": 970,
+                            "21.79": 1300,
+                            "27.07": 1615,
+                            "27.15": 1620
+                        },
+                        "fees": {
+                            "international": 0,
+                            "local": 0,
+                            "localPercentage": 0,
+                            "internationalPercentage": 0
+                        },
+                        "geographicalRechargePlans": [],
+                        "promotions": [],
+                        "status": "ACTIVE"
+                    }
+                },
+                "prodId": null,
+                "gasFeeToken": {
+                    "id": 214,
+                    "symbol": "sol",
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                    "address": "0x0000000000dead"
+                }
+            }
+        ]
+    },
+    "status": 200
 }
 ```
