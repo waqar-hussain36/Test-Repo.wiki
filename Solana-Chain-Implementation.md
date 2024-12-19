@@ -1420,13 +1420,13 @@ onlyAppVersion: boolean // optional and default false
 ### Gas relayer transaction request    
 In the Solana gas relayer transaction the gas fee is paid by the platform and deducted from the user in any spl token. The transaction is sent on behalf of the user and the required fee (native Solana) is paid by the platform.   
  
-* **Note:** The platform fee is incorporated into the transaction fee     
-* Amount to send to the fee receiver wallet: **estimatedTxFee + platformFee**    
+* **Note:** The **platform relayer fee** is incorporated into the transaction fee     
+* Amount to send to the fee receiver wallet: **estimatedTxFee + platformRelayerFee**    
 * You can retrieve **feeReceiver,feePayer, gasRelayerFee** from the solConfig object given in the sahal info API   
 
 **Formula to calculate the platform fee**   
 ```
-const platformFee = (gasRelayerFee / currentTokenPrice) * 10 ** tokenDecimals
+const platformRelayerFee = (gasRelayerFee / currentTokenPrice) * 10 ** tokenDecimals
 ```
 **API:**   
 ```
