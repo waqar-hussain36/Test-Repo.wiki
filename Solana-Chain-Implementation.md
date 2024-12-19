@@ -1422,6 +1422,7 @@ In the Solana gas relayer transaction the gas fee is paid by the platform and de
  
 * **Note:** The platform fee is incorporated into the transaction fee     
 * Amount to send to the fee receiver wallet: **estimatedTxFee + platformFee**    
+* You can retrieve **feeReceiver,feePayer, gasRelayerFee** from the solConfig object given in the sahal info API   
 
 **Formula to calculate the platform fee**   
 ```
