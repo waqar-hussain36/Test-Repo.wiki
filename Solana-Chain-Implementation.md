@@ -1598,7 +1598,7 @@ async function appendTokenIfNotExist(
 }
 ```
 ## Esim  
-### Purchase package     
+### Place pre-order     
 This endpoint is used to place Esim pre-orders for both data-only and data-voice-sms bundles.   
 **API:**
 ```
@@ -1833,7 +1833,7 @@ txHash: string // required
 * Initially, we collect all wallet addresses in a comma-separated array under the **walletAddr** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute to get the user's order history.
 
 * Possible values for **chainType** enums are (evm, svm, btc)    
-* **Note:** **walletAddr** will be removed after the Minor        
+* **Note:** **walletAddr** will be removed after the Minor release          
 
 **API:**
 ```
@@ -1997,7 +1997,7 @@ pageNum : number // optional and default: 0
 ```
 
 ## Reloadly   
-### Request pre-order           
+### Place pre-order           
 **API:**
 ```
 {{baseUrl}}/reloadly/request/order
@@ -2006,16 +2006,16 @@ pageNum : number // optional and default: 0
 **Body Params:**
 ```
 orderType: enum // required and possible enums are (AIRTIME,GIFT CARD)
-quantity: number // optional and will be considered if orderType is GIFT CARD, default: 1
+quantity: number // required if order type is GIFT CARD
 amount: number // required
-recipientPhone: string // required
+recipientPhone: string // required if order type is AIRTIME
 userApp: enum // required and possible enums are (GATE,SAHAL)
 walletAddr:: string // required
-currency: string // required if user app is GATE
-tokenId: number // required if user app is SAHAL
+currency: string // required if userApp is GATE
+tokenId: number // required if userApp is SAHAL
 itemId: number // required
 promoCode: string // optional
-locationCode: string // optional
+locationCode: string // required if the order type is AIRTIME and the itemId(operator) belongs to India
 ```
 
 **Payload example:**
@@ -2182,7 +2182,7 @@ txHash: string // required
 * Initially, we collect all wallet addresses in a comma-separated array under the **walletAddr** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute to get the user's order history.
 
 * Possible values for **chainType** enums are (evm, svm, btc)    
-* **Note:** **walletAddr** will be removed after the Minor        
+* **Note:** **walletAddr** will be removed after the Minor release      
 
 **API:**
 ```
