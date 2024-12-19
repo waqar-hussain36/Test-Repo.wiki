@@ -1699,7 +1699,7 @@ promoCode: string // optional
     "status": 200
 }
 ```  
-## Apply promo code   
+### Apply promo code   
 This API is used to apply a promo code after placing a pre-order.      
 **API:**
 ```
@@ -1797,7 +1797,7 @@ promoCode: string // required
     "status": 200
 }
 ```
-## Payment confirmation     
+### Payment confirmation     
 **API:**
 ```
 {{baseUrl}}/esim/order/update
@@ -1851,8 +1851,694 @@ userApp: enum //optional and possible enums are (SAHAL, GATE)
 pageSize: number // optional and default: 10
 pageNum : number // optional and default: 0
 ```
-**Responsees:**  
+**Responses:**  
 **Response for data-only pkg**   
+```
+{
+    "message": "Esims order history",
+    "data": {
+        "ordersHistory": {
+            "id": 1038,
+            "txHash": null,
+            "blockChain": 501,
+            "itemCost": 10.3845,
+            "totalAmount": 10.17681,
+            "convenienceFee": 0,
+            "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+            "orderStatus": "PRE ORDER",
+            "gasFee": null,
+            "amountReceived": "0",
+            "refundHash": null,
+            "userApp": "SAHAL",
+            "bundleId": null,
+            "conversionRate": 209.9628806,
+            "orderCost": 0.04846957,
+            "discountPercentage": 2,
+            "orderCostInUsd": 10.17681,
+            "createdAt": "2024-12-19T08:37:39.120Z",
+            "pkgId": {
+                "id": 55358,
+                "name": "eSIM, 1GB, 7 Days, Global, Unthrottled",
+                "price": 10.3845,
+                "pkgType": "DATA ONLY",
+                "coverage": "GLOBAL",
+                "countryId": null,
+                "countries": [
+                    {
+                        "id": 32,
+                        "name": "Croatia",
+                        "isoCode": "hr",
+                        "flagUrl": "https://flagcdn.com/w80/hr.png"
+                    },
+                    {
+                        "id": 33,
+                        "name": "Cyprus",
+                        "isoCode": "cy",
+                        "flagUrl": "https://flagcdn.com/w80/cy.png"
+                    },
+                    {
+                        "id": 34,
+                        "name": "Czech",
+                        "isoCode": "cz",
+                        "flagUrl": "https://flagcdn.com/w80/cz.png"
+                    },
+                    {
+                        "id": 35,
+                        "name": "Denmark",
+                        "isoCode": "dk",
+                        "flagUrl": "https://flagcdn.com/w80/dk.png"
+                    },
+                    {
+                        "id": 51,
+                        "name": "Gibraltar",
+                        "isoCode": "gi",
+                        "flagUrl": "https://flagcdn.com/w80/gi.png"
+                    },
+                    {
+                        "id": 52,
+                        "name": "Greece",
+                        "isoCode": "gr",
+                        "flagUrl": "https://flagcdn.com/w80/gr.png"
+                    },
+                    {
+                        "id": 33348,
+                        "name": "Guyana",
+                        "isoCode": "gy",
+                        "flagUrl": "https://flagcdn.com/w80/gy.png"
+                    },
+                    {
+                        "id": 11433,
+                        "name": "Mauritius",
+                        "isoCode": "mu",
+                        "flagUrl": "https://flagcdn.com/w80/mu.png"
+                    },
+                    {
+                        "id": 1,
+                        "name": "Aland Islands",
+                        "isoCode": "ax",
+                        "flagUrl": "https://flagcdn.com/w80/ax.png"
+                    },
+                    {
+                        "id": 2,
+                        "name": "Albania",
+                        "isoCode": "al",
+                        "flagUrl": "https://flagcdn.com/w80/al.png"
+                    },
+                    {
+                        "id": 4,
+                        "name": "Andorra",
+                        "isoCode": "ad",
+                        "flagUrl": "https://flagcdn.com/w80/ad.png"
+                    },
+                    {
+                        "id": 5,
+                        "name": "Argentina",
+                        "isoCode": "ar",
+                        "flagUrl": "https://flagcdn.com/w80/ar.png"
+                    },
+                    {
+                        "id": 7,
+                        "name": "Australia",
+                        "isoCode": "au",
+                        "flagUrl": "https://flagcdn.com/w80/au.png"
+                    },
+                    {
+                        "id": 8,
+                        "name": "Austria",
+                        "isoCode": "at",
+                        "flagUrl": "https://flagcdn.com/w80/at.png"
+                    },
+                    {
+                        "id": 13,
+                        "name": "Belgium",
+                        "isoCode": "be",
+                        "flagUrl": "https://flagcdn.com/w80/be.png"
+                    },
+                    {
+                        "id": 14,
+                        "name": "Bolivia",
+                        "isoCode": "bo",
+                        "flagUrl": "https://flagcdn.com/w80/bo.png"
+                    },
+                    {
+                        "id": 15,
+                        "name": "Bosnia Herzegovina",
+                        "isoCode": "ba",
+                        "flagUrl": "https://flagcdn.com/w80/ba.png"
+                    },
+                    {
+                        "id": 17,
+                        "name": "Brazil",
+                        "isoCode": "br",
+                        "flagUrl": "https://flagcdn.com/w80/br.png"
+                    },
+                    {
+                        "id": 19,
+                        "name": "Bulgaria",
+                        "isoCode": "bg",
+                        "flagUrl": "https://flagcdn.com/w80/bg.png"
+                    },
+                    {
+                        "id": 21,
+                        "name": "Cameroon",
+                        "isoCode": "cm",
+                        "flagUrl": "https://flagcdn.com/w80/cm.png"
+                    },
+                    {
+                        "id": 22,
+                        "name": "Canada",
+                        "isoCode": "ca",
+                        "flagUrl": "https://flagcdn.com/w80/ca.png"
+                    },
+                    {
+                        "id": 26,
+                        "name": "Chile",
+                        "isoCode": "cl",
+                        "flagUrl": "https://flagcdn.com/w80/cl.png"
+                    },
+                    {
+                        "id": 27,
+                        "name": "China",
+                        "isoCode": "cn",
+                        "flagUrl": "https://flagcdn.com/w80/cn.png"
+                    },
+                    {
+                        "id": 28,
+                        "name": "Colombia",
+                        "isoCode": "co",
+                        "flagUrl": "https://flagcdn.com/w80/co.png"
+                    },
+                    {
+                        "id": 30,
+                        "name": "Costa Rica",
+                        "isoCode": "cr",
+                        "flagUrl": "https://flagcdn.com/w80/cr.png"
+                    },
+                    {
+                        "id": 38,
+                        "name": "Ecuador",
+                        "isoCode": "ec",
+                        "flagUrl": "https://flagcdn.com/w80/ec.png"
+                    },
+                    {
+                        "id": 44,
+                        "name": "France",
+                        "isoCode": "fr",
+                        "flagUrl": "https://flagcdn.com/w80/fr.png"
+                    },
+                    {
+                        "id": 95,
+                        "name": "Montenegro",
+                        "isoCode": "me",
+                        "flagUrl": "https://flagcdn.com/w80/me.png"
+                    },
+                    {
+                        "id": 39,
+                        "name": "Egypt",
+                        "isoCode": "eg",
+                        "flagUrl": "https://flagcdn.com/w80/eg.png"
+                    },
+                    {
+                        "id": 40,
+                        "name": "El Salvador",
+                        "isoCode": "sv",
+                        "flagUrl": "https://flagcdn.com/w80/sv.png"
+                    },
+                    {
+                        "id": 41,
+                        "name": "Estonia",
+                        "isoCode": "ee",
+                        "flagUrl": "https://flagcdn.com/w80/ee.png"
+                    },
+                    {
+                        "id": 43,
+                        "name": "Finland",
+                        "isoCode": "fi",
+                        "flagUrl": "https://flagcdn.com/w80/fi.png"
+                    },
+                    {
+                        "id": 49,
+                        "name": "Germany",
+                        "isoCode": "de",
+                        "flagUrl": "https://flagcdn.com/w80/de.png"
+                    },
+                    {
+                        "id": 55,
+                        "name": "Guam",
+                        "isoCode": "gu",
+                        "flagUrl": "https://flagcdn.com/w80/gu.png"
+                    },
+                    {
+                        "id": 56,
+                        "name": "Guatemala",
+                        "isoCode": "gt",
+                        "flagUrl": "https://flagcdn.com/w80/gt.png"
+                    },
+                    {
+                        "id": 57,
+                        "name": "Guernsey",
+                        "isoCode": "gg",
+                        "flagUrl": "https://flagcdn.com/w80/gg.png"
+                    },
+                    {
+                        "id": 107,
+                        "name": "Panama",
+                        "isoCode": "pa",
+                        "flagUrl": "https://flagcdn.com/w80/pa.png"
+                    },
+                    {
+                        "id": 108,
+                        "name": "Paraguay",
+                        "isoCode": "py",
+                        "flagUrl": "https://flagcdn.com/w80/py.png"
+                    },
+                    {
+                        "id": 109,
+                        "name": "Peru",
+                        "isoCode": "pe",
+                        "flagUrl": "https://flagcdn.com/w80/pe.png"
+                    },
+                    {
+                        "id": 111,
+                        "name": "Poland",
+                        "isoCode": "pl",
+                        "flagUrl": "https://flagcdn.com/w80/pl.png"
+                    },
+                    {
+                        "id": 112,
+                        "name": "Portugal",
+                        "isoCode": "pt",
+                        "flagUrl": "https://flagcdn.com/w80/pt.png"
+                    },
+                    {
+                        "id": 114,
+                        "name": "Qatar",
+                        "isoCode": "qa",
+                        "flagUrl": "https://flagcdn.com/w80/qa.png"
+                    },
+                    {
+                        "id": 115,
+                        "name": "Reunion",
+                        "isoCode": "re",
+                        "flagUrl": "https://flagcdn.com/w80/re.png"
+                    },
+                    {
+                        "id": 116,
+                        "name": "Romania",
+                        "isoCode": "ro",
+                        "flagUrl": "https://flagcdn.com/w80/ro.png"
+                    },
+                    {
+                        "id": 117,
+                        "name": "Russia",
+                        "isoCode": "ru",
+                        "flagUrl": "https://flagcdn.com/w80/ru.png"
+                    },
+                    {
+                        "id": 131,
+                        "name": "Sweden",
+                        "isoCode": "se",
+                        "flagUrl": "https://flagcdn.com/w80/se.png"
+                    },
+                    {
+                        "id": 132,
+                        "name": "Switzerland",
+                        "isoCode": "ch",
+                        "flagUrl": "https://flagcdn.com/w80/ch.png"
+                    },
+                    {
+                        "id": 139,
+                        "name": "Uganda",
+                        "isoCode": "ug",
+                        "flagUrl": "https://flagcdn.com/w80/ug.png"
+                    },
+                    {
+                        "id": 60,
+                        "name": "Hong Kong",
+                        "isoCode": "hk",
+                        "flagUrl": "https://flagcdn.com/w80/hk.png"
+                    },
+                    {
+                        "id": 61,
+                        "name": "Hungary",
+                        "isoCode": "hu",
+                        "flagUrl": "https://flagcdn.com/w80/hu.png"
+                    },
+                    {
+                        "id": 62,
+                        "name": "Iceland",
+                        "isoCode": "is",
+                        "flagUrl": "https://flagcdn.com/w80/is.png"
+                    },
+                    {
+                        "id": 63,
+                        "name": "India",
+                        "isoCode": "in",
+                        "flagUrl": "https://flagcdn.com/w80/in.png"
+                    },
+                    {
+                        "id": 64,
+                        "name": "Indonesia",
+                        "isoCode": "id",
+                        "flagUrl": "https://flagcdn.com/w80/id.png"
+                    },
+                    {
+                        "id": 65,
+                        "name": "Iraq",
+                        "isoCode": "iq",
+                        "flagUrl": "https://flagcdn.com/w80/iq.png"
+                    },
+                    {
+                        "id": 66,
+                        "name": "Ireland",
+                        "isoCode": "ie",
+                        "flagUrl": "https://flagcdn.com/w80/ie.png"
+                    },
+                    {
+                        "id": 67,
+                        "name": "Isle of Man",
+                        "isoCode": "im",
+                        "flagUrl": "https://flagcdn.com/w80/im.png"
+                    },
+                    {
+                        "id": 68,
+                        "name": "Palestine/Israel",
+                        "isoCode": "il",
+                        "flagUrl": "https://flagcdn.com/w80/il.png"
+                    },
+                    {
+                        "id": 69,
+                        "name": "Italy",
+                        "isoCode": "it",
+                        "flagUrl": "https://flagcdn.com/w80/it.png"
+                    },
+                    {
+                        "id": 70,
+                        "name": "Japan",
+                        "isoCode": "jp",
+                        "flagUrl": "https://flagcdn.com/w80/jp.png"
+                    },
+                    {
+                        "id": 71,
+                        "name": "Jersey",
+                        "isoCode": "je",
+                        "flagUrl": "https://flagcdn.com/w80/je.png"
+                    },
+                    {
+                        "id": 72,
+                        "name": "Jordan",
+                        "isoCode": "jo",
+                        "flagUrl": "https://flagcdn.com/w80/jo.png"
+                    },
+                    {
+                        "id": 73,
+                        "name": "Kazakhstan",
+                        "isoCode": "kz",
+                        "flagUrl": "https://flagcdn.com/w80/kz.png"
+                    },
+                    {
+                        "id": 74,
+                        "name": "Kenya",
+                        "isoCode": "ke",
+                        "flagUrl": "https://flagcdn.com/w80/ke.png"
+                    },
+                    {
+                        "id": 76,
+                        "name": "Kuwait",
+                        "isoCode": "kw",
+                        "flagUrl": "https://flagcdn.com/w80/kw.png"
+                    },
+                    {
+                        "id": 79,
+                        "name": "Latvia",
+                        "isoCode": "lv",
+                        "flagUrl": "https://flagcdn.com/w80/lv.png"
+                    },
+                    {
+                        "id": 81,
+                        "name": "Liechtenstein",
+                        "isoCode": "li",
+                        "flagUrl": "https://flagcdn.com/w80/li.png"
+                    },
+                    {
+                        "id": 82,
+                        "name": "Lithuania",
+                        "isoCode": "lt",
+                        "flagUrl": "https://flagcdn.com/w80/lt.png"
+                    },
+                    {
+                        "id": 83,
+                        "name": "Luxembourg",
+                        "isoCode": "lu",
+                        "flagUrl": "https://flagcdn.com/w80/lu.png"
+                    },
+                    {
+                        "id": 84,
+                        "name": "Macau",
+                        "isoCode": "mo",
+                        "flagUrl": "https://flagcdn.com/w80/mo.png"
+                    },
+                    {
+                        "id": 85,
+                        "name": "Madagascar",
+                        "isoCode": "mg",
+                        "flagUrl": "https://flagcdn.com/w80/mg.png"
+                    },
+                    {
+                        "id": 87,
+                        "name": "Malaysia",
+                        "isoCode": "my",
+                        "flagUrl": "https://flagcdn.com/w80/my.png"
+                    },
+                    {
+                        "id": 89,
+                        "name": "Malta",
+                        "isoCode": "mt",
+                        "flagUrl": "https://flagcdn.com/w80/mt.png"
+                    },
+                    {
+                        "id": 91,
+                        "name": "Mexico",
+                        "isoCode": "mx",
+                        "flagUrl": "https://flagcdn.com/w80/mx.png"
+                    },
+                    {
+                        "id": 92,
+                        "name": "Moldova",
+                        "isoCode": "md",
+                        "flagUrl": "https://flagcdn.com/w80/md.png"
+                    },
+                    {
+                        "id": 96,
+                        "name": "Morocco",
+                        "isoCode": "ma",
+                        "flagUrl": "https://flagcdn.com/w80/ma.png"
+                    },
+                    {
+                        "id": 98,
+                        "name": "Netherlands",
+                        "isoCode": "nl",
+                        "flagUrl": "https://flagcdn.com/w80/nl.png"
+                    },
+                    {
+                        "id": 99,
+                        "name": "New Zealand",
+                        "isoCode": "nz",
+                        "flagUrl": "https://flagcdn.com/w80/nz.png"
+                    },
+                    {
+                        "id": 100,
+                        "name": "Nicaragua",
+                        "isoCode": "ni",
+                        "flagUrl": "https://flagcdn.com/w80/ni.png"
+                    },
+                    {
+                        "id": 102,
+                        "name": "Nigeria",
+                        "isoCode": "ng",
+                        "flagUrl": "https://flagcdn.com/w80/ng.png"
+                    },
+                    {
+                        "id": 103,
+                        "name": "North Macedonia",
+                        "isoCode": "mk",
+                        "flagUrl": "https://flagcdn.com/w80/mk.png"
+                    },
+                    {
+                        "id": 104,
+                        "name": "Norway",
+                        "isoCode": "no",
+                        "flagUrl": "https://flagcdn.com/w80/no.png"
+                    },
+                    {
+                        "id": 105,
+                        "name": "Oman",
+                        "isoCode": "om",
+                        "flagUrl": "https://flagcdn.com/w80/om.png"
+                    },
+                    {
+                        "id": 106,
+                        "name": "Pakistan",
+                        "isoCode": "pk",
+                        "flagUrl": "https://flagcdn.com/w80/pk.png"
+                    },
+                    {
+                        "id": 119,
+                        "name": "Saudi Arabia",
+                        "isoCode": "sa",
+                        "flagUrl": "https://flagcdn.com/w80/sa.png"
+                    },
+                    {
+                        "id": 121,
+                        "name": "Serbia",
+                        "isoCode": "rs",
+                        "flagUrl": "https://flagcdn.com/w80/rs.png"
+                    },
+                    {
+                        "id": 122,
+                        "name": "Seychelles",
+                        "isoCode": "sc",
+                        "flagUrl": "https://flagcdn.com/w80/sc.png"
+                    },
+                    {
+                        "id": 123,
+                        "name": "Singapore",
+                        "isoCode": "sg",
+                        "flagUrl": "https://flagcdn.com/w80/sg.png"
+                    },
+                    {
+                        "id": 125,
+                        "name": "Slovakia",
+                        "isoCode": "sk",
+                        "flagUrl": "https://flagcdn.com/w80/sk.png"
+                    },
+                    {
+                        "id": 126,
+                        "name": "Slovenia",
+                        "isoCode": "si",
+                        "flagUrl": "https://flagcdn.com/w80/si.png"
+                    },
+                    {
+                        "id": 127,
+                        "name": "South Africa",
+                        "isoCode": "za",
+                        "flagUrl": "https://flagcdn.com/w80/za.png"
+                    },
+                    {
+                        "id": 128,
+                        "name": "South Korea",
+                        "isoCode": "kr",
+                        "flagUrl": "https://flagcdn.com/w80/kr.png"
+                    },
+                    {
+                        "id": 129,
+                        "name": "Spain",
+                        "isoCode": "es",
+                        "flagUrl": "https://flagcdn.com/w80/es.png"
+                    },
+                    {
+                        "id": 130,
+                        "name": "Sri Lanka",
+                        "isoCode": "lk",
+                        "flagUrl": "https://flagcdn.com/w80/lk.png"
+                    },
+                    {
+                        "id": 133,
+                        "name": "Taiwan",
+                        "isoCode": "tw",
+                        "flagUrl": "https://flagcdn.com/w80/tw.png"
+                    },
+                    {
+                        "id": 135,
+                        "name": "Tanzania",
+                        "isoCode": "tz",
+                        "flagUrl": "https://flagcdn.com/w80/tz.png"
+                    },
+                    {
+                        "id": 136,
+                        "name": "Thailand",
+                        "isoCode": "th",
+                        "flagUrl": "https://flagcdn.com/w80/th.png"
+                    },
+                    {
+                        "id": 137,
+                        "name": "Tunisia",
+                        "isoCode": "tn",
+                        "flagUrl": "https://flagcdn.com/w80/tn.png"
+                    },
+                    {
+                        "id": 138,
+                        "name": "Turkey",
+                        "isoCode": "tr",
+                        "flagUrl": "https://flagcdn.com/w80/tr.png"
+                    },
+                    {
+                        "id": 140,
+                        "name": "Ukraine",
+                        "isoCode": "ua",
+                        "flagUrl": "https://flagcdn.com/w80/ua.png"
+                    },
+                    {
+                        "id": 141,
+                        "name": "United Arab Emirates",
+                        "isoCode": "ae",
+                        "flagUrl": "https://flagcdn.com/w80/ae.png"
+                    },
+                    {
+                        "id": 142,
+                        "name": "United Kingdom",
+                        "isoCode": "gb",
+                        "flagUrl": "https://flagcdn.com/w80/gb.png"
+                    },
+                    {
+                        "id": 143,
+                        "name": "United States",
+                        "isoCode": "us",
+                        "flagUrl": "https://flagcdn.com/w80/us.png"
+                    },
+                    {
+                        "id": 144,
+                        "name": "Uruguay",
+                        "isoCode": "uy",
+                        "flagUrl": "https://flagcdn.com/w80/uy.png"
+                    },
+                    {
+                        "id": 145,
+                        "name": "Uzbekistan",
+                        "isoCode": "uz",
+                        "flagUrl": "https://flagcdn.com/w80/uz.png"
+                    },
+                    {
+                        "id": 147,
+                        "name": "Vietnam",
+                        "isoCode": "vn",
+                        "flagUrl": "https://flagcdn.com/w80/vn.png"
+                    },
+                    {
+                        "id": 149,
+                        "name": "Zambia",
+                        "isoCode": "zm",
+                        "flagUrl": "https://flagcdn.com/w80/zm.png"
+                    }
+                ]
+            },
+            "tokenId": {
+                "id": 214,
+                "name": "solana",
+                "symbol": "sol",
+                "blockChain": 501,
+                "decimals": 9,
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                "address": "0x0000000000dead"
+            },
+            "esimId": null,
+            "gasFeeToken": null
+        }
+    },
+    "status": 200
+}
+```
+**Response for data-voice-sms** 
 ```
 {
     "message": "Esims order history",
@@ -1926,92 +2612,6 @@ pageNum : number // optional and default: 0
                 "dateExpiry": "2024-01-12 16:22:54",
                 "activated": true,
                 "status": "Installed"
-            }
-        }
-    },
-    "status": 200
-}
-```
-**Response for data-voice-sms** 
-```
-{
-    "message": "Esims order history",
-    "data": {
-        "ordersHistory": {
-            "id": 1024,
-            "txHash": "0xee9eca067b6530826239aae029f289dbaad39531ded3e46d328baca3368eb7e9",
-            "blockChain": 60,
-            "itemCost": 33.3615,
-            "totalAmount": 33.3615,
-            "convenienceFee": 0,
-            "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
-            "orderStatus": "SUCCESS",
-            "gasFee": "119375472903536",
-            "amountReceived": "33361500000000000000",
-            "refundHash": null,
-            "userApp": "SAHAL",
-            "bundleId": "01a51d73-70b0-45b7-a227-2d4e3ec2ccd2",
-            "conversionRate": 1,
-            "orderCost": 33.3615,
-            "discountPercentage": 0,
-            "orderCostInUsd": 33.3615,
-            "createdAt": "2024-12-06T04:57:36.655Z",
-            "pkgId": {
-                "id": 517592,
-                "name": "50GB & Unlimited Minutes",
-                "price": 33.3615,
-                "pkgType": "DATA VOICE SMS",
-                "coverage": "GLOBAL",
-                "countryId": null,
-                "countries": [
-                    {
-                        "id": 32,
-                        "name": "Croatia",
-                        "isoCode": "hr",
-                        "flagUrl": "https://flagcdn.com/w80/hr.png"
-                    },
-                   ..........................
-                ]
-            },
-            "tokenId": {
-                "id": 131,
-                "name": "tether",
-                "symbol": "usdt",
-                "blockChain": 60,
-                "decimals": 18,
-                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
-                "address": "0x559abc72c6f18eea58a8e963e483c921c47d39d3"
-            },
-            "esimId": {
-                "id": 375,
-                "simId": "01a51d73-70b0-45b7-a227-2d4e3ec2lprd3",
-                "iccid": "894310816100400000",
-                "qrCode": "",
-                "smdpAddress": "",
-                "activationId": "",
-                "status": "REQUESTED"
-            },
-            "gasFeeToken": null,
-            "bundleDetails": {
-                "id": "97f59350-ccd1-49d5-8619-9b8f4d40053b",
-                "pkgId": 87297,
-                "simId": 370,
-                "package": "eSIM, 1GB, 7 Days, Pakistan, Unthrottled",
-                "initialDataQuantity": 1,
-                "initialDataUnit": "GB",
-                "remDataQuantity": 0.8709,
-                "remDataUnit": "GB",
-                "dateCreated": "2024-01-05 12:21:08",
-                "dateActivated": "2024-01-05 16:22:54",
-                "dateExpiry": "2024-01-12 16:22:54",
-                "activated": true,
-                "status": "Installed",
-                "initialVoiceQuantity": "Unlimited",
-                "remVoiceQuantity": "Unlimited",
-                "initialVoiceUnit": "MINUTES",
-                "remVoiceUnit": "MINUTES",
-                "initialSmsQuantity": "Unlimited",
-                "remSmsQuantity": "Unlimited"
             }
         }
     },
@@ -2100,7 +2700,7 @@ locationCode: string // optional
     "status": 200
 }
 ```  
-## Apply promo code   
+### Apply promo code   
 This API is used to apply a promo code after placing a pre-order.      
 **API:**
 ```
@@ -2169,7 +2769,7 @@ promoCode: string // required
     "status": 200
 }
 ```
-## Payment confirmation     
+### Payment confirmation     
 **API:**
 ```
 {{baseUrl}}/reloadly/order/update
@@ -2223,7 +2823,7 @@ category: enum // optional and possible enums are (PAYMENT CARD,TRAVEL,FOOD & RE
 pageSize: number // optional and default: 10
 pageNum : number // optional and default: 0
 ```
-**Responsees:**    
+**Response:**    
 ```
 {
     "message": "Order transactions",
@@ -2309,89 +2909,26 @@ pageNum : number // optional and default: 0
                             0.13,
                             0.28,
                             0.44,
-                            0.49,
-                            0.75,
-                            0.94,
-                            1.51,
-                            1.83,
-                            2.43,
-                            3,
-                            4.19,
-                            4.34,
-                            8.3,
-                            9.64,
-                            12.57,
-                            12.91,
-                            16.26,
-                            21.79,
-                            27.07,
-                            27.15
+                            ..........
                         ],
                         "fixedAmountsDescriptions": {
                             "0.13": "20MB",
                             "0.28": "40MB",
                             "0.44": "50MB",
-                            "0.49": "80MB",
-                            "0.75": "100MB",
-                            "0.94": "150MB",
-                            "1.51": "200MB",
-                            "1.83": "300MB",
-                            "2.43": "500MB",
-                            "3.00": "750MB",
-                            "4.19": "1GB",
-                            "4.34": "1.5GB",
-                            "8.30": "2GB",
-                            "9.64": "3GB",
-                            "12.57": "4GB",
-                            "12.91": "5GB",
-                            "16.26": "8GB",
-                            "21.79": "10GB",
-                            "27.07": "12GB",
-                            "27.15": "13GB"
+                            ..........
                         },
                         "localFixedAmounts": [
                             8,
                             17,
                             26,
                             29,
-                            45,
-                            56,
-                            90,
-                            109,
-                            145,
-                            179,
-                            250,
-                            259,
-                            495,
-                            575,
-                            750,
-                            770,
-                            970,
-                            1300,
-                            1615,
-                            1620
+                            ............
                         ],
                         "localFixedAmountsDescriptions": {
                             "8.00": "20MB",
                             "17.00": "40MB",
                             "26.00": "50MB",
-                            "29.00": "80MB",
-                            "45.00": "100MB",
-                            "56.00": "150MB",
-                            "90.00": "200MB",
-                            "109.00": "300MB",
-                            "145.00": "500MB",
-                            "179.00": "750MB",
-                            "250.00": "1GB",
-                            "259.00": "1.5GB",
-                            "495.00": "2GB",
-                            "575.00": "3GB",
-                            "750.00": "4GB",
-                            "770.00": "5GB",
-                            "970.00": "8GB",
-                            "1300.00": "10GB",
-                            "1615.00": "12GB",
-                            "1620.00": "13GB"
+                            ............
                         },
                         "suggestedAmounts": [],
                         "suggestedAmountsMap": {
@@ -2399,22 +2936,7 @@ pageNum : number // optional and default: 0
                             "0.28": 17,
                             "0.44": 26,
                             "0.49": 29,
-                            "0.75": 45,
-                            "0.94": 56,
-                            "1.51": 90,
-                            "1.83": 109,
-                            "2.43": 145,
-                            "3.00": 179,
-                            "4.19": 250,
-                            "4.34": 259,
-                            "8.30": 495,
-                            "9.64": 575,
-                            "12.57": 750,
-                            "12.91": 770,
-                            "16.26": 970,
-                            "21.79": 1300,
-                            "27.07": 1615,
-                            "27.15": 1620
+                            .........
                         },
                         "fees": {
                             "international": 0,
