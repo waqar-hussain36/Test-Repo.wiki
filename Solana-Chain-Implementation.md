@@ -1417,9 +1417,9 @@ onlyAppVersion: boolean // optional and default false
 ```  
 
 ## Gas Relayer    
-### Get the associate account    
+### Get the associate token account    
 * Use this endpoint to get fee receiver ATA      
-* **Reason:** If the fee receiver's address does not have an ATA (Associated Token Account) for a specific SPL token, we cannot verify that the received fee is sufficient to cover the gas relayer costs. Therefore, we need to first verify the existence of the ATA, and if it does not exist, create one before using it for the gas relayer.    
+* **Reason:** If the fee receiver's address does not have an ATA (Associated Token Account) for a specific SPL token, we cannot verify that the received fee is sufficient to cover the gas relayer costs. Therefore, you need to use this API to retrieve the fee receiver associate token account.        
 **Usage example:**   
 ```
 feeReceiverTokenAccount = new PublicKey(associatedTokenAccount) // associatedTokenAccount received in the response of the below API
@@ -1432,7 +1432,7 @@ feeReceiverTokenAccount = new PublicKey(associatedTokenAccount) // associatedTok
 **Method:** GET        
 **Params:** 
 ```
-mintAddress: string // required
+mintAddress: string // required, token address
 ```   
 **Response:**
 ```
