@@ -1416,17 +1416,18 @@ onlyAppVersion: boolean // optional and default false
 }
 ```  
 
-## Solana   
+## Gas Relayer   
 ### Gas relayer transaction request    
-In the Solana gas relayer transaction the gas fee is paid by the platform and deducted from the user in any spl token. The transaction is sent on behalf of the user and the required fee (native Solana) is paid by the platform.   
+In the Solana gas relayer transaction the gas fee is paid by the platform and deducted from the user in source spl token. The transaction is sent on behalf of the user and the required fee (native Solana) is paid by the platform.   
  
-* **Note:** The **platform relayer fee** is incorporated into the transaction fee     
-* Amount to send to the fee receiver wallet: **estimatedTxFee + platformRelayerFee**    
-* You can retrieve **feeReceiver,feePayer, gasRelayerFee** from the solConfig object given in the sahal info API   
+* **Note:** The **platform relayer fee** and **network estimated fee** will be sent to platform receiver address as source spl token     
+* Amount to send to the fee receiver wallet: **estimatedNetworkFee + platformRelayerFee**    
+* You can retrieve **feeReceiver, feePayer, gasRelayerFee** from the solConfig object given in the Sahal info API   
 
-**Formula to calculate the platform fee**   
+**Formula to calculate the Sahal Relayer Fee**   
 ```
-const platformRelayerFee = (gasRelayerFee / currentTokenPrice) * 10 ** tokenDecimals
+const relayerFee = estimatedNetworkFee + platformRelayerFee
+const platformRelayerFee = (relayerFee / sourceTokenPrice) * 10 ** sourceTokenDecimals
 ```
 **API:**   
 ```
@@ -1478,7 +1479,7 @@ async function solanaNativeTransfer() {
             SystemProgram.transfer({
                 fromPubkey: fromWallet.publicKey,
                 toPubkey: feeReceiver,
-                lamports: 10000,  // platform fee will be included
+                lamports: platformRelayerFee,  // network fee & platform relayer fee will be included (source native token)
             })
         )
 
@@ -1486,7 +1487,7 @@ async function solanaNativeTransfer() {
         const { blockhash } = await connection.getLatestBlockhash()
         transaction.recentBlockhash = blockhash
         transaction.feePayer = feePayer // Set fee payer here
-        // Sign with Wallet A
+        // Sign with User Wallet
         transaction.partialSign(fromWallet)
         // Serialize the transaction to Base64
         const serializedTransaction = transaction.serialize({ requireAllSignatures: false })
@@ -1500,18 +1501,17 @@ async function solanaNativeTransfer() {
 }
 ```
 
-* **Spl tokens transfer**  
+* **SPL tokens transfer**  
 ```
 async function SolanaSpltokenTransfer() {
     try {
         const fromPrivateKey = ''
         const toWallet = new PublicKey('cEcuxaa9DByv3WKfaRiMEyqJTMFYuSJChsDrQB95dwh')
         const fromWallet = Keypair.fromSecretKey(Uint8Array.from(bs58.decode(fromPrivateKey)))
-        const mintAddrPubKey = new PublicKey('Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr')
+        const mintAddrPubKey = new PublicKey('Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr') // source token
         const feePayer = new PublicKey('7jQ6JoHeWxvXncorS2HYNJdA5ud1yT9bBh23XuRF3WUQ')
         const feeReceiver = new PublicKey('EFcZTAvMDQvDHdFTBK18VPMzuF61DTpmmHhcuDZfmbEp')
 
-        // Get associated token addresses
         const transaction = new Transaction()
 
         //Get associated token addresses and Ensure associated token accounts exist
@@ -1534,26 +1534,13 @@ async function SolanaSpltokenTransfer() {
             mintAddrPubKey
         )
 
-        // Add transfer instruction for SPL token transfer
+        // Add transfer instructions for the SPL token transfer
         transaction.add(
             createTransferInstruction(
                 fromTokenAccount,
                 toTokenAccount,
                 fromWallet.publicKey, // Authority (needs to sign)
-                10000000, // Amount to transfer in lamports
-                [],
-                TOKEN_PROGRAM_ID
-            )
-        )
-
-        // Add gas fee transfer instruction
-        const gasFee = 15000 // Gas fee in USDC lamports
-        transaction.add(
-            createTransferInstruction(
-                fromTokenAccount,
-                feePayerTokenAccount,
-                fromWallet.publicKey, // Authority (needs to sign)
-                gasFee,
+                10000000, // Amount to transfer in lamports (SPL token amount)
                 [],
                 TOKEN_PROGRAM_ID
             )
@@ -1564,9 +1551,23 @@ async function SolanaSpltokenTransfer() {
         // Fetch recent blockhash
         const { blockhash } = await connection.getLatestBlockhash()
         transaction.recentBlockhash = blockhash
+
+        // Add gas fee transfer instruction
         // fetch estimated tx fee
         const estimatedFeeInLamports = (await connection.getFeeForMessage(transaction.compileMessage()))
             .value
+        const relayerFee = 1000 // calculate the relayer fee using the above-mentioned formula  
+        const totalFee = estimatedFeeInLamports + relayerFee  
+        transaction.add(
+            createTransferInstruction(
+                fromTokenAccount,
+                feePayerTokenAccount,
+                fromWallet.publicKey, // Authority (needs to sign)
+                totalFee,
+                [],
+                TOKEN_PROGRAM_ID
+            )
+        )
 
         // Sign with `fromWallet` (required for SPL transfers)
         transaction.partialSign(fromWallet)
@@ -1597,243 +1598,13 @@ async function appendTokenIfNotExist(
     }
 }
 ```
-## Esim  
-### Place pre-order     
-This endpoint is used to place Esim pre-orders for both data-only and data-voice-sms bundles.   
-**API:**
-```
-{{baseUrl}}/esim/purchase/package
-```
-**Method:** POST  
-**Body Params:**
-```
-pkgId: number // required
-userApp: enum // required and possible enums are (GATE,SAHAL)
-walletAddr:: string // required
-currency: string // required if user app is GATE
-tokenId: number // required if user app is SAHAL
-promoCode: string // optional
-```
+## Mpower Integration for Solana - Esim  
 
-**Payload example:**
-```
-{
-    "pkgId":406190,
-    "userApp":"SAHAL",
-    "walletAddr":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-    "tokenId":214
-    // "currency":"usdt"
-}
-```
-**Response:**   
-```
-{
-    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
-    "data": {
-        "order": {
-            "id": 1037,
-            "convenienceFee": 0,
-            "conversionRate": 211.42792145,
-            "orderCost": 0.02344298,
-            "totalAmount": 4.9565,
-            "orderCostInUsd": 4.9565,
-            "itemCost": 4.9565,
-            "discountedItemCost": 4.9565,
-            "totalDiscountInUsd": 0,
-            "discountPercentage": 0,
-            "originalOrderCost": 0.02344298,
-            "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-            "userApp": "SAHAL",
-            "orderStatus": "PRE ORDER",
-            "orderType": null,
-            "blockChain": 501,
-            "orderExpiredAt": 1734594498207,
-            "locationCode": null,
-            "tokenId": {
-                "id": 214,
-                "name": "solana",
-                "symbol": "sol",
-                "blockChain": 501,
-                "decimals": 9,
-                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                "address": "0x0000000000dead"
-            },
-            "pkgId": {
-                "id": 406190,
-                "name": "1GB Den Global Data for 30 days",
-                "price": 4.9565,
-                "dataQuantity": 1,
-                "dataUnit": "GB",
-                "voiceQuantity": 0,
-                "voiceUnit": "MINUTES",
-                "smsQuantity": 0,
-                "pkgValidity": 30,
-                "pkgValidityUnit": "DAY",
-                "pkgType": "DATA ONLY",
-                "provider": "GLOESIM",
-                "coverage": "GLOBAL",
-                "discountPercentage": 0,
-                "platformFee": 0,
-                "platformFeePercentage": 0
-            },
-            "item": {
-                "id": 406190,
-                "name": "1GB Den Global Data for 30 days",
-                "price": 4.9565,
-                "dataQuantity": 1,
-                "dataUnit": "GB",
-                "voiceQuantity": 0,
-                "voiceUnit": "MINUTES",
-                "smsQuantity": 0,
-                "pkgValidity": 30,
-                "pkgValidityUnit": "DAY",
-                "pkgType": "DATA ONLY",
-                "provider": "GLOESIM",
-                "coverage": "GLOBAL",
-                "discountPercentage": 0,
-                "platformFee": 0,
-                "platformFeePercentage": 0
-            }
-        }
-    },
-    "status": 200
-}
-```  
-### Apply promo code   
-This API is used to apply a promo code after placing a pre-order.      
-**API:**
-```
-{{baseUrl}}/esim/preorder
-```
-**Method:** PUT  
-**Body Params:**
-```
-orderId: number // required
-promoCode: string // required
-```  
-**payload example:**
-```
-{
-    "orderId":1037,
-    "promoCode":"new test"
-}
-```
-**Response:**
-```
-{
-    "message": "Your pre order request updated successfully",
-    "data": {
-        "order": {
-            "id": 1037,
-            "convenienceFee": 0,
-            "conversionRate": 211.42792145,
-            "orderCost": 0.02191918,
-            "totalAmount": 4.6343275,
-            "orderCostInUsd": 4.6343275,
-            "itemCost": 4.9565,
-            "discountedItemCost": 4.6343275,
-            "totalDiscountInUsd": 0.3221725,
-            "discountPercentage": 6.5,
-            "originalOrderCost": 0.02344298,
-            "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-            "userApp": "SAHAL",
-            "orderStatus": "PRE ORDER",
-            "orderType": null,
-            "blockChain": 501,
-            "orderExpiredAt": 1734594498207,
-            "locationCode": null,
-            "tokenId": {
-                "id": 214,
-                "name": "solana",
-                "symbol": "sol",
-                "blockChain": 501,
-                "decimals": 9,
-                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                "address": "0x0000000000dead"
-            },
-            "pkgId": {
-                "id": 406190,
-                "name": "1GB Den Global Data for 30 days",
-                "price": 4.9565,
-                "dataQuantity": 1,
-                "dataUnit": "GB",
-                "voiceQuantity": 0,
-                "voiceUnit": "MINUTES",
-                "smsQuantity": 0,
-                "pkgValidity": 30,
-                "pkgValidityUnit": "DAY",
-                "pkgType": "DATA ONLY",
-                "provider": "GLOESIM",
-                "coverage": "GLOBAL",
-                "discountPercentage": 0,
-                "platformFee": 0,
-                "platformFeePercentage": 0
-            },
-            "item": {
-                "id": 406190,
-                "name": "1GB Den Global Data for 30 days",
-                "price": 4.9565,
-                "dataQuantity": 1,
-                "dataUnit": "GB",
-                "voiceQuantity": 0,
-                "voiceUnit": "MINUTES",
-                "smsQuantity": 0,
-                "pkgValidity": 30,
-                "pkgValidityUnit": "DAY",
-                "pkgType": "DATA ONLY",
-                "provider": "GLOESIM",
-                "coverage": "GLOBAL",
-                "discountPercentage": 0,
-                "platformFee": 0,
-                "platformFeePercentage": 0
-            },
-            "promoCode": {
-                "id": 33,
-                "promoCode": "new test",
-                "discountPercentage": 6.5
-            }
-        }
-    },
-    "status": 200
-}
-```
-### Payment confirmation     
-**API:**
-```
-{{baseUrl}}/esim/order/update
-```
-**Method:** PUT  
-**Body Params:**
-```
-orderId: number // required
-txHash: string // required
-```  
-**payload example:**
-```
-{
-    "orderId":1037,
-    "txHash":"3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb"
-}
-```
-**Response:**
-```
-{
-    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
-    "data": {
-        "order": {
-            "id": 1030,
-            "orderStatus": "AWAITING CONFIRMATION",
-            "txHash": "3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb"
-        }
-    },
-    "status": 200
-}
-```
 ### Order history     
-* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddr** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute to get the user's order history.
+* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddr** attribute. As we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute to get the user's order history.
 
 * Possible values for **chainType** enums are (evm, svm, btc)    
-* **Note:** **walletAddr** will be removed after the Minor release          
+* **Note:** **walletAddr** is deprecated & will be removed after in the next release          
 
 **API:**
 ```
@@ -1996,193 +1767,12 @@ pageNum : number // optional and default: 0
 }
 ```
 
-## Reloadly   
-### Place pre-order           
-**API:**
-```
-{{baseUrl}}/reloadly/request/order
-```
-**Method:** POST  
-**Body Params:**
-```
-orderType: enum // required and possible enums are (AIRTIME,GIFT CARD)
-quantity: number // required if order type is GIFT CARD
-amount: number // required
-recipientPhone: string // required if order type is AIRTIME
-userApp: enum // required and possible enums are (GATE,SAHAL)
-walletAddr:: string // required
-currency: string // required if userApp is GATE
-tokenId: number // required if userApp is SAHAL
-itemId: number // required
-promoCode: string // optional
-locationCode: string // required if the order type is AIRTIME and the itemId(operator) belongs to India
-```
-
-**Payload example:**
-```
-{
-    "orderType":"AIRTIME",
-    "amount":0.13,
-    "recipientPhone":"+923087510404",
-    "walletAddr":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-    "userApp":"SAHAL",
-    "itemId":724,
-    "tokenId":214
-}
-
-
-```
-**Response:**   
-```
-{
-    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
-    "data": {
-        "id": 2904,
-        "convenienceFee": 1.0013,
-        "conversionRate": 210.3238825,
-        "orderCost": 0.00537267,
-        "totalAmount": 1.13,
-        "orderCostInUsd": 1.13,
-        "itemCost": 0.13,
-        "discountedItemCost": 0.1287,
-        "totalDiscountInUsd": 0.0013,
-        "discountPercentage": 1,
-        "originalOrderCost": 0.00537885,
-        "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-        "userApp": "SAHAL",
-        "orderStatus": "PRE ORDER",
-        "orderType": "AIRTIME",
-        "blockChain": 501,
-        "orderExpiredAt": 1734596557832,
-        "locationCode": null,
-        "tokenId": {
-            "id": 214,
-            "name": "solana",
-            "symbol": "sol",
-            "blockChain": 501,
-            "decimals": 9,
-            "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-            "address": "0x0000000000dead"
-        },
-        "item": {
-            "id": 724,
-            "name": "Africell Gambia Data",
-            "discountPercentage": 1,
-            "countryCode": "gm",
-            "platformFee": 1,
-            "platformFeePercentage": 1,
-            "category": "DATA"
-        }
-    },
-    "status": 200
-}
-```  
-### Apply promo code   
-This API is used to apply a promo code after placing a pre-order.      
-**API:**
-```
-{{baseUrl}}/reloadly/preorder
-```
-**Method:** PUT  
-**Body Params:**
-```
-orderId: number // required
-promoCode: string // required
-```  
-**payload example:**
-```
-{
-    "orderId":"2904",
-    "promoCode":"new test"
-}
-```
-**Response:**
-```
-{
-    "message": "Your pre order request updated successfully",
-    "data": {
-        "id": 2904,
-        "convenienceFee": 1.0013,
-        "conversionRate": 210.3238825,
-        "orderCost": 0.00533867,
-        "totalAmount": 1.12285,
-        "orderCostInUsd": 1.12285,
-        "itemCost": 0.13,
-        "discountedItemCost": 0.12155,
-        "totalDiscountInUsd": 0.00845,
-        "discountPercentage": 6.5,
-        "originalOrderCost": 0.00537885,
-        "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-        "userApp": "SAHAL",
-        "orderStatus": "PRE ORDER",
-        "orderType": "AIRTIME",
-        "blockChain": 501,
-        "orderExpiredAt": 1734596557832,
-        "locationCode": null,
-        "tokenId": {
-            "id": 214,
-            "name": "solana",
-            "symbol": "sol",
-            "blockChain": 501,
-            "decimals": 9,
-            "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-            "address": "0x0000000000dead"
-        },
-        "item": {
-            "id": 724,
-            "name": "Africell Gambia Data",
-            "discountPercentage": 1,
-            "countryCode": "gm",
-            "platformFee": 1,
-            "platformFeePercentage": 1,
-            "category": "DATA"
-        },
-        "promoCode": {
-            "id": 33,
-            "promoCode": "new test",
-            "discountPercentage": 6.5
-        }
-    },
-    "status": 200
-}
-```
-### Payment confirmation     
-**API:**
-```
-{{baseUrl}}/reloadly/order/update
-```
-**Method:** PUT  
-**Body Params:**
-```
-orderId: number // required
-txHash: string // required
-```  
-**payload example:**
-```
-{
-    "orderId":2904,
-    "txHash":"3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb"
-}
-```
-**Response:**
-```
-{
-    "message": "Your order is placed successfully, will proceed with the order once your transaction is confirmed",
-    "data": {
-        "order": {
-            "id": 2904,
-            "orderStatus": "AWAITING CONFIRMATION",
-            "txHash": "3i7VmvszPyahTimHTvtNLoPQNyc6bHYUnEpF5xXvyAa7BzGmGnVGuKyVU21XiAXWXFSs9TTZ6TYZP531pWHFoYDb"
-        }
-    },
-    "status": 200
-}
-```
+## Mpower - Reloadly   
 ### Order history     
 * Initially, we collect all wallet addresses in a comma-separated array under the **walletAddr** attribute. Now, as we are implementing the **Solana** chain, please note that Solana addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute to get the user's order history.
 
 * Possible values for **chainType** enums are (evm, svm, btc)    
-* **Note:** **walletAddr** will be removed after the Minor release      
+* **Note:** **walletAddr**  is deprecated & will be removed in the next release      
 
 **API:**
 ```
