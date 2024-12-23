@@ -1416,7 +1416,34 @@ onlyAppVersion: boolean // optional and default false
 }
 ```  
 
-## Gas Relayer   
+## Gas Relayer    
+### Get the associate account    
+* Use this endpoint to get fee receiver ATA      
+* **Reason:** If the fee receiver's address does not have an ATA (Associated Token Account) for a specific SPL token, we cannot verify that the received fee is sufficient to cover the gas relayer costs. Therefore, we need to first verify the existence of the ATA, and if it does not exist, create one before using it for the gas relayer.    
+**Usage example:**   
+```
+feeReceiverTokenAccount = new PublicKey(associatedTokenAccount) // associatedTokenAccount received in the response of the below API
+```
+
+**API:**   
+```
+{{baseUrl}}/solana/associated/token/account
+```
+**Method:** GET        
+**Params:** 
+```
+mintAddress: string // required
+```   
+**Response:**
+```
+{
+    "message": "Success",
+    "data": {
+        "associatedTokenAccount": "DpViMwM46f9MMAGuM3ArbYDiFKiYXRo9pgGNRqpojTDb"
+    },
+    "status": 200
+}
+```
 ### Gas relayer transaction request    
 In the Solana gas relayer transaction the gas fee is paid by the platform and deducted from the user in source spl token. The transaction is sent on behalf of the user and the required fee (native Solana) is paid by the platform.   
  
@@ -1527,7 +1554,7 @@ async function SolanaSpltokenTransfer() {
             toWallet,
             mintAddrPubKey
         )
-        const feePayerTokenAccount = await appendTokenIfNotExist(
+        const feeReceiverTokenAccount = await appendTokenIfNotExist(
             transaction,
             fromWallet.publicKey,
             feeReceiver,
@@ -1561,7 +1588,7 @@ async function SolanaSpltokenTransfer() {
         transaction.add(
             createTransferInstruction(
                 fromTokenAccount,
-                feePayerTokenAccount,
+                feeReceiverTokenAccount,
                 fromWallet.publicKey, // Authority (needs to sign)
                 totalFee,
                 [],
