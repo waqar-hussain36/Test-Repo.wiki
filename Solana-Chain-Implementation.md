@@ -386,10 +386,11 @@ blockChain: enum //required and possible enums are (60,20000714,966,10009000,100
 * Possible values for **chainType** enums are (evm, svm, btc)   
 
 **Note:** **Version, walletAddress and contactAddresses** will be removed after Monir release.     
+
 **New Changes**  
 ```
 tokenaddress: string //  optional, deprecated, and will be removed in the next release. Please use tokenAddr instead
-tokenAddr: {"tokenAddress":"Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr","chainType":"svm"} // optional and possible chainType mentions above
+tokenAddr: {"tokenAddress":"Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr","chainType":"svm"} // optional and possible chainType enums are (evm, svm, btc)
 ```
 **Params:**
 ```
