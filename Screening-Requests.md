@@ -169,7 +169,7 @@ txHash:"0xf48f6aed1f18e64465a2d58d4e29abd0b3647d922acfd30fb5a975299e173c87" // r
 # Sahal BE changes  
 ### Get system-supported tokens       
 * A new flag is added in the system-supported tokens payload **enabledForScreening** to filter the screening payment tokens.    
-* **enabledForScreening** and **screeningDiscount**  added in the system-supported tokens response   
+* **enabledForScreening** and **screeningDiscount**  added in the system-supported tokens response.      
 **Method:** GET    
 **API:**   
 ```
