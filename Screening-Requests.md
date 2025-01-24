@@ -1,7 +1,9 @@
 We are introducing a new feature in the Sahal App called Screening Requests. With this feature, users can request CryptoInsights tokens for screening.    
 # Crypto Coin Manager Changes      
 ### Add New Shariah Token   
-Admin can enable sahal-supported tokens for screening request payment.     
+* Admin can enable sahal-supported tokens for screening request payment.     
+* When enabling tokens on blockchains the admin will have to mark **enabledForScreening** as true/false and add screeningDiscount, it will be in the percentage. 
+* It will be for that specific blockchain and token only.  
 **Request:** mutation     
 **API:** AddNewShariahToken()   
 **Payload example:**     
@@ -46,7 +48,9 @@ args:{cmcId:12414,reviewStatus:"APPROVED",symbol:"mrhb",name:"mrhb",isEnabledFor
 ```
 
 ### Update Shariah Token   
-Admin can enable sahal-supported tokens for screening request payment.    
+* Admin can enable sahal-supported tokens for screening request payment.      
+* When enabling tokens on blockchains the admin will have to mark **enabledForScreening** as true/false and add screeningDiscount, it will be in the percentage.  
+* It will be for that specific blockchain and token only.      
 **Request:** mutation     
 **API:** UpdateShariahToken()   
 **Payload example:**     
