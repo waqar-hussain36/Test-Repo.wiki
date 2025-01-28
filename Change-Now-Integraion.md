@@ -1,4 +1,3 @@
-# Use of ChangeNow  
 * We already support swapping across all compatible chains, except for `BTC`   
 * We use **ChangeNow** for `BTC` swapping, including **SVM to BTC**, **BTC to SVM**, **EVM to BTC** and **BTC to EVM**.   
 * We will utilize the existing endpoint to fetch the estimated transactions.   
