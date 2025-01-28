@@ -64,7 +64,7 @@ amount: number // required
 * We are including **routesId** to replace **payload** in the build transaction payload. The **payload** attribute will be removed in the next release, so please use **routesId** moving forward.  
 * We are including the **version** in the payload, which will be removed in the next release. 
 ### Response change:   
-**New added attributes: **  
+**New attributes:**  
 * **swapId** will be used as transaction hash to check the transaction status     
 * **gasCostUSD** including change now fee and transaction gas fee    
 
@@ -73,7 +73,7 @@ amount: number // required
 ```
 {{baseUrl}}/swap/transactions
 ```
-payLoad:
+**payLoad:**
 ```
 protocol: enum, // required and enum values are (lifi, change now)
 version: number, // optional, only version = 2 will be acceptable
