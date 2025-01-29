@@ -4,7 +4,7 @@
 ## Get quotes   
 ### Response change:   
 * We are including **routesId** to replace **steps** in the quote response. The **steps** attribute will be removed in the next release, so please use **routesId** moving forward.   
-* We are including **routeExpiryTime** in the response, indicating the specific time after the route expires.     
+* We are including **routeExpiryTime(seconds)** in the response, indicating the specific time after the route expires.     
    
 **Request:** GET   
 **API:**   
@@ -15,8 +15,8 @@
 ```
 fromToken: number, // required, tokenId
 toToken: number, // required, tokenId
-fromAddress: string, // address
-toAddress: string // required
+fromAddress: string, // required
+toAddress: string // optional, but required in the case of cross-chain
 amount: number // required
 ```
     
@@ -69,7 +69,7 @@ amount: number // required
 * **swapId** will be used as transaction hash to check the transaction status     
 * **gasCostUSD** including change now fee and transaction gas fee    
      
-**Request:** GET  
+**Request:** POST  
 **API:**  
 ```
 {{baseUrl}}/swap/transactions
