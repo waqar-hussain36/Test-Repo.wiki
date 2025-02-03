@@ -1,10 +1,7 @@
+# Merit Integration     
+## ETA for Merit Integration & Dynamic Module Restructuring    
 
-# ETA for Merit Integration & Dynamic Module Restructuring    
-
-Since we have already integrated Reloadly into our system, we are now planning to integrate Merit. To ensure smooth scalability and maintainability, we will create a separate, dynamic module capable of efficiently handling both services. This approach will simplify the management of current integrations and support future ones without significant structural changes.     
-
-
-## Integration of the Merit       
+Since we have already integrated Reloadly into our system, we are now planning to integrate Merit. To ensure smooth scalability and maintainability, we will create a separate, dynamic module capable of efficiently handling both services. This approach will simplify the management of current integrations and support future ones without significant structural changes.            
 
 1. **Explore Merit Documentation and Test Merit APIs by Placing an Order:** 4 hours(Day 1)
 * Review Merit’s API documentation thoroughly.
