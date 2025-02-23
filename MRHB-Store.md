@@ -90,6 +90,29 @@ This endpoint retrieves the MRHB Store receiver wallet addresses for receiving p
     },
     "status": 200
 }
+```   
+
+### Fetch Currency Rate    
+**Method:** GET    
+**API:**       
+```
+{{baseUrl}}/mrhb/store/currency/rate
+```
+**Params:**
+```
+id: number // required
+type: enum // required, possible enum values are (GIFT CARD, OPERATOR)
+```
+**Response:**
+```
+{
+    "message": "Success",
+    "data": {
+        "recipientCurrency": "ILS",
+        "rate": 2
+    },
+    "status": 200
+}
 ```
 ### Update Pre-Order Request      
 * This endpoint updates the details of a pre-order request including promoCode and paymentTokenId with walletAddr.      
@@ -108,30 +131,31 @@ promoCode: string // optional and will be required if paymentTokenId and walletA
 paymentTokenId: number // optional and will be required if promoCode not provided
 walletAddr: string // optional and will be required with the paymentTokenId
 ```
-**Response:**  
+**Response to update gift card pre-order:**
 ```
 {
     "message": "Your pre order request updated successfully",
     "data": {
-        "id": 42,
+        "id": 65,
         "blockChain": 60,
-        "discountUSD": 0,
+        "discountUSD": 2.097,
         "processingFeeUSD": 0,
         "walletAddr": "0xc9b874cc735793b7dbec07fbc047e6810cd731c7",
-        "itemCostUSD": 0.37,
-        "originalOrderCostUSD": 0.37,
-        "orderCostUSD": 0.37,
-        "orderCost": 0.00013298,
-        "orderExpiredAt": 1740245476206,
-        "conversionRate": 2782.27192004,
+        "itemCostUSD": 6.99,
+        "originalOrderCostUSD": 6.99,
+        "orderCostUSD": 4.893,
+        "orderCost": 0.00174137,
+        "orderExpiredAt": 1740328572002,
+        "conversionRate": 2809.86067363,
         "status": "PAYMENT PENDING",
         "discount": [
             {
                 "name": "DISCOUNT",
                 "type": "PERCENTAGE",
-                "value": 0
+                "value": 30
             }
         ],
+        "quantity": 1,
         "paymentTokenId": {
             "id": 51,
             "name": "ethereum",
@@ -141,6 +165,26 @@ walletAddr: string // optional and will be required with the paymentTokenId
             "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
             "address": "0x0dead"
         },
+        "giftCardId": {
+            "id": 17073,
+            "name": "TIS-100 PK",
+            "categoty": "GAMING",
+            "imageUrl": "https://cdn.reloadly.com/giftcards/fb8b5ab0-9e96-4828-9965-10b9590b0097.jpg",
+            "rank": 0,
+            "validity": null,
+            "redeemInstructions": null
+        }
+    },
+    "status": 200
+}
+```
+
+**Response to update operator pre-order:**  
+```
+{
+    "message": "Your pre order request updated successfully",
+    "data": {
+        ...........,
         "operatorId": {
             "id": 789,
             "name": "Zong Pakistan",
@@ -151,6 +195,31 @@ walletAddr: string // optional and will be required with the paymentTokenId
     "status": 200
 }
 ```
+**Response to update operator pre-order:**  
+```
+{
+    "message": "Your pre order request updated successfully",
+    "data": {
+        ...........,
+       "esimPkgId": {
+            "id": 1,
+            "name": "eSIM, 1GB, 7 Days, Cameroon, Unthrottled",
+            "price": 10.835999999999999,
+            "dataQuantity": 1,
+            "dataUnit": "GB",
+            "voiceQuantity": 0,
+            "voiceUnit": null,
+            "smsQuantity": 0,
+            "pkgValidity": 7,
+            "pkgValidityUnit": "DAY",
+            "pkgType": "DATA ONLY",
+            "coverage": "LOCAL"
+        }
+    },
+    "status": 200
+}
+```
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)    
 
 ### Update Payment          
 * This endpoint updates the payment details for a MRHB Store order, updating the order status. It also sends notifications to users regarding the order status.       
@@ -199,31 +268,66 @@ pageNum: number // optional
 pageSize: number // optional
 type: enum // optional, possible enum values are (GIFT CARD, OPERATOR, ESIM)
 ```
-**Response:**  
+**Response for the GIFT CARD type:**  
 ```
 {
     "message": "Order transactions",
     "data": {
         "orders": [
             {
-                "id": 48,
-                "txHash": null,
-                "blockChain": 60,
-                "discountUSD": 0,
-                "processingFeeUSD": 7.5,
-                "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
-                "itemCostUSD": 50,
-                "orderCostUSD": 57.5,
-                "orderCost": 57.5,
-                "conversionRate": 1,
-                "failedReason": null,
-                "masterPubKey": "0b6f07c81173e5b4bd431f83e989c3601f33d0b30be2cfe558b8f7a97dc18270",
-                "refundHash": null,
+                .......................,
                 "status": "SUCCESS",
+                "type": "GIFT CARD",
                 "createdAt": "2025-02-21T04:38:16.075Z",
+                "esimOrderId": null,
                 "giftCardOrderId": {
                     "id": 18,
-                    "quantity": 1
+                    "quantity": 1,
+                    "giftCardId": {
+                        "id": 10064,
+                        "category": "CRYPTO",
+                        "name": "Binance LB",
+                        "brand": "Binance",
+                        "imageUrl": "https://cdn.reloadly.com/giftcards/e9333314-918b-4339-b495-854b7f714376.png",
+                        "description": null,
+                        "fulfillmentTypes": [
+                            "Online"
+                        ],
+                        "validity": null,
+                        "isGlobal": false,
+                        "redeemInstructions": null,
+                        "rank": 0
+                    }
+                },
+                "operatorOrderId": null
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+**Response for the OPERATOR type:**
+```
+{
+    "message": "Order transactions",
+    "data": {
+        "orders": [
+            {
+               .......................,
+                "type": "OPERATOR",
+                "createdAt": "2025-02-19T08:29:57.592Z",
+                "esimOrderId": null,
+                "giftCardOrderId": null,
+                "operatorOrderId": {
+                    "id": 5,
+                    "phoneNumber": "+923087510404",
+                    "operatorId": {
+                        "id": 789,
+                        "category": "TOPUP",
+                        "name": "Zong Pakistan",
+                        "rank": 0
+                    }
                 }
             }
         ]
@@ -231,6 +335,55 @@ type: enum // optional, possible enum values are (GIFT CARD, OPERATOR, ESIM)
     "status": 200
 }
 ```
+**Response for the ESIM type:**
+```
+{
+    "message": "Order transactions",
+    "data": {
+        "orders": [
+            {
+                ..............,
+                "type": "ESIM",
+                "createdAt": "2025-02-20T05:26:09.999Z",
+                "esimOrderId": {
+                    "id": 1,
+                    "bundleId": "97f59350-ccd1-49d5-8619-9b8f4d40053b",
+                    "esimPkgId": {
+                        "id": 789,
+                        "name": "eSIM, Unlimited, 7 Days, Brunei, Unthrottled",
+                        "price": 94.3115,
+                        "pkgType": "DATA ONLY",
+                        "coverage": "LOCAL",
+                        "countryIds": null,
+                        "countryId": {
+                            "id": 264,
+                            "name": "Brunei Darussalam",
+                            "isoCode2": "bn",
+                            "flagUrl": "https://flagcdn.com/w320/bn.png",
+                            "currensySymbol": "BND",
+                            "phoneCode": "+673"
+                        }
+                    },
+                    "esimId": {
+                        "id": 1,
+                        "simId": "01a51d73-70b0-45b7-a227-2d4e3ec2lprd3",
+                        "iccid": "894310816100400000",
+                        "qrCode": "",
+                        "smdpAddress": "",
+                        "activationId": "",
+                        "status": "RELEASED"
+                    }
+                },
+                "giftCardOrderId": null,
+                "operatorOrderId": null
+            }
+        ]
+    },
+    "status": 200
+}
+```
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)    
+
 ## Admin Portal          
 ### Refund Contracts   
 This endpoint retrieves refund contract addresses for processing bulk refunds to multiple users.   
@@ -312,57 +465,136 @@ pageSize: number // optional
 type: enum // optional, possible enum values are (GIFT CARD, OPERATOR, ESIM)
 status: enum // optional, possible enum values are (PAYMENT PENDING, AWAITING PAYMENT CONFIRMATION, PAYMENT FAILED, INPROGRESS, PENDING, SUCCESS, FAILED, REFUND INPROGRESS, REFUNDED, REFUND FAILED)
 ```
-**Response:**  
+**Response for the ESIM type:**  
 ```
 {
     "message": "Order transactions",
     "data": {
         "orders": [
             {
-                "id": 49,
-                "txHash": null,
+                "id": 45,
+                "txHash": "0x4b186bbc9e68569c79120307df8d55d898bdcf0199872f92f1327b2145d6b035",
                 "blockChain": 60,
-                "platformFee": {
-                    "type": "PERCENTAGE",
-                    "value": 2
-                },
-                "providerFeeUSD": 6.5,
+                "platformFee": null,
+                "providerFeeUSD": 0,
                 "providerFee": [
-                    {
-                        "type": "FIXED",
-                        "value": 6.5
-                    },
                     {
                         "type": "PERCENTAGE",
                         "value": 0
                     }
                 ],
                 "discountUSD": 0,
-                "processingFeeUSD": 7.5,
-                "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
-                "itemCostUSD": 50,
-                "orderCostUSD": 57.5,
-                "orderCost": 57.5,
-                "conversionRate": 1,
+                "processingFeeUSD": 0,
+                "walletAddr": "0xc9b874cc735793b7dbec07fbc047e6810cd731c7",
+                "itemCostUSD": 94.3115,
+                "orderCostUSD": 94.3115,
+                "orderCost": 0.03439998,
+                "conversionRate": 2741.61467816,
                 "failedReason": null,
                 "remarks": null,
                 "isAlertSent": false,
                 "masterPubKey": "0b6f07c81173e5b4bd431f83e989c3601f33d0b30be2cfe558b8f7a97dc18270",
                 "reviewRequired": false,
                 "refundHash": null,
-                "status": "PAYMENT PENDING",
+                "status": "SUCCESS",
                 "amountReceived": "0",
-                "createdAt": "2025-02-22T05:25:24.066Z",
-                "giftCardOrderId": {
-                    "id": 19,
-                    "quantity": 1
-                }
+                "type": "ESIM",
+                "createdAt": "2025-02-20T05:26:09.999Z",
+                "esimOrderId": {
+                    "id": 1,
+                    "bundleId": "97f59350-ccd1-49d5-8619-9b8f4d40053b",
+                    "esimPkgId": {
+                        "id": 789,
+                        "name": "eSIM, Unlimited, 7 Days, Brunei, Unthrottled",
+                        "price": 94.3115,
+                        "pkgType": "DATA ONLY",
+                        "coverage": "LOCAL",
+                        "countryIds": null,
+                        "countryId": {
+                            "id": 264,
+                            "name": "Brunei Darussalam",
+                            "isoCode2": "bn",
+                            "flagUrl": "https://flagcdn.com/w320/bn.png",
+                            "currensySymbol": "BND",
+                            "phoneCode": "+673"
+                        }
+                    }
+                },
+                "giftCardOrderId": null,
+                "operatorOrderId": null
             }
         ]
     },
     "status": 200
 }
 ``` 
+**Response for the GIFT CARD type:**  
+```
+{
+    "message": "Order transactions",
+    "data": {
+        "orders": [
+            {
+                ....................,
+                "amountReceived": "0",
+                "type": "GIFT CARD",
+                "createdAt": "2025-02-21T04:38:16.075Z",
+                "esimOrderId": null,
+                "giftCardOrderId": {
+                    "id": 18,
+                    "quantity": 1,
+                    "giftCardId": {
+                        "id": 10064,
+                        "category": "CRYPTO",
+                        "name": "Binance LB",
+                        "brand": "Binance",
+                        "imageUrl": "https://cdn.reloadly.com/giftcards/e9333314-918b-4339-b495-854b7f714376.png",
+                        "description": null,
+                        "fulfillmentTypes": [
+                            "Online"
+                        ],
+                        "validity": null,
+                        "isGlobal": false,
+                        "redeemInstructions": null,
+                        "rank": 0
+                    }
+                },
+                "operatorOrderId": null
+            }
+        ]
+    },
+    "status": 200
+}
+```
+**Response for the OPERATOR type:** 
+```
+{
+    "message": "Order transactions",
+    "data": {
+        "orders": [
+            {
+                .........................,
+                "type": "OPERATOR",
+                "createdAt": "2025-02-19T08:29:57.592Z",
+                "esimOrderId": null,
+                "giftCardOrderId": null,
+                "operatorOrderId": {
+                    "id": 5,
+                    "phoneNumber": "+923087510404",
+                    "operatorId": {
+                        "id": 789,
+                        "category": "TOPUP",
+                        "name": "Zong Pakistan",
+                        "rank": 0
+                    }
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)    
 
 # Gift Card  
 ## User Portal  
@@ -389,54 +621,47 @@ category: enum // optional, possible enum values are (PAYMENT CARD, TRAVEL, FOOD
     "data": {
         "giftCards": [
             {
-                "id": 17280,
-                "category": "GAMING",
-                "name": "Xbox PL",
-                "brand": "Xbox",
-                "imageUrl": "https://cdn.reloadly.com/giftcards/4b54a713-3d88-482f-9cfc-b5ac174363f2.jpg",
+                "id": 8435,
+                "category": "FASHION & LIFESTYLE",
+                "name": "Adidas",
+                "brand": "Adidas",
+                "imageUrl": "https://catalogue-api.meritincentives.com/media/products/images/ADIDAS_GERMANY.png",
                 "denomination": {
                     "type": "FIXED",
                     "fixedRecipient": [
+                        5,
+                        10,
                         20,
+                        25,
                         50,
-                        70,
-                        100,
-                        200
-                    ],
-                    "fixedSender": [
-                        5.03,
-                        12.57,
-                        17.6,
-                        25.14,
-                        50.28
+                        100
                     ]
                 },
-                "description": null,
-                "termsAndConditions": null,
+                "description": "adidas hat als die Marke mit den drei Streifen Geschichte geschrieben. Vom Stadion auf die Straßen. Vom Court auf die Laufstege dieser Welt. Ihre lange Tradition und die Leidenschaft für den Sport treiben die Marke zu ständigem Fortschritt an. In Zusammenarbeit mit Top-Athleten und Influencern aus allen Bereichen vereint adidas innovative Technologien und modernstes Design.",
                 "fulfillmentTypes": [
+                    "In-Store",
                     "Online"
                 ],
-                "validity": null,
+                "validity": "36 Months",
                 "discount": {
                     "type": "PERCENTAGE",
                     "value": 0
                 },
-                "recipientCurrency": "pln",
+                "recipientCurrency": "eur",
                 "isGlobal": false,
                 "redeemInstructions": {
-                    "concise": "Redeem at https://www.microsoft.com/redeem",
-                    "verbose": "Redeem at https://www.microsoft.com/redeem To play on PC: after redeeming, follow instructions at https://www.xbox.com/pcgamesplan. Game titles and number vary overtime and by country. If your membership terminates or a game is removed, you must reactivate your membership or buy the game to continue using any add-ons or items purchased for a game. ISP fees and age restrictions apply. Except as required by law, codes are nonrefundable."
+                    "concise": "\"Diese Geschenkkarte kann nur in teilnehmenden adidas Retail Stores in Deutschland oder auf adidas.de eingelöst werden. Die Nutzungsbedingungen, Hinweise zur Einlösung, eine Liste teilnehmender Stores und dein aktuelles Guthaben findest du unter adidas.de/redemptionfinder. Nicht eingelöste Geschenkkarten verfallen drei Jahre nach Kaufdatum. Mit Ausnahme von geltenden gesetzlichen Bestimmungen sind Rückgabe, Rückerstattung und Barauszahlung der Geschenkkarte nicht möglich, noch kann sie zum Kauf einer weiteren Geschenkkarte verwendet werden.\""
                 },
                 "rank": 0,
-                "createdAt": "2025-02-22T06:16:09.772Z",
-                "updatedAt": "2025-02-22T06:16:09.772Z",
+                "createdAt": "2025-02-18T02:31:08.303Z",
+                "updatedAt": "2025-02-23T12:05:45.928Z",
                 "countryId": {
-                    "id": 8,
-                    "name": "Poland",
-                    "isoCode2": "pl",
-                    "flagUrl": "https://flagcdn.com/w320/pl.png",
-                    "currensySymbol": "PLN",
-                    "phoneCode": "+48"
+                    "id": 1,
+                    "name": "Germany",
+                    "isoCode2": "de",
+                    "flagUrl": "https://flagcdn.com/w320/de.png",
+                    "currensySymbol": "EUR",
+                    "phoneCode": "+49"
                 }
             }
         ]
@@ -605,7 +830,7 @@ id: number // required
     "status": 200
 }
 ```
-## Admin Port  
+## Admin Portal    
 ### Refresh Gift Card   
 **Method:** PUT   
 **API:**   
@@ -646,27 +871,21 @@ provider: enum // optional, possible enum values are (RELOADLY,MERIT)
     "data": {
         "giftCards": [
             {
-                "id": 17280,
-                "giftCardId": "16610",
-                "category": "GAMING",
-                "name": "Xbox PL",
-                "brand": "Xbox",
-                "imageUrl": "https://cdn.reloadly.com/giftcards/4b54a713-3d88-482f-9cfc-b5ac174363f2.jpg",
+                "id": 8435,
+                "giftCardId": "product_7e13a1c48fd61ff750",
+                "category": "FASHION & LIFESTYLE",
+                "name": "Adidas",
+                "brand": "Adidas",
+                "imageUrl": "https://catalogue-api.meritincentives.com/media/products/images/ADIDAS_GERMANY.png",
                 "denomination": {
                     "type": "FIXED",
                     "fixedRecipient": [
+                        5,
+                        10,
                         20,
+                        25,
                         50,
-                        70,
-                        100,
-                        200
-                    ],
-                    "fixedSender": [
-                        5.03,
-                        12.57,
-                        17.6,
-                        25.14,
-                        50.28
+                        100
                     ]
                 },
                 "platformFee": {
@@ -680,104 +899,110 @@ provider: enum // optional, possible enum values are (RELOADLY,MERIT)
                     },
                     {
                         "type": "PERCENTAGE",
-                        "value": 3.8
+                        "value": 0
                     }
                 ],
-                "description": null,
-                "termsAndConditions": null,
+                "description": "adidas hat als die Marke mit den drei Streifen Geschichte geschrieben. Vom Stadion auf die Straßen. Vom Court auf die Laufstege dieser Welt. Ihre lange Tradition und die Leidenschaft für den Sport treiben die Marke zu ständigem Fortschritt an. In Zusammenarbeit mit Top-Athleten und Influencern aus allen Bereichen vereint adidas innovative Technologien und modernstes Design.",
                 "fulfillmentTypes": [
+                    "In-Store",
                     "Online"
                 ],
-                "validity": null,
+                "validity": "36 Months",
                 "discount": {
                     "type": "PERCENTAGE",
                     "value": 0
                 },
-                "recipientCurrency": "pln",
+                "recipientCurrency": "eur",
                 "isGlobal": false,
                 "redeemInstructions": {
-                    "concise": "Redeem at https://www.microsoft.com/redeem",
-                    "verbose": "Redeem at https://www.microsoft.com/redeem To play on PC: after redeeming, follow instructions at https://www.xbox.com/pcgamesplan. Game titles and number vary overtime and by country. If your membership terminates or a game is removed, you must reactivate your membership or buy the game to continue using any add-ons or items purchased for a game. ISP fees and age restrictions apply. Except as required by law, codes are nonrefundable."
+                    "concise": "\"Diese Geschenkkarte kann nur in teilnehmenden adidas Retail Stores in Deutschland oder auf adidas.de eingelöst werden. Die Nutzungsbedingungen, Hinweise zur Einlösung, eine Liste teilnehmender Stores und dein aktuelles Guthaben findest du unter adidas.de/redemptionfinder. Nicht eingelöste Geschenkkarten verfallen drei Jahre nach Kaufdatum. Mit Ausnahme von geltenden gesetzlichen Bestimmungen sind Rückgabe, Rückerstattung und Barauszahlung der Geschenkkarte nicht möglich, noch kann sie zum Kauf einer weiteren Geschenkkarte verwendet werden.\""
                 },
                 "isEnabled": true,
                 "rank": 0,
                 "giftCard": {
-                    "brand": {
-                        "brandId": 93,
-                        "brandName": "Xbox"
-                    },
-                    "global": false,
-                    "status": "ACTIVE",
-                    "country": {
-                        "name": "Poland",
-                        "flagUrl": "https://s3.amazonaws.com/rld-flags/pl.svg",
-                        "isoName": "PL"
-                    },
-                    "category": {
-                        "id": 3,
-                        "name": "Gaming"
-                    },
-                    "logoUrls": [
-                        "https://cdn.reloadly.com/giftcards/4b54a713-3d88-482f-9cfc-b5ac174363f2.jpg"
+                    "id": "45902",
+                    "fee": [
+                        {
+                            "name": "handling_fee",
+                            "type": "FIXED",
+                            "value": 0
+                        },
+                        {
+                            "name": "discount",
+                            "type": "PERCENTAGE",
+                            "value": 0
+                        },
+                        {
+                            "name": "processing_fee",
+                            "type": "PERCENTAGE",
+                            "value": 0
+                        },
+                        {
+                            "name": "activation_fee",
+                            "type": "FIXED",
+                            "value": 0
+                        },
+                        {
+                            "name": "delivery_fee",
+                            "type": "FIXED",
+                            "value": 0
+                        }
                     ],
-                    "metadata": {},
-                    "productId": 16610,
-                    "senderFee": 0,
-                    "productName": "Xbox PL",
-                    "denominationType": "FIXED",
-                    "supportsPreOrder": false,
-                    "redeemInstruction": {
-                        "concise": "Redeem at https://www.microsoft.com/redeem",
-                        "verbose": "Redeem at https://www.microsoft.com/redeem To play on PC: after redeeming, follow instructions at https://www.xbox.com/pcgamesplan. Game titles and number vary overtime and by country. If your membership terminates or a game is removed, you must reactivate your membership or buy the game to continue using any add-ons or items purchased for a game. ISP fees and age restrictions apply. Except as required by law, codes are nonrefundable."
-                    },
-                    "discountPercentage": 0,
-                    "senderCurrencyCode": "USD",
-                    "senderFeePercentage": 3.8,
-                    "maxSenderDenomination": null,
-                    "minSenderDenomination": null,
-                    "recipientCurrencyCode": "PLN",
-                    "additionalRequirements": {
-                        "userIdRequired": false
-                    },
-                    "fixedSenderDenominations": [
-                        5.03,
-                        12.57,
-                        17.6,
-                        25.14,
-                        50.28
+                    "sku": "product_7e13a1c48fd61ff750",
+                    "name": "Adidas",
+                    "brand": "Adidas",
+                    "images": [
+                        {
+                            "url": "https://catalogue-api.meritincentives.com/media/products/images/ADIDAS_GERMANY.png"
+                        }
                     ],
-                    "maxRecipientDenomination": null,
-                    "minRecipientDenomination": null,
-                    "fixedRecipientDenominations": [
-                        20,
-                        50,
-                        70,
-                        100,
-                        200
+                    "category": "Fashion & Lifestyle",
+                    "validity": "36 Months",
+                    "created_at": 1655896959,
+                    "updated_at": 1734615993,
+                    "description": "adidas hat als die Marke mit den drei Streifen Geschichte geschrieben. Vom Stadion auf die Straßen. Vom Court auf die Laufstege dieser Welt. Ihre lange Tradition und die Leidenschaft für den Sport treiben die Marke zu ständigem Fortschritt an. In Zusammenarbeit mit Top-Athleten und Influencern aus allen Bereichen vereint adidas innovative Technologien und modernstes Design.",
+                    "country_code": "DEU",
+                    "denomination": {
+                        "type": "FIXED",
+                        "allocated": [
+                            5,
+                            10,
+                            20,
+                            25,
+                            50,
+                            100
+                        ]
+                    },
+                    "currency_code": "EUR",
+                    "content_language": "en",
+                    "fulfillment_types": [
+                        "In-Store",
+                        "Online"
                     ],
-                    "fixedRecipientToSenderDenominationsMap": {
-                        "20.0": 5.03,
-                        "50.0": 12.57,
-                        "70.0": 17.6,
-                        "100.0": 25.14,
-                        "200.0": 50.28
-                    }
+                    "translated_content": [
+                        {
+                            "language": "de",
+                            "description": "adidas hat als die Marke mit den drei Streifen Geschichte geschrieben. Vom Stadion auf die Straßen. Vom Court auf die Laufstege dieser Welt. Ihre lange Tradition und die Leidenschaft für den Sport treiben die Marke zu ständigem Fortschritt an. In Zusammenarbeit mit Top-Athleten und Influencern aus allen Bereichen vereint adidas innovative Technologien und modernstes Design.",
+                            "terms_and_conditions": "1. Diese Geschenkkarte kann nur in teilnehmenden adidas Retail Stores in Deutschland oder auf adidas.de eingelöst werden. \n2. Die Nutzungsbedingungen, Hinweise zur Einlösung, eine Liste teilnehmender Stores und dein aktuelles Guthaben findest du unter www.adidas.de/geschenkkarten. 3. Nicht eingelöste Geschenkkarten verfallen drei Jahre nach Kaufdatum. \n4. Mit Ausnahme von geltenden gesetzlichen Bestimmungen sind Rückgabe, Rückerstattung und Barauszahlung der Geschenkkarte nicht möglich, noch kann sie zum Kauf einer weiteren Geschenkkarte verwendet werden.  \n\nRedemption Instructions\nLos geht’s! So verwendest du deine Geschenkkarte. Gib auf der Seite mit den Zahlungsarten einfach die Nummer unterhalb des Barcodes auf deiner Geschenkkarte und die 4-stellige PIN in das dafür vorgesehene Feld ein. Klick dann auf „Anwenden“. \nIm Store: Du kannst die Geschenkkarte in jedem adidas Sport Performance, adidas Originals oder adidas Outlet Store einlösen. Druck dazu einfach diese Seite aus und leg sie an der Kasse vor. adidas.de/storefinder   Du kannst diese Geschenkkarte in Kombination mit einer Kreditkarte verwenden."
+                        }
+                    ],
+                    "terms_and_conditions": "Diese Geschenkkarte kann nur in teilnehmenden adidas Retail Stores in Deutschland oder auf adidas.de eingelöst werden. Die Nutzungsbedingungen, Hinweise zur Einlösung, eine Liste teilnehmender Stores und dein aktuelles Guthaben findest du unter adidas.de/redemptionfinder. Nicht eingelöste Geschenkkarten verfallen drei Jahre nach Kaufdatum. Mit Ausnahme von geltenden gesetzlichen Bestimmungen sind Rückgabe, Rückerstattung und Barauszahlung der Geschenkkarte nicht möglich, noch kann sie zum Kauf einer weiteren Geschenkkarte verwendet werden."
                 },
-                "provider": "RELOADLY",
-                "createdAt": "2025-02-22T06:16:09.772Z",
-                "updatedAt": "2025-02-22T06:16:09.772Z",
+                "provider": "MERIT",
+                "createdAt": "2025-02-18T02:31:08.303Z",
+                "updatedAt": "2025-02-23T12:05:45.928Z",
                 "deletedAt": null,
                 "countryId": {
-                    "id": 8,
-                    "name": "Poland",
-                    "isoCode2": "pl",
-                    "isoCode3": "pol",
-                    "flagUrl": "https://flagcdn.com/w320/pl.png",
-                    "currensySymbol": "PLN",
-                    "phoneCode": "+48",
+                    "id": 1,
+                    "name": "Germany",
+                    "isoCode2": "de",
+                    "isoCode3": "deu",
+                    "flagUrl": "https://flagcdn.com/w320/de.png",
+                    "currensySymbol": "EUR",
+                    "phoneCode": "+49",
                     "isEnabled": true,
-                    "createdAt": "2025-02-17T12:40:17.953Z",
-                    "updatedAt": "2025-02-17T12:41:15.492Z"
+                    "createdAt": "2025-02-17T12:40:02.680Z",
+                    "updatedAt": "2025-02-17T12:41:45.019Z"
                 },
                 "promoCodeId": null
             }
@@ -946,26 +1171,68 @@ pageNum: number // optional
 pageSize: number // optional
 category: enum // optional, possible enum values are (TOPUP, DATA, BUNDLE)
 ```
-**Response:**  
+**Response for RANGE type:**  
 ```
 {
     "message": "Success",
     "data": {
         "operators": [
             {
-                "id": 1,
+                "id": 789,
                 "category": "TOPUP",
-                "name": "012Talk Israel",
+                "name": "Zong Pakistan",
+                "denomination": {
+                    "type": "RANGE",
+                    "minRecipient": 0.37,
+                    "maxRecipient": 37.04
+                },
+                "discount": {
+                    "type": "PERCENTAGE",
+                    "value": 0
+                },
+                "recipientCurrency": "USD",
+                "isEnabled": true,
+                "rank": 0,
+                "createdAt": "2025-02-19T07:10:38.846Z",
+                "updatedAt": "2025-02-23T12:11:19.847Z",
+                "countryId": {
+                    "id": 167,
+                    "name": "Pakistan",
+                    "isoCode2": "pk",
+                    "flagUrl": "https://flagcdn.com/w320/pk.png",
+                    "currensySymbol": "PKR",
+                    "phoneCode": "+92"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+**Response for FIXED type:**
+```
+{
+    "message": "Success",
+    "data": {
+        "operators": [
+            {
+                "id": 791,
+                "category": "DATA",
+                "name": "Zong Pakistan Data",
                 "denomination": {
                     "type": "FIXED",
                     "fixedRecipient": [
-                        27.5
-                    ],
-                    "fixedSender": [
-                        27.5
-                    ],
-                    "fixedLocal": [
-                        55
+                        120,
+                        150,
+                        200,
+                        220,
+                        250,
+                        800,
+                        1000,
+                        1649,
+                        2749,
+                        3848,
+                        4535
                     ]
                 },
                 "discount": {
@@ -975,15 +1242,74 @@ category: enum // optional, possible enum values are (TOPUP, DATA, BUNDLE)
                 "recipientCurrency": "USD",
                 "isEnabled": true,
                 "rank": 0,
-                "createdAt": "2025-02-19T07:09:35.156Z",
-                "updatedAt": "2025-02-22T11:30:55.999Z",
+                "createdAt": "2025-02-19T07:10:38.846Z",
+                "updatedAt": "2025-02-23T12:11:19.847Z",
                 "countryId": {
-                    "id": 250,
-                    "name": "Israel",
-                    "isoCode2": "il",
-                    "flagUrl": "https://flagcdn.com/w320/il.png",
-                    "currensySymbol": "ILS",
-                    "phoneCode": "+972"
+                    "id": 167,
+                    "name": "Pakistan",
+                    "isoCode2": "pk",
+                    "flagUrl": "https://flagcdn.com/w320/pk.png",
+                    "currensySymbol": "PKR",
+                    "phoneCode": "+92"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+**Response for FIXED-type Indian packages:**
+```
+{
+    "message": "Success",
+    "data": {
+        "operators": [
+            {
+                "id": 1607,
+                "category": "TOPUP",
+                "name": "Vodafone-Idea India",
+                "denomination": {
+                    "type": "FIXED",
+                    "geographicalRechargePlans": [
+                        {
+                            "locationCode": "KER",
+                            "locationName": "Kerala",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        ......................................
+                    ]
+                },
+                "discount": {
+                    "type": "PERCENTAGE",
+                    "value": 0
+                },
+                "recipientCurrency": "USD",
+                "isEnabled": true,
+                "rank": 0,
+                "createdAt": "2025-02-23T12:11:05.811Z",
+                "updatedAt": "2025-02-23T12:11:05.811Z",
+                "countryId": {
+                    "id": 131,
+                    "name": "India",
+                    "isoCode2": "in",
+                    "flagUrl": "https://flagcdn.com/w320/in.png",
+                    "currensySymbol": "INR",
+                    "phoneCode": "+91"
                 }
             }
         ]
@@ -992,6 +1318,7 @@ category: enum // optional, possible enum values are (TOPUP, DATA, BUNDLE)
 }
 ```
 ### Order Request      
+**Note:** The location code is required for Indian operators if the denomination type is FIXED. Additionally, if geographicalRechargePlans are provided in the denomination, the locationCode will be mandatory, otherwise it will be optional.      
 **Method:** POST    
 **API:**       
 ```
@@ -1005,6 +1332,7 @@ walletAddr: string // required
 paymentTokenId: number // required
 phoneNumber: string // required
 promoCode: string // optional
+locationCode: string // optional
 ```
 **Response:**  
 ```
@@ -1104,7 +1432,7 @@ pageSize: number // optional
 }
 ```
 
-## Admin Port  
+## Admin Portal  
 ### Refresh Operator     
 **Method:** PUT   
 **API:**   
@@ -1145,20 +1473,473 @@ provider: enum // optional, possible enum values are (RELOADLY)
     "data": {
         "giftCards": [
             {
-                "id": 1,
-                "operatorId": "1160",
+                "id": 1607,
+                "operatorId": "716",
                 "category": "TOPUP",
-                "name": "012Talk Israel",
+                "name": "Vodafone-Idea India",
                 "denomination": {
                     "type": "FIXED",
-                    "fixedRecipient": [
-                        27.5
-                    ],
-                    "fixedSender": [
-                        27.5
-                    ],
-                    "fixedLocal": [
-                        55
+                    "geographicalRechargePlans": [
+                        {
+                            "locationCode": "KER",
+                            "locationName": "Kerala",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "HP",
+                            "locationName": "Himachal Pradesh",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "DEL",
+                            "locationName": "Delhi",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "MUM",
+                            "locationName": "Mumbai",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "UPW",
+                            "locationName": "Uttaranchal",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "RAJ",
+                            "locationName": "Rajasthan",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "JK",
+                            "locationName": "Jammu & Kashmir",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "ASM",
+                            "locationName": "Assam",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "HAR",
+                            "locationName": "Haryana",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "NE",
+                            "locationName": "North East",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "KOL",
+                            "locationName": "Kolkata",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "TN",
+                            "locationName": "Tamilnadu",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "MAH",
+                            "locationName": "Maharashtra",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "WB",
+                            "locationName": "West Bengal",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "GUJ",
+                            "locationName": "Gujrat",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "MP",
+                            "locationName": "Madhya Pradesh",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "CHE",
+                            "locationName": "Chennai",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "AP",
+                            "locationName": "Andhra Pradesh",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "UPE",
+                            "locationName": "Uttar Pradesh East",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "ORI",
+                            "locationName": "Orissa",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "PUN",
+                            "locationName": "Punjab",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "BIH",
+                            "locationName": "Bihar & Jharkhand",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "locationCode": "KK",
+                            "locationName": "Karnataka",
+                            "fixedRecipient": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "fixedRecipientDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        }
                     ]
                 },
                 "platformFee": {
@@ -1184,10 +1965,10 @@ provider: enum // optional, possible enum values are (RELOADLY)
                 "rank": 0,
                 "operator": {
                     "fx": {
-                        "rate": 2,
-                        "currencyCode": "ILS"
+                        "rate": 60,
+                        "currencyCode": "INR"
                     },
-                    "id": 1160,
+                    "id": 716,
                     "pin": false,
                     "data": false,
                     "fees": {
@@ -1196,70 +1977,1096 @@ provider: enum // optional, possible enum values are (RELOADLY)
                         "localPercentage": 0,
                         "internationalPercentage": 0
                     },
-                    "name": "012Talk Israel",
+                    "name": "Vodafone-Idea India",
                     "bundle": false,
                     "status": "ACTIVE",
                     "country": {
-                        "name": "Israel",
-                        "isoName": "IL"
+                        "name": "India",
+                        "isoName": "IN"
                     },
                     "logoUrls": [
-                        "https://s3.amazonaws.com/rld-portal-avatar-prd/a5f7fcdc-c017-4b1b-affd-1e66a0a2b7d2.png",
-                        "https://s3.amazonaws.com/rld-portal-avatar-prd/4ec4f04f-12a1-41d7-841d-581d449f4c6d.png",
-                        "https://s3.amazonaws.com/rld-portal-avatar-prd/fcfbd6dd-859b-464a-835a-a4d952c72fde.png"
+                        "https://s3.amazonaws.com/rld-operator/f0312f42-b9a3-49b6-9066-fbd83018972f-size-2.png",
+                        "https://s3.amazonaws.com/rld-operator/f0312f42-b9a3-49b6-9066-fbd83018972f-size-3.png",
+                        "https://s3.amazonaws.com/rld-operator/f0312f42-b9a3-49b6-9066-fbd83018972f-size-1.png"
                     ],
                     "maxAmount": null,
                     "minAmount": null,
-                    "commission": 4,
-                    "operatorId": 1160,
+                    "commission": 17,
+                    "operatorId": 716,
                     "promotions": [],
                     "comboProduct": false,
-                    "fixedAmounts": [
-                        27.5
-                    ],
-                    "localDiscount": 0,
+                    "fixedAmounts": [],
+                    "localDiscount": 2,
                     "localMaxAmount": null,
                     "localMinAmount": null,
                     "denominationType": "FIXED",
                     "suggestedAmounts": [],
-                    "localFixedAmounts": [
-                        55
-                    ],
-                    "mostPopularAmount": 27.5,
+                    "localFixedAmounts": [],
+                    "mostPopularAmount": null,
                     "senderCurrencyCode": "USD",
-                    "suggestedAmountsMap": {
-                        "27.50": 55
-                    },
+                    "suggestedAmountsMap": {},
                     "senderCurrencySymbol": "$",
                     "supportsLocalAmounts": true,
-                    "internationalDiscount": 4,
-                    "mostPopularLocalAmount": 55,
-                    "destinationCurrencyCode": "ILS",
-                    "fixedAmountsDescriptions": {
-                        "27.50": "55.00 ILS"
-                    },
-                    "destinationCurrencySymbol": "₪",
-                    "geographicalRechargePlans": [],
-                    "localFixedAmountsDescriptions": {
-                        "55.00": "55.00 ILS"
-                    },
-                    "supportsGeographicalRechargePlans": false
+                    "internationalDiscount": 17,
+                    "mostPopularLocalAmount": null,
+                    "destinationCurrencyCode": "INR",
+                    "fixedAmountsDescriptions": {},
+                    "destinationCurrencySymbol": "₹",
+                    "geographicalRechargePlans": [
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "KER",
+                            "locationName": "Kerala",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "HP",
+                            "locationName": "Himachal Pradesh",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "DEL",
+                            "locationName": "Delhi",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "MUM",
+                            "locationName": "Mumbai",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "UPW",
+                            "locationName": "Uttaranchal",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "RAJ",
+                            "locationName": "Rajasthan",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "JK",
+                            "locationName": "Jammu & Kashmir",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "ASM",
+                            "locationName": "Assam",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "HAR",
+                            "locationName": "Haryana",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "NE",
+                            "locationName": "North East",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "KOL",
+                            "locationName": "Kolkata",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "TN",
+                            "locationName": "Tamilnadu",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "MAH",
+                            "locationName": "Maharashtra",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "WB",
+                            "locationName": "West Bengal",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "GUJ",
+                            "locationName": "Gujrat",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "MP",
+                            "locationName": "Madhya Pradesh",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "CHE",
+                            "locationName": "Chennai",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "AP",
+                            "locationName": "Andhra Pradesh",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "UPE",
+                            "locationName": "Uttar Pradesh East",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "ORI",
+                            "locationName": "Orissa",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "PUN",
+                            "locationName": "Punjab",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "BIH",
+                            "locationName": "Bihar & Jharkhand",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        },
+                        {
+                            "fixedAmounts": [
+                                0.17,
+                                0.33,
+                                1.67,
+                                8.33,
+                                16.67,
+                                83.33
+                            ],
+                            "localAmounts": [
+                                10,
+                                20,
+                                100,
+                                500,
+                                1000,
+                                5000
+                            ],
+                            "locationCode": "KK",
+                            "locationName": "Karnataka",
+                            "fixedAmountsPlanNames": {},
+                            "fixedAmountsDescriptions": {
+                                "0.17": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "0.33": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "1.67": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "8.33": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "16.67": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "83.33": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            },
+                            "localFixedAmountsPlanNames": {
+                                "10.00": "Topup Plan",
+                                "20.00": "Topup Plan",
+                                "100.00": "Topup Plan",
+                                "500.00": "Topup Plan",
+                                "1000.00": "Topup Plan",
+                                "5000.00": "Topup Plan"
+                            },
+                            "localFixedAmountsDescriptions": {
+                                "10.00": "Get Talktime of Rs. 7.47. Validity : NA. Talk time : 7.47",
+                                "20.00": "Get Talktime of Rs. 14.95. Validity : NA. Talk time : 14.95",
+                                "100.00": "Get Talktime of Rs. 81.75. Validity : NA. Talk time : 81.75",
+                                "500.00": "Get Talktime of Rs. 423.73. Validity : NA. Talk time : 423.73",
+                                "1000.00": "Get Talktime of Rs. 847.46. Validity : NA. Talk time : 847.46",
+                                "5000.00": "Get Talktime of Rs. 4237.29. Validity : NA. Talk time : 4237.29"
+                            }
+                        }
+                    ],
+                    "localFixedAmountsDescriptions": {},
+                    "supportsGeographicalRechargePlans": true
                 },
                 "provider": "RELOADLY",
-                "createdAt": "2025-02-19T07:09:35.156Z",
-                "updatedAt": "2025-02-22T11:30:55.999Z",
+                "createdAt": "2025-02-23T12:11:05.811Z",
+                "updatedAt": "2025-02-23T12:11:05.811Z",
                 "deletedAt": null,
                 "countryId": {
-                    "id": 250,
-                    "name": "Israel",
-                    "isoCode2": "il",
-                    "isoCode3": "isr",
-                    "flagUrl": "https://flagcdn.com/w320/il.png",
-                    "currensySymbol": "ILS",
-                    "phoneCode": "+972",
+                    "id": 131,
+                    "name": "India",
+                    "isoCode2": "in",
+                    "isoCode3": "ind",
+                    "flagUrl": "https://flagcdn.com/w320/in.png",
+                    "currensySymbol": "INR",
+                    "phoneCode": "+91",
                     "isEnabled": true,
-                    "createdAt": "2025-02-19T05:25:46.451Z",
-                    "updatedAt": "2025-02-19T05:25:46.451Z"
+                    "createdAt": "2025-02-17T12:41:03.723Z",
+                    "updatedAt": "2025-02-17T12:41:03.723Z"
                 },
                 "promoCodeId": null
             }
