@@ -100,7 +100,7 @@ This endpoint retrieves the MRHB Store receiver wallet addresses for receiving p
 ```
 **Params:**
 ```
-id: number // required
+id: number // required, id of the operator or gift card
 type: enum // required, possible enum values are (GIFT CARD, OPERATOR)
 ```
 **Response:**
