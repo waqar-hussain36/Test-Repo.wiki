@@ -5,7 +5,10 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 
 * **Gift Cards:** API endpoints for listing, purchasing, and redeeming gift cards.
 * **Operators:** Management of operators, including plan offerings and recharge options.
-* **eSIM Packages:** Provisioning, activation, and status tracking of eSIM plans.    
+* **eSIM Packages:** Provisioning, activation, and status tracking of eSIM plans.   
+**Note: ** To view the detailed response, schema and payload, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)        
+**Authentication is required for all endpoints.**       
+
 # MRHB Store      
 ## User Portal  
 ### Country Listing    
@@ -33,7 +36,6 @@ search: string // optional
                 "flagUrl": "https://flagcdn.com/w320/de.png",
                 "currensySymbol": "EUR",
                 "phoneCode": "+49",
-                "createdAt": "2025-02-17T12:40:02.680Z"
             }
         ]
     },
@@ -62,7 +64,6 @@ search: string // optional
                 "id": 16,
                 "name": "caribbean",
                 "flagUrl": "https://gloesim.com/assets/images/continents/caribbean.svg",
-                "createdAt": "2025-02-20T03:21:19.971Z"
             }
         ]
     },
@@ -96,7 +97,7 @@ This endpoint retrieves the MRHB Store receiver wallet addresses for receiving p
 **Method:** GET    
 **API:**       
 ```
-{{baseUrl}}/mrhb/store/currency/rate
+{{baseUrl}}/mrhb/store/fx
 ```
 **Params:**
 ```
@@ -141,12 +142,12 @@ walletAddr: string // optional and will be required with the paymentTokenId
         "discountUSD": 2.097,
         "processingFeeUSD": 0,
         "walletAddr": "0xc9b874cc735793b7dbec07fbc047e6810cd731c7",
-        "itemCostUSD": 6.99,
-        "originalOrderCostUSD": 6.99,
-        "orderCostUSD": 4.893,
-        "orderCost": 0.00174137,
-        "orderExpiredAt": 1740328572002,
-        "conversionRate": 2809.86067363,
+        "itemCostUSD": 6.99, // single item order cost without applying processing fee and discount
+        "originalOrderCostUSD": 6.99, // total order cost without discount
+        "orderCostUSD": 4.893, // The discounted order cost
+        "orderCost": 0.00174137, // The discounted order cost will be charged to the user in the selected token
+        "orderExpiredAt": 1740328572002, // pre-order will be expired after 5 minutes 
+        "conversionRate": 2809.86067363, // current token rate 
         "status": "PAYMENT PENDING",
         "discount": [
             {
@@ -252,7 +253,7 @@ txHash: string // required
 ```
 
 ### Order Listing      
-This is the common endpoint for listing all MRHB store orders, including Gift Cards, Operators, and eSs.
+This is the common endpoint for listing all MRHB store orders, including Gift Cards, Operators, and eSIMs.
 
 **Method:** Get   
 **API:**    
@@ -628,7 +629,8 @@ category: enum // optional, possible enum values are (PAYMENT CARD, TRAVEL, FOOD
                 "imageUrl": "https://catalogue-api.meritincentives.com/media/products/images/ADIDAS_GERMANY.png",
                 "denomination": {
                     "type": "FIXED",
-                    "fixedRecipient": [
+     // fixedRecipient are the prices in the user local currency to calculate in USD please use fx rate API given in mrhb store section.
+                    "fixedRecipient": [  
                         5,
                         10,
                         20,
@@ -879,6 +881,7 @@ provider: enum // optional, possible enum values are (RELOADLY,MERIT)
                 "imageUrl": "https://catalogue-api.meritincentives.com/media/products/images/ADIDAS_GERMANY.png",
                 "denomination": {
                     "type": "FIXED",
+     // fixedRecipient are the prices in the user local currency to calculate in USD please use fx rate API given in mrhb store section.
                     "fixedRecipient": [
                         5,
                         10,
@@ -1221,19 +1224,33 @@ category: enum // optional, possible enum values are (TOPUP, DATA, BUNDLE)
                 "name": "Zong Pakistan Data",
                 "denomination": {
                     "type": "FIXED",
+     // fixedRecipient are the prices in the user local currency to calculate in USD please use fx rate API given in mrhb store section.
                     "fixedRecipient": [
-                        120,
+                        97,
+                        100,
+                        140,
                         150,
-                        200,
-                        220,
                         250,
-                        800,
-                        1000,
-                        1649,
-                        2749,
-                        3848,
-                        4535
-                    ]
+                        270,
+                        297,
+                        500,
+                        530,
+                        698,
+                        920
+                    ],
+                fixedRecipientDescriptions:{
+                        "97.00": "Monthly Social Pack (FB&WA) 30days",
+                        "100.00": "Monthly Social Pack Plus 30Days",
+                        "140.00": "4G Weekly Super Validity: 7days",
+                        "150.00": "Monthly Social Extreme",
+                        "250.00": "4G Weekly Ultra-  7-Days",
+                        "270.00": "Mega Monthly: 100 GB 11pm-12pm 30days",
+                        "297.00": "Weekly Ultra Plus 7 Days",
+                        "500.00": "4G Monthly Starter- 30days",
+                        "530.00": "Monthly Super 30days",
+                        "698.00": "Monthly Ultra (24 GB - *12GB + 12GB off-peak)  30 Days",
+                        "920.00": "Monthly Ultra Plus 30days"
+                    }
                 },
                 "discount": {
                     "type": "PERCENTAGE",
@@ -1274,6 +1291,7 @@ category: enum // optional, possible enum values are (TOPUP, DATA, BUNDLE)
                         {
                             "locationCode": "KER",
                             "locationName": "Kerala",
+     // fixedRecipient are the prices in the user local currency to calculate in USD please use fx rate API given in mrhb store section.
                             "fixedRecipient": [
                                 10,
                                 20,
