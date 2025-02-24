@@ -149,7 +149,7 @@ walletAddr: string // optional and will be required with the paymentTokenId
         "orderCostUSD": 4.893, // The discounted order cost
         "orderCost": 0.00174137, // The discounted order cost will be charged to the user in the selected token
         "orderExpiredAt": 1740328572002, // pre-order will be expired after 5 minutes 
-        "conversionRate": 2809.86067363, // current token rate 
+        "conversionRate": 2809.86067363, // current token price 
         "status": "PAYMENT PENDING",
         "discount": [
             {
@@ -699,12 +699,12 @@ promoCode: string // optional
             "discountUSD": 0,
             "processingFeeUSD": 7.5,
             "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
-            "itemCostUSD": 50,
-            "originalOrderCostUSD": 50,
-            "orderCostUSD": 57.5,
-            "orderCost": 57.5,
-            "orderExpiredAt": 1740220223932,
-            "conversionRate": 1,
+            "itemCostUSD": 6.99, // single item order cost without applying processing fee and discount
+            "originalOrderCostUSD": 6.99, // total order cost without discount
+            "orderCostUSD": 4.893, // The discounted order cost
+            "orderCost": 0.00174137, // The discounted order cost will be charged to the user in the selected token
+            "orderExpiredAt": 1740328572002, // pre-order will be expired after 5 minutes 
+            "conversionRate": 2809.86067363, // current token price 
             "status": "PAYMENT PENDING",
             "discount": [
                 {
@@ -1365,12 +1365,12 @@ locationCode: string // optional
             "discountUSD": 0,
             "processingFeeUSD": 0,
             "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
-            "itemCostUSD": 0.37,
-            "originalOrderCostUSD": 0.37,
-            "orderCostUSD": 0.37,
-            "orderCost": 0.37,
-            "orderExpiredAt": 1740223326562,
-            "conversionRate": 1,
+           "itemCostUSD": 6.99, // single item order cost without applying processing fee and discount
+           "originalOrderCostUSD": 6.99, // total order cost without discount
+           "orderCostUSD": 4.893, // The discounted order cost
+           "orderCost": 0.00174137, // The discounted order cost will be charged to the user in the selected token
+           "orderExpiredAt": 1740328572002, // pre-order will be expired after 5 minutes 
+           "conversionRate": 2809.86067363, // current token price 
             "status": "PAYMENT PENDING",
             "discount": [
                 {
@@ -1786,12 +1786,12 @@ promoCode: string // optional
             "discountUSD": 0,
             "processingFeeUSD": 0,
             "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
-            "itemCostUSD": 10.3845,
-            "originalOrderCostUSD": 10.3845,
-            "orderCostUSD": 10.3845,
-            "orderCost": 10.3845,
-            "orderExpiredAt": 1740242985493,
-            "conversionRate": 1,
+            "itemCostUSD": 6.99, // single item order cost without applying processing fee and discount
+            "originalOrderCostUSD": 6.99, // total order cost without discount
+            "orderCostUSD": 4.893, // The discounted order cost
+            "orderCost": 0.00174137, // The discounted order cost will be charged to the user in the selected token
+            "orderExpiredAt": 1740328572002, // pre-order will be expired after 5 minutes 
+            "conversionRate": 2809.86067363, // current token price 
             "status": "PAYMENT PENDING",
             "discount": [
                 {
