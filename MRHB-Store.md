@@ -6,7 +6,8 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 * **Gift Cards:** API endpoints for listing, purchasing, and redeeming gift cards.
 * **Operators:** Management of operators, including plan offerings and recharge options.
 * **eSIM Packages:** Provisioning, activation, and status tracking of eSIM plans.   
-**Note: ** To view the detailed response, schema and payload, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)        
+**Note:** To view the detailed response, schema and payload, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)        
+
 **Authentication is required for all endpoints.**       
 
 # MRHB Store      
