@@ -36,7 +36,7 @@ search: string // optional
                 "name": "Germany",
                 "isoCode2": "de",
                 "flagUrl": "https://flagcdn.com/w320/de.png",
-                "currensySymbol": "EUR",
+                "currencySymbol": "EUR",
                 "phoneCode": "+49",
             }
         ]
@@ -171,7 +171,7 @@ walletAddr: string // optional and will be required with the paymentTokenId
         "giftCardId": {
             "id": 17073,
             "name": "TIS-100 PK",
-            "categoty": "GAMING",
+            "category": "GAMING",
             "imageUrl": "https://cdn.reloadly.com/giftcards/fb8b5ab0-9e96-4828-9965-10b9590b0097.jpg",
             "rank": 0,
             "validity": null,
@@ -191,7 +191,7 @@ walletAddr: string // optional and will be required with the paymentTokenId
         "operatorId": {
             "id": 789,
             "name": "Zong Pakistan",
-            "categoty": "TOPUP",
+            "category": "TOPUP",
             "rank": 0
         }
     },
@@ -363,7 +363,7 @@ type: enum // optional, possible enum values are (GIFT CARD, OPERATOR, ESIM)
                             "name": "Brunei Darussalam",
                             "isoCode2": "bn",
                             "flagUrl": "https://flagcdn.com/w320/bn.png",
-                            "currensySymbol": "BND",
+                            "currencySymbol": "BND",
                             "phoneCode": "+673"
                         }
                     },
@@ -518,7 +518,7 @@ status: enum // optional, possible enum values are (PAYMENT PENDING, AWAITING PA
                             "name": "Brunei Darussalam",
                             "isoCode2": "bn",
                             "flagUrl": "https://flagcdn.com/w320/bn.png",
-                            "currensySymbol": "BND",
+                            "currencySymbol": "BND",
                             "phoneCode": "+673"
                         }
                     }
@@ -664,7 +664,7 @@ category: enum // optional, possible enum values are (PAYMENT CARD, TRAVEL, FOOD
                     "name": "Germany",
                     "isoCode2": "de",
                     "flagUrl": "https://flagcdn.com/w320/de.png",
-                    "currensySymbol": "EUR",
+                    "currencySymbol": "EUR",
                     "phoneCode": "+49"
                 }
             }
@@ -726,7 +726,7 @@ promoCode: string // optional
             "giftCardId": {
                 "id": 10064,
                 "name": "Binance LB",
-                "categoty": "OTHERS",
+                "category": "OTHERS",
                 "imageUrl": "https://cdn.reloadly.com/giftcards/e9333314-918b-4339-b495-854b7f714376.png",
                 "rank": 0,
                 "validity": null,
@@ -1003,7 +1003,7 @@ provider: enum // optional, possible enum values are (RELOADLY,MERIT)
                     "isoCode2": "de",
                     "isoCode3": "deu",
                     "flagUrl": "https://flagcdn.com/w320/de.png",
-                    "currensySymbol": "EUR",
+                    "currencySymbol": "EUR",
                     "phoneCode": "+49",
                     "isEnabled": true,
                     "createdAt": "2025-02-17T12:40:02.680Z",
@@ -1205,7 +1205,7 @@ category: enum // optional, possible enum values are (TOPUP, DATA, BUNDLE)
                     "name": "Pakistan",
                     "isoCode2": "pk",
                     "flagUrl": "https://flagcdn.com/w320/pk.png",
-                    "currensySymbol": "PKR",
+                    "currencySymbol": "PKR",
                     "phoneCode": "+92"
                 }
             }
@@ -1268,7 +1268,7 @@ category: enum // optional, possible enum values are (TOPUP, DATA, BUNDLE)
                     "name": "Pakistan",
                     "isoCode2": "pk",
                     "flagUrl": "https://flagcdn.com/w320/pk.png",
-                    "currensySymbol": "PKR",
+                    "currencySymbol": "PKR",
                     "phoneCode": "+92"
                 }
             }
@@ -1328,7 +1328,7 @@ category: enum // optional, possible enum values are (TOPUP, DATA, BUNDLE)
                     "name": "India",
                     "isoCode2": "in",
                     "flagUrl": "https://flagcdn.com/w320/in.png",
-                    "currensySymbol": "INR",
+                    "currencySymbol": "INR",
                     "phoneCode": "+91"
                 }
             }
@@ -1391,7 +1391,7 @@ locationCode: string // optional
             "operatorId": {
                 "id": 789,
                 "name": "Zong Pakistan",
-                "categoty": "TOPUP",
+                "category": "TOPUP",
                 "rank": 0
             }
         }
@@ -1535,7 +1535,7 @@ provider: enum // optional, possible enum values are (RELOADLY)
                     "isoCode2": "in",
                     "isoCode3": "ind",
                     "flagUrl": "https://flagcdn.com/w320/in.png",
-                    "currensySymbol": "INR",
+                    "currencySymbol": "INR",
                     "phoneCode": "+91",
                     "isEnabled": true,
                     "createdAt": "2025-02-17T12:41:03.723Z",
@@ -1751,7 +1751,7 @@ pkgType: enum // optional, possible enum values are (DATA ONLY, VOICE ONLY, SMS 
                     "name": "Cameroon",
                     "isoCode2": "cm",
                     "flagUrl": "https://flagcdn.com/w320/cm.png",
-                    "currensySymbol": "XAF",
+                    "currencySymbol": "XAF",
                     "phoneCode": "+237"
                 },
                 "regionId": null
@@ -1864,7 +1864,7 @@ pageSize: number // optional
                         "name": "Brunei Darussalam",
                         "isoCode2": "bn",
                         "flagUrl": "https://flagcdn.com/w320/bn.png",
-                        "currensySymbol": "BND",
+                        "currencySymbol": "BND",
                         "phoneCode": "+673"
                     }
                 },
@@ -1955,7 +1955,7 @@ pageSize: number // optional
                     "name": "Anguilla",
                     "isoCode2": "ai",
                     "flagUrl": "https://s3.amazonaws.com/rld-flags/ai.svg",
-                    "currensySymbol": "XCD",
+                    "currencySymbol": "XCD",
                     "phoneCode": "+1264"
                 }
             }
@@ -2080,7 +2080,7 @@ provider: enum // optional, and possible enum values are (RELOADLY)
                         "isoCode2": "gb",
                         "isoCode3": "gbr",
                         "flagUrl": "https://flagcdn.com/w320/gb.png",
-                        "currensySymbol": "GBP",
+                        "currencySymbol": "GBP",
                         "phoneCode": "+44",
                         "isEnabled": true,
                         "createdAt": "2025-02-17T12:40:15.909Z",
