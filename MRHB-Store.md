@@ -19,7 +19,21 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 * Added a new section with the name **Category** in the MRHB store. Please check the details in the wiki documentation section or visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)
 
 ## MRHB Store   
-### Uer Portal    
+### Uer Portal  
+
+**Update Pre_order**    
+**Method:** GET      
+**Api:**   
+```
+{{baseUrl}}/mrhb/store/order
+```
+**Added**   
+**Following attributes have been added to the gift card response**
+* categoryId // added for gift card order
+ 
+**Removed**   
+**Following attributes have been removed from the gift card response**
+* category  
 
 **Order Listing**    
 **Method:** GET      
@@ -397,23 +411,23 @@ walletAddr: string // optional and will be required with the paymentTokenId
 {
     "message": "Your pre order request updated successfully",
     "data": {
-        "id": 65,
+        "id": 182,
         "blockChain": 60,
-        "discountUSD": 2.097,
-        "processingFeeUSD": 0,
-        "walletAddr": "0xc9b874cc735793b7dbec07fbc047e6810cd731c7",
-        "itemCostUSD": 6.99, // single item order cost without applying processing fee and discount
-        "originalOrderCostUSD": 6.99, // total order cost without discount
-        "orderCostUSD": 4.893, // The discounted order cost
-        "orderCost": 0.00174137, // The discounted order cost will be charged to the user in the selected token
-        "orderExpiredAt": 1740328572002, // pre-order will be expired after 5 minutes 
-        "conversionRate": 2809.86067363, // current token price 
+        "discountUSD": 2.0271,
+        "processingFeeUSD": 1.3495,
+        "walletAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
+        "itemCostUSD": 6.99,
+        "originalOrderCostUSD": 6.99,
+        "orderCostUSD": 6.3124,
+        "orderCost": 0.00278217,
+        "orderExpiredAt": 1741171430937,
+        "conversionRate": 2268.87809597,
         "status": "PAYMENT PENDING",
         "discount": [
             {
                 "name": "DISCOUNT",
                 "type": "PERCENTAGE",
-                "value": 30
+                "value": 29
             }
         ],
         "quantity": 1,
@@ -427,13 +441,27 @@ walletAddr: string // optional and will be required with the paymentTokenId
             "address": "0x0dead"
         },
         "giftCardId": {
-            "id": 17073,
-            "name": "TIS-100 PK",
-            "category": "GAMING",
+            "id": 17081,
+            "name": "TIS-100 PL",
+            "categoryId": {
+                "id": 5,
+                "name": "gaming"
+            },
             "imageUrl": "https://cdn.reloadly.com/giftcards/fb8b5ab0-9e96-4828-9965-10b9590b0097.jpg",
             "rank": 0,
             "validity": null,
-            "redeemInstructions": null
+            "redeemInstructions": {
+                "concise": "LOGIN TO YOUR STEAM ACCOUNT, CLICK ON YOUR ACCOUNT NAME -> ACCOUNT DETAILS -> ADD FUNDS TO YOUR STEAM WALLET -> REDEEM A STEAM WALLET CODE",
+                "verbose": "LOGIN TO YOUR STEAM ACCOUNT &#13;2. CLICK ON YOUR ACCOUNT NAME, THEN CLICK ACCOUNT DETAILS &#13;3. CLICK ON &#39;ADD FUNDS TO YOUR STEAM WALLET&#39; &#13;4. CLICK &#39;REDEEM A STEAM WALLET CODE&#39; &#13;5. ENTER YOUR STEAM WALLET GIFT CARD"
+            },
+            "countryId": {
+                "id": 8,
+                "name": "Poland",
+                "isoCode2": "pl",
+                "flagUrl": "https://s3.amazonaws.com/rld-flags/pl.svg",
+                "currencySymbol": "PLN",
+                "phoneCode": "+48"
+            }
         }
     },
     "status": 200
@@ -538,78 +566,44 @@ type: enum // optional, possible enum values are (GIFT CARD, OPERATOR, ESIM)
     "data": {
         "orders": [
             {
-                "id": 170,
-                "txHash": "4PHQ4f1hHKrryN1ruf4ewkTf9TaKYKCnyMZdUGTHpqeES1SKWXT9FZXkKber2Hpgn8zUGuwr2PhJ3KJzrk6RWzGu",
+                "id": 176,
+                "txHash": "3HujEqki8biKn4DzSKeJcYpVvDdbm8CRVtQc68P4WEifY7gRdSEbg5dQFbYPDSumk2j5p2QnLeorwDsGG8ABzTTQ",
                 "blockChain": 501,
                 "discountUSD": 0,
                 "processingFeeUSD": 0,
                 "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                "itemCostUSD": 34.812,
-                "orderCostUSD": 34.812,
-                "orderCost": 34.812,
+                "itemCostUSD": 0.16,
+                "orderCostUSD": 0.16,
+                "orderCost": 0.16,
                 "conversionRate": 1,
                 "failedReason": null,
                 "masterPubKey": "0b6f07c81173e5b4bd431f83e989c3601f33d0b30be2cfe558b8f7a97dc18270",
                 "refundHash": null,
                 "status": "SUCCESS",
-                "type": "ESIM",
+                "type": "OPERATOR",
                 "gasFee": "80001",
-                "createdAt": "2025-03-04T03:01:17.207Z",
-                "esimOrderId": {
-                    "id": 28,
-                    "bundleId": "97f59350-ccd1-49d5-8619-9b8f4d40053b",
-                    "esimPkgId": {
-                        "id": 2592,
-                        "name": "35GB & Unlimited Minutes",
-                        "price": 34.812,
-                        "pkgType": "DATA VOICE SMS",
-                        "coverage": "GLOBAL",
-                        "countryId": null,
-                        "countries": [
-                            {
-                                "id": 109,
-                                "name": "Cyprus",
-                                "isoCode2": "cy",
-                                "flagUrl": "https://s3.amazonaws.com/rld-flags/cy.svg",
-                                "currencySymbol": "EUR",
-                                "phoneCode": "+357"
-                            },
-                            ...........................
-                        ]
-                    },
-                    "esimId": {
-                        "id": 15,
-                        "simId": "01a51d73-70b0-45b7-a227-2d4e3ec2lprd3",
-                        "iccid": "894310816100400000",
-                        "qrCode": "",
-                        "smdpAddress": "",
-                        "activationId": "",
-                        "status": "RELEASED"
-                    },
-                    "bundleDetails": {
-                        "id": "97f59350-ccd1-49d5-8619-9b8f4d40053b",
-                        "esimPkgId": 2592,
-                        "simId": 15,
-                        "package": "eSIM, 1GB, 7 Days, Pakistan, Unthrottled",
-                        "initialDataQuantity": 1,
-                        "initialDataUnit": "GB",
-                        "remDataQuantity": 0.8709,
-                        "remDataUnit": "GB",
-                        "dateCreated": "2024-01-05 12:21:08",
-                        "dateActivated": "2024-01-05 16:22:54",
-                        "dateExpiry": "2024-01-12 16:22:54",
-                        "activated": true,
-                        "status": "Installed",
-                        "initialVoiceQuantity": "Unlimited",
-                        "remVoiceQuantity": "Unlimited",
-                        "initialVoiceUnit": "MINUTES",
-                        "remVoiceUnit": "MINUTES",
-                        "initialSmsQuantity": "Unlimited",
-                        "remSmsQuantity": "Unlimited"
+                "createdAt": "2025-03-04T08:15:02.947Z",
+                "esimOrderId": null,
+                "giftCardOrderId": null,
+                "operatorOrderId": {
+                    "id": 59,
+                    "phoneNumber": "+923126771343",
+                    "operatorId": {
+                        "id": 790,
+                        "category": "BUNDLE",
+                        "name": "Zong Pakistan Bundles",
+                        "imageUrl": "https://s3.amazonaws.com/rld-operator/b4765265-9038-495a-aeb7-b3403011d510-size-1.png",
+                        "rank": 0,
+                        "countryId": {
+                            "id": 167,
+                            "name": "Pakistan",
+                            "isoCode2": "pk",
+                            "flagUrl": "https://s3.amazonaws.com/rld-flags/pk.svg",
+                            "currencySymbol": "PKR",
+                            "phoneCode": "+92"
+                        }
                     }
                 },
-                "giftCardOrderId": null,
-                "operatorOrderId": null,
                 "paymentTokenId": {
                     "id": 217,
                     "name": "usd coin",
@@ -619,15 +613,7 @@ type: enum // optional, possible enum values are (GIFT CARD, OPERATOR, ESIM)
                     "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
                     "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr"
                 },
-                "gasFeeTokenId": {
-                    "id": 214,
-                    "name": "solana",
-                    "symbol": "sol",
-                    "blockChain": 501,
-                    "decimals": 9,
-                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                    "address": "0x0000000000dead"
-                }
+                "gasFeeTokenId": null
             }
         ]
     },
@@ -920,7 +906,19 @@ status: enum // optional, possible enum values are (PAYMENT PENDING, AWAITING PA
                         "validity": null,
                         "isGlobal": false,
                         "redeemInstructions": null,
-                        "rank": 0
+                        "rank": 0,
+                        "countryId": {
+                            "id": 8,
+                            "name": "Poland",
+                            "isoCode2": "pl",
+                            "flagUrl": "https://s3.amazonaws.com/rld-flags/pl.svg",
+                            "currencySymbol": "PLN",
+                            "phoneCode": "+48"
+                        },
+                        "categoryId": {
+                            "id": 5,
+                            "name": "gaming"
+                        }
                     }
                 },
                 "operatorOrderId": null
@@ -949,7 +947,15 @@ status: enum // optional, possible enum values are (PAYMENT PENDING, AWAITING PA
                         "id": 789,
                         "category": "TOPUP",
                         "name": "Zong Pakistan",
-                        "rank": 0
+                        "rank": 0,
+                        "countryId": {
+                            "id": 8,
+                            "name": "Poland",
+                            "isoCode2": "pl",
+                            "flagUrl": "https://s3.amazonaws.com/rld-flags/pl.svg",
+                            "currencySymbol": "PLN",
+                            "phoneCode": "+48"
+                        }
                     }
                 }
             }
@@ -2745,6 +2751,133 @@ removePromoCode: boolean // optional
             },
             ......................................
         ]
+    },
+    "status": 200
+}
+```  
+# Category
+## User Portal  
+### Category Listing    
+**Method:** GET   
+**API:**   
+```
+{{baseUrl}}/store/gift/card/category/
+```
+**Params:**
+```
+id: number // optional
+search: string // optional
+pageNum: number // optional
+pageSize: number // optional
+```
+**Response:**  
+```
+{
+    "message": "Categories",
+    "data": {
+        "categories": [
+            {
+                "id": 1,
+                "name": "gift card"
+            },
+         ................
+        ]
+    },
+    "status": 200
+}
+````
+
+## Admin Portal    
+### Add Category  
+**Method:** POST    
+**API:**   
+```
+{{baseUrl}}/store/admin/gift/card/category
+```
+**Response:**
+```
+{
+    "message": "Success",
+    "data": {
+        "category": {
+            "name": "online shopping",
+            "id": 9,
+            "isEnabled": true,
+            "isDefaultCategory": false,
+            "createdAt": "2025-03-05T10:20:55.708Z",
+            "updatedAt": "2025-03-05T10:20:55.708Z"
+        }
+    },
+    "status": 200
+}
+```
+
+### Category Listing    
+**Method:** GET   
+**API:**   
+```
+{{baseUrl}}/store/admin/gift/card/category
+```
+**Params:**
+```
+id: number // optional
+search: string // optional
+pageNum: number // optional
+pageSize: number // optional
+isEnabled: boolean // optional
+isDefaultCategory: boolean // optional
+```
+**Response:**  
+```
+{
+    "message": "Categories",
+    "data": {
+        "categories": [
+            {
+                "id": 1,
+                "name": "gift card",
+                "isEnabled": true,
+                "isDefaultCategory": true,
+                "createdAt": "2025-03-04T10:23:22.218Z",
+                "updatedAt": "2025-03-05T08:15:57.772Z"
+            },
+             .............................
+        ]
+    },
+    "status": 200
+}
+```
+
+### Update Category    
+**Note**   
+* Only one category can be set as the default at a time, all others will be set to false.
+* If a new category is marked as the default, the previously set default category will be updated to false.
+* You can set any category as the default using the **isDefaultCategory** parameter.  
+**Method:** PUT   
+**API:**   
+```
+{{baseUrl}}/store/admin/gift/card/category
+```
+**Body Params:**
+```
+id: number // required
+name: number // optional
+isEnabled: boolean // optional
+isDefaultCategory: boolean // optional
+```
+**Response:**
+```
+{
+    "message": "Category updated successfully",
+    "data": {
+        "category": {
+            "id": 1,
+            "name": "gift card",
+            "isEnabled": true,
+            "isDefaultCategory": false,
+            "createdAt": "2025-03-04T10:23:22.218Z",
+            "updatedAt": "2025-03-05T08:15:57.772Z"
+        }
     },
     "status": 200
 }
