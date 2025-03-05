@@ -2852,7 +2852,8 @@ isDefaultCategory: boolean // optional
 **Note**   
 * Only one category can be set as the default at a time, all others will be set to false.
 * If a new category is marked as the default, the previously set default category will be updated to false.
-* You can set any category as the default using the **isDefaultCategory** parameter.  
+* You can set any category as the default using the **isDefaultCategory** parameter.   
+
 **Method:** PUT   
 **API:**   
 ```
