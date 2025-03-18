@@ -9,14 +9,39 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 
 **Note:** To view the detailed response, schema and payload, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)        
 
-**Authentication is required for all endpoints.**       
+**Authentication is required for all endpoints.**    
 
 # Change Log    
+
+# 18-03-2025   
+## Redeem Gift Card 
+ **Method:** GET         
+**API:**   
+```
+{{baseUrl}}/store/gift/card/redeem
+```
+**Following attributes have been added to the gift card redeem response**    
+* url
+* expiredAt      
+
+# 07-03-2025 
+## Sahal Info  
+**Added**   
+**Following attributes have been added to the sahal info response**       
+* zakatCalc  
+Added an object for Zakat payment info           
+Please see the details here [Sahal Info](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#sahal-info-1)
+## Insert bulk Txns    
+**Added**   
+**The following enums are added in **type** of the payload**   
+ZAKAT, HALAL SCREENER, MRHB STORE  
+Please check the details here [Insert Bulk txns](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#insert-bulk-txns-1)     
+
 # 05-03-2025    
 ## Category   
 
 **Added**   
-* Added a new section with the name **Category** in the MRHB store. Please check the details in the wiki documentation section or visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)
+* Added a new section with the name **Category** in the MRHB store. Please check the details in the wiki documentation section [Category](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#category-1) or visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api)
 
 ## MRHB Store   
 ### Uer Portal  
@@ -42,11 +67,12 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 {{baseUrl}}/mrhb/store/order
 ```
 **Added**   
-**Following attributes have been added to the gift card payload**
+**Following attributes have been added to the gift card response**
 * categoryId
- 
+* itemCostUSD
+* imageUrl
 **Removed**   
-**Following attributes have been removed from the gift card payload**
+**Following attributes have been removed from the gift card response**
 * category 
 
 ### Admin Portal  
@@ -147,9 +173,9 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 {{baseUrl}}/store/operator/order
 ```
 **Added**   
-**Following attributes have been added to the order request response**
+**Following attributes have been added to the order listing response**
 * countryId  // added in the operatorId object    
-
+* imageUrl  // added in the operatorId object 
 # 04-03-2025    
 ## MRHB Store   
 ### Uer Portal  
@@ -566,54 +592,78 @@ type: enum // optional, possible enum values are (GIFT CARD, OPERATOR, ESIM)
     "data": {
         "orders": [
             {
-                "id": 176,
-                "txHash": "3HujEqki8biKn4DzSKeJcYpVvDdbm8CRVtQc68P4WEifY7gRdSEbg5dQFbYPDSumk2j5p2QnLeorwDsGG8ABzTTQ",
-                "blockChain": 501,
+                "id": 193,
+                "txHash": "0x8acfca4e027ff92be71606329f9144020a58e1979d05519d1417aa62d159b7c8",
+                "blockChain": 20000714,
                 "discountUSD": 0,
-                "processingFeeUSD": 0,
-                "walletAddr": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                "itemCostUSD": 0.16,
-                "orderCostUSD": 0.16,
-                "orderCost": 0.16,
+                "processingFeeUSD": 0.4915,
+                "walletAddr": "0xfd45742d17eef5fa754364253807989c675b6e17",
+                "itemCostUSD": 12.9335,
+                "orderCostUSD": 13.425,
+                "orderCost": 13.425,
                 "conversionRate": 1,
                 "failedReason": null,
-                "masterPubKey": "0b6f07c81173e5b4bd431f83e989c3601f33d0b30be2cfe558b8f7a97dc18270",
+                "masterPubKey": "ea761482e9fd6f0d9165154cde2c3da6a36869848153ef3ff63a674c916e9e23",
                 "refundHash": null,
                 "status": "SUCCESS",
-                "type": "OPERATOR",
-                "gasFee": "80001",
-                "createdAt": "2025-03-04T08:15:02.947Z",
+                "type": "GIFT CARD",
+                "gasFee": "105783000000000",
+                "createdAt": "2025-03-11T06:25:48.265Z",
                 "esimOrderId": null,
-                "giftCardOrderId": null,
-                "operatorOrderId": {
-                    "id": 59,
-                    "phoneNumber": "+923126771343",
-                    "operatorId": {
-                        "id": 790,
-                        "category": "BUNDLE",
-                        "name": "Zong Pakistan Bundles",
-                        "imageUrl": "https://s3.amazonaws.com/rld-operator/b4765265-9038-495a-aeb7-b3403011d510-size-1.png",
+                "giftCardOrderId": {
+                    "id": 75,
+                    "quantity": 1,
+                    "giftCardId": {
+                        "id": 17280,
+                        "name": "Xbox PL",
+                        "brand": "Xbox",
+                        "imageUrl": "https://cdn.reloadly.com/giftcards/4b54a713-3d88-482f-9cfc-b5ac174363f2.jpg",
+                        "description": null,
+                        "fulfillmentTypes": [
+                            "Online"
+                        ],
+                        "validity": null,
+                        "isGlobal": false,
+                        "redeemInstructions": {
+                            "concise": "Redeem at https://www.microsoft.com/redeem",
+                            "verbose": "Redeem at https://www.microsoft.com/redeem To play on PC: after redeeming, follow instructions at https://www.xbox.com/pcgamesplan. Game titles and number vary overtime and by country. If your membership terminates or a game is removed, you must reactivate your membership or buy the game to continue using any add-ons or items purchased for a game. ISP fees and age restrictions apply. Except as required by law, codes are nonrefundable."
+                        },
                         "rank": 0,
+                        "allowedCountries": null,
+                        "restrictedCountries": null,
+                        "categoryId": {
+                            "id": 1,
+                            "name": "gift card"
+                        },
                         "countryId": {
-                            "id": 167,
-                            "name": "Pakistan",
-                            "isoCode2": "pk",
-                            "flagUrl": "https://s3.amazonaws.com/rld-flags/pk.svg",
-                            "currencySymbol": "PKR",
-                            "phoneCode": "+92"
+                            "id": 8,
+                            "name": "Poland",
+                            "isoCode2": "pl",
+                            "flagUrl": "https://s3.amazonaws.com/rld-flags/pl.svg",
+                            "currencySymbol": "PLN",
+                            "phoneCode": "+48"
                         }
                     }
                 },
+                "operatorOrderId": null,
                 "paymentTokenId": {
-                    "id": 217,
-                    "name": "usd coin",
-                    "symbol": "usdc",
-                    "blockChain": 501,
-                    "decimals": 6,
-                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
-                    "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr"
+                    "id": 461,
+                    "name": "tether usdt",
+                    "symbol": "usdt",
+                    "blockChain": 20000714,
+                    "decimals": 18,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                    "address": "0xccf333f913cc3de37b05de0087489907265ef524"
                 },
-                "gasFeeTokenId": null
+                "gasFeeTokenId": {
+                    "id": 53,
+                    "name": "bnb coin",
+                    "symbol": "bnb",
+                    "blockChain": 20000714,
+                    "decimals": 18,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png",
+                    "address": "0x00dead"
+                }
             }
         ]
     },
@@ -982,7 +1032,7 @@ rank: number // optional
 search: string // optional
 pageNum: number // optional
 pageSize: number // optional
-category: enum // optional, possible enum values are (PAYMENT CARD, TRAVEL, FOOD & RESTAURANT, GAMING, FINANCE, SHOPPING, ENTERTAINMENT, GIFT CARD, BOOKS & STATIONERY, SUPERMARKETS, LEISURE & ENTERTAINMENT, FASHION & LIFESTYLE, ONLINE SHOPPING, TRAVEL & HOTELS, FOOD & BEVERAGE, OTHERS)
+categoryId: number // optional, 
 ```
 **Response:**  
 ```
@@ -1225,11 +1275,13 @@ id: number // required
     "data": {
         "giftRedeem": [
             {
-                "cardNumber": "gA2VHtest",
-                "pinCode": "72523test",
-                "description": "To redeem, visit https://www.binance.com/en/gift-card"
+                "cardNumber": "20250318-93915497",
+                "pinCode": null,
+                "url": "https://test.meritincentives.com/giftcards/preview/v2/key_79fea332-1e05-4e3d-93f4-9cbc9480f2b2",
+                "expiredAt": "2026-03-18"
             }
-        ]
+        ],
+        "description": "1. Amazon.co.uk Gift Cards (”GCs”) may be used only for the purchase of eligible products on Amazon.co.uk and certain of its affiliated websites. \n2. GCs cannot be resold, transferred for value, redeemed for cash or refunded, except as required by law. \n3. The expiration date mentioned on the voucher indicates the date by which you must access your reward. Once the reward is accessed, the voucher code expires in 10 years.\n4. For complete terms and conditions, see amazon.co.uk/gc-legal. 5. No service fees."
     },
     "status": 200
 }
@@ -1264,7 +1316,7 @@ rank: number // optional
 search: string // optional
 pageNum: number // optional
 pageSize: number // optional
-category: enum // optional, possible enum values are (PAYMENT CARD, TRAVEL, FOOD & RESTAURANT, GAMING, FINANCE, SHOPPING, ENTERTAINMENT, GIFT CARD, BOOKS & STATIONERY, SUPERMARKETS, LEISURE & ENTERTAINMENT, FASHION & LIFESTYLE, ONLINE SHOPPING, TRAVEL & HOTELS, FOOD & BEVERAGE, OTHERS)
+categoryId: number // optional, 
 isEnabled: boolean // optional
 provider: enum // optional, possible enum values are (RELOADLY,MERIT)
 restrictedCountries: string // optional, comma seprated string
@@ -2794,6 +2846,10 @@ pageSize: number // optional
 ```
 {{baseUrl}}/store/admin/gift/card/category
 ```
+**Body Params:**
+```
+name: string // required
+```
 **Response:**
 ```
 {
@@ -2862,7 +2918,7 @@ isDefaultCategory: boolean // optional
 **Body Params:**
 ```
 id: number // required
-name: number // optional
+name: string// optional
 isEnabled: boolean // optional
 isDefaultCategory: boolean // optional
 ```
@@ -2881,5 +2937,125 @@ isDefaultCategory: boolean // optional
         }
     },
     "status": 200
+}
+```
+
+# Sahal Info   
+## Get Sahal Info   
+**Method:** GET     
+**API:**   
+```
+{{baseUrl}}/sahalinfo
+```
+**Response:**
+```
+{
+    "message": "sahal info",
+    "data": {
+        "sahalInfo": {
+            "id": 1,
+            "iosVersion": "3.11.34",
+            "androidVersion": "3.11.34",
+            "androidStoreUrl": "https://play.google.com/store/apps/details?id=sahal.wallet.app",
+            "iosStoreUrl": "https://apps.apple.com/us/app/sahal-wallet/id1602366920",
+            "referralBaseLink": "https://mrhb.network/",
+            "referralUriPrefix": "https://sahal.mrhb.network/",
+            "sahalReferralDescription": "<ol><li>Copy and share your unique Referral Link.</li><li>Your friend creates a new Sahal Wallet using your Referral Link.</li><li>Your friend deposits at least 300 MRHB and keep this balance for a minimum of 7 days in their wallet.</li><li>Both you and your friend receive a reward of 50 MRHB which will be deposited at the end of the calendar month.</li></ol>",
+            "minBalanceForReferral": "10000",
+            "referralBalanceHoldingDays": "14",
+            "tokenDisableDays": "14",
+            "privacyPolicy": "",
+            "termsAndConditions": "",
+            "platformSwapFee": "0.8",
+            "gateCurrencies": "USDT,BTC,ETH",
+            "gateMerchantId": "1447615",
+            "bitcoinBlockHash": "000000000000000000016a8369373771aefd233a002be140e57a23c370324de5",
+            "lifiSwapFee": "0",
+            "isUnderMaintenance": false,
+            "maintenanceDescription": "Sahal Wallet will be under maintenance for 30 to 60 minutes today at 6 P.M ",
+            "emplifaiUrl": "https://api.studio.thegraph.com/query/49464/lh-subgraph/version/latest",
+            "appsStatus": {
+                "mpower": true,
+                "tijarx": true,
+                "miro": true,
+                "emplifai": false
+            },
+            "solConfig": {
+                "feePayer": "7jQ6JoHeWxvXncorS2HYNJdA5ud1yT9bBh23XuRF3WUQ",
+                "feeReceiver": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                "platformFee": 0.01,
+                "gasRelayerFee": 0.01
+            },
+            "screeningConfig": {
+                "screeningFee": 6,
+                "walletAddresses": [
+                    {
+                        "chainType": "svm",
+                        "walletAddress": "F5D6gtmZ5ApRTRVKycj5HcQAjR4dv7EoXViwQGNCerNV"
+                    },
+                    {
+                        "chainType": "btc",
+                        "walletAddress": "tb1qurwcnfyp7tf55h2le8qzk04qy0lrc6jvu54wqd"
+                    },
+                    {
+                        "chainType": "evm",
+                        "walletAddress": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a"
+                    }
+                ]
+            },
+            "zakatCalc": {
+                "feeReceiverWallets": {
+                    "svm": "DAdmbuHd5Viw7bhtpLCYHxq2pf655GHAkaU3AS5JwJff",
+                    "evm": "0xfd45742d17eef5fa754364253807989c675b6e17",
+                    "btc": "tb1qansv5ay3r886ewq2vwn9r6v8tljhktvn2hmhs0"
+                },
+                "zakatOrgs": [
+                    {
+                        "name": "National Zakat Foundation",
+                        "description": "National Zakat Foundation is a ground-breaking initiative which aims to utilise Zakat funds and voluntary donations collected in Australia for the benefit of local, deserving recipients.",
+                        "link": "https://www.nzf.org.au/",
+                        "logoUrl": "https://www.nzf.org.au/favicon-32x32.png",
+                        "walletAddresses": {
+                            "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                            "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                            "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                        }
+                    }
+                ]
+            },
+            "createdAt": "2022-06-24T02:45:46.305Z",
+            "updatedAt": "2025-03-07T00:30:51.196Z"
+        }
+    },
+    "status": 200
+}
+```
+# Insert Bulk txns 
+* Added the following enums in **type** in the payload   
+ZAKAT, HALAL SCREENER, MRHB STORE   
+**Method:** POST   
+**API:**   
+```
+{{baseUrl}}/transaction/history/bulk/insert
+```
+**Body Params:**
+```
+{
+    "insertionSecret":"Z%4fgm24FDPO&2@",
+    "walletAddress":"0xfD45742D17Eef5Fa754364253807989C675b6e17",
+  
+    "blockChain":60,
+   "bulkTxns": [
+    {
+        "protocol":"lifi",
+        "timestamp":"172018922322121",
+        "tokenId":53,
+      "txHash": "0x3b045c268c443d27da2677d90dffe039a1014822218bb0afea4dccf91da6f0fe",
+      "amount": "1.121",
+      "fromAddr": "0xfD45742D17Eef5Fa754364253807989C675b6e17",
+      "toAddr": "0xc9b874cc735793b7DBeC07fBc047E6810cD731c7",
+      "type":"MRHB STORE" // possible enum values are (TRANSFER, RECEIVED, SENT, SWAP, ZAKAT, HALAL SCREENER, MRHB STORE)
+    }
+  ]
 }
 ```
