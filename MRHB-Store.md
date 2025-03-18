@@ -17,11 +17,22 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
  **Method:** GET         
 **API:**   
 ```
+{{baseUrl}}/store/gift/card
+```
+**Following attributes have been updated to the gift card listing payload**    
+* categoryId // Comma-separated **categoryId** are accepted to search for multiple categories   
+
+Please see the details here [Redeem Gift Card ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#redeem-gift-card-1)   
+ 
+## Gift Card Listing
+ **Method:** GET         
+**API:**   
+```
 {{baseUrl}}/store/gift/card/redeem
 ```
 **Following attributes have been added to the gift card redeem response**    
 * url
-* expiredAt      
+* expiredAt   
 
 Please see the details here [Redeem Gift Card ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#redeem-gift-card-1)
 
@@ -1028,7 +1039,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 **Params:**
 ```
 id: number // optional
-countryId: number // optional
+countryId: number // optional, // Comma-separated values are accepted to search for multiple categories e.g 3,4,10,.... 
 rank: number // optional
 search: string // optional
 pageNum: number // optional
