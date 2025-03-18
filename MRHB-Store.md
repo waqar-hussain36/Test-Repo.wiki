@@ -17,10 +17,11 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
  **Method:** GET         
 **API:**   
 ```
-{{baseUrl}}/store/gift/card
+{{baseUrl}}/store/gift/card/redeem
 ```
-**Following attributes have been updated to the gift card listing payload**    
-* categoryId // Comma-separated **categoryId** are accepted to search for multiple categories   
+**Following attributes have been added to the gift card redeem response**    
+* url
+* expiredAt    
 
 Please see the details here [Redeem Gift Card ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#redeem-gift-card-1)   
  
@@ -28,13 +29,12 @@ Please see the details here [Redeem Gift Card ](https://github.com/waqar-hussain
  **Method:** GET         
 **API:**   
 ```
-{{baseUrl}}/store/gift/card/redeem
+{{baseUrl}}/store/gift/card   
 ```
-**Following attributes have been added to the gift card redeem response**    
-* url
-* expiredAt   
+**Following attributes have been updated to the gift card listing payload**    
+* categoryId // Comma-separated values are accepted to search for multiple categories  
 
-Please see the details here [Redeem Gift Card ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#redeem-gift-card-1)
+Please see the details here [Redeem Gift Card Listing](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#gift-card-listing-1)
 
 # 07-03-2025 
 ## Sahal Info  
