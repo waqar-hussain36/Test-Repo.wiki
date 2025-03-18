@@ -12,7 +12,6 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 **Authentication is required for all endpoints.**    
 
 # Change Log    
-
 # 18-03-2025   
 ## Redeem Gift Card 
  **Method:** GET         
@@ -23,6 +22,8 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 **Following attributes have been added to the gift card redeem response**    
 * url
 * expiredAt      
+
+Please see the details here [Redeem Gift Card ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#redeem-gift-card-1)
 
 # 07-03-2025 
 ## Sahal Info  
