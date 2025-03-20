@@ -21,11 +21,11 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 ```
 **Added**    
 **Following attributes have been added to the gift card order response**    
-* logoURI 
+* logoURI // added in the paymentTokenId object
 
 **Removed**    
 **Following attributes have been removed from the gift card order response**    
-* logoUri  
+* logoUri  // removed from the paymentTokenId object
 
 Please see the details here [Gift Card Order Request](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request)  
 
@@ -36,12 +36,12 @@ Please see the details here [Gift Card Order Request](https://github.com/waqar-h
 {{baseUrl}}/store/operator/order
 ```
 **Added**    
-**Following attributes have been added to the Operator order response**    
-* logoURI 
+**Following attributes have been added to the operator order response**    
+* logoURI // added in the paymentTokenId object
 
 **Removed**    
-**Following attributes have been removed from the Operator order response**    
-* logoUri  
+**Following attributes have been removed from the operator order response**    
+* logoUri  // removed from the paymentTokenId object
 
 Please see the details here [Operator Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request-1)  
 
@@ -52,12 +52,12 @@ Please see the details here [Operator Order Request ](https://github.com/waqar-h
 {{baseUrl}}/store/esim/order
 ```
 **Added**    
-**Following attributes have been added to the Esim order response**    
-* logoURI 
+**Following attributes have been added to the eSIM order response**    
+* logoURI // added in the paymentTokenId object
 
 **Removed**    
-**Following attributes have been removed from the Esim order response**    
-* logoUri  
+**Following attributes have been removed from the eSIM order response**    
+* logoUri  // removed from the paymentTokenId object
 
 Please see the details here [Esim Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request-2)  
 
@@ -69,13 +69,13 @@ Please see the details here [Esim Order Request ](https://github.com/waqar-hussa
 ```
 **Added**    
 **Following attributes have been added to the update pre-order request response**    
-* logoURI 
+* logoURI // added in the paymentTokenId object
 
 **Removed**    
 **Following attributes have been removed from the update pre-order request response**    
-* logoUri  
+* logoUri  // removed from the paymentTokenId object
 
-Please see the details here [Update pre-Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#update-pre-order-request)  
+Please see the details here [Update pre-Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#update-pre-order-request-1)  
 
 # 18-03-2025   
 ## Redeem Gift Card 
