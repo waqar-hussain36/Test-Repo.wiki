@@ -19,13 +19,9 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 ```
 {{baseUrl}}/store/gift/card/order
 ```
-**Added**    
-**Following attributes have been added to the gift card order response**    
-* logoURI // added in the paymentTokenId object
-
-**Removed**    
-**Following attributes have been removed from the gift card order response**    
-* logoUri  // removed from the paymentTokenId object
+**Replaced**    
+**Following attributes have been replaced to the gift card order response**    
+* Replaced **logoUri** with **logoURI** (updated inside the paymentTokenId object
 
 Please see the details here [Gift Card Order Request](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request)  
 
@@ -35,13 +31,9 @@ Please see the details here [Gift Card Order Request](https://github.com/waqar-h
 ```
 {{baseUrl}}/store/operator/order
 ```
-**Added**    
-**Following attributes have been added to the operator order response**    
-* logoURI // added in the paymentTokenId object
-
-**Removed**    
-**Following attributes have been removed from the operator order response**    
-* logoUri  // removed from the paymentTokenId object
+**Replaced**    
+**Following attributes have been replaced to the gift card order response**    
+* Replaced **logoUri** with **logoURI** (updated inside the paymentTokenId object
 
 Please see the details here [Operator Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request-1)  
 
@@ -51,13 +43,9 @@ Please see the details here [Operator Order Request ](https://github.com/waqar-h
 ```
 {{baseUrl}}/store/esim/order
 ```
-**Added**    
-**Following attributes have been added to the eSIM order response**    
-* logoURI // added in the paymentTokenId object
-
-**Removed**    
-**Following attributes have been removed from the eSIM order response**    
-* logoUri  // removed from the paymentTokenId object
+**Replaced**    
+**Following attributes have been replaced to the gift card order response**    
+* Replaced **logoUri** with **logoURI** (updated inside the paymentTokenId object
 
 Please see the details here [Esim Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request-2)  
 
@@ -67,13 +55,9 @@ Please see the details here [Esim Order Request ](https://github.com/waqar-hussa
 ```
 {{baseUrl}}/mrhb/store/order
 ```
-**Added**    
-**Following attributes have been added to the update pre-order request response**    
-* logoURI // added in the paymentTokenId object
-
-**Removed**    
-**Following attributes have been removed from the update pre-order request response**    
-* logoUri  // removed from the paymentTokenId object
+**Replaced**    
+**Following attributes have been replaced to the gift card order response**    
+* Replaced **logoUri** with **logoURI** (updated inside the paymentTokenId object
 
 Please see the details here [Update pre-Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#update-pre-order-request-1)  
 
@@ -2528,7 +2512,7 @@ pageSize: number // optional
                 "symbol": "usdc",
                 "blockChain": 501,
                 "decimals": 6,
-                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
                 "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr"
             },
             "esimPkgId": {
