@@ -12,6 +12,71 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 **Authentication is required for all endpoints.**    
 
 # Change Log    
+# 20-03-2025    
+## Gift Card Order Request   
+ **Method:** POST            
+**API:**   
+```
+{{baseUrl}}/store/gift/card/order
+```
+**Added**    
+**Following attributes have been added to the gift card order response**    
+* logoURI 
+
+**Removed**    
+**Following attributes have been removed from the gift card order response**    
+* logoUri  
+
+Please see the details here [Gift Card Order Request](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request)  
+
+## Operator Order Request           
+ **Method:** POST            
+**API:**   
+```
+{{baseUrl}}/store/operator/order
+```
+**Added**    
+**Following attributes have been added to the Operator order response**    
+* logoURI 
+
+**Removed**    
+**Following attributes have been removed from the Operator order response**    
+* logoUri  
+
+Please see the details here [Operator Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request-1)  
+
+## Esim Order Request        
+ **Method:** POST            
+**API:**   
+```
+{{baseUrl}}/store/esim/order
+```
+**Added**    
+**Following attributes have been added to the Esim order response**    
+* logoURI 
+
+**Removed**    
+**Following attributes have been removed from the Esim order response**    
+* logoUri  
+
+Please see the details here [Esim Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request-2)  
+
+## Update pre-Order Request    
+ **Method:** PUT            
+**API:**   
+```
+{{baseUrl}}/mrhb/store/order
+```
+**Added**    
+**Following attributes have been added to the update pre-order request response**    
+* logoURI 
+
+**Removed**    
+**Following attributes have been removed from the update pre-order request response**    
+* logoUri  
+
+Please see the details here [Update pre-Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#update-pre-order-request)  
+
 # 18-03-2025   
 ## Redeem Gift Card 
  **Method:** GET         
@@ -475,7 +540,7 @@ walletAddr: string // optional and will be required with the paymentTokenId
             "symbol": "eth",
             "blockChain": 60,
             "decimals": 18,
-            "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
             "address": "0x0dead"
         },
         "giftCardId": {
@@ -1148,7 +1213,7 @@ promoCode: string // optional
                 "symbol": "eth",
                 "blockChain": 60,
                 "decimals": 18,
-                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
                 "address": "0x0dead"
             },
             "giftCardId": {
@@ -1836,7 +1901,7 @@ locationCode: string // optional
                 "symbol": "usdc",
                 "blockChain": 501,
                 "decimals": 6,
-                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
                 "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr"
             },
             "operatorId": {
@@ -2295,7 +2360,7 @@ promoCode: string // optional
                 "symbol": "usdt",
                 "blockChain": 60,
                 "decimals": 18,
-                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
                 "address": "0x559abc72c6f18eea58a8e963e483c921c47d39d3"
             },
             "esimPkgId": {
