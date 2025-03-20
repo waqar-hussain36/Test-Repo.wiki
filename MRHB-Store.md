@@ -32,7 +32,7 @@ Please see the details here [Gift Card Order Request](https://github.com/waqar-h
 {{baseUrl}}/store/operator/order
 ```
 **Replaced**    
-**Following attributes have been replaced to the gift card order response**    
+**Following attributes have been replaced to the operator order response**    
 * Replaced **logoUri** with **logoURI** (updated inside the paymentTokenId object
 
 Please see the details here [Operator Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request-1)  
@@ -44,7 +44,7 @@ Please see the details here [Operator Order Request ](https://github.com/waqar-h
 {{baseUrl}}/store/esim/order
 ```
 **Replaced**    
-**Following attributes have been replaced to the gift card order response**    
+**Following attributes have been replaced to the eSIM order response**    
 * Replaced **logoUri** with **logoURI** (updated inside the paymentTokenId object
 
 Please see the details here [Esim Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#order-request-2)  
@@ -56,7 +56,7 @@ Please see the details here [Esim Order Request ](https://github.com/waqar-hussa
 {{baseUrl}}/mrhb/store/order
 ```
 **Replaced**    
-**Following attributes have been replaced to the gift card order response**    
+**Following attributes have been replaced to the update pre-order response**    
 * Replaced **logoUri** with **logoURI** (updated inside the paymentTokenId object
 
 Please see the details here [Update pre-Order Request ](https://github.com/waqar-hussain36/Test-Repo/wiki/MRHB-Store#update-pre-order-request-1)  
