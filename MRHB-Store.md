@@ -12,6 +12,87 @@ This module provides APIs for managing gift cards, operators, and eSIM packages.
 **Authentication is required for all endpoints.**    
 
 # Change Log    
+# 24-03-2025    
+## Gift Card Listing   
+ **Method:** GET            
+**API:**   
+```
+{{baseUrl}}/store/admin/gift/card
+```
+**Added**  
+**Following attributes have been added to the gift card listing response**       
+* total   
+Please see the details here [Gift Card Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#gift-card-listing-2)  
+
+## Operator Listing   
+ **Method:** GET            
+**API:**   
+```
+{{baseUrl}}/store/admin/operator
+```
+**Added**  
+**Following attributes have been added to the operator listing response**       
+* total   
+Please see the details here [Operator Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)  
+
+## Category Listing   
+ **Method:** GET            
+**API:**   
+```
+{{baseUrl}}/store/admin/gift/card/category
+```
+**Added**  
+**Following attributes have been added to the category listing response**       
+* total   
+Please see the details here [Category Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#category-listing-1)  
+
+## Order Listing   
+ **Method:** GET            
+**API:**   
+```
+{{baseUrl}}/admin/store/order
+```
+**Added**  
+**Following attributes have been added to the order listing response**       
+* total   
+Please see the details here [Order Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)
+
+## Sahal Info   
+ **Method:** PUT            
+**API:**   
+```
+{{baseUrl}}/sahalinfo
+```
+**Removed**  
+**Following attributes have been removed from the sahal info payload**       
+* **feeReceiver** and **feePayer** from the solConfig object
+* **walletAddresses** from the screeningConfig objet
+Please see the details here [Sahal Info](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#get-sahal-info)
+
+# MRHB Store
+## Admin Portal     
+**Following endpoints have been added to the mrhb store module**   
+### Country Listing     
+**Method:** GET            
+**API:**   
+```
+{{baseUrl}}/admin/store/country
+```
+### Enable/Dsiable Country Toggle         
+**Method:** Put            
+**API:**   
+```
+{{baseUrl}}/admin/store/country/toggle
+```
+
+### Region Listing     
+**Method:** GET            
+**API:**   
+```
+{{baseUrl}}/admin/store/region
+```
+Please see the details here [MRHB Store](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)
+
 # 20-03-2025    
 ## Gift Card Order Request   
  **Method:** POST            
@@ -910,6 +991,7 @@ status: enum // optional, possible enum values are (PAYMENT PENDING, AWAITING PA
 ```
 {
     "message": "Order transactions",
+    "total": 636,
     "data": {
         "orders": [
             {
@@ -994,6 +1076,7 @@ status: enum // optional, possible enum values are (PAYMENT PENDING, AWAITING PA
 {
     "message": "Order transactions",
     "data": {
+        "total": 636,
         "orders": [
             {
                 ....................,
@@ -1043,6 +1126,7 @@ status: enum // optional, possible enum values are (PAYMENT PENDING, AWAITING PA
 ```
 {
     "message": "Order transactions",
+    "total": 636,
     "data": {
         "orders": [
             {
@@ -1388,6 +1472,7 @@ allowedCountries: string // optional, comma seprated string
 {
     "message": "Success",
     "data": {
+        "total": 14,
         "giftCards": [
             {
                 "id": 17081,
@@ -2029,6 +2114,7 @@ provider: enum // optional, possible enum values are (RELOADLY)
 {
     "message": "Success",
     "data": {
+        "total": 802,
         "giftCards": [
             {
                 "id": 1607,
@@ -2949,6 +3035,7 @@ isDefaultCategory: boolean // optional
 {
     "message": "Categories",
     "data": {
+        "total": 9,
         "categories": [
             {
                 "id": 1,
@@ -3007,6 +3094,17 @@ isDefaultCategory: boolean // optional
 **API:**   
 ```
 {{baseUrl}}/sahalinfo
+```
+**Payload:**
+```
+solConfig: {
+platformFee: number // optional,
+gasRelayerFee: number // optional
+}
+screeningConfig:{
+screeningFee: number //required
+}
+
 ```
 **Response:**
 ```
@@ -3118,5 +3216,112 @@ ZAKAT, HALAL SCREENER, MRHB STORE
       "type":"MRHB STORE" // possible enum values are (TRANSFER, RECEIVED, SENT, SWAP, ZAKAT, HALAL SCREENER, MRHB STORE)
     }
   ]
+}
+```
+
+# MRHB Store  
+## Admin Portal   
+### Country Listing   
+**Method:** GET   
+**API:**   
+```
+{{baseUrl}}/admin/store/country
+```
+**Params:**
+```
+id: number // optional
+search: string // optional
+isEnabled: boolean // optional
+```
+**Response:**
+```
+{
+    "message": "Countries",
+    "data": {
+        "total": 1,
+        "countries": [
+            {
+                "id": 110,
+                "name": "Dominica",
+                "isoCode2": "dm",
+                "isoCode3": "dma",
+                "flagUrl": "https://s3.amazonaws.com/rld-flags/dm.svg",
+                "currencySymbol": "XCD",
+                "phoneCode": "+1767",
+                "isEnabled": true,
+                "createdAt": "2025-02-17T12:40:57.552Z",
+                "updatedAt": "2025-03-24T02:08:03.093Z"
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+### Region Listing   
+**Method:** GET   
+**API:**   
+```
+{{baseUrl}}/admin/store/region
+```
+**Params:**
+```
+id: number // optional
+search: string // optional
+```
+**Response:**
+```
+{
+    "message": "Regions",
+    "data": {
+        "total": 1,
+        "regions": [
+            {
+                "id": 16,
+                "name": "caribbean",
+                "flagUrl": "https://gloesim.com/assets/images/continents/caribbean.svg",
+                "providerInfo": [
+                    {
+                        "id": 9,
+                        "provider": "GLOESIM"
+                    }
+                ],
+                "createdAt": "2025-02-20T03:21:19.971Z",
+                "updatedAt": "2025-02-20T03:21:19.971Z"
+            }
+        ]
+    },
+    "status": 200
+}
+```
+### Enable/disable Country Toggle      
+**Method:** Put   
+**API:**   
+```
+{{baseUrl}}/admin/store/country/toggle
+```
+**Params:**
+```
+id: number // required
+```
+**Response:**
+```
+{
+    "message": "Country has been enabled successfully",
+    "data": {
+        "country": {
+            "id": 110,
+            "name": "Dominica",
+            "isoCode2": "dm",
+            "isoCode3": "dma",
+            "flagUrl": "https://s3.amazonaws.com/rld-flags/dm.svg",
+            "currencySymbol": "XCD",
+            "phoneCode": "+1767",
+            "isEnabled": true,
+            "createdAt": "2025-02-17T12:40:57.552Z",
+            "updatedAt": "2025-03-24T02:07:57.917Z"
+        }
+    },
+    "status": 200
 }
 ```
