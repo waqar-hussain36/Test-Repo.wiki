@@ -78,7 +78,7 @@ Please see the details here [Update Sahal Info](https://github.com/Marhaba-DeFi/
 ```
 {{baseUrl}}/admin/store/country
 ```   
-Please see the details here [Country Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)     
+Please see the details here [Country Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#country-listing-2)     
 
 ### Enable/Dsiable Country Toggle         
 **Method:** Put            
@@ -86,7 +86,7 @@ Please see the details here [Country Listing](https://github.com/Marhaba-DeFi/sa
 ```
 {{baseUrl}}/admin/store/country/toggle
 ```
-Please see the details here [Enable/Dsiable Country Toggle](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)
+Please see the details here [Enable/Dsiable Country Toggle](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#enabledisable-country-toggle)
 
 ### Region Listing     
 **Method:** GET            
@@ -94,7 +94,7 @@ Please see the details here [Enable/Dsiable Country Toggle](https://github.com/M
 ```
 {{baseUrl}}/admin/store/region
 ```
-Please see the details here [Region Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)
+Please see the details here [Region Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#region-listing-2)
 
 # 20-03-2025    
 ## Gift Card Order Request   
