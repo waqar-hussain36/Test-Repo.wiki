@@ -3104,6 +3104,7 @@ gasRelayerFee: number // optional
 screeningConfig:{
 screeningFee: number //required
 }
+...................
 
 ```
 **Response:**
