@@ -77,13 +77,16 @@ Please see the details here [Update Sahal Info](https://github.com/Marhaba-DeFi/
 **API:**   
 ```
 {{baseUrl}}/admin/store/country
-```
+```   
+Please see the details here [Country Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)     
+
 ### Enable/Dsiable Country Toggle         
 **Method:** Put            
 **API:**   
 ```
 {{baseUrl}}/admin/store/country/toggle
 ```
+Please see the details here [Enable/Dsiable Country Toggle](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)
 
 ### Region Listing     
 **Method:** GET            
@@ -91,7 +94,7 @@ Please see the details here [Update Sahal Info](https://github.com/Marhaba-DeFi/
 ```
 {{baseUrl}}/admin/store/region
 ```
-Please see the details here [MRHB Store](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)
+Please see the details here [Region Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)
 
 # 20-03-2025    
 ## Gift Card Order Request   
@@ -1155,6 +1158,110 @@ status: enum // optional, possible enum values are (PAYMENT PENDING, AWAITING PA
                 }
             }
         ]
+    },
+    "status": 200
+}
+```   
+### Country Listing   
+**Method:** GET   
+**API:**   
+```
+{{baseUrl}}/admin/store/country
+```
+**Params:**
+```
+id: number // optional
+search: string // optional
+isEnabled: boolean // optional
+```
+**Response:**
+```
+{
+    "message": "Countries",
+    "data": {
+        "total": 1,
+        "countries": [
+            {
+                "id": 110,
+                "name": "Dominica",
+                "isoCode2": "dm",
+                "isoCode3": "dma",
+                "flagUrl": "https://s3.amazonaws.com/rld-flags/dm.svg",
+                "currencySymbol": "XCD",
+                "phoneCode": "+1767",
+                "isEnabled": true,
+                "createdAt": "2025-02-17T12:40:57.552Z",
+                "updatedAt": "2025-03-24T02:08:03.093Z"
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+### Region Listing   
+**Method:** GET   
+**API:**   
+```
+{{baseUrl}}/admin/store/region
+```
+**Params:**
+```
+id: number // optional
+search: string // optional
+```
+**Response:**
+```
+{
+    "message": "Regions",
+    "data": {
+        "total": 1,
+        "regions": [
+            {
+                "id": 16,
+                "name": "caribbean",
+                "flagUrl": "https://gloesim.com/assets/images/continents/caribbean.svg",
+                "providerInfo": [
+                    {
+                        "id": 9,
+                        "provider": "GLOESIM"
+                    }
+                ],
+                "createdAt": "2025-02-20T03:21:19.971Z",
+                "updatedAt": "2025-02-20T03:21:19.971Z"
+            }
+        ]
+    },
+    "status": 200
+}
+```
+### Enable/disable Country Toggle      
+**Method:** Put   
+**API:**   
+```
+{{baseUrl}}/admin/store/country/toggle
+```
+**Params:**
+```
+id: number // required
+```
+**Response:**
+```
+{
+    "message": "Country has been enabled successfully",
+    "data": {
+        "country": {
+            "id": 110,
+            "name": "Dominica",
+            "isoCode2": "dm",
+            "isoCode3": "dma",
+            "flagUrl": "https://s3.amazonaws.com/rld-flags/dm.svg",
+            "currencySymbol": "XCD",
+            "phoneCode": "+1767",
+            "isEnabled": true,
+            "createdAt": "2025-02-17T12:40:57.552Z",
+            "updatedAt": "2025-03-24T02:07:57.917Z"
+        }
     },
     "status": 200
 }
@@ -3307,112 +3414,5 @@ ZAKAT, HALAL SCREENER, MRHB STORE
       "type":"MRHB STORE" // possible enum values are (TRANSFER, RECEIVED, SENT, SWAP, ZAKAT, HALAL SCREENER, MRHB STORE)
     }
   ]
-}
-```
-
-# MRHB Store  
-## Admin Portal   
-### Country Listing   
-**Method:** GET   
-**API:**   
-```
-{{baseUrl}}/admin/store/country
-```
-**Params:**
-```
-id: number // optional
-search: string // optional
-isEnabled: boolean // optional
-```
-**Response:**
-```
-{
-    "message": "Countries",
-    "data": {
-        "total": 1,
-        "countries": [
-            {
-                "id": 110,
-                "name": "Dominica",
-                "isoCode2": "dm",
-                "isoCode3": "dma",
-                "flagUrl": "https://s3.amazonaws.com/rld-flags/dm.svg",
-                "currencySymbol": "XCD",
-                "phoneCode": "+1767",
-                "isEnabled": true,
-                "createdAt": "2025-02-17T12:40:57.552Z",
-                "updatedAt": "2025-03-24T02:08:03.093Z"
-            }
-        ]
-    },
-    "status": 200
-}
-```
-
-### Region Listing   
-**Method:** GET   
-**API:**   
-```
-{{baseUrl}}/admin/store/region
-```
-**Params:**
-```
-id: number // optional
-search: string // optional
-```
-**Response:**
-```
-{
-    "message": "Regions",
-    "data": {
-        "total": 1,
-        "regions": [
-            {
-                "id": 16,
-                "name": "caribbean",
-                "flagUrl": "https://gloesim.com/assets/images/continents/caribbean.svg",
-                "providerInfo": [
-                    {
-                        "id": 9,
-                        "provider": "GLOESIM"
-                    }
-                ],
-                "createdAt": "2025-02-20T03:21:19.971Z",
-                "updatedAt": "2025-02-20T03:21:19.971Z"
-            }
-        ]
-    },
-    "status": 200
-}
-```
-### Enable/disable Country Toggle      
-**Method:** Put   
-**API:**   
-```
-{{baseUrl}}/admin/store/country/toggle
-```
-**Params:**
-```
-id: number // required
-```
-**Response:**
-```
-{
-    "message": "Country has been enabled successfully",
-    "data": {
-        "country": {
-            "id": 110,
-            "name": "Dominica",
-            "isoCode2": "dm",
-            "isoCode3": "dma",
-            "flagUrl": "https://s3.amazonaws.com/rld-flags/dm.svg",
-            "currencySymbol": "XCD",
-            "phoneCode": "+1767",
-            "isEnabled": true,
-            "createdAt": "2025-02-17T12:40:57.552Z",
-            "updatedAt": "2025-03-24T02:07:57.917Z"
-        }
-    },
-    "status": 200
 }
 ```
