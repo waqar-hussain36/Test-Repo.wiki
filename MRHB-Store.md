@@ -57,7 +57,7 @@ Please see the details here [Category Listing](https://github.com/Marhaba-DeFi/s
 * total   
 Please see the details here [Order Listing](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#operator-listing-1)
 
-## Sahal Info   
+## Update Sahal Info   
  **Method:** PUT            
 **API:**   
 ```
@@ -67,7 +67,7 @@ Please see the details here [Order Listing](https://github.com/Marhaba-DeFi/saha
 **Following attributes have been removed from the sahal info payload**       
 * **feeReceiver** and **feePayer** from the solConfig object
 * **walletAddresses** from the screeningConfig object     
-Please see the details here [Sahal Info](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#get-sahal-info)
+Please see the details here [Update Sahal Info](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#update-sahal-info)
 
 # MRHB Store
 ## Admin Portal     
@@ -3091,6 +3091,96 @@ isDefaultCategory: boolean // optional
 # Sahal Info   
 ## Get Sahal Info   
 **Method:** GET     
+**API:**   
+```
+{{baseUrl}}/sahalinfo
+```
+**Response:**
+```
+{
+    "message": "sahal info",
+    "data": {
+        "sahalInfo": {
+            "id": 1,
+            "iosVersion": "3.11.34",
+            "androidVersion": "3.11.34",
+            "androidStoreUrl": "https://play.google.com/store/apps/details?id=sahal.wallet.app",
+            "iosStoreUrl": "https://apps.apple.com/us/app/sahal-wallet/id1602366920",
+            "referralBaseLink": "https://mrhb.network/",
+            "referralUriPrefix": "https://sahal.mrhb.network/",
+            "sahalReferralDescription": "<ol><li>Copy and share your unique Referral Link.</li><li>Your friend creates a new Sahal Wallet using your Referral Link.</li><li>Your friend deposits at least 300 MRHB and keep this balance for a minimum of 7 days in their wallet.</li><li>Both you and your friend receive a reward of 50 MRHB which will be deposited at the end of the calendar month.</li></ol>",
+            "minBalanceForReferral": "10000",
+            "referralBalanceHoldingDays": "14",
+            "tokenDisableDays": "14",
+            "privacyPolicy": "",
+            "termsAndConditions": "",
+            "platformSwapFee": "0.8",
+            "gateCurrencies": "USDT,BTC,ETH",
+            "gateMerchantId": "1447615",
+            "bitcoinBlockHash": "000000000000000000016a8369373771aefd233a002be140e57a23c370324de5",
+            "lifiSwapFee": "0",
+            "isUnderMaintenance": false,
+            "maintenanceDescription": "Sahal Wallet will be under maintenance for 30 to 60 minutes today at 6 P.M ",
+            "emplifaiUrl": "https://api.studio.thegraph.com/query/49464/lh-subgraph/version/latest",
+            "appsStatus": {
+                "mpower": true,
+                "tijarx": true,
+                "miro": true,
+                "emplifai": false
+            },
+            "solConfig": {
+                "feePayer": "7jQ6JoHeWxvXncorS2HYNJdA5ud1yT9bBh23XuRF3WUQ",
+                "feeReceiver": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                "platformFee": 0.01,
+                "gasRelayerFee": 0.01
+            },
+            "screeningConfig": {
+                "screeningFee": 6,
+                "walletAddresses": [
+                    {
+                        "chainType": "svm",
+                        "walletAddress": "F5D6gtmZ5ApRTRVKycj5HcQAjR4dv7EoXViwQGNCerNV"
+                    },
+                    {
+                        "chainType": "btc",
+                        "walletAddress": "tb1qurwcnfyp7tf55h2le8qzk04qy0lrc6jvu54wqd"
+                    },
+                    {
+                        "chainType": "evm",
+                        "walletAddress": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a"
+                    }
+                ]
+            },
+            "zakatCalc": {
+                "feeReceiverWallets": {
+                    "svm": "DAdmbuHd5Viw7bhtpLCYHxq2pf655GHAkaU3AS5JwJff",
+                    "evm": "0xfd45742d17eef5fa754364253807989c675b6e17",
+                    "btc": "tb1qansv5ay3r886ewq2vwn9r6v8tljhktvn2hmhs0"
+                },
+                "zakatOrgs": [
+                    {
+                        "name": "National Zakat Foundation",
+                        "description": "National Zakat Foundation is a ground-breaking initiative which aims to utilise Zakat funds and voluntary donations collected in Australia for the benefit of local, deserving recipients.",
+                        "link": "https://www.nzf.org.au/",
+                        "logoUrl": "https://www.nzf.org.au/favicon-32x32.png",
+                        "walletAddresses": {
+                            "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                            "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                            "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                        }
+                    }
+                ]
+            },
+            "createdAt": "2022-06-24T02:45:46.305Z",
+            "updatedAt": "2025-03-07T00:30:51.196Z"
+        }
+    },
+    "status": 200
+}
+```
+
+## Update Sahal Info   
+**Method:** Put     
 **API:**   
 ```
 {{baseUrl}}/sahalinfo
