@@ -66,7 +66,7 @@ Please see the details here [Order Listing](https://github.com/Marhaba-DeFi/saha
 **Removed**  
 **Following attributes have been removed from the sahal info payload**       
 * **feeReceiver** and **feePayer** from the solConfig object
-* **walletAddresses** from the screeningConfig objet
+* **walletAddresses** from the screeningConfig object     
 Please see the details here [Sahal Info](https://github.com/Marhaba-DeFi/sahal_wallet_be/wiki/MRHB-Store#get-sahal-info)
 
 # MRHB Store
