@@ -451,15 +451,16 @@ const txid = await connection.sendTransaction(deserializedTx)
    "bulkTxns": [
      {
       "protocol":enum // optional and will be required if type is SWAP, possible enum values are(lifi, letsexchange, socket, change now)
-      "timestamp":string
-      "letsExcSwapId":string
+      "timestamp":string // optional
+      "letsExcSwapId":string // optional
       "txHash": string // required
       "amount": string // required
       "tokenId":number // required
       "fromAddr": string // required
       "toAddr": string // required
       "gasFeeTokenId": number // optional
-      "gasFee": string
+      "gasFee": string // optional
+      "swapId": string // optional
       "type": enum // optional and possible enum values are(TRANSFER, RECEIVED, SENT, SWAP, ZAKAT, HALAL SCREENER, MRHB STORE)
       "walletAddres": string // required
     }
