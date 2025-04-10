@@ -123,6 +123,7 @@ routesId: string, // required if version = 2
 payload: [] // deprecated and will be removed in the next release, will be required without version for now
 ```
      
+**Evm(erc20) to btc swap**    
 **Response for evm(erc20) to btc:**  
 ```
 {
@@ -172,6 +173,7 @@ payload: [] // deprecated and will be removed in the next release, will be requi
 }
 ```
 
+**Evm(native) to btc swap**
 **Response for evm(native) to btc:**  
 ```
 {
@@ -222,7 +224,7 @@ payload: [] // deprecated and will be removed in the next release, will be requi
 ```
   
 
-**Note:**  
+**Btc to evm swap**     
 * **swapId** is used to check the transaction status and will be stored in the transaction history for tracking purposes.
 
 * In the txReq **data** field contains the transaction created using BlockCypher you can parse and use it to sign the transaction.
@@ -297,8 +299,8 @@ payload: [] // deprecated and will be removed in the next release, will be requi
     "status": 200
 }
 ```
-**Note:**   
-* In the **txReq** to, from and chainId are hust for information.
+**Svm to btc swap**      
+* In the **txReq** to, from and chainId are just for information.
 
 * Deserialize **data** given in the txReq and signed the transaction. 
 
@@ -357,7 +359,7 @@ const txid = await connection.sendTransaction(deserializedTx)
 ```
 
 
-**Note:**  
+**Btc to svm swap**  
 * **swapId** is used to check the transaction status and will be stored in the transaction history for tracking purposes.
 
 * In the txReq **data** field contains the transaction created using BlockCypher you can parse and use it to sign the transaction.
