@@ -123,7 +123,7 @@ routesId: string, // required if version = 2
 payload: [] // deprecated and will be removed in the next release, will be required without version for now
 ```
      
-**Evm(erc20) to btc swap**    
+**Evm(erc20) to btc swap**      
 **Response for evm(erc20) to btc:**  
 ```
 {
@@ -172,8 +172,8 @@ payload: [] // deprecated and will be removed in the next release, will be requi
     "status": 200
 }
 ```
-
-**Evm(native) to btc swap**
+ 
+**Evm(native) to btc swap**       
 **Response for evm(native) to btc:**  
 ```
 {
@@ -224,14 +224,14 @@ payload: [] // deprecated and will be removed in the next release, will be requi
 ```
   
 
-**Btc to evm swap**     
+**Btc to evm swap**       
 * **swapId** is used to check the transaction status and will be stored in the transaction history for tracking purposes.
 
 * In the txReq **data** field contains the transaction created using BlockCypher you can parse and use it to sign the transaction.
 
-* In the txReq **value** field holds the actual amount to transfer represented in hexadecimal format.      
+* In the txReq **value** field holds the actual amount to transfer represented in hexadecimal format.        
 
-**Method to use data directly to assign the transaction**    
+**Method to use data directly to assign the transaction**      
 ```
   const createTx = JSON.parse(Buffer.from(base64String, 'base64').toString('utf-8'))
         const ECPair = ecfacory.ECPairFactory(secp)
@@ -252,7 +252,7 @@ payload: [] // deprecated and will be removed in the next release, will be requi
             await axios.post(`${BLOCKCYPHER_BASE_URL}/txs/send`, JSON.stringify(createTx))
         ).data
 ```
-**Response for btc to evm:**
+**Response for btc to evm:**            
 ```
 {
     "message": "Success",
@@ -299,12 +299,12 @@ payload: [] // deprecated and will be removed in the next release, will be requi
     "status": 200
 }
 ```
-**Svm to btc swap**      
+**Svm to btc swap**        
 * In the **txReq** to, from and chainId are just for information.
 
-* Deserialize **data** given in the txReq and signed the transaction. 
+* Deserialize **data** given in the txReq and signed the transaction.      
 
-**Method to use data directly to assign the transaction**   
+**Method to use data directly to assign the transaction**      
 ```
 const decodedTx = Buffer.from(serializedTxBase64, 'base64')
 const deserializedTx = VersionedTransaction.deserialize(decodedTx)
@@ -312,7 +312,7 @@ deserializedTx.sign([fromWallet])
 const txid = await connection.sendTransaction(deserializedTx)
 ```
 
-**Response for svm to btc:**
+**Response for svm to btc:**         
 ```
 {
     "message": "Success",
@@ -359,14 +359,14 @@ const txid = await connection.sendTransaction(deserializedTx)
 ```
 
 
-**Btc to svm swap**  
+**Btc to svm swap**          
 * **swapId** is used to check the transaction status and will be stored in the transaction history for tracking purposes.
 
 * In the txReq **data** field contains the transaction created using BlockCypher you can parse and use it to sign the transaction.
 
-* In the txReq **value** field holds the actual amount to transfer represented in hexadecimal format.      
+* In the txReq **value** field holds the actual amount to transfer represented in hexadecimal format.        
 
-**Method to use data directly to assign the transaction**    
+**Method to use data directly to assign the transaction**     
 ```
   const createTx = JSON.parse(Buffer.from(base64String, 'base64').toString('utf-8'))
         const ECPair = ecfacory.ECPairFactory(secp)
@@ -388,7 +388,7 @@ const txid = await connection.sendTransaction(deserializedTx)
         ).data
 ```
 
-**Response for btc to svm:**
+**Response for btc to svm:**          
 ```
 {
     "message": "Success",
@@ -436,22 +436,109 @@ const txid = await connection.sendTransaction(deserializedTx)
 }
 ```
 
-## Transaction status     
+## Insert transaction history      
+         
+**Request:** POST  
+**API:**  
+```
+{{baseUrl}}/transaction/history/bulk/insert            
+```
+      
+**payLoad:**   
+```
+{
+    "insertionSecret":string // required
+   "bulkTxns": [
+     {
+      "protocol":enum // optional and will be required if type is SWAP, possible enum values are(lifi, letsexchange, socket, change now)
+      "timestamp":string
+      "letsExcSwapId":string
+      "txHash": string // required
+      "amount": string // required
+      "tokenId":number // required
+      "fromAddr": string // required
+      "toAddr": string // required
+      "gasFeeTokenId": number // optional
+      "gasFee": string
+      "type": enum // optional and possible enum values are(TRANSFER, RECEIVED, SENT, SWAP, ZAKAT, HALAL SCREENER, MRHB STORE)
+      "walletAddres": string // required
+    }
+  ]
+}  
+```
+    
+**Response:**   
+```
+{
+    "message": "Success",
+    "data": {},
+    "status": 200
+}
+```
+
+## Get transaction history         
          
 **Request:** GET  
 **API:**  
 ```
-{{baseUrl}}/swap/status
+{{baseUrl}}/transaction/history
+```
+      
+**payLoad:**   
+```
+
+**Response:**   
+```
+{
+    "message": "Success",
+    "data": {
+        "history": [
+            {
+                "id": 43591,
+                "toAddr": "0xc9b874cc735793b7dbec07fbc047e6810cd731c7",
+                "fromAddr": "0x30ad323136e7bd732cdbd7662e0bb9ff430c4afc",
+                "amount": "63.4988025",
+                "status": "CONFIRMED",
+                "txHash": "0xfd01a067c487dd91e1cda089fc0ae0b726eb2cd9282bc9927c608c21ed7760a1",
+                "timestamp": "1744270632",
+                "blockChain": 60,
+                "chainId": 11155111,
+                "blockNum": 8089321,
+                "tokenAddress": "0x559abc72c6f18eea58a8e963e483c921c47d39d3",
+                "symbol": "USDT",
+                "createdAt": "2025-04-10T02:37:18.894Z",
+                "tokenIcon": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                "unit": null,
+                "letsExcSwapId": null,
+                "swapId": "283926ecaac5dc",
+                "confirmations": null,
+                "gasFee": null,
+                "type": "SWAP",
+                "protocol": "change now",
+                "gasFeeTokenId": null
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+## Transaction status      
+         
+**Request:** GET  
+**API:**  
+```
+{{baseUrl}}/swap/status            
 ```
       
 **payLoad:**   
 ```
 protocol: enum, // required and enum values are (lifi, change now)
-txHash: string, // We use the swapId `3a2360771439a3`, generated by ChangeNow, as received in the create transaction response.  
+txHash: string, // We use the swapId `3a2360771439a3`, generated by ChangeNow, as received in the create transaction response and in the transaction history.  
 ```
      
 **Note:**
-* Possible status for change now swap ( NEW, WAITING, PENDING, WAIT DESTINATION TRANSACTION, SENDING, DONE, FAILED, REFUNDED, VERIFYING)
+* Possible status for change now swap are( PENDING, DONE, FAILED, REFUNDED)
 **Response:**   
 ```
 {
