@@ -483,9 +483,6 @@ const txid = await connection.sendTransaction(deserializedTx)
 ```
 {{baseUrl}}/transaction/history
 ```
-      
-**payLoad:**   
-```
 
 **Response:**   
 ```
