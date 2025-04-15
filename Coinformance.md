@@ -1,6 +1,6 @@
 ## Coinformance    
 ### Portfolio Pay Transactions     
-Portfolio subscription payment required transactions     
+This endpoint retrieves the portfolio payment required transactions   
 
 Method: POST     
 API
@@ -9,6 +9,11 @@ API
 ```
 **Response**  
 ```
+{
+    "message": "Success",
+    "data": [...........],
+    "status": 200
+}
 ```
 ### Portfolio Pay Transactions     
 Pay portfolio transaction validity     
@@ -25,7 +30,7 @@ payingWallet: string // required
 ```
 {
     "message": "Success",
-    "data": [............],
+    "data": "",
     "status": 200
 }
 ```
