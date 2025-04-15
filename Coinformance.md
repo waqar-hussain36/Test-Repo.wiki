@@ -1,8 +1,8 @@
-## Coionformance    
+## Coinformance    
 ### Portfolio Pay Transactions     
 Portfolio subscription payment required transactions     
 
-Method: POST
+Method: POST     
 API
 ```
 {{baseUrl}}/coinformance/portfolios/pay/txs
@@ -12,7 +12,7 @@ API
 ```
 ### Portfolio Pay Transactions     
 Pay portfolio transaction validity     
-Method: POST
+Method: POST    
 API
 ```
 {{baseUrl}}/coinformance/portfolios/pay
@@ -32,7 +32,7 @@ payingWallet: string // required
 
 ### Portfolio Pay           
 Pay portfolio transaction validity     
-Method: POST
+Method: POST      
 API
 ```
 {{baseUrl}}/coinformance/portfolios/pay
@@ -52,7 +52,7 @@ payingWallet: string // required
 
 ### Portfolio Pay Done
 Mark pay transaction as done                
-Method: POST
+Method: POST         
 API
 ```
 {{baseUrl}}/coinformance/portfolios/pay/done
