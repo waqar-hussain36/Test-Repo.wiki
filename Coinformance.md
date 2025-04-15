@@ -50,7 +50,7 @@ payingWallet: string // required
 }
 ```
 
-### Pay Done
+### Portfolio Pay Done
 Mark pay transaction as done                
 Method: POST
 API
