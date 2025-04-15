@@ -16,7 +16,7 @@ API
 }
 ```
 ### Portfolio Pay Transactions     
-Pay portfolio transaction validity     
+This end point is used to validite paying transaction       
 Method: POST    
 API
 ```
@@ -35,28 +35,8 @@ payingWallet: string // required
 }
 ```
 
-### Portfolio Pay           
-Pay portfolio transaction validity     
-Method: POST      
-API
-```
-{{baseUrl}}/coinformance/portfolios/pay
-```
-**Payload:**
-```
-payingWallet: string // required
-```
-**Response**  
-```
-{
-    "message": "Success",
-    "data": "",
-    "status": 200
-}
-```
-
 ### Portfolio Pay Done
-Mark pay transaction as done                
+This endpoint is used to mark pay transaction as done                
 Method: POST         
 API
 ```
