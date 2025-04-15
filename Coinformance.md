@@ -16,7 +16,7 @@ API
 }
 ```
 ### Portfolio Pay Transactions     
-This end point is used to validite paying transaction       
+This endpoint is used to validite the paying transaction       
 Method: POST    
 API
 ```
