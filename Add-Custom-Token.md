@@ -65,7 +65,7 @@ walletAddress: string // required
 }
 ```
 # Rest APIs   
-## Get User custom tokens      
+## Get User Custom Tokens      
 **Purpose:** The User Custom Token endpoint is designed to manage tokens added manually by users, with conditional visibility based on whether the token is supported system-wide.     
 **Behavior Rules:**
 * When a user adds a custom token, it is listed under User Custom Tokens only if the token is not already supported by the system.
