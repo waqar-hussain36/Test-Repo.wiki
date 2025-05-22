@@ -64,7 +64,7 @@ walletAddress: string // required
   }
 }
 ```
-For more detail please visit GraphQL [playground](https://shariah-staging.mrhb.network/graphql)
+**For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
 
 # Rest APIs   
 ## Get User Custom Tokens      
@@ -123,4 +123,4 @@ walletAddresses:// required, example: [{"walletAddress":"5FLTnmW4iuY5uWLrwvTqnHB
     "status": 200
 }
 ```
-For more detail please visit [Swagger doc](https://api-sahal-v2-staging.mrhb.network/api)
+**For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api)
