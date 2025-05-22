@@ -64,6 +64,8 @@ walletAddress: string // required
   }
 }
 ```
+For more detail please visit GraphQL [playground](https://shariah-staging.mrhb.network/graphql)
+
 # Rest APIs   
 ## Get User Custom Tokens      
 **Purpose:** The User Custom Token endpoint is designed to manage tokens added manually by users, with conditional visibility based on whether the token is supported system-wide.     
@@ -121,4 +123,4 @@ walletAddresses:// required, example: [{"walletAddress":"5FLTnmW4iuY5uWLrwvTqnHB
     "status": 200
 }
 ```
-
+For more detail please visit [Swagger doc](https://api-sahal-v2-staging.mrhb.network/api)
