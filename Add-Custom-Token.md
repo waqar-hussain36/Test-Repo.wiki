@@ -80,6 +80,8 @@ walletAddress: string // required
 ```
 blockChain: enum // optional and possible values are(60,20000714,966,10009000,10000025,10000250,10042221,10000070,501)
 walletAddresses:// required, example: [{"walletAddress":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd","chainType":"svm"},.....], Possible values for chainType enums are (evm, svm, btc)
+pageSize: number // optional, defaults = 10
+pageNumber: number // optional, defaults = 0
 ```
 **Response:**
 ```
