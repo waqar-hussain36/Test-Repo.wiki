@@ -114,7 +114,8 @@ walletAddresses:// required, example: [{"walletAddress":"5FLTnmW4iuY5uWLrwvTqnHB
                 "iscustomtoken": true,
                 "createdat": "2025-05-20T10:12:58.049Z",
                 "updatedat": "2025-05-20T10:12:58.049Z"
-            }
+            },
+            ................................
         ]
     },
     "status": 200
