@@ -125,4 +125,4 @@ pageNumber: number // optional, defaults = 0
     "status": 200
 }
 ```
-**For more detail please visit** [SWAGGER-DOC](http://localhost:3001/api#/User%20Tokens/UserTokenController_getUserCustomTokens)
+**For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_getUserCustomTokens)
