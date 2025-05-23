@@ -108,7 +108,7 @@ pageNumber: number // optional, defaults = 0
                 "isMoonPayEnabled": false,
                 "shariahTokenId": 262,
                 "disableDate": null,
-                "chainId": "11155111",
+                "chainId": 11155111,
                 "enabledForReloadly": false,
                 "enabledForMpower": false,
                 "isEnabledForMrhbStore": false,
