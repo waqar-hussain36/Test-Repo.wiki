@@ -90,39 +90,39 @@ pageNumber: number // optional, defaults = 0
     "data": {
         "userCustomTokens": [
             {
-                "id": 499,
-                "name": "usdc",
-                "symbol": "usdc",
+                "id": 504,
+                "name": "compound",
+                "symbol": "comp",
                 "unit": null,
-                "blockchain": "60",
-                "erctype": null,
-                "decimals": 9,
-                "logouri": null,
-                "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-                "issystemtoken": false,
-                "isnativetoken": false,
-                "isenabled": true,
-                "iscommoditytoken": false,
-                "isstabletoken": false,
-                "isdefaultenabled": false,
-                "ismoonpayenabled": false,
-                "shariahtokenid": 894,
-                "disabledate": null,
-                "chainid": "11155111",
-                "enabledforreloadly": false,
-                "enabledformpower": false,
-                "isenabledformrhbstore": false,
-                "changenowsupported": false,
-                "enabledforscreening": false,
-                "screeningdiscount": 0,
-                "iscustomtoken": true,
-                "createdat": "2025-05-20T10:12:58.049Z",
-                "updatedat": "2025-05-20T10:12:58.049Z"
+                "blockChain": "60",
+                "ercType": null,
+                "decimals": 18,
+                "logoURI": "https://coin-images.coingecko.com/coins/images/10775/small/COMP.png?1696510737",
+                "address": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+                "isSystemToken": false,
+                "isNativeToken": false,
+                "isEnabled": true,
+                "isCommodityToken": false,
+                "isStableToken": false,
+                "isDefaultEnabled": false,
+                "isMoonPayEnabled": false,
+                "shariahTokenId": 262,
+                "disableDate": null,
+                "chainId": "11155111",
+                "enabledForReloadly": false,
+                "enabledForMpower": false,
+                "isEnabledForMrhbStore": false,
+                "changeNowSupported": false,
+                "enabledForScreening": false,
+                "screeningDiscount": 0,
+                "isCustomToken": true,
+                "createdAt": "2025-05-22T08:03:45.402Z",
+                "updatedAt": "2025-05-22T08:03:45.402Z"
             },
-            ................................
-        ]
+             ......................................
+        ] 
     },
     "status": 200
 }
 ```
-**For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api)
+**For more detail please visit** [SWAGGER-DOC](http://localhost:3001/api#/User%20Tokens/UserTokenController_getUserCustomTokens)
