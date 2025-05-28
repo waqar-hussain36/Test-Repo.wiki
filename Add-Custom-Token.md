@@ -50,7 +50,7 @@ walletAddress: string // required
       "decimals": 18,
       "logoURI": "https://coin-images.coingecko.com/coins/images/35275/small/vsg.png?1736543006",
       "address": "0x58aea10748a00d1781d6651f9d78a414ea32ca46",
-      "tokenType": "CUSTOM",
+      "tokenType": "CUSTOM",  // enum(CUSTOM,SYSTEM)
       "isNativeToken": false,
       "isEnabled": true,
       "isStableToken": false,
@@ -72,7 +72,7 @@ walletAddress: string // required
 * When a user adds a custom token, it is listed under User Custom Tokens only if the token is not already supported by the system.
 * If the token is already a system-supported token, it will not appear in the user's custom token list.
 * If a token that was previously a user custom token becomes system-supported (e.g., added to the system token registry), it will be automatically removed from the user's custom token list.   
-* We maintain an enum with the name **tokenType** in the tokens list to identify the token.        
+* We maintain an enum with the name **tokenType**(CUSTOM,SYSTEM) in the tokens list to identify the token.        
   
 **API:** {{baseUrl}}/user/token/custom    
 **Type:** GET     
@@ -99,7 +99,7 @@ pageNumber: number // optional, defaults = 0
                 "decimals": 18,
                 "logoURI": "https://coin-images.coingecko.com/coins/images/10775/small/COMP.png?1696510737",
                 "address": "0xc00e94cb662c3520282e6f5717214004a7f26888",
-                "tokenType": "CUSTOM",
+                "tokenType": "CUSTOM", // enum(CUSTOM,SYSTEM)
                 "isNativeToken": false,
                 "isEnabled": true,
                 "isCommodityToken": false,
