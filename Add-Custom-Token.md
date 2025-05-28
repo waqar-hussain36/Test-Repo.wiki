@@ -19,11 +19,11 @@ blockChain: enum // required and possible values are(60,20000714,966,10009000,10
     "GetTokenInfo": {
       "name": "vector smart gas",
       "symbol": "vsg",
-      "logoURI": "https://coin-images.coingecko.com/coins/images/35275/small/vsg.png?1736543006",
+      "logoURI": "https://coin-images.coingecko.com/coins/images/35275/small/vsg.png?1736543006", // (Optional) URL to the token logo image, may be null if not available
       "decimals": 18,
       "blockChain": 60,
       "tokenAddress": "0x58aea10748a00d1781d6651f9d78a414ea32ca46",
-      "price": "0.00001627"
+      "price": "0.00001627" // (Optional) Current price of the token, may be null if data is not available
     }
   }
 }
