@@ -112,7 +112,7 @@ fcmToken: string // Required — Firebase Cloud Messaging token for push notific
 ```
 
 ### MRHB Store Orders Request:   
-**Note:** No action needed at frontend      
+**Note:** No action is needed on the frontend           
 
 Initially, the raw master public key was stored directly. Now, it is linked to the user wallet through a relational reference, and all existing history has been synchronized accordingly.     
 **Method:** POST    
@@ -126,7 +126,7 @@ Initially, the raw master public key was stored directly. Now, it is linked to t
 **Response:** The original responses cannot be altered   
 
 ### Fetch MRHB Store Orders:   
-**Note:** No action needed at frontend      
+**Note:** No action is needed on the frontend            
 
 Initially, we filtered MRHB store order history based on the raw master public key. Now, it is linked to the user wallet through a relational reference, and filtering is done using the user wallet id.    
 
@@ -141,7 +141,7 @@ Initially, we filtered MRHB store order history based on the raw master public k
 **Response:** The original responses cannot be altered     
 
 ### Fetch User Notifications:   
-**Note:** No action needed at frontend      
+**Note:** No action is needed on the frontend          
 
 Initially, we filtered notification history based on the raw master public key. Now, it is linked to the user wallet through a relational reference, and filtering is done using the user wallet id.    
 
@@ -153,7 +153,7 @@ Initially, we filtered notification history based on the raw master public key. 
 **Response:** The original responses cannot be altered  
 
 ### Add Portfolio:   
-**Note:** No action needed at frontend      
+**Note:** No action is needed on the frontend           
 
 Initially, we store the raw master public key against each port id. Now, it is linked to the user wallet through a relational reference.
 
@@ -165,7 +165,7 @@ Initially, we store the raw master public key against each port id. Now, it is l
 **Response:** The original responses cannot be altered  
 
 ### Fetch Portfolios:   
-**Note:** No action needed at frontend      
+**Note:** No action is needed on the frontend         
 
 Initially, we filtered portfolios based on the raw master public key. Now, it is linked to the user wallet through a relational reference, and filtering is done using the user wallet id.    
 
