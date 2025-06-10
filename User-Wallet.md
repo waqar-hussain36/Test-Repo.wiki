@@ -86,7 +86,6 @@ fcmToken: string // Required — Firebase Cloud Messaging token for push notific
     "data": {
         "deviceId": "device_id",
         "masterPubKey": "xpub6cefu6in9zwwjrydgjke6wyuoaypf1a3q2qw6knncbluaj6x9ylbnvedgh18n1fsslxsg8jz1ywhs94cppzmfspfe9otmlviar1tgfjbumg",
-        "legacyMasterPubKey": "674cce5eaefd3985e98e8929302c5f843c90fb0166c3fa3e527f17e5cb395d2f",
         "deviceType": "ANDROID",
         "fcmToken": "fcm_token",
         "callSecret": "eU29ZUXWPlWq",
