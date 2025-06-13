@@ -63,7 +63,7 @@ example:
 **Versioning**
 ```
 When version =1 commodity tokens are also included in the listing
-When version =2 commodity and SVM,TVM tokens are also included in the listing
+When version =3 commodity and TVM tokens are also included in the listing
 ```
 **API:**  
 ```
