@@ -128,7 +128,7 @@ version: number // optional
 {{baseUrl}}/user/logout
 ```
 **Method:** POST  
-* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddresses** attribute. Now, as we are implementing the **TON** chain, please note that TON addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddressInfo** attribute with version 2 to log out specific addresses.   
+* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddresses** attribute. Now, as we are implementing the **TON** chain, please note that **TON** addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddressInfo** attribute with version 2 to log out specific addresses.   
 * Possible values for **chainType** enums are (evm, svm, btc, tvm)   
 
 **Note:** **Version** and **walletAddresses** will be removed after Minor release.    
@@ -270,7 +270,7 @@ version: number // optional
 {{baseUrl}}/user/token
 ```
 **Method:** GET  
-* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddress** attribute. Now, as we are implementing the **TON** chain, please note that TON addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute with version 2 to get user enabled tokens along with specific addresses.  
+* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddress** attribute. Now, as we are implementing the **TON** chain, please note that **TON** addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute with version 2 to get user enabled tokens along with specific addresses.  
 * Possible values for **chainType** enums are (evm, svm, btc, tvm)    
 
 **Note:** **Version** and **walletAddress** will be removed after Minor release.    
@@ -505,7 +505,6 @@ pageNumber: number // optional, defaults = 0
 
 **Note:** **Version, walletAddress and contactAddresses** will be removed after Monir release.     
 
-```
 **Params:**
 ```
 version: number // optional
