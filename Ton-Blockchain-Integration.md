@@ -368,7 +368,7 @@ blockChain: enum //optional and possible enums are (60,20000714,966,10009000,100
 **Params:**
 ```
 walletAddress: string // required
-tokenIds: number[] // required
+tokenIds: number // required e.g. 214,217,.......
 blockChain: enum //required and possible enums are (60,20000714,966,10009000,10000025,10000250,0,10042221,10000070,501,607)
 
 ```
