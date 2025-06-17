@@ -27,7 +27,7 @@ A detailed module-wise document about Sahal BE development and integration for t
 **Method:** POST  
 **Payload:**  
 ```
-blockChains: enum // required and possible enums are (60,20000714,966,10009000,10000025,10000250,0,10042221,10000070,501,607)
+blockChain: enum // required and possible enums are (60,20000714,966,10009000,10000025,10000250,0,10042221,10000070,501,607)
 address: string // required
 example:
 {
