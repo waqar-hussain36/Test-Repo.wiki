@@ -72,12 +72,16 @@ When version =3 commodity and TVM tokens are also included in the listing
 **Method:** GET  
 **Params:**   
 ```
-blockChains: enum // optional and possible enums are (60,20000714,966,10009000,10000025,10000250,0,10042221,10000070,501,607)
+blockChain: enum // deprecated and will be removed in the next release, Please avoid using this and replace it with 'blockChains' to support multiple chains such as 60, 966, 607.........
+blockChains: enum // optional and possible enums are (60,20000714,966,10009000,10000025,10000250,0,10042221,10000070,501,607) e.g... 60,607,...
 isNativeToken: boolean // optional
 isStableToken: boolean // optional
 isMoonPayEnabled: boolean // optional
 isCommodityToken: boolean // optional
-enabledForMpower: boolean // optional
+enabledForMpower: boolean // optional // deprecated and will be removed in the next release
+enabledForScreening: boolean // optional
+isEnabledForMrhbStore: boolean // optional
+changeNowSupported: boolean // optional
 version: number // optional
 ```
 **Response:**   
@@ -87,32 +91,35 @@ version: number // optional
     "data": {
         "tokens": [
             {
-                "id": 170,
-                "name": "bitcoin",
-                "symbol": "btc",
+                "id": 57,
+                "name": "avalanche",
+                "symbol": "avax",
                 "unit": null,
-                "blockChain": 0,
+                "blockChain": 10009000,
                 "ercType": null,
-                "decimals": 8,
-                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
-                "address": "0x0000000dead",
-                "isSystemToken": true,
+                "decimals": 18,
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5805.png",
+                "address": "0x0000dead",
                 "isNativeToken": true,
                 "isEnabled": true,
                 "isCommodityToken": false,
                 "isStableToken": false,
                 "isDefaultEnabled": true,
                 "isMoonPayEnabled": false,
-                "shariahTokenId": 175,
+                "shariahTokenId": 191,
                 "disableDate": null,
-                "chainId": 0,
-                "enabledForReloadly": false,
+                "chainId": 43113,
+                "enabledForReloadly": true,
                 "enabledForMpower": true,
-                "createdAt": "2022-07-04T18:18:04.610Z",
-                "updatedAt": "2024-11-09T22:57:52.477Z",
-                "price": 99611.9340301771
-            },
-            .......................
+                "isEnabledForMrhbStore": true,
+                "changeNowSupported": false,
+                "enabledForScreening": false,
+                "screeningDiscount": 0,
+                "tokenType": "SYSTEM",
+                "createdAt": "2022-07-04T13:18:04.610Z",
+                "updatedAt": "2025-01-16T08:25:18.289Z",
+                "price": 19.20599090729476
+            }
         ]
     },
     "status": 200
@@ -128,7 +135,7 @@ version: number // optional
 {{baseUrl}}/user/logout
 ```
 **Method:** POST  
-* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddresses** attribute. Now, as we are implementing the **TON** chain, please note that **TON** addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddressInfo** attribute with version 2 to log out specific addresses.   
+
 * Possible values for **chainType** enums are (evm, svm, btc, tvm)   
 
 **Note:** **Version** and **walletAddresses** will be removed after Minor release.    
@@ -270,7 +277,7 @@ version: number // optional
 {{baseUrl}}/user/token
 ```
 **Method:** GET  
-* Initially, we collect all wallet addresses in a comma-separated array under the **walletAddress** attribute. Now, as we are implementing the **TON** chain, please note that **TON** addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses** attribute with version 2 to get user enabled tokens along with specific addresses.  
+
 * Possible values for **chainType** enums are (evm, svm, btc, tvm)    
 
 **Note:** **Version** and **walletAddress** will be removed after Minor release.    
@@ -500,17 +507,17 @@ pageNumber: number // optional, defaults = 0
 {{baseUrl}}/transaction/history
 ```
 **Method:** GET    
-* Initially, we collect all wallet addresses and contact addresses in a comma-separated array under the **walletAddress and contactAddresses** attributes. Now, as we are implementing the **TON** chain, please note that **TON** addresses are **case-sensitive**. Therefore, we need to recognize these addresses along with their respective chain types on the backend. Going forward, please use the **walletAddresses and contactAddressesInfo** attributes with version 2 to get transaction history along with specific addresses.   
+   
 * Possible values for **chainType** enums are (evm, svm, btc, tvm)   
 
-**Note:** **Version, walletAddress and contactAddresses** will be removed after Monir release.     
+**Note:** **version, walletAddress and contactAddresses** are deprecated and will be removed in the next release.     
 
 **Params:**
 ```
-version: number // optional
-walletAddress: string[] // required if version != 2
+version: number // optional, deprecated and will be removed in the next release. 
+walletAddress: string[] // required if version != 2 , deprecated and will be removed in the next release. 
 walletAddresses: [{"walletAddress":"UQDszfA-rrhjibWRIycFL7-KzQ6R2ExgvljzYsIHRP7LkLCY","chainType":"tvm"},.....]  // required if version = 2
-contactAddresses: string[] // optional
+contactAddresses: string[] // optional, deprecated and will be removed in the next release. 
 contactAddressesInfo: [{"walletAddress":"UQDszfA-rrhjibWRIycFL7-KzQ6R2ExgvljzYsIHRP7LkLCY","chainType":"tvm"},......] // optional
 tokenSymbol: string // optional
 tokenaddress: string // optional, deprecated, and will be removed in the next release
