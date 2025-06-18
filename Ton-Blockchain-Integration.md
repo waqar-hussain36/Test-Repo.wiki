@@ -638,9 +638,8 @@ args:{cmcId:12414,reviewStatus:"APPROVED",symbol:"mrhb",name:"mrhb",isEnabledFor
 **For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
 
 ### Update Shariah Token   
-* Admin can enable sahal-supported tokens for screening request payment.      
-* When enabling tokens on blockchains the admin will have to mark **enabledForScreening** as true/false and add screeningDiscount, it will be in the percentage.  
-* It will be for that specific blockchain and token only.      
+* Admin can update and manage shariah token manually.  
+    
 **Request:** mutation     
 **API:** UpdateShariahToken()   
 **Payload example:**     
@@ -702,6 +701,8 @@ args:{id:275,symbol:"mrhb",name:"mrhb",isEnabledForSahal:true,logoURI:"https://s
 ```
 
 **For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
+
+# Crypto Coin Manager Changes (User-panel)    
 
 ## Fetch Token Info    
 Retrieve detailed information about a token using its contract address and chainId.   
