@@ -82,7 +82,7 @@ walletVersion: enum // Optional. The TON wallet contract version to use. Default
 }
 ```  
 
-**For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Supported Registered User (Wallet) Addresses/SupportedAddressesController_generateTonAddress)
+**For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Supported%20Registered%20User%20(Wallet)%20Addresses/SupportedAddressesController_generateTonAddress)
 
 ## Supported Tokens    
 ### Get system supported tokens    
