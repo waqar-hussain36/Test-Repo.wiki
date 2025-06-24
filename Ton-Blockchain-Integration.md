@@ -76,7 +76,7 @@ walletVersion: enum // Optional. The TON wallet contract version to use. Default
 {
     "message": "Success",
     "data": {
-        "walletAddress": "UQDwWxN4IAYh0wL0hC8pVmQ2JE23xTb5rW7fss7oNPZ74gp1"
+        "walletAddress": "0QDwWxN4IAYh0wL0hC8pVmQ2JE23xTb5rW7fss7oNPZ74rH_"
     },
     "status": 200
 }
