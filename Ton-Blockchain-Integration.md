@@ -16,7 +16,7 @@ With the upcoming integration of **TON**, we are enhancing our platform’s inte
 
 These are the endpoints that need to be updated on the frontend to support the TON blockchain.         
 
-# Sahal BE changes   
+# Sahal BE Changes   
 A detailed module-wise document about Sahal BE development and integration for the TON chain.    
 ## Supported Addresses      
 ### Add public address    
@@ -57,6 +57,32 @@ example:
 ```  
 
 **For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Supported%20Registered%20User%20(Wallet)%20Addresses/SupportedAddressesController_addAddress)
+   
+### Generate ton wallet address    
+**API:**  
+```
+{{baseUrl}}/supported/addresses/ton/generate
+```
+**Method:** POST  
+**Payload:**  
+```
+encodedPublicKey: string // Required. The base64 or hex-encoded public key to derive the wallet address from.
+workchain: number // Optional. The workchain to use for the wallet. Defaults to 0.
+bounceable: boolean // Optional. Whether the returned address should be in bounceable format. Defaults to false.
+walletVersion: enum // Optional. The TON wallet contract version to use. Defaults to 'V5R1'. Possible enum values: 'V5R1', 'V1R1', 'V1R2', 'V1R3', 'V2R1', 'V2R2', 'V3R1', 'V3R2', 'V4'.
+```
+**Response:**
+```
+{
+    "message": "Success",
+    "data": {
+        "walletAddress": "UQDwWxN4IAYh0wL0hC8pVmQ2JE23xTb5rW7fss7oNPZ74gp1"
+    },
+    "status": 200
+}
+```  
+
+**For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Supported Registered User (Wallet) Addresses/SupportedAddressesController_generateTonAddress)
 
 ## Supported Tokens    
 ### Get system supported tokens    
