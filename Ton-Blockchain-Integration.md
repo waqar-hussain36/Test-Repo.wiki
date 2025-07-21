@@ -778,7 +778,7 @@ slippage : number // optional and default will be 0.5% max limit is 0.9%
 **For more detail please visit** [[SWAGGER-DOC](https://github.com/waqar-hussain36/Test-Repo/wiki/Ton-Blockchain-Integration#get-routes](https://api-sahal-v2-staging.mrhb.network/api#/Swap%20Tokens/SwapController_qoute))
 
 ### Build transaction    
-**Payload change:  **      
+**Payload change:**      
 * We are including **routesId** to replace **payload** in the build transaction payload. The **payload** attribute will be removed in the next release, so please use **routesId** moving forward.  
 * We are including the **version** in the payload, which will be removed in the next release.   
      
@@ -787,7 +787,7 @@ slippage : number // optional and default will be 0.5% max limit is 0.9%
 ```
 {{baseUrl}}/swap/transactions
 ```
-**payLoad:**
+**Payload:**
 ```
 protocol: enum, // required and enum values are (lifi, change now, stonfi)
 version: number, // optional, only version = 2 will be acceptable
@@ -931,9 +931,9 @@ function sleep(ms) {
 {{baseUrl}}/swap/status            
 ```         
       
-**payLoad:**   
+**Payload:**   
 
-**Note:** Currently, we pass the swapId in the **txHash** field to check the status of a swap for ChangeNow. However, in the next release, we will accept the swapId in a separate field named **swapId**. Please avoid using the **swapId** in the **txHash** field going forward.  
+**Note:** Currently, we pass the swapId in the **txHash** field to check the status of a swap for **ChangeNow**. However, in the next release, we will accept the swapId in a separate field named **swapId**. Please avoid using the **swapId** in the **txHash** field going forward.  
 ```
 protocol: enum, // required and enum values are (lifi, change now, stonfi)
 txHash: string, // required
@@ -951,25 +951,29 @@ swapId: string // required for stonfi and change now, We use the swapId `3a23607
     "data": {
         "status": "DONE",
         "sending": {
-            "txHash": "NAtLyVzGCp8OoROFRFWbYJ1omFA/fGUqxacwpQ8eDEA=",
-            "amount": "13",
+            "txHash": "c3fa831c3903d1f47d6e1a8910b11b1b19387e25d8bd8d8ff4994bc51156eea3",
+            "amount": "1",
             "chainId": 1101,
             "token": {
                 "address": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
                 "chainId": 1101,
-                "symbol": "USDT",
-                "name": "DEV-USDT"
+                "symbol": "usdt",
+                "name": "dev-usdt",
+                "decimals": 6,
+                "logoURI": "https://storage.googleapis.com/jettons/dev-usdt.svg"
             }
         },
         "receiving": {
-            "txHash": "0xe79cda9c2cda1ce8b30c08ce64e1b9b3766836833bf94ff5775d89b8e1ad2bc5",
-            "amount": "0.01812598",
-            "chainId": 97,
+            "txHash": "c3fa831c3903d1f47d6e1a8910b11b1b19387e25d8bd8d8ff4994bc51156eea3",
+            "amount": "0.339688982",
+            "chainId": 1101,
             "token": {
-                "address": "0x00dead",
-                "chainId": 97,
-                "symbol": "BNB",
-                "name": "BNB COIN"
+                "address": "0x00000000000dead",
+                "chainId": 1101,
+                "symbol": "ton",
+                "name": "toncoin",
+                "decimals": 9,
+                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/11419.png"
             }
         }
     },
