@@ -1108,7 +1108,7 @@ pageSize: number //optional and default 20
 
 **For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Supported%20Registered%20User%20(Wallet)%20Addresses/SupportedAddressesController_getNfts)
 
-# Crypto Coin Manager Changes (User-panel)    
+# Crypto Coin Manager Changes (Sahal-App-Changes)    
 
 ## Fetch Token Info    
 Retrieve detailed information about a token using its contract address and chainId.   
