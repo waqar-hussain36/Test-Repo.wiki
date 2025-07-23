@@ -10,12 +10,12 @@ We are expanding our platform's multi-chain capabilities with upcoming support f
 
 * **Bitcoin (BTC)**
 
-With the upcoming integration of **TON**, we are enhancing our platform’s interoperability and expanding support for the growing ecosystem of decentralized blockchains.    
+With the upcoming integration of **TON**, we are enhancing our platform's interoperability and expanding support for the growing ecosystem of decentralized blockchains.    
 
 **Note:** For detailed API specifications and technical references, please refer to the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api).     
 
 These are the endpoints that need to be updated on the frontend to support the TON blockchain.         
-
+# SAHAL APP CHANGES
 # Sahal BE Changes   
 A detailed module-wise document about Sahal BE development and integration for the TON chain.    
 ## Supported Addresses      
@@ -986,7 +986,7 @@ swapId: string // required for stonfi and change now, We use the swapId `3a23607
 ### Get NFTs      
 * **Version** will be removed after the Minor release      
 * Possible chain types are (evm, svm, tvm)   
-* **Note:** BTC chain doesn’t have NFTs support, so don’t send the BTC wallet address to the list NFTs
+* **Note:** BTC chain doesn't have NFTs support, so don't send the BTC wallet address to the list NFTs
 
 **API:**   
 ```
@@ -1108,10 +1108,9 @@ pageSize: number //optional and default 20
 
 **For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Supported%20Registered%20User%20(Wallet)%20Addresses/SupportedAddressesController_getNfts)
 
-# Sahal App Changes    
-## Crypto Coin Manager Changes (User-panel)    
+# Crypto Coin Manager Changes (User-panel)    
 
-### Fetch Token Info    
+## Fetch Token Info    
 Retrieve detailed information about a token using its contract address and chainId.   
 
 **Request:** query   
@@ -1140,7 +1139,7 @@ blockChain: enum // required and possible values are(60,20000714,966,10009000,10
 
 **For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
 
-### Add Custom Token   
+## Add Custom Token   
 Add a custom token to a user's wallet, enabling it for that specific wallet.    
 
 **Request:** mutation   
@@ -1178,7 +1177,7 @@ walletAddress: string // required
 ```
 **For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
 
-## Crypto Coin Manager Changes (Admin-panel)    
+# Crypto Coin Manager Changes (Admin-panel)    
 
 ### Add New Shariah Token   
 * Admin can add and manage shariah token manually.      
