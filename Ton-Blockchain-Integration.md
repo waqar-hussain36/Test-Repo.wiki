@@ -933,7 +933,7 @@ function sleep(ms) {
       
 **Payload:**   
 
-**Note:** Currently, we pass the swapId in the **txHash** field to check the status of a swap for **ChangeNow**. However, in the next release, we will accept the swapId in a separate field named **swapId**. Please avoid using the **swapId** in the **txHash** field going forward.  
+**Note:** Currently, we pass the swapId in the **txHash** field to check the status of a swap for **ChangeNow**. However, in the next release, we will accept the swapId in a separate field named **swapId**. Please avoid using the **swapId** in the **txHash** field going forward and in the txHash pass the original transaction hash.       
 ```
 protocol: enum, // required and enum values are (lifi, change now, stonfi)
 txHash: string, // required
