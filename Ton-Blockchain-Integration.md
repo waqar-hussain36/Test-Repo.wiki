@@ -1108,7 +1108,77 @@ pageSize: number //optional and default 20
 
 **For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Supported%20Registered%20User%20(Wallet)%20Addresses/SupportedAddressesController_getNfts)
 
-# Crypto Coin Manager Changes (Admin-panel)    
+# Sahal App Changes    
+## Crypto Coin Manager Changes (User-panel)    
+
+### Fetch Token Info    
+Retrieve detailed information about a token using its contract address and chainId.   
+
+**Request:** query   
+**API:** GetTokenInfo()    
+**Payload:**  
+```
+tokenAddress: string // required
+blockChain: enum // required and possible values are(60,20000714,966,10009000,10000025,10000250,10042221,10000070,501,607)
+```
+**Response:**
+```
+{
+  "data": {
+    "GetTokenInfo": {
+      "name": "tether",
+      "symbol": "usdt",
+      "logoURI": "https://coin-images.coingecko.com/coins/images/325/small/Tether.png?1696501661",
+      "decimals": 6,
+      "blockChain": 607,
+      "tokenAddress": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+      "price": "1"
+    }
+  }
+}
+```
+
+**For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
+
+### Add Custom Token   
+Add a custom token to a user's wallet, enabling it for that specific wallet.    
+
+**Request:** mutation   
+**API:** AddCustomToken()    
+**Payload:**  
+```
+tokenAddress: string // required
+blockChain: enum // required and possible values are(60,20000714,966,10009000,10000025,10000250,10042221,10000070,501,607)
+walletAddress: string // required
+```
+**Response:**
+```
+{
+  "data": {
+    "AddCustomToken": {
+      "id": 548,
+      "name": "tether usdt",
+      "symbol": "usdt",
+      "blockChain": 607,
+      "decimals": 6,
+      "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+      "address": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+      "tokenType": "SYSTEM",
+      "chainId": 1000,
+      "shariahTokenId": 2773,
+      "isDefaultEnabled": false,
+      "isStableToken": true,
+      "isNativeToken": false,
+      "isEnabled": true,
+      "createdAt": "2025-06-12T05:09:35.295Z",
+      "updatedAt": "2025-06-12T05:09:35.295Z"
+    }
+  }
+}
+```
+**For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
+
+## Crypto Coin Manager Changes (Admin-panel)    
 
 ### Add New Shariah Token   
 * Admin can add and manage shariah token manually.      
@@ -1237,73 +1307,4 @@ args:{id:275,symbol:"mrhb",name:"mrhb",isEnabledForSahal:true,logoURI:"https://s
 }
 ```
 
-**For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
-
-# Crypto Coin Manager Changes (User-panel)    
-
-## Fetch Token Info    
-Retrieve detailed information about a token using its contract address and chainId.   
-
-**Request:** query   
-**API:** GetTokenInfo()    
-**Payload:**  
-```
-tokenAddress: string // required
-blockChain: enum // required and possible values are(60,20000714,966,10009000,10000025,10000250,10042221,10000070,501,607)
-```
-**Response:**
-```
-{
-  "data": {
-    "GetTokenInfo": {
-      "name": "tether",
-      "symbol": "usdt",
-      "logoURI": "https://coin-images.coingecko.com/coins/images/325/small/Tether.png?1696501661",
-      "decimals": 6,
-      "blockChain": 607,
-      "tokenAddress": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
-      "price": "1"
-    }
-  }
-}
-```
-
-**For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
-
-## Add Custom Token   
-Add a custom token to a user's wallet, enabling it for that specific wallet.    
-
-**Request:** mutation   
-**API:** AddCustomToken()    
-**Payload:**  
-```
-tokenAddress: string // required
-blockChain: enum // required and possible values are(60,20000714,966,10009000,10000025,10000250,10042221,10000070,501,607)
-walletAddress: string // required
-```
-**Response:**
-```
-{
-  "data": {
-    "AddCustomToken": {
-      "id": 548,
-      "name": "tether usdt",
-      "symbol": "usdt",
-      "blockChain": 607,
-      "decimals": 6,
-      "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
-      "address": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
-      "tokenType": "SYSTEM",
-      "chainId": 1000,
-      "shariahTokenId": 2773,
-      "isDefaultEnabled": false,
-      "isStableToken": true,
-      "isNativeToken": false,
-      "isEnabled": true,
-      "createdAt": "2025-06-12T05:09:35.295Z",
-      "updatedAt": "2025-06-12T05:09:35.295Z"
-    }
-  }
-}
-```
 **For more detail please visit** [GRAPHQL-PLAYGROUND](https://shariah-staging.mrhb.network/graphql)
