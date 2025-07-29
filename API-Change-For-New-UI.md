@@ -152,7 +152,9 @@ blockChain: enum //optional and possible enums are (60,20000714,966,10009000,100
     },
     "status": 200
 }
-```
+``` 
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_getUserTokens))
+
 ## Transaction History  
 ### Get transactions history         
 **API:**  
@@ -217,4 +219,5 @@ pageSize: number // optional
     },
     "status": 200
 }
-```     
+```   
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/transaction-history/TransactionHistoryController_history))  
