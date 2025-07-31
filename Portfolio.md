@@ -36,7 +36,7 @@ description: String // optional, max 500 characters
 ```
 {
   "data": {
-    "CreatePortfolio": {
+    "portfolio": {
       "id": 1,
       "title": "My Custom Portfolio",
       "type": "custom",
@@ -71,7 +71,6 @@ pageSize: Int // optional - number of items per page
 ```
 {
   "data": {
-    "GetPortfolios": {
       "portfolios": [
         {
           "id": 1,
@@ -96,7 +95,6 @@ pageSize: Int // optional - number of items per page
           "updatedAt": "2025-01-16T14:20:00.000Z"
         }
       ]
-    }
   }
 }
 ```
@@ -119,7 +117,7 @@ description: String // optional - new description, max 500 characters
 ```
 {
   "data": {
-    "UpdatePortfolio": {
+    "portfolio": {
       "id": 1,
       "title": "Updated Portfolio Title",
       "type": "custom",
@@ -179,7 +177,7 @@ portfolioId: Int! // required - portfolio ID
 ```
 {
   "data": {
-    "CreatePortfolioAsset": {
+    "portfolioAsset": {
       "id": 1,
       "tokenMetadataId": {
         "id": 100,
@@ -233,47 +231,7 @@ tokenMetadataId: Int // optional - filter by token metadata ID
 **Response:**
 
 ```
-{
-  "data": {
-    "GetPortfolioAssets": [
-      {
-        "id": 1,
-        "tokenMetadataId": {
-          "id": 100,
-          "name": "Ethereum",
-          "symbol": "ETH",
-          "maxSupply": 120000000,
-          "totalSupply": 120000000,
-          "circulatingSupply": 120000000,
-          "price": "2500.50",
-          "volume24H": 15000000000,
-          "percentChange1H": 2.5,
-          "percentChange24H": -1.2,
-          "percentChange7D": 5.8,
-          "percentChange30D": 12.3,
-          "percentChange60D": 25.7,
-          "percentChange90D": 45.2,
-          "marketCap": 300000000000,
-          "createdAt": "2025-01-01T00:00:00.000Z",
-          "updatedAt": "2025-01-15T10:30:00.000Z"
-        },
-        "portfolioId": {
-          "id": 1,
-          "title": "My Custom Portfolio",
-          "type": "custom",
-          "walletAddress": null,
-          "blockChain": null,
-          "description": "My personal investment portfolio",
-          "walletId": 123,
-          "createdAt": "2025-01-15T10:30:00.000Z",
-          "updatedAt": "2025-01-15T10:30:00.000Z"
-        },
-        "createdAt": "2025-01-15T10:30:00.000Z",
-        "updatedAt": "2025-01-15T10:30:00.000Z"
-      }
-    ]
-  }
-}
+// Not confirmed yet
 ```
 ### Delete Portfolio Asset
 
@@ -325,7 +283,7 @@ tag: TransactionTag // optional - enum(sent, received, transfer, swap, gas_fee)
 ```
 {
   "data": {
-    "CreatePortfolioTransaction": {
+    "transaction": {
       "id": 1,
       "price": 2500.50,
       "quantity": 2.5,
@@ -400,63 +358,7 @@ endDate: String // optional - filter transactions until this date (ISO string)
 **Response:**
 
 ```
-{
-  "data": {
-    "GetPortfolioTransactions": [
-      {
-        "id": 1,
-        "price": 2500.50,
-        "quantity": 2.5,
-        "transactionDateTime": "2025-01-15T10:30:00.000Z",
-        "transactionAction": "buy",
-        "transactionMode": "manual",
-        "fees": 15.25,
-        "notes": "Bought ETH during dip",
-        "blockChain": "ETHEREUM",
-        "txHash": "0x1234567890abcdef",
-        "tag": "swap",
-        "isActive": true,
-        "createdAt": "2025-01-15T10:30:00.000Z",
-        "updatedAt": "2025-01-15T10:30:00.000Z",
-        "portfolioAssetId": {
-          "id": 1,
-          "tokenMetadataId": {
-            "id": 100,
-            "name": "Ethereum",
-            "symbol": "ETH",
-            "maxSupply": 120000000,
-            "totalSupply": 120000000,
-            "circulatingSupply": 120000000,
-            "price": "2500.50",
-            "volume24H": 15000000000,
-            "percentChange1H": 2.5,
-            "percentChange24H": -1.2,
-            "percentChange7D": 5.8,
-            "percentChange30D": 12.3,
-            "percentChange60D": 25.7,
-            "percentChange90D": 45.2,
-            "marketCap": 300000000000,
-            "createdAt": "2025-01-01T00:00:00.000Z",
-            "updatedAt": "2025-01-15T10:30:00.000Z"
-          },
-          "portfolioId": {
-            "id": 1,
-            "title": "My Custom Portfolio",
-            "type": "custom",
-            "walletAddress": null,
-            "blockChain": null,
-            "description": "My personal investment portfolio",
-            "walletId": 123,
-            "createdAt": "2025-01-15T10:30:00.000Z",
-            "updatedAt": "2025-01-15T10:30:00.000Z"
-          },
-          "createdAt": "2025-01-15T10:30:00.000Z",
-          "updatedAt": "2025-01-15T10:30:00.000Z"
-        }
-      }
-    ]
-  }
-}
+// Not confirmed yet
 ```
 
 ### Update Portfolio Transaction
@@ -483,7 +385,7 @@ isActive: Boolean // optional - new active status
 ```
 {
   "data": {
-    "UpdatePortfolioTransaction": {
+    "transaction": {
       "id": 1,
       "price": 2600.00,
       "quantity": 2.5,
