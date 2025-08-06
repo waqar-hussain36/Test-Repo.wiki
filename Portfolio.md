@@ -1,13 +1,10 @@
 # Portfolio Module
 
-### Portfolio Management APIs
+## Portfolio Management
 
-#### 1. Create Portfolio
-**Purpose:** Create a new portfolio for the authenticated user.
+### 1. Create Portfolio
 
-**Type:** `mutation`  
-**Resolver:** `CreatePortfolio`  
-**Authentication:** Required (UserAuthGuard)
+**Mutation:** `CreatePortfolio`
 
 **Payload:**
 ```graphql
@@ -17,12 +14,12 @@ CreatePortfolio(
   walletAddress: String          # Required for imported portfolios
   blockChain: Blockchain         # Required for imported portfolios
   description: String            # Optional, max 500 chars
-)
+): PortfolioResponse
 ```
 
 **Example Request:**
 ```graphql
-mutation CreatePortfolio {
+mutation {
   CreatePortfolio(
     type: "custom"
     title: "My Investment Portfolio"
@@ -62,12 +59,11 @@ mutation CreatePortfolio {
 }
 ```
 
-#### 2. Get Portfolios
-**Purpose:** Retrieve a list of portfolios with optional filtering and pagination.
+---
 
-**Type:** `query`  
-**Resolver:** `GetPortfolios`  
-**Authentication:** Required (UserAuthGuard)
+### 2. Get Portfolios
+
+**Query:** `GetPortfolios`
 
 **Payload:**
 ```graphql
@@ -77,17 +73,17 @@ GetPortfolios(
   search: String                 # Optional - search term for portfolio title
   pageNum: Int                   # Optional - page number for pagination
   pageSize: Int                  # Optional - number of items per page
-)
+): GetPortfoliosResponse
 ```
 
 **Example Request:**
 ```graphql
-query GetPortfolios {
+query {
   GetPortfolios(
     type: "custom"
     search: "investment"
-    pageNum: 0                   # default 0
-    pageSize: 10                 # delault 10
+    pageNum: 0
+    pageSize: 10
   ) {
     portfolios {
       id
@@ -118,31 +114,18 @@ query GetPortfolios {
           "walletId": 123,
           "createdAt": "2025-01-15T10:30:00.000Z",
           "updatedAt": "2025-01-15T10:30:00.000Z"
-        },
-        {
-          "id": 2,
-          "title": "Trading Portfolio",
-          "type": "custom",
-          "walletAddress": null,
-          "blockChain": null,
-          "description": "Active trading portfolio",
-          "walletId": 123,
-          "createdAt": "2025-01-16T14:20:00.000Z",
-          "updatedAt": "2025-01-16T14:20:00.000Z"
         }
-        ..................
       ]
     }
   }
 }
 ```
 
-#### 3. Update Portfolio
-**Purpose:** Update an existing portfolio's title and description.
+---
 
-**Type:** `mutation`  
-**Resolver:** `UpdatePortfolio`  
-**Authentication:** Required (UserAuthGuard)
+### 3. Update Portfolio
+
+**Mutation:** `UpdatePortfolio`
 
 **Payload:**
 ```graphql
@@ -150,12 +133,12 @@ UpdatePortfolio(
   id: Int!                       # Required - portfolio ID
   title: String                  # Optional - new title, max 50 chars
   description: String            # Optional - new description, max 500 chars
-)
+): PortfolioResponse
 ```
 
 **Example Request:**
 ```graphql
-mutation UpdatePortfolio {
+mutation {
   UpdatePortfolio(
     id: 1
     title: "Updated Portfolio Title"
@@ -195,23 +178,22 @@ mutation UpdatePortfolio {
 }
 ```
 
-#### 4. Delete Portfolio
-**Purpose:** Delete a portfolio and all its associated assets, graph data and transactions.
+---
 
-**Type:** `mutation`  
-**Resolver:** `DeletePortfolio`  
-**Authentication:** Required (UserAuthGuard)
+### 4. Delete Portfolio
+
+**Mutation:** `DeletePortfolio`
 
 **Payload:**
 ```graphql
 DeletePortfolio(
   id: Int!                       # Required - portfolio ID
-)
+): EmptyMessageResponse
 ```
 
 **Example Request:**
 ```graphql
-mutation DeletePortfolio {
+mutation {
   DeletePortfolio(id: 1) {
     message
   }
@@ -229,26 +211,25 @@ mutation DeletePortfolio {
 }
 ```
 
-### Portfolio Assets Management APIs
+---
 
-#### 1. Create Portfolio Asset
-**Purpose:** Add a token asset to a portfolio.
+## Portfolio Assets Management
 
-**Type:** `mutation`  
-**Resolver:** `CreatePortfolioAsset`  
-**Authentication:** Required (UserAuthGuard)
+### 1. Create Portfolio Asset
+
+**Mutation:** `CreatePortfolioAsset`
 
 **Payload:**
 ```graphql
 CreatePortfolioAsset(
-  tokenId: Int!                  # Required - token metadata ID from the crypto insights
+  tokenId: Int!                  # Required - token metadata ID
   portfolioId: Int!              # Required - portfolio ID
-)
+): CreatePortfolioAssetResponse
 ```
 
 **Example Request:**
 ```graphql
-mutation CreatePortfolioAsset {
+mutation {
   CreatePortfolioAsset(
     tokenId: 100
     portfolioId: 1
@@ -301,12 +282,11 @@ mutation CreatePortfolioAsset {
 }
 ```
 
-#### 2. Get Portfolio Assets
-**Purpose:** Retrieve portfolio assets with optional filtering and pagination.
+---
 
-**Type:** `query`  
-**Resolver:** `GetPortfolioAssets`  
-**Authentication:** Required (UserAuthGuard)
+### 2. Get Portfolio Assets
+
+**Query:** `GetPortfolioAssets`
 
 **Payload:**
 ```graphql
@@ -315,15 +295,15 @@ GetPortfolioAssets(
   tokenId: Int                   # Optional - filter by token ID
   pageNum: Int                   # Optional - page number for pagination
   pageSize: Int                  # Optional - number of items per page
-)
+): GetPortfoliosAssetResponse
 ```
 
 **Example Request:**
 ```graphql
-query GetPortfolioAssets {
+query {
   GetPortfolioAssets(
     portfolioId: 1
-    pageNum: 1
+    pageNum: 0
     pageSize: 10
   ) {
     portfolioAssets {
@@ -376,23 +356,22 @@ query GetPortfolioAssets {
 }
 ```
 
-#### 3. Delete Portfolio Asset
-**Purpose:** Remove a token asset from a portfolio.
+---
 
-**Type:** `mutation`  
-**Resolver:** `DeletePortfolioAsset`  
-**Authentication:** Required (UserAuthGuard)
+### 3. Delete Portfolio Asset
+
+**Mutation:** `DeletePortfolioAsset`
 
 **Payload:**
 ```graphql
 DeletePortfolioAsset(
   id: Int!                       # Required - portfolio asset ID
-)
+): EmptyMessageResponse
 ```
 
 **Example Request:**
 ```graphql
-mutation DeletePortfolioAsset {
+mutation {
   DeletePortfolioAsset(id: 1) {
     message
   }
@@ -410,14 +389,13 @@ mutation DeletePortfolioAsset {
 }
 ```
 
-### Portfolio Transactions Management APIs
+---
 
-#### 1. Create Portfolio Transaction
-**Purpose:** Record a new transaction for a portfolio asset.
+## Portfolio Transactions Management
 
-**Type:** `mutation`  
-**Resolver:** `CreatePortfolioTransaction`  
-**Authentication:** Required (UserAuthGuard)
+### 1. Create Portfolio Transaction
+
+**Mutation:** `CreatePortfolioTransaction`
 
 **Payload:**
 ```graphql
@@ -431,12 +409,12 @@ CreatePortfolioTransaction(
   notes: String                  # Optional - transaction notes, max 500 chars
   tag: TransactionTag            # Optional - sent | received | transfer | swap | gas_fee
   isActive: Boolean              # Optional - active status
-)
+): PortfolioTransactionResponse
 ```
 
 **Example Request:**
 ```graphql
-mutation CreatePortfolioTransaction {
+mutation {
   CreatePortfolioTransaction(
     portfolioAssetId: 1
     quantity: 2.5
@@ -506,12 +484,11 @@ mutation CreatePortfolioTransaction {
 }
 ```
 
-#### 2. Get Portfolio Transactions
-**Purpose:** Retrieve portfolio transactions with optional filtering.
+---
 
-**Type:** `query`  
-**Resolver:** `GetPortfolioTransactions`  
-**Authentication:** Required (UserAuthGuard)
+### 2. Get Portfolio Transactions
+
+**Query:** `GetPortfolioTransactions`
 
 **Payload:**
 ```graphql
@@ -527,18 +504,18 @@ GetPortfolioTransactions(
   endDate: String                # Optional - filter transactions until this date (ISO string)
   pageNum: Int                   # Optional - page number for pagination
   pageSize: Int                  # Optional - number of items per page
-)
+): GetPortfolioTransactionsResponse
 ```
 
 **Example Request:**
 ```graphql
-query GetPortfolioTransactions {
+query {
   GetPortfolioTransactions(
     portfolioId: 1
     transactionAction: "buy"
     startDate: "2025-01-01T00:00:00.000Z"
     endDate: "2025-01-31T23:59:59.000Z"
-    pageNum: 1
+    pageNum: 0
     pageSize: 10
   ) {
     transactions {
@@ -601,12 +578,11 @@ query GetPortfolioTransactions {
 }
 ```
 
-#### 3. Update Portfolio Transaction
-**Purpose:** Update an existing portfolio transaction.
+---
 
-**Type:** `mutation`  
-**Resolver:** `UpdatePortfolioTransaction`  
-**Authentication:** Required (UserAuthGuard)
+### 3. Update Portfolio Transaction
+
+**Mutation:** `UpdatePortfolioTransaction`
 
 **Payload:**
 ```graphql
@@ -620,12 +596,12 @@ UpdatePortfolioTransaction(
   notes: String                  # Optional - new notes, max 500 chars
   tag: TransactionTag            # Optional - sent | received | transfer | swap | gas_fee
   isActive: Boolean              # Optional - new active status
-)
+): PortfolioTransactionResponse
 ```
 
 **Example Request:**
 ```graphql
-mutation UpdatePortfolioTransaction {
+mutation {
   UpdatePortfolioTransaction(
     id: 1
     price: 2600.00
@@ -676,23 +652,22 @@ mutation UpdatePortfolioTransaction {
 }
 ```
 
-#### 4. Delete Portfolio Transaction
-**Purpose:** Delete a portfolio transaction.
+---
 
-**Type:** `mutation`  
-**Resolver:** `DeletePortfolioTransaction`  
-**Authentication:** Required (UserAuthGuard)
+### 4. Delete Portfolio Transaction
+
+**Mutation:** `DeletePortfolioTransaction`
 
 **Payload:**
 ```graphql
 DeletePortfolioTransaction(
   id: Int!                       # Required - transaction ID
-)
+): EmptyMessageResponse
 ```
 
 **Example Request:**
 ```graphql
-mutation DeletePortfolioTransaction {
+mutation {
   DeletePortfolioTransaction(id: 1) {
     message
   }
@@ -710,25 +685,24 @@ mutation DeletePortfolioTransaction {
 }
 ```
 
-### Portfolio Analytics APIs
+---
 
-#### 1. Get Portfolios Summary
-**Purpose:** Retrieve comprehensive portfolio analytics and metrics.
+## Portfolio Analytics
 
-**Type:** `query`  
-**Resolver:** `GetPortfoliosSummary`  
-**Authentication:** Required (UserAuthGuard)
+### 1. Get Portfolios Summary
+
+**Query:** `GetPortfoliosSummary`
 
 **Payload:**
 ```graphql
 GetPortfoliosSummary(
   portfolioId: Int               # Optional - specific portfolio ID
-)
+): GetPortfoliosSummaryResponse
 ```
 
 **Example Request:**
 ```graphql
-query GetPortfoliosSummary {
+query {
   GetPortfoliosSummary(portfolioId: 1) {
     assets {
       tokenMetadataId
@@ -805,21 +779,17 @@ query GetPortfoliosSummary {
       },
       "graphData": {
         "portfolioWorth24h": {
-         "1754481395430": 2435,
-         "1754481395430": 0.9837,
-         .................
+          "1754481395430": 2435,
+          "1754481395430": 0.9837
         },
         "portfolioWorth7d": {
-         "1754481395430": 2435,
-         .................
+          "1754481395430": 2435
         },
         "portfolioWorth1m": {
-         "1754481395430": 2435,
-         .................
+          "1754481395430": 2435
         },
         "portfolioWorth1y": {
-         "1754481395430": 2435,
-         .................
+          "1754481395430": 2435
         }
       }
     }
@@ -832,13 +802,17 @@ query GetPortfoliosSummary {
 ## Authentication & Authorization
 
 ### Authentication Requirements
-All Portfolio module APIs require authentication using the `UserAuthGuard`. The user must be authenticated and have a valid calls, ecret.
+
+All Portfolio module APIs require authentication using the `UserAuthGuard`. The user must be authenticated and have a valid callSecret token.
+
+---
 
 ## Data Integrity & Cascading Deletes
 
 The portfolio system implements strict data integrity rules to prevent orphaned records:
 
 ### Portfolio Deletion Cascade
+
 When a portfolio is deleted:
 - ✅ All portfolio assets associated with the portfolio are automatically deleted
 - ✅ All transactions associated with those portfolio assets are automatically deleted
@@ -846,14 +820,18 @@ When a portfolio is deleted:
 - ✅ This ensures complete cleanup and prevents orphaned records
 
 ### Portfolio Asset Deletion Cascade
+
 When a portfolio asset is deleted:
 - ✅ All transactions associated with the portfolio asset are automatically deleted
 - ✅ This maintains referential integrity in the database
 
 ### Transaction Deletion
+
 When a portfolio transaction is deleted:
 - ✅ Only the specific transaction is removed
 - ✅ No cascading effects on other records
+
+---
 
 ## Enums Reference
 
