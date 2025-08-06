@@ -1,45 +1,58 @@
 # Portfolio Module
 
-This document outlines the integration process for the Portfolio Module feature. This functionality enables users to:
+### Portfolio Management APIs
 
-* Create and manage portfolios (custom or imported from wallet addresses)
-* Add portfolio assets (tokens) to portfolios
-* Record and track portfolio transactions (buy, sell, transfer, etc.)
-* View portfolio performance and transaction history
+#### 1. Create Portfolio
+**Purpose:** Create a new portfolio for the authenticated user.
 
-**Important Note:** The portfolio system implements cascading deletes to maintain data integrity:
-- When a portfolio is deleted, all associated portfolio assets and their transactions are automatically deleted
-- When a portfolio asset is deleted, all associated transactions for that asset are automatically deleted
+**Type:** `mutation`  
+**Resolver:** `CreatePortfolio`  
+**Authentication:** Required (UserAuthGuard)
 
-# GraphQL APIs
-
-## Portfolio Management
-
-### Create Portfolio
-
-**Purpose:** Create a new portfolio for the authenticated user.  
-**Request:** mutation  
-**API:** CreatePortfolio()  
 **Payload:**
 ```graphql
-type: PortfolioType! // required - enum(custom, imported)
-title: String // required for custom portfolios, max 50 characters
-walletAddress: String // required for imported portfolios
-blockChain: Blockchain // required for imported portfolios - enum(ETHEREUM, BSC, POLYGON, AVALANCHE, CRONOS, FANTOM, BITCOIN, ARBITRUM, OPTIMISM, SOLANA, TON)
-description: String // optional, max 500 characters
+CreatePortfolio(
+  type: PortfolioType!           # Required - custom | imported
+  title: String                  # Required for custom portfolios, max 50 chars
+  walletAddress: String          # Required for imported portfolios
+  blockChain: Blockchain         # Required for imported portfolios
+  description: String            # Optional, max 500 chars
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+mutation CreatePortfolio {
+  CreatePortfolio(
+    type: "custom"
+    title: "My Investment Portfolio"
+    description: "My personal cryptocurrency investments"
+  ) {
+    portfolio {
+      id
+      title
+      type
+      description
+      walletId
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
     "CreatePortfolio": {
       "portfolio": {
         "id": 1,
-        "title": "My Custom Portfolio",
+        "title": "My Investment Portfolio",
         "type": "custom",
         "walletAddress": null,
         "blockChain": null,
-        "description": "My personal investment portfolio",
+        "description": "My personal cryptocurrency investments",
         "walletId": 123,
         "createdAt": "2025-01-15T10:30:00.000Z",
         "updatedAt": "2025-01-15T10:30:00.000Z"
@@ -49,20 +62,47 @@ description: String // optional, max 500 characters
 }
 ```
 
-### Get Portfolios
+#### 2. Get Portfolios
+**Purpose:** Retrieve a list of portfolios with optional filtering and pagination.
 
-**Purpose:** Retrieve a list of portfolios with optional filtering and pagination.  
-**Request:** query  
-**API:** GetPortfolios()  
+**Type:** `query`  
+**Resolver:** `GetPortfolios`  
+**Authentication:** Required (UserAuthGuard)
+
 **Payload:**
 ```graphql
-id: Int // optional - specific portfolio ID
-type: PortfolioType // optional - enum(custom, imported)
-search: String // optional - search term for portfolio title
-pageNum: Int // optional - page number for pagination
-pageSize: Int // optional - number of items per page
+GetPortfolios(
+  id: Int                        # Optional - specific portfolio ID
+  type: PortfolioType            # Optional - custom | imported
+  search: String                 # Optional - search term for portfolio title
+  pageNum: Int                   # Optional - page number for pagination
+  pageSize: Int                  # Optional - number of items per page
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+query GetPortfolios {
+  GetPortfolios(
+    type: "custom"
+    search: "investment"
+    pageNum: 0                   # default 0
+    pageSize: 10                 # delault 10
+  ) {
+    portfolios {
+      id
+      title
+      type
+      description
+      walletId
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
@@ -70,44 +110,71 @@ pageSize: Int // optional - number of items per page
       "portfolios": [
         {
           "id": 1,
-          "title": "My Custom Portfolio",
+          "title": "My Investment Portfolio",
           "type": "custom",
           "walletAddress": null,
           "blockChain": null,
-          "description": "My personal investment portfolio",
+          "description": "My personal cryptocurrency investments",
           "walletId": 123,
           "createdAt": "2025-01-15T10:30:00.000Z",
           "updatedAt": "2025-01-15T10:30:00.000Z"
         },
         {
           "id": 2,
-          "title": "Imported Wallet",
-          "type": "imported",
-          "walletAddress": "0x1234567890abcdef",
-          "blockChain": "ETHEREUM",
-          "description": "Imported from MetaMask",
-          "walletId": 124,
+          "title": "Trading Portfolio",
+          "type": "custom",
+          "walletAddress": null,
+          "blockChain": null,
+          "description": "Active trading portfolio",
+          "walletId": 123,
           "createdAt": "2025-01-16T14:20:00.000Z",
           "updatedAt": "2025-01-16T14:20:00.000Z"
         }
+        ..................
       ]
     }
   }
 }
 ```
 
-### Update Portfolio
+#### 3. Update Portfolio
+**Purpose:** Update an existing portfolio's title and description.
 
-**Purpose:** Update an existing portfolio's title and description.  
-**Request:** mutation  
-**API:** UpdatePortfolio()  
+**Type:** `mutation`  
+**Resolver:** `UpdatePortfolio`  
+**Authentication:** Required (UserAuthGuard)
+
 **Payload:**
 ```graphql
-id: Int! // required - portfolio ID
-title: String // optional - new title, max 50 characters
-description: String // optional - new description, max 500 characters
+UpdatePortfolio(
+  id: Int!                       # Required - portfolio ID
+  title: String                  # Optional - new title, max 50 chars
+  description: String            # Optional - new description, max 500 chars
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+mutation UpdatePortfolio {
+  UpdatePortfolio(
+    id: 1
+    title: "Updated Portfolio Title"
+    description: "Updated portfolio description"
+  ) {
+    portfolio {
+      id
+      title
+      type
+      description
+      walletId
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
@@ -128,16 +195,30 @@ description: String // optional - new description, max 500 characters
 }
 ```
 
-### Delete Portfolio
+#### 4. Delete Portfolio
+**Purpose:** Delete a portfolio and all its associated assets, graph data and transactions.
 
-**Purpose:** Delete a portfolio and all its associated assets and transactions.  
-**Request:** mutation  
-**API:** DeletePortfolio()  
+**Type:** `mutation`  
+**Resolver:** `DeletePortfolio`  
+**Authentication:** Required (UserAuthGuard)
+
 **Payload:**
 ```graphql
-id: Int! // required - portfolio ID
+DeletePortfolio(
+  id: Int!                       # Required - portfolio ID
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+mutation DeletePortfolio {
+  DeletePortfolio(id: 1) {
+    message
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
@@ -148,21 +229,52 @@ id: Int! // required - portfolio ID
 }
 ```
 
----
+### Portfolio Assets Management APIs
 
-## Portfolio Assets Management
+#### 1. Create Portfolio Asset
+**Purpose:** Add a token asset to a portfolio.
 
-### Create Portfolio Asset
+**Type:** `mutation`  
+**Resolver:** `CreatePortfolioAsset`  
+**Authentication:** Required (UserAuthGuard)
 
-**Purpose:** Add a token asset to a portfolio.  
-**Request:** mutation  
-**API:** CreatePortfolioAsset()  
 **Payload:**
 ```graphql
-tokenMetadataId: Int! // required - token metadata ID
-portfolioId: Int! // required - portfolio ID
+CreatePortfolioAsset(
+  tokenId: Int!                  # Required - token metadata ID from the crypto insights
+  portfolioId: Int!              # Required - portfolio ID
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+mutation CreatePortfolioAsset {
+  CreatePortfolioAsset(
+    tokenId: 100
+    portfolioId: 1
+  ) {
+    portfolioAsset {
+      id
+      tokenMetadataId {
+        id
+        name
+        symbol
+        price
+        marketCap
+      }
+      portfolioId {
+        id
+        title
+        type
+      }
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
@@ -173,31 +285,13 @@ portfolioId: Int! // required - portfolio ID
           "id": 100,
           "name": "Ethereum",
           "symbol": "ETH",
-          "maxSupply": 120000000,
-          "totalSupply": 120000000,
-          "circulatingSupply": 120000000,
           "price": "2500.50",
-          "volume24H": 15000000000,
-          "percentChange1H": 2.5,
-          "percentChange24H": -1.2,
-          "percentChange7D": 5.8,
-          "percentChange30D": 12.3,
-          "percentChange60D": 25.7,
-          "percentChange90D": 45.2,
-          "marketCap": 300000000000,
-          "createdAt": "2025-01-01T00:00:00.000Z",
-          "updatedAt": "2025-01-15T10:30:00.000Z"
+          "marketCap": 300000000000
         },
         "portfolioId": {
           "id": 1,
-          "title": "My Custom Portfolio",
-          "type": "custom",
-          "walletAddress": null,
-          "blockChain": null,
-          "description": "My personal investment portfolio",
-          "walletId": 123,
-          "createdAt": "2025-01-15T10:30:00.000Z",
-          "updatedAt": "2025-01-15T10:30:00.000Z"
+          "title": "My Investment Portfolio",
+          "type": "custom"
         },
         "createdAt": "2025-01-15T10:30:00.000Z",
         "updatedAt": "2025-01-15T10:30:00.000Z"
@@ -207,39 +301,105 @@ portfolioId: Int! // required - portfolio ID
 }
 ```
 
-### Get Portfolio Assets
+#### 2. Get Portfolio Assets
+**Purpose:** Retrieve portfolio assets with optional filtering and pagination.
 
-**Purpose:** Retrieve portfolio assets with optional filtering.  
-**Request:** query  
-**API:** GetPortfolioAssets()  
+**Type:** `query`  
+**Resolver:** `GetPortfolioAssets`  
+**Authentication:** Required (UserAuthGuard)
+
 **Payload:**
 ```graphql
-portfolioId: Int // optional - filter by portfolio ID
-tokenMetadataId: Int // optional - filter by token metadata ID
+GetPortfolioAssets(
+  portfolioId: Int               # Optional - filter by portfolio ID
+  tokenId: Int                   # Optional - filter by token ID
+  pageNum: Int                   # Optional - page number for pagination
+  pageSize: Int                  # Optional - number of items per page
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+query GetPortfolioAssets {
+  GetPortfolioAssets(
+    portfolioId: 1
+    pageNum: 1
+    pageSize: 10
+  ) {
+    portfolioAssets {
+      id
+      tokenMetadataId {
+        id
+        name
+        symbol
+        price
+        marketCap
+      }
+      portfolioId {
+        id
+        title
+        type
+      }
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
     "GetPortfolioAssets": {
       "portfolioAssets": [
-        // ...Response not confirmed yet
+        {
+          "id": 1,
+          "tokenMetadataId": {
+            "id": 100,
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "price": "2500.50",
+            "marketCap": 300000000000
+          },
+          "portfolioId": {
+            "id": 1,
+            "title": "My Investment Portfolio",
+            "type": "custom"
+          },
+          "createdAt": "2025-01-15T10:30:00.000Z",
+          "updatedAt": "2025-01-15T10:30:00.000Z"
+        }
       ]
     }
   }
 }
 ```
 
-### Delete Portfolio Asset
+#### 3. Delete Portfolio Asset
+**Purpose:** Remove a token asset from a portfolio.
 
-**Purpose:** Remove a token asset from a portfolio.  
-**Request:** mutation  
-**API:** DeletePortfolioAsset()  
+**Type:** `mutation`  
+**Resolver:** `DeletePortfolioAsset`  
+**Authentication:** Required (UserAuthGuard)
+
 **Payload:**
 ```graphql
-id: Int! // required - portfolio asset ID
+DeletePortfolioAsset(
+  id: Int!                       # Required - portfolio asset ID
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+mutation DeletePortfolioAsset {
+  DeletePortfolioAsset(id: 1) {
+    message
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
@@ -250,31 +410,71 @@ id: Int! // required - portfolio asset ID
 }
 ```
 
----
+### Portfolio Transactions Management APIs
 
-## Portfolio Transactions Management
+#### 1. Create Portfolio Transaction
+**Purpose:** Record a new transaction for a portfolio asset.
 
-### Create Portfolio Transaction
+**Type:** `mutation`  
+**Resolver:** `CreatePortfolioTransaction`  
+**Authentication:** Required (UserAuthGuard)
 
-**Purpose:** Record a new transaction for a portfolio asset.  
-**Request:** mutation  
-**API:** CreatePortfolioTransaction()  
 **Payload:**
 ```graphql
-portfolioAssetId: Int! // required - portfolio asset ID
-quantity: Float! // required - transaction quantity
-price: Float! // required for buy/sell transactions
-transactionDateTime: String! // required - ISO date string
-transactionAction: TransactionAction! // required - enum(buy, sell, transfer_in, transfer_out)
-transactionMode: TransactionMode! // required - enum(manual, automatic)
-fees: Float // optional - transaction fees
-notes: String // optional - transaction notes, max 500 characters
-tag: TransactionTag // optional - enum(sent, received, transfer, swap, gas_fee)
-blockChain: Blockchain // optional
-txHash: String // optional
-isActive: Boolean // optional
+CreatePortfolioTransaction(
+  portfolioAssetId: Int!         # Required - portfolio asset ID
+  quantity: Float!               # Required - transaction quantity
+  price: Float                   # Required for buy/sell transactions
+  transactionDateTime: String    # Required - ISO date string
+  transactionAction: TransactionAction # Required - buy | sell | transfer_in | transfer_out
+  fees: Float                    # Optional - transaction fees
+  notes: String                  # Optional - transaction notes, max 500 chars
+  tag: TransactionTag            # Optional - sent | received | transfer | swap | gas_fee
+  isActive: Boolean              # Optional - active status
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+mutation CreatePortfolioTransaction {
+  CreatePortfolioTransaction(
+    portfolioAssetId: 1
+    quantity: 2.5
+    price: 2500.50
+    transactionDateTime: "2025-01-15T10:30:00.000Z"
+    transactionAction: "buy"
+    fees: 15.25
+    notes: "Bought ETH during dip"
+    tag: "swap"
+    isActive: true
+  ) {
+    transaction {
+      id
+      price
+      quantity
+      transactionDateTime
+      transactionAction
+      fees
+      notes
+      tag
+      isActive
+      cost
+      profitLoss
+      createdAt
+      updatedAt
+      portfolioAssetId {
+        id
+        tokenMetadataId {
+          name
+          symbol
+        }
+      }
+    }
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
@@ -285,17 +485,20 @@ isActive: Boolean // optional
         "quantity": 2.5,
         "transactionDateTime": "2025-01-15T10:30:00.000Z",
         "transactionAction": "buy",
-        "transactionMode": "manual",
         "fees": 15.25,
         "notes": "Bought ETH during dip",
-        "blockChain": "ETHEREUM",
-        "txHash": "0x1234567890abcdef",
         "tag": "swap",
         "isActive": true,
+        "cost": 6261.50,
+        "profitLoss": 0,
         "createdAt": "2025-01-15T10:30:00.000Z",
         "updatedAt": "2025-01-15T10:30:00.000Z",
         "portfolioAssetId": {
-          // ...PortfolioAsset object as above
+          "id": 1,
+          "tokenMetadataId": {
+            "name": "Ethereum",
+            "symbol": "ETH"
+          }
         }
       }
     }
@@ -303,77 +506,200 @@ isActive: Boolean // optional
 }
 ```
 
-### Get Portfolio Transactions
+#### 2. Get Portfolio Transactions
+**Purpose:** Retrieve portfolio transactions with optional filtering.
 
-**Purpose:** Retrieve portfolio transactions with optional filtering.  
-**Request:** query  
-**API:** GetPortfolioTransactions()  
+**Type:** `query`  
+**Resolver:** `GetPortfolioTransactions`  
+**Authentication:** Required (UserAuthGuard)
+
 **Payload:**
 ```graphql
-portfolioId: Int // optional - filter by portfolio ID
-portfolioAssetId: Int // optional - filter by portfolio asset ID
-transactionAction: TransactionAction // optional - enum(buy, sell, transfer_in, transfer_out)
-tag: TransactionTag // optional - enum(sent, received, transfer, swap, gas_fee)
-isActive: Boolean // optional - filter by active status
-startDate: String // optional - filter transactions from this date (ISO string)
-endDate: String // optional - filter transactions until this date (ISO string)
-```
-**Response:**
-```json
-{
-  "data": {
-    "GetPortfolioTransactions": {
-      "transactions": [
-        // ...Response not confirmed yet
-      ]
-    }
-  }
-}
+GetPortfolioTransactions(
+  portfolioId: Int!              # Required - portfolio ID
+  id: Int                        # Optional - specific transaction ID
+  portfolioAssetId: Int          # Optional - filter by portfolio asset ID
+  transactionAction: TransactionAction # Optional - buy | sell | transfer_in | transfer_out
+  transactionMode: TransactionMode # Optional - manual | automatic
+  tag: TransactionTag            # Optional - sent | received | transfer | swap | gas_fee
+  isActive: Boolean              # Optional - filter by active status
+  startDate: String              # Optional - filter transactions from this date (ISO string)
+  endDate: String                # Optional - filter transactions until this date (ISO string)
+  pageNum: Int                   # Optional - page number for pagination
+  pageSize: Int                  # Optional - number of items per page
+)
 ```
 
-### Update Portfolio Transaction
-
-**Purpose:** Update an existing portfolio transaction.  
-**Request:** mutation  
-**API:** UpdatePortfolioTransaction()  
-**Payload:**
+**Example Request:**
 ```graphql
-id: Int! // required - transaction ID
-price: Float // optional - new price
-quantity: Float // optional - new quantity
-transactionDateTime: String // optional - new transaction date (ISO string)
-transactionAction: TransactionAction // optional - enum(buy, sell, transfer_in, transfer_out)
-transactionMode: TransactionMode // optional - enum(manual, automatic)
-fees: Float // optional - new fees
-notes: String // optional - new notes, max 500 characters
-tag: TransactionTag // optional - enum(sent, received, transfer, swap, gas_fee)
-blockChain: Blockchain // optional
-txHash: String // optional
-isActive: Boolean // optional - new active status
-```
-**Response:**
-```json
-{
-  "data": {
-    "UpdatePortfolioTransaction": {
-      "transaction": {
-        // ...PortfolioTransaction object as above
+query GetPortfolioTransactions {
+  GetPortfolioTransactions(
+    portfolioId: 1
+    transactionAction: "buy"
+    startDate: "2025-01-01T00:00:00.000Z"
+    endDate: "2025-01-31T23:59:59.000Z"
+    pageNum: 1
+    pageSize: 10
+  ) {
+    transactions {
+      id
+      price
+      quantity
+      transactionDateTime
+      transactionAction
+      fees
+      notes
+      tag
+      isActive
+      cost
+      profitLoss
+      createdAt
+      updatedAt
+      portfolioAssetId {
+        id
+        tokenMetadataId {
+          name
+          symbol
+        }
       }
     }
   }
 }
 ```
 
-### Delete Portfolio Transaction
+**Example Response:**
+```json
+{
+  "data": {
+    "GetPortfolioTransactions": {
+      "transactions": [
+        {
+          "id": 1,
+          "price": 2500.50,
+          "quantity": 2.5,
+          "transactionDateTime": "2025-01-15T10:30:00.000Z",
+          "transactionAction": "buy",
+          "fees": 15.25,
+          "notes": "Bought ETH during dip",
+          "tag": "swap",
+          "isActive": true,
+          "cost": 6261.50,
+          "profitLoss": 0,
+          "createdAt": "2025-01-15T10:30:00.000Z",
+          "updatedAt": "2025-01-15T10:30:00.000Z",
+          "portfolioAssetId": {
+            "id": 1,
+            "tokenMetadataId": {
+              "name": "Ethereum",
+              "symbol": "ETH"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
 
-**Purpose:** Delete a portfolio transaction.  
-**Request:** mutation  
-**API:** DeletePortfolioTransaction()  
+#### 3. Update Portfolio Transaction
+**Purpose:** Update an existing portfolio transaction.
+
+**Type:** `mutation`  
+**Resolver:** `UpdatePortfolioTransaction`  
+**Authentication:** Required (UserAuthGuard)
+
 **Payload:**
 ```graphql
-id: Int! // required - transaction ID
+UpdatePortfolioTransaction(
+  id: Int!                       # Required - transaction ID
+  quantity: Float                # Optional - new quantity
+  price: Float                   # Optional - new price
+  transactionDateTime: String    # Optional - new transaction date (ISO string)
+  transactionAction: TransactionAction # Optional - buy | sell | transfer_in | transfer_out
+  fees: Float                    # Optional - new fees
+  notes: String                  # Optional - new notes, max 500 chars
+  tag: TransactionTag            # Optional - sent | received | transfer | swap | gas_fee
+  isActive: Boolean              # Optional - new active status
+)
 ```
-**Response:**
+
+**Example Request:**
+```graphql
+mutation UpdatePortfolioTransaction {
+  UpdatePortfolioTransaction(
+    id: 1
+    price: 2600.00
+    quantity: 3.0
+    notes: "Updated transaction notes"
+  ) {
+    transaction {
+      id
+      price
+      quantity
+      transactionDateTime
+      transactionAction
+      fees
+      notes
+      tag
+      isActive
+      cost
+      profitLoss
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
+```json
+{
+  "data": {
+    "UpdatePortfolioTransaction": {
+      "transaction": {
+        "id": 1,
+        "price": 2600.00,
+        "quantity": 3.0,
+        "transactionDateTime": "2025-01-15T10:30:00.000Z",
+        "transactionAction": "buy",
+        "fees": 15.25,
+        "notes": "Updated transaction notes",
+        "tag": "swap",
+        "isActive": true,
+        "cost": 7815.25,
+        "profitLoss": 0,
+        "createdAt": "2025-01-15T10:30:00.000Z",
+        "updatedAt": "2025-01-15T12:00:00.000Z"
+      }
+    }
+  }
+}
+```
+
+#### 4. Delete Portfolio Transaction
+**Purpose:** Delete a portfolio transaction.
+
+**Type:** `mutation`  
+**Resolver:** `DeletePortfolioTransaction`  
+**Authentication:** Required (UserAuthGuard)
+
+**Payload:**
+```graphql
+DeletePortfolioTransaction(
+  id: Int!                       # Required - transaction ID
+)
+```
+
+**Example Request:**
+```graphql
+mutation DeletePortfolioTransaction {
+  DeletePortfolioTransaction(id: 1) {
+    message
+  }
+}
+```
+
+**Example Response:**
 ```json
 {
   "data": {
@@ -384,35 +710,158 @@ id: Int! // required - transaction ID
 }
 ```
 
+### Portfolio Analytics APIs
+
+#### 1. Get Portfolios Summary
+**Purpose:** Retrieve comprehensive portfolio analytics and metrics.
+
+**Type:** `query`  
+**Resolver:** `GetPortfoliosSummary`  
+**Authentication:** Required (UserAuthGuard)
+
+**Payload:**
+```graphql
+GetPortfoliosSummary(
+  portfolioId: Int               # Optional - specific portfolio ID
+)
+```
+
+**Example Request:**
+```graphql
+query GetPortfoliosSummary {
+  GetPortfoliosSummary(portfolioId: 1) {
+    assets {
+      tokenMetadataId
+      symbol
+      name
+      currentPrice
+      currentHoldings
+      currentHoldingsValue
+      costBasis
+      averageBuyPrice
+      realizedProfit
+      unrealizedProfit
+      allTimeProfit
+      pnlPercentage
+      totalBuyQuantity
+      totalSellQuantity
+      totalBuyCost
+      totalSellRevenue
+    }
+    overall {
+      totalCostBasis
+      totalCurrentValue
+      totalRealizedProfit
+      totalUnrealizedProfit
+      totalAllTimeProfit
+      overallPnlPercentage
+      totalAssets
+      assetsWithHoldings
+    }
+    graphData {
+      portfolioWorth24h
+      portfolioWorth7d
+      portfolioWorth1m
+      portfolioWorth1y
+    }
+  }
+}
+```
+
+**Example Response:**
+```json
+{
+  "data": {
+    "GetPortfoliosSummary": {
+      "assets": [
+        {
+          "tokenMetadataId": 100,
+          "symbol": "ETH",
+          "name": "Ethereum",
+          "currentPrice": 2500.50,
+          "currentHoldings": 2.5,
+          "currentHoldingsValue": 6251.25,
+          "costBasis": 6261.50,
+          "averageBuyPrice": 2504.60,
+          "realizedProfit": 0,
+          "unrealizedProfit": -10.25,
+          "allTimeProfit": -10.25,
+          "pnlPercentage": -0.16,
+          "totalBuyQuantity": 2.5,
+          "totalSellQuantity": 0,
+          "totalBuyCost": 6261.50,
+          "totalSellRevenue": 0
+        }
+      ],
+      "overall": {
+        "totalCostBasis": 6261.50,
+        "totalCurrentValue": 6251.25,
+        "totalRealizedProfit": 0,
+        "totalUnrealizedProfit": -10.25,
+        "totalAllTimeProfit": -10.25,
+        "overallPnlPercentage": -0.16,
+        "totalAssets": 1,
+        "assetsWithHoldings": 1
+      },
+      "graphData": {
+        "portfolioWorth24h": {
+         "1754481395430": 2435,
+         "1754481395430": 0.9837,
+         .................
+        },
+        "portfolioWorth7d": {
+         "1754481395430": 2435,
+         .................
+        },
+        "portfolioWorth1m": {
+         "1754481395430": 2435,
+         .................
+        },
+        "portfolioWorth1y": {
+         "1754481395430": 2435,
+         .................
+        }
+      }
+    }
+  }
+}
+```
+
 ---
 
-# Data Integrity & Cascading Deletes
+## Authentication & Authorization
+
+### Authentication Requirements
+All Portfolio module APIs require authentication using the `UserAuthGuard`. The user must be authenticated and have a valid calls, ecret.
+
+## Data Integrity & Cascading Deletes
 
 The portfolio system implements strict data integrity rules to prevent orphaned records:
 
-## Portfolio Deletion
+### Portfolio Deletion Cascade
 When a portfolio is deleted:
 - ✅ All portfolio assets associated with the portfolio are automatically deleted
 - ✅ All transactions associated with those portfolio assets are automatically deleted
+- ✅ All graph data with those portfolio are automatically deleted
 - ✅ This ensures complete cleanup and prevents orphaned records
 
-## Portfolio Asset Deletion
+### Portfolio Asset Deletion Cascade
 When a portfolio asset is deleted:
 - ✅ All transactions associated with the portfolio asset are automatically deleted
 - ✅ This maintains referential integrity in the database
 
-## Transaction Deletion
+### Transaction Deletion
 When a portfolio transaction is deleted:
 - ✅ Only the specific transaction is removed
 - ✅ No cascading effects on other records
 
-# Enums Reference
+## Enums Reference
 
-## PortfolioType
+### PortfolioType
 - `custom` - User-created portfolio
 - `imported` - Portfolio imported from wallet address
 
-## Blockchain
+### Blockchain
 - `ETHEREUM` - Ethereum blockchain
 - `BSC` - Binance Smart Chain
 - `POLYGON` - Polygon blockchain
@@ -425,17 +874,17 @@ When a portfolio transaction is deleted:
 - `SOLANA` - Solana blockchain
 - `TON` - TON blockchain
 
-## TransactionAction
+### TransactionAction
 - `buy` - Purchase transaction
 - `sell` - Sale transaction
 - `transfer_in` - Incoming transfer
 - `transfer_out` - Outgoing transfer
 
-## TransactionMode
+### TransactionMode
 - `manual` - Manually entered transaction
 - `automatic` - Automatically imported transaction
 
-## TransactionTag
+### TransactionTag
 - `sent` - Sent transaction
 - `received` - Received transaction
 - `transfer` - Transfer transaction
