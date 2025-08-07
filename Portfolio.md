@@ -840,7 +840,24 @@ query {
         "totalAllTimeProfit": -10.25,
         "overallPnlPercentage": -0.16,
         "totalAssets": 1,
-        "assetsWithHoldings": 1
+        "assetsWithHoldings": 1,
+        "approvedAsset": {
+          "worthUSD": 2768.9203995648186,
+          "percent": 100
+        },
+        "debatableAsset": {
+          "worthUSD": 0,
+          "percent": 0
+        },
+        "pendingAsset": {
+          "worthUSD": 0,
+          "percent": 0
+        },
+        "rejectedAsset": {
+          "worthUSD": 0,
+          "percent": 0
+        }
+      }
       },
       "graphData": {
         "portfolioWorth24h": {
