@@ -292,7 +292,7 @@ mutation {
 **Payload:**
 ```graphql
 CreatePortfolioAssets(
-  tokenIds: [Int]!                  # Required - array of token metadata ids
+  tokenIds: [Int]!                  # Required - array of token ids retreived from 'CryptoInsights' API 
   portfolioId: Int!              # Required - portfolio ID
 )
 ```
@@ -403,7 +403,7 @@ mutation{ CreatePortfolioAssets(tokenIds:[7621122],portfolioId:8){
 **Payload:**
 ```graphql
 GetPortfolioAssets(
-  portfolioId: Int!               # Required - filter by portfolio ID
+  portfolioId: Int              # Optional - filter by portfolio ID
   tokenId: Int                   # Optional - filter by token ID
   pageNum: Int                   # Optional - page number for pagination
   pageSize: Int                  # Optional - number of items per page
@@ -572,7 +572,7 @@ mutation{CreatePortfolioTransaction(transactionAction:buy,portfolioAssetId:12,pr
 **Payload:**
 ```graphql
 GetPortfolioTransactions(
-  portfolioId: Int!              # Required - portfolio ID
+  portfolioId: Int               # Optional - portfolio ID
   id: Int                        # Optional - specific transaction ID
   portfolioAssetId: Int          # Optional - filter by portfolio asset ID
   transactionAction: TransactionAction # Optional - buy | sell | transfer_in | transfer_out
