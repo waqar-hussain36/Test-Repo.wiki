@@ -158,8 +158,8 @@ query{GetPortfolios{
     portfolioWorthChangeUSD24H
     portfolioWorthChangePercentage24H
     totalHoldingsWorthUSD
-    totalProfitLossPercentage
-    totalProfitLossUSD
+    totalPnlPercentage
+    totalPnlUSD
     portfolioAssets{
       id
       createdAt
@@ -195,8 +195,8 @@ query{GetPortfolios{
           "portfolioWorthChangeUSD24H": 0,
           "portfolioWorthChangePercentage24H": 0,
           "totalHoldingsWorthUSD": 0,
-          "totalProfitLossPercentage": 0,
-          "totalProfitLossUSD": 0,
+          "totalPnlPercentage": 0,
+          "totalPnlUSD": 0,
           "portfolioAssets": null
         },
         {
@@ -211,8 +211,8 @@ query{GetPortfolios{
           "portfolioWorthChangeUSD24H": 262.58791865595566,
           "portfolioWorthChangePercentage24H": 2.713110344630213,
           "totalHoldingsWorthUSD": 7368.786073303537,
-          "totalProfitLossPercentage": -0.702796,
-          "totalProfitLossUSD": -51.787537315678094,
+          "totalPnlPercentage": -0.702796,
+          "totalPnlUSD": -51.787537315678094,
           "portfolioAssets": [
             {
               "id": 11,
@@ -658,7 +658,8 @@ query{GetPortfolioTransactions(portfolioId:8,pageSize:1){
     createdAt
     updatedAt
     cost
-    profitLoss
+    pnlUSD
+    pnlPercentage
     portfolioId
     tokenMetadataId{
       id
@@ -704,7 +705,8 @@ query{GetPortfolioTransactions(portfolioId:8,pageSize:1){
           "createdAt": "1754557191149",
           "updatedAt": "1754557191149",
           "cost": 800,
-          "profitLoss": 51.04300945654941,
+          "pnlUSD": 51.04300945654941,
+          "pnlPercentage": 6.38,
           "portfolioId": 8,
           "tokenMetadataId": {
             "id": 7621122,
