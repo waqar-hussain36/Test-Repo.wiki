@@ -291,7 +291,7 @@ mutation {
 
 **Payload:**
 ```graphql
-CreatePortfolioAsset(
+CreatePortfolioAssets(
   tokenIds: [Int]!                  # Required - array of token metadata ids
   portfolioId: Int!              # Required - portfolio ID
 )
