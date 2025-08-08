@@ -174,6 +174,13 @@ query{GetPortfolios{
       }
     }
   }
+  overallPortfoliosSummary{
+    allPortfoliosWorthChangeUSD24H
+    allPortfoliosWorthChangePercentage24H
+    totalHoldingsWorthUSD
+    totalPnlUSD
+    totalPnlPercentage
+  }
 }}
 ```
 
@@ -208,11 +215,11 @@ query{GetPortfolios{
           "description": null,
           "createdAt": "1754485954628",
           "updatedAt": "1754485954628",
-          "portfolioWorthChangeUSD24H": 262.58791865595566,
-          "portfolioWorthChangePercentage24H": 2.713110344630213,
-          "totalHoldingsWorthUSD": 7368.786073303537,
-          "totalPnlPercentage": -0.702796,
-          "totalPnlUSD": -51.787537315678094,
+          "portfolioWorthChangeUSD24H": 218.84151198130243,
+          "portfolioWorthChangePercentage24H": 2.2619946825814266,
+          "totalHoldingsWorthUSD": 8168.786073303537,
+          "totalPnlPercentage": -10.448291,
+          "totalPnlUSD": -853.4985206444518,
           "portfolioAssets": [
             {
               "id": 11,
@@ -222,9 +229,9 @@ query{GetPortfolios{
                 "id": 7623873,
                 "name": "bnb coin",
                 "symbol": "bnb",
-                "price": "786.2019250350229",
+                "price": "785.1729115087622",
                 "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png",
-                "percentChange24H": 1.93259938
+                "percentChange24H": 1.30252291
               }
             },
             {
@@ -235,16 +242,23 @@ query{GetPortfolios{
                 "id": 7621122,
                 "name": "solana",
                 "symbol": "sol",
-                "price": "175.44497599070544",
+                "price": "175.32675067130117",
                 "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-                "percentChange24H": 3.16280388
+                "percentChange24H": 2.81630196
               }
             },
-            ```................```
+            ```...................```
           ]
         },
-        ```...............```
-      ]
+         ```..................```
+      ],
+      "overallPortfoliosSummary": {
+        "allPortfoliosWorthChangeUSD24H": 218.84151198130243,
+        "allPortfoliosWorthChangePercentage24H": 2.2619946825814266,
+        "totalHoldingsWorthUSD": 8168.786073303537,
+        "totalPnlUSD": -853.4985206444518,
+        "totalPnlPercentage": -10.448291
+      }
     }
   }
 }
