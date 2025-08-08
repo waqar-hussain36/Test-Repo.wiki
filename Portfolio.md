@@ -140,30 +140,41 @@ GetPortfolios(
   id: Int                        # Optional - specific portfolio ID
   type: PortfolioType            # Optional - custom | imported
   search: String                 # Optional - search term for portfolio title
-  pageNum: Int                   # Optional - page number for pagination
-  pageSize: Int                  # Optional - number of items per page
 )
 ```
 
 **Example Request:**
 ```graphql
-query {
-  GetPortfolios(
-    type: "custom"
-    search: "investment"
-    pageNum: 0
-    pageSize: 10
-  ) {
-    portfolios {
+query{GetPortfolios{
+  portfolios{
+    id
+    title
+    type
+    walletAddress
+    blockChain
+    description
+    createdAt
+    updatedAt
+    portfolioWorthChangeUSD24H
+    portfolioWorthChangePercentage24H
+    totalHoldingsWorthUSD
+    totalProfitLossPercentage
+    totalProfitLossUSD
+    portfolioAssets{
       id
-      title
-      type
-      description
       createdAt
       updatedAt
+      tokenMetadataId{
+        id
+        name
+        symbol
+        price
+        logoUri
+        percentChange24H
+      }
     }
   }
-}
+}}
 ```
 
 **Example Response:**
@@ -176,19 +187,63 @@ query {
           "id": 9,
           "title": "portfolio 2",
           "type": "custom",
+          "walletAddress": null,
+          "blockChain": null,
           "description": null,
-          "createdAt": "1754574071732",
-          "updatedAt": "1754574071732"
+          "createdAt": "1754592071733",
+          "updatedAt": "1754592071733",
+          "portfolioWorthChangeUSD24H": 0,
+          "portfolioWorthChangePercentage24H": 0,
+          "totalHoldingsWorthUSD": 0,
+          "totalProfitLossPercentage": 0,
+          "totalProfitLossUSD": 0,
+          "portfolioAssets": null
         },
         {
           "id": 8,
           "title": "portfolio 1",
           "type": "custom",
+          "walletAddress": null,
+          "blockChain": null,
           "description": null,
-          "createdAt": "1754467954628",
-          "updatedAt": "1754467954628"
+          "createdAt": "1754485954628",
+          "updatedAt": "1754485954628",
+          "portfolioWorthChangeUSD24H": 262.58791865595566,
+          "portfolioWorthChangePercentage24H": 2.713110344630213,
+          "totalHoldingsWorthUSD": 7368.786073303537,
+          "totalProfitLossPercentage": -0.702796,
+          "totalProfitLossUSD": -51.787537315678094,
+          "portfolioAssets": [
+            {
+              "id": 11,
+              "createdAt": "1754486386596",
+              "updatedAt": "1754486386596",
+              "tokenMetadataId": {
+                "id": 7623873,
+                "name": "bnb coin",
+                "symbol": "bnb",
+                "price": "786.2019250350229",
+                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png",
+                "percentChange24H": 1.93259938
+              }
+            },
+            {
+              "id": 12,
+              "createdAt": "1754486843193",
+              "updatedAt": "1754592686031",
+              "tokenMetadataId": {
+                "id": 7621122,
+                "name": "solana",
+                "symbol": "sol",
+                "price": "175.44497599070544",
+                "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                "percentChange24H": 3.16280388
+              }
+            },
+            ```................```
+          ]
         },
-        ```..........................```
+        ```...............```
       ]
     }
   }
