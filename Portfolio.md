@@ -17,9 +17,17 @@ The portfolio system implements strict data integrity rules to prevent orphaned 
 
 When a portfolio is deleted:
 - ✅ All portfolio assets associated with the portfolio are automatically deleted
+- ✅ All portfolio accounts associated with the portfolio are automatically deleted
 - ✅ All transactions associated with those portfolio assets are automatically deleted
 - ✅ All graph data with those portfolio are automatically deleted
 - ✅ This ensures complete cleanup and prevents orphaned records
+
+### Portfolio Account Deletion Cascade
+
+When a portfolio account is deleted:
+- ✅ All portfolio assets associated with the portfolio account are automatically deleted
+- ✅ All transactions associated with the portfolio account are automatically deleted
+- ✅ This maintains referential integrity in the database
 
 ### Portfolio Asset Deletion Cascade
 
@@ -65,8 +73,8 @@ When a portfolio transaction is deleted:
 - `automatic` - Automatically imported transaction
 
 ### TransactionTag
-- `sent` - Sent transaction
-- `received` - Received transaction
+- `send` - Send transaction
+- `receive` - Receive transaction
 - `transfer` - Transfer transaction
 - `swap` - Swap transaction
 - `gas_fee` - Gas fee transaction  
@@ -84,30 +92,23 @@ When a portfolio transaction is deleted:
 CreatePortfolio(
   type: PortfolioType!           # Required - custom | imported 'Note': Only custom is currently supported.
   title: String                  # Required for custom portfolios, max 50 chars
-  walletAddress: String          # Required for imported portfolios
-  blockChain: Blockchain         # Required for imported portfolios
   description: String            # Optional, max 500 chars
 )
 ```
 
 **Example Request:**
 ```graphql
-mutation {
-  CreatePortfolio(
-    type: "custom"
-    title: "My Investment Portfolio"
-    description: "My personal cryptocurrency investments"
-  ) {
-    portfolio {
-      id
-      title
-      type
-      description
-      createdAt
-      updatedAt
-    }
+mutation{CreatePortfolio(type:custom,title:" portfolio 5",description:"custom portfolio"){
+  portfolio{
+    id
+    title
+    type
+    description
+    lastSyncedAt
+    createdAt
+    updatedAt
   }
-}
+}}
 ```
 
 **Example Response:**
@@ -116,12 +117,13 @@ mutation {
   "data": {
     "CreatePortfolio": {
       "portfolio": {
-        "id": 9,
-        "title": "portfolio 2",
+        "id": 84,
+        "title": "portfolio 5",
         "type": "custom",
-        "description": null,
-        "createdAt": "1754574071732",
-        "updatedAt": "1754574071732"
+        "description": "custom portfolio",
+        "lastSyncedAt": "1757929564599",
+        "createdAt": "1758524887737",
+        "updatedAt": "1758524887737"
       }
     }
   }
@@ -150,8 +152,6 @@ query{GetPortfolios{
     id
     title
     type
-    walletAddress
-    blockChain
     description
     createdAt
     updatedAt
@@ -194,8 +194,6 @@ query{GetPortfolios{
           "id": 9,
           "title": "portfolio 2",
           "type": "custom",
-          "walletAddress": null,
-          "blockChain": null,
           "description": null,
           "createdAt": "1754592071733",
           "updatedAt": "1754592071733",
@@ -354,7 +352,7 @@ mutation {
 
 ## Portfolio Assets Management
 
-### 1. Create Portfolio Asset
+### 1. Create Custom Portfolio Asset
 
 **Mutation:** `CreatePortfolioAssets`
 
@@ -397,8 +395,6 @@ mutation{ CreatePortfolioAssets(tokenIds:[7621122],portfolioId:8){
   portfolioId{
       id
       title
-      walletAddress
-      blockChain
       description
       createdAt
       updatedAt
@@ -452,8 +448,6 @@ mutation{ CreatePortfolioAssets(tokenIds:[7621122],portfolioId:8){
       "portfolioId": {
         "id": 8,
         "title": "portfolio 1",
-        "walletAddress": null,
-        "blockChain": null,
         "description": null,
         "createdAt": "1754467954628",
         "updatedAt": "1754467954628"
@@ -588,6 +582,299 @@ mutation {
   }
 }
 ```
+---
+
+## Portfolio Account Management
+
+### 1. Create Imported Portfolio Account
+
+**Mutation:** `CreatePortfolioAccount`
+
+**Payload:**
+```graphql
+CreatePortfolioAccount(
+portfolioId: Int       # Optional - Required if title is not provided
+title: String          # Optional - required if portfolioId is not given
+description: String    # Optional - portfolio description
+btc: String            # Optional - Bitcoin wallet address
+svm: String            # Optional - Solana wallet address
+evm: String            # Optional - EVM wallet address
+evmBlockChains: [EvmBlockchain!]  # Optional - EVM chains to sync (required if evm provided)
+)
+```
+
+
+**Example Request:**
+
+```graphql
+mutation {
+  CreatePortfolioAccount(
+    portfolioId: 82
+    evm: "0x57acB29702Ed629A9e81a0936E5428FF84a5c278"
+    evmBlockChains: [ETHEREUM]
+  ) {
+    portfolio {
+      id
+      title
+      type
+      description
+      createdAt
+      updatedAt
+    }
+    accounts {
+      id
+      accountTitle
+      walletAddress
+      blockChain
+      lastSyncedAt
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
+
+```json
+{
+  "data": {
+    "CreatePortfolioAccount": {
+      "portfolio": {
+        "id": 82,
+        "title": "12",
+        "type": "imported",
+        "description": null,
+        "createdAt": "1758508639195",
+        "updatedAt": "1758508639195"
+      },
+      "accounts": [
+        {
+          "id": 70,
+          "accountTitle": "Ethereum wallet 0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+          "walletAddress": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+          "blockChain": "60",
+          "lastSyncedAt": "1758577421898",
+          "createdAt": "1758559421191",
+          "updatedAt": "1758559421191"
+        }
+      ]
+    }
+  }
+}
+```
+
+---
+
+### 2. Get Portfolio Accounts
+
+**Query:** `GetPortfolioAccounts`   
+**Payload:**
+```graphql
+GetPortfolioAccounts(
+id: Int   # Optional - specific account ID
+portfolioId: Int   # Optional - filter by portfolio ID
+blockChain: Blockchain.  # Optional - filter by blockchain
+pageNum: Int   # Optional - page number for pagination
+pageSize: Int.  # Optional - items per page
+)
+```
+
+**Example Request:**
+
+```graphql
+query {
+  GetPortfolioAccounts(
+    portfolioId: 82
+    blockChain: ETHEREUM
+    pageNum: 1
+    pageSize: 10
+  ) {
+    portfolioAccounts {
+      id
+      accountTitle
+      walletAddress
+      blockChain
+      lastSyncedAt
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
+
+```json
+{
+  "data": {
+    "GetPortfolioAccounts": {
+      "portfolioAccounts": [
+        {
+          "id": 70,
+          "accountTitle": "Ethereum wallet 0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+          "walletAddress": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+          "blockChain": "60",
+          "lastSyncedAt": null,
+          "createdAt": "1758559421191",
+          "updatedAt": "1758559421191"
+        },
+        {
+          "id": 69,
+          "accountTitle": "Main Wallet (Cold)",
+          "walletAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "blockChain": "60",
+          "lastSyncedAt": null,
+          "createdAt": "1758559007829",
+          "updatedAt": "1758560776156"
+        },
+        ```..................```
+        }
+      ]
+    }
+  }
+}
+```
+
+---
+
+### 3. Update Portfolio Account
+
+**Mutation:** `UpdatePortfolioAccount`
+
+**Payload:**
+```graphql
+UpdatePortfolioAccount(
+id: Int! # Required - account ID
+accountTitle: String # Optional - new account title
+)
+```
+
+
+**Example Request:**
+
+```graphql
+mutation {
+  UpdatePortfolioAccount(
+    id: 82
+    accountTitle: "Main Wallet (Cold)"
+  ) {
+    account {
+      id
+      accountTitle
+      walletAddress
+      blockChain
+      lastSyncedAt
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+**Example Response:**
+
+```json
+{
+  "data": {
+    "UpdatePortfolioAccount": {
+      "account": {
+        "id": 69,
+        "accountTitle": "Main Wallet (Cold)",
+        "walletAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "blockChain": "60",
+        "lastSyncedAt": "1758577008093",
+        "createdAt": "1758559007829",
+        "updatedAt": "1758560911847"
+      }
+    }
+  }
+}
+```
+
+---
+
+### 4. Delete Portfolio Account
+
+**Mutation:** `DeletePortfolioAccount`
+
+**Payload:**
+```graphql
+DeletePortfolioAccount(
+id: Int! # Required - account ID
+)
+```
+
+**Example Request:**
+
+```graphql
+mutation {
+  DeletePortfolioAccount(id: 1337) {
+    message
+  }
+}
+```
+
+**Example Response:**
+
+```json
+{
+  "data": {
+    "DeletePortfolioAccount": {
+      "message": "Account deleted successfully"
+    }
+  }
+}
+```
+
+---
+
+### 5. Sync Accounts Transactions
+
+**Mutation:** `SyncAccountsTransactions`
+
+**Payload:**
+```graphql
+
+SyncAccountsTransactions(
+accountIds: [Int] # Optional - specific account IDs (non-empty array)
+portfolioId: Int # Optional - sync all accounts in portfolio
+)
+```
+
+**Note:** Provide either `accountIds` (non-empty) or `portfolioId`, not both.
+
+**Example Request (by accounts):**
+
+```graphql
+mutation {
+  SyncAccountsTransactions(accountIds: [1337, 1338]) {
+    message
+  }
+}
+```
+
+**Example Request (by portfolio):**
+
+```graphql
+mutation {
+  SyncAccountsTransactions(portfolioId: 82) {
+    message
+  }
+}
+```
+
+**Example Response:**
+
+```json
+{
+  "data": {
+    "SyncAccountsTransactions": {
+      "message": "Portfolio accounts synced successfully for portfolio id: 82"
+    }
+  }
+}
+```
 
 ---
 
@@ -603,20 +890,20 @@ CreatePortfolioTransaction(
   portfolioAssetId: Int         # Optional – Required only if 'portfolioId' and 'tokenId' are not provided.
   portfolioId: Int              # Required if 'portfolioAssetId' is not provided. Used in combination with 'tokenId' to create a new portfolio asset if it does not already exist.
   tokenId: Int                  # Required if 'portfolioAssetId' is not provided. Identifies the token to associate with the portfolio when creating a new asset.
-  quantity: Float!              # Required - transaction quantity
+  quantity: String!              # Required - transaction quantity
   price: Float                   # Required for buy/sell transactions
   transactionDateTime: String    # Required - ISO date string
   transactionAction: TransactionAction # Required - buy | sell | transfer_in | transfer_out
-  fees: Float                    # Optional - transaction fees
+  feesUSD: Float                    # Optional - transaction fees
   notes: String                  # Optional - transaction notes, max 500 chars
-  tag: TransactionTag            # Optional - sent | received | transfer | swap | gas_fee
+  tag: TransactionTag            # Optional - send | receive | transfer | swap | gas_fee
   isActive: Boolean              # Optional - active status
 )
 ```
 
 **Example Request:**
 ```graphql
-mutation{CreatePortfolioTransaction(transactionAction:buy,portfolioAssetId:12,price:160,quantity:5,transactionDateTime:1754574802205){
+mutation{CreatePortfolioTransaction(transactionAction:buy,portfolioAssetId:12,price:160,quantity:"5",transactionDateTime:1754574802205){
   message
 }}
 ```
@@ -657,7 +944,7 @@ GetPortfolioTransactions(
 
 **Example Request:**
 ```graphql
-query{GetPortfolioTransactions(portfolioId:8,pageSize:1){
+query{GetPortfolioTransactions(portfolioId:79,pageSize:1){
   transactions{
     id
     price
@@ -665,7 +952,11 @@ query{GetPortfolioTransactions(portfolioId:8,pageSize:1){
     transactionDateTime
     transactionAction
     transactionMode
-    fees
+    feesUSD
+    tokenFees
+    fromAddr
+    toAddr
+    txHash
     notes
     tag
     isActive
@@ -706,49 +997,47 @@ query{GetPortfolioTransactions(portfolioId:8,pageSize:1){
     "GetPortfolioTransactions": {
       "transactions": [
         {
-          "id": 28,
-          "price": 160,
-          "quantity": 5,
-          "transactionDateTime": "1754574802205",
+          "id": 31494,
+          "price": 4500,
+          "quantity": "2",
+          "transactionDateTime": "1757959088562",
           "transactionAction": "buy",
           "transactionMode": "manual",
-          "fees": 0,
+          "feesUSD": 100,
+          "tokenFees": "0",
+          "fromAddr": null,
+          "toAddr": null,
+          "txHash": null,
           "notes": null,
           "tag": null,
           "isActive": true,
-          "createdAt": "1754557191149",
-          "updatedAt": "1754557191149",
-          "cost": 800,
-          "pnlUSD": 51.04300945654941,
-          "pnlPercentage": 6.38,
-          "portfolioId": 8,
+          "createdAt": "1757941156816",
+          "updatedAt": "1757941156816",
+          "cost": 9000,
+          "pnlUSD": -610.2797206428586,
+          "pnlPercentage": -6.780885784920651,
+          "portfolioId": 79,
           "tokenMetadataId": {
-            "id": 7621122,
-            "name": "solana",
-            "symbol": "sol",
+            "id": 7623871,
+            "name": "ethereum",
+            "symbol": "eth",
             "maxSupply": null,
-            "totalSupply": 606900800.2548449,
-            "circulatingSupply": 539132358.3514107,
-            "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-            "price": "170.20860189130988",
+            "totalSupply": 120703827.07305808,
+            "circulatingSupply": 120703827.07305808,
+            "logoUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+            "price": "4194.860139678571",
             "status": "APPROVED",
-            "volume24H": 4497879965.313125,
-            "historicalPrices24H": [
-              [
-                1754507904859,
-                "168.6178113456625"
-              ],
-              ```........................```
-            ],
-            "percentChange1H": 0.60041699,
-            "percentChange24H": 0.89935566,
-            "percentChange7D": -3.73521679,
-            "percentChange30D": 11.76299128,
-            "percentChange60D": 10.22829587,
-            "percentChange90D": -1.03680225,
-            "marketCap": 91764964949.35829
+            "volume24H": 49408277465.474525,
+            "historicalPrices24H": null,
+            "percentChange1H": 0.26337183,
+            "percentChange24H": -6.17077312,
+            "percentChange7D": -7.16175867,
+            "percentChange30D": -10.99449492,
+            "percentChange60D": 15.55323035,
+            "percentChange90D": 73.543306,
+            "marketCap": 506335672895.42645
           }
-        }
+        },
         ```........................```
       ]
     }
@@ -766,13 +1055,13 @@ query{GetPortfolioTransactions(portfolioId:8,pageSize:1){
 ```graphql
 UpdatePortfolioTransaction(
   id: Int!                       # Required - transaction ID
-  quantity: Float                # Optional - new quantity
+  quantity: String                # Optional - new quantity
   price: Float                   # Optional - new price
   transactionDateTime: Int    # Optional - new transaction date in miliseconds
   transactionAction: TransactionAction # Optional - buy | sell | transfer_in | transfer_out
-  fees: Float                    # Optional - new fees
+  feesUSD: Float                    # Optional - new fees
   notes: String                  # Optional - new notes, max 500 chars
-  tag: TransactionTag            # Optional - sent | received | transfer | swap | gas_fee
+  tag: TransactionTag            # Optional - send | receive | transfer | swap | gas_fee
   isActive: Boolean              # Optional - new active status
 )
 ```
@@ -845,8 +1134,7 @@ GetPortfoliosSummary(
 
 **Example Request:**
 ```graphql
-query {
-query{GetPortfoliosSummary(portfolioId:8){
+query{GetPortfoliosSummary(portfolioId:79){
   assets{
   tokenMetadataId
   percentChange24H
@@ -870,8 +1158,8 @@ query{GetPortfoliosSummary(portfolioId:8){
   averageBuyCostUSD
   realizedProfitUSD
   unrealizedProfitUSD
-  allTimeProfitUSD
-  pnlPercentage
+  allTimePnlUSD
+  allTimePnlPercentage
   totalBuyQuantity
   totalSellQuantity
   transferInQuantity
@@ -888,7 +1176,7 @@ query{GetPortfoliosSummary(portfolioId:8){
   totalCurrentWorthUSD
   totalRealizedProfitUSD
   totalUnrealizedProfitUSD
-  totalAllTimeProfitUSD
+  overallPnlUSD
   overallPnlPercentage
   totalAssets
   assetsWithHoldings
@@ -904,8 +1192,7 @@ graphData{
   portfolioWorth7d
   portfolioWorth1m
   portfolioWorth1y
-}  
-  
+} 
 }}
 ```
 
@@ -916,146 +1203,65 @@ graphData{
     "GetPortfoliosSummary": {
       "assets": [
         {
-          "tokenMetadataId": 7623873,
-          "percentChange24H": 0.72860819,
-          "percentChange1H": 0.15204217,
-          "percentChange7D": -2.08939205,
-          "percentChange30D": 17.812833,
-          "percentChange60D": 18.89000939,
-          "percentChange90D": 22.49987776,
-          "marketCap": 108433629361.72166,
-          "volume24H": 2042225537.7657633,
+          "tokenMetadataId": 7623871,
+          "percentChange24H": -6.55667521,
+          "percentChange1H": 0.99748296,
+          "percentChange7D": -7.26900697,
+          "percentChange30D": -11.84870379,
+          "percentChange60D": 11.79884351,
+          "percentChange90D": 71.15613638,
+          "marketCap": 504982345061.588,
+          "volume24H": 58182034954.06265,
           "historicalPrices24H": [
             [
-              1754509704902,
-              "772.9807575811847"
+              1758488805524,
+              "4475.420776000852"
             ],
-            ```......................```
+            [
+              1758489105526,
+              "4473.527413010434"
+            ],
+            ```.......................```
           ],
-          "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png",
-          "symbol": "bnb",
-          "name": "bnb coin",
+          "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+          "symbol": "eth",
+          "name": "ethereum",
           "status": "APPROVED",
-          "currentPriceUSD": 778.484477656046,
-          "currentHoldings": 2.5,
-          "currentHoldingsWorthUSD": 1946.211194140115,
-          "costBasisUSD": 1510,
-          "averageBuyPriceUSD": 755,
-          "averageBuyCostUSD": 755,
-          "realizedProfitUSD": 12.5,
-          "unrealizedProfitUSD": 58.71119414011491,
-          "allTimeProfitUSD": 71.21119414011491,
-          "pnlPercentage": 4.715973121861914,
+          "currentPriceUSD": 4183.648168470571,
+          "currentHoldings": 2,
+          "currentHoldingsWorthUSD": 8367.296336941143,
+          "costBasisUSD": 9100,
+          "averageBuyPriceUSD": 4500,
+          "averageBuyCostUSD": 4550,
+          "realizedProfitUSD": 0,
+          "unrealizedProfitUSD": -732.7036630588573,
+          "allTimePnlUSD": -732.7036630588573,
+          "allTimePnlPercentage": -8.051688605042388,
           "totalBuyQuantity": 2,
-          "totalSellQuantity": 0.5,
-          "transferInQuantity": 1.5,
-          "transferOutQuantity": 0.5,
-          "totalBuyCostUSD": 1510,
-          "totalBuyFeesUSD": 0,
-          "totalSellRevenueUSD": 390,
-          "totalSellFeesUSD": 0,
-          "holdingAssetValueChangeUSD24H": 14.180254155201677,
-          "holdingAssetPercentChange24H": 0.72860819
-        },
-        {
-          "tokenMetadataId": 7621122,
-          "percentChange24H": 1.52954726,
-          "percentChange1H": 0.90397557,
-          "percentChange7D": -2.73267048,
-          "percentChange30D": 12.66323526,
-          "percentChange60D": 10.91303873,
-          "percentChange90D": -0.41669301,
-          "marketCap": 92117025947.96191,
-          "volume24H": 4490649459.699175,
-          "historicalPrices24H": [
-            [
-              1754509704902,
-              "168.25496714001397"
-            ],
-            ```...................```
-          ],
-          "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
-          "symbol": "sol",
-          "name": "solana",
-          "status": "APPROVED",
-          "currentPriceUSD": 170.86162773395765,
-          "currentHoldings": 35,
-          "currentHoldingsWorthUSD": 5980.1569706885175,
-          "costBasisUSD": 5600,
-          "averageBuyPriceUSD": 160,
-          "averageBuyCostUSD": 160,
-          "realizedProfitUSD": 0,
-          "unrealizedProfitUSD": 380.1569706885175,
-          "allTimeProfitUSD": 380.1569706885175,
-          "pnlPercentage": 6.788517333723528,
-          "totalBuyQuantity": 35,
           "totalSellQuantity": 0,
           "transferInQuantity": 0,
           "transferOutQuantity": 0,
-          "totalBuyCostUSD": 5600,
-          "totalBuyFeesUSD": 0,
+          "totalBuyCostUSD": 9000,
+          "totalBuyFeesUSD": 100,
           "totalSellRevenueUSD": 0,
           "totalSellFeesUSD": 0,
-          "holdingAssetValueChangeUSD24H": 91.46932708886523,
-          "holdingAssetPercentChange24H": 1.52954726
-        },
-        {
-          "tokenMetadataId": 7621129,
-          "percentChange24H": 0.00658228,
-          "percentChange1H": 0.00818751,
-          "percentChange7D": 0.00240167,
-          "percentChange30D": -0.00125763,
-          "percentChange60D": -0.00226416,
-          "percentChange90D": -0.00406005,
-          "marketCap": 64749259885.03892,
-          "volume24H": 12377954402.970379,
-          "historicalPrices24H": [
-            [
-              1754509704902,
-              "0.9999843819543426"
-            ],
-            ```.................```
-          ],
-          "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
-          "symbol": "usdc",
-          "name": "usdc",
-          "status": "APPROVED",
-          "currentPriceUSD": 0.9999038556175104,
-          "currentHoldings": 5,
-          "currentHoldingsWorthUSD": 4.999519278087552,
-          "costBasisUSD": 800,
-          "averageBuyPriceUSD": 160,
-          "averageBuyCostUSD": 160,
-          "realizedProfitUSD": 0,
-          "unrealizedProfitUSD": -795.0004807219125,
-          "allTimeProfitUSD": -795.0004807219125,
-          "pnlPercentage": -99.37506009023906,
-          "totalBuyQuantity": 5,
-          "totalSellQuantity": 0,
-          "transferInQuantity": 0,
-          "transferOutQuantity": 0,
-          "totalBuyCostUSD": 800,
-          "totalBuyFeesUSD": 0,
-          "totalSellRevenueUSD": 0,
-          "totalSellFeesUSD": 0,
-          "holdingAssetValueChangeUSD24H": 0.00032908235753770134,
-          "holdingAssetPercentChange24H": 0.006582279999999999
-        },
-        ```....................```
+          "holdingAssetValueChangeUSD24H": -548.616444671458,
+          "holdingAssetPercentChange24H": -6.55667521
+        }
       ],
       "overall": {
-        "totalCostBasisUSD": 7910,
-        "totalCurrentWorthUSD": 7931.367684106721,
-        "totalRealizedProfitUSD": 12.5,
-        "totalUnrealizedProfitUSD": -356.13231589328007,
-        "totalAllTimeProfitUSD": -343.63231589328007,
-        "overallPnlPercentage": -4.344277065654615,
-        "totalAssets": 3,
-        "assetsWithHoldings": 3,
-        "totalPortfoliosValueChangeUSD24H": 105.64991032642445,
-        "totalPortfoliosPercentChange24H": 1.3320516023753524,
+        "totalCostBasisUSD": 9100,
+        "totalCurrentWorthUSD": 8367.296336941143,
+        "totalRealizedProfitUSD": 0,
+        "totalUnrealizedProfitUSD": -732.7036630588573,
+        "overallPnlUSD": -732.7036630588573,
+        "overallPnlPercentage": -8.051688605042388,
+        "totalAssets": 1,
+        "assetsWithHoldings": 1,
+        "totalPortfoliosValueChangeUSD24H": -548.616444671458,
+        "totalPortfoliosPercentChange24H": -6.55667521,
         "approvedAsset": {
-          "worthUSD": 7931.367684106721,
+          "worthUSD": 8367.296336941143,
           "percent": 100
         },
         "debatableAsset": {
@@ -1073,20 +1279,16 @@ graphData{
       },
       "graphData": {
         "portfolioWorth24h": {
-          "1754593200000": 7921.3955,
-          "1754595985647": 7931.367684106721
+          "1758575049018": 8367.296336941143
         },
         "portfolioWorth7d": {
-          "1754593200000": 7921.3955,
-          "1754595985647": 7931.367684106721
+          "1758575049018": 8367.296336941143
         },
         "portfolioWorth1m": {
-          "1754593200000": 7921.3955,
-          "1754595985647": 7931.367684106721
+          "1758575049018": 8367.296336941143
         },
         "portfolioWorth1y": {
-          "1754593200000": 7921.3955,
-          "1754595985647": 7931.367684106721
+          "1758575049018": 8367.296336941143
         }
       }
     }
