@@ -60,7 +60,6 @@ When a portfolio transaction is deleted:
 - `ARBITRUM` - Arbitrum blockchain
 - `OPTIMISM` - Optimism blockchain
 - `SOLANA` - Solana blockchain
-- `TON` - TON blockchain
 
 ### TransactionAction
 - `buy` - Purchase transaction
@@ -91,7 +90,7 @@ When a portfolio transaction is deleted:
 ```graphql
 CreatePortfolio(
   type: PortfolioType!           # Required - custom | imported 'Note': Only custom is currently supported.
-  title: String                  # Required for custom portfolios, max 50 chars
+  title: String                  # Required, max 50 chars
   description: String            # Optional, max 500 chars
 )
 ```
@@ -880,7 +879,7 @@ mutation {
 
 ## Portfolio Transactions Management
 
-### 1. Create Portfolio Transaction
+### 1. Create Custom Portfolio Transaction
 
 **Mutation:** `CreatePortfolioTransaction`
 
