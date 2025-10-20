@@ -93,6 +93,7 @@ payload: [] // deprecated and will be removed in the next release, will be requi
     "status": 200
 }
 ```
+**For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Swap%20Tokens/SwapController_buildTxs)
 --  
 
 ## MRHB  
@@ -148,3 +149,4 @@ Develop an endpoint to perform EVM transaction simulations for Sahal users.
     "status": 200
 }
 ```
+**For more detail please visit** [SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Mrhb/MrhbController_simulateTx)
