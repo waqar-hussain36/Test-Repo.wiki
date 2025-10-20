@@ -89,7 +89,7 @@ When a portfolio transaction is deleted:
 **Payload:**
 ```graphql
 CreatePortfolio(
-  type: PortfolioType!           # Required - custom | imported 'Note': Only custom is currently supported.
+  type: PortfolioType!           # Required - custom | imported
   title: String                  # Required, max 50 chars
   description: String            # Optional, max 500 chars
 )
