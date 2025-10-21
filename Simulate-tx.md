@@ -2,6 +2,8 @@
 Simulation has been integrated for both EVM and SVM chains.    
 **Note:**.   
 
+* `simulationResponse` will be null if no transaction simulation is performed.
+
 * `simulationResponse` includes three attributes: `status`, `message`, and `errorDetail`.
 
 * `errorDetail` contains the error message received from the simulation provider (e.g., `Tenderly`).
@@ -53,9 +55,11 @@ Develop an endpoint to perform EVM transaction simulations for Sahal users.
 {
     "message": "Success",
     "data": {
-        "status": true,
-        "message": "Success",
-        "errorDetail": null
+        "simulationResult": {
+            "status": true,
+            "message": "Success",
+            "errorDetail": null
+        }
     },
     "status": 200
 }
@@ -65,9 +69,11 @@ Develop an endpoint to perform EVM transaction simulations for Sahal users.
 {
     "message": "Success",
     "data": {
-        "status": false,
-        "message": "This transaction may not succeed. Do you still want to proceed?",
-        "errorDetail": "agent call: insufficient funds for gas * price + value: address 0xfD45742D17Eef5Fa754364253807989C675b6e17 have 130455020542081983 want 230455020542080090: invalid transaction simulation"
+        "simulationResult": {
+            "status": false,
+            "message": "This transaction may not succeed. Do you still want to proceed?",
+            "errorDetail": "agent call: insufficient funds for gas * price + value: address 0xfD45742D17Eef5Fa754364253807989C675b6e17 have 130455020542081983 want 230455020542080090: invalid transaction simulation"
+        }
     },
     "status": 200
 }
