@@ -478,6 +478,8 @@ query{GetPortfolioAssets(portfolioId:8,pageSize:1){
   portfolioAssets{
     id
     portfolioId
+    currentHoldings
+    currentHoldingsWorthUSD
     createdAt
     updatedAt
    tokenMetadataId{
@@ -513,6 +515,8 @@ query{GetPortfolioAssets(portfolioId:8,pageSize:1){
         {
           "id": 12,
           "portfolioId": 8,
+          "currentHoldings": 2.001168768494714,
+          "currentHoldingsWorthUSD": 7918.789502200574,
           "createdAt": "2025-08-06 13:27:23",
           "updatedAt": "2025-08-07 18:51:26",
           "tokenMetadataId": {
