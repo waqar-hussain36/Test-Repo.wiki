@@ -205,7 +205,8 @@ Register user along with their corresponding wallet addresses in a single reques
 
 * Please use version 2 for now to retrieve the latest response format.
 
-* After the minor release, the version parameter will be removed and the latest response format will become the default.
+* After the minor release, the version parameter will be removed and the latest response format will become the default.    
+
 **Response:**
 ```json
 {
