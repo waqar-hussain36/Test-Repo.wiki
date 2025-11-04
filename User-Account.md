@@ -3,8 +3,10 @@ We are introducing **accountId** for users to consolidate all wallet-related dat
 ## User. 
 ### Register User. 
 This endpoint is deprecated and will be removed once the frontend has fully migrated to the `{{baseUrl}}/user/bulk/register` endpoint for registering users with addresses.    
+
 **API:** {{baseUrl}}/user/register.  
 **Method:** POST.  
+
 **Payload:** 
 ```
 {
@@ -20,6 +22,7 @@ This endpoint is deprecated and will be removed once the frontend has fully migr
     userAccountId: string // Optional. Used to bind the user to an existing account; otherwise, a new account will be created and linked by default.
 }
 ```
+
 **Response:** 
 ```json
 {
@@ -124,6 +127,7 @@ Registers multiple users along with their corresponding wallet addresses in a si
 
 **API:** {{baseUrl}}/user/bulk/register.  
 **Method:** POST.  
+
 **Payload:** 
 ```
 {
@@ -266,9 +270,11 @@ Register multiple wallets (with addresses) against an existing(authorized) user/
   - No duplicate `masterPubKey` entries across `usersWalletsInfo`
   - No duplicate wallet addresses across items
   - Each item must include at least one wallet address
-- Addresses are normalized/validated per chain
+- Addresses are normalized/validated per chain.  
+
 **API:** {{baseUrl}}/user/bulk/register/wallet.  
 **Method:** POST.  
+
 **Payload:** 
 ```
 {
