@@ -270,18 +270,18 @@ Register multiple wallets (with addresses) against an existing(authorized) user/
 **API:** {{baseUrl}}/user/bulk/register/wallet.  
 **Method:** POST.  
 **Payload:** 
-```json
+```
 {
-usersWalletsInfo: [
-    {
-    masterPubKey: string // required
-    legacyMasterPubKey: string // optional
-    evm: string // optional
-    svm: string // optional
-    btc: string // optional
-    tvm: string // optional
-    },
-    .......................
+    usersWalletsInfo: [
+        {
+        masterPubKey: string // required
+        legacyMasterPubKey: string // optional
+        evm: string // optional
+        svm: string // optional
+        btc: string // optional
+        tvm: string // optional
+        },
+        .......................
   ]
 }
 ```
