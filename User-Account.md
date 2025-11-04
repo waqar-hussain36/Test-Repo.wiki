@@ -110,6 +110,7 @@ This endpoint is deprecated and will be removed once the frontend has fully migr
     "status": 200
 }
 ```
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_register)
 
 ### Bulk Register User and wallets with addresses. 
 Registers multiple users along with their corresponding wallet addresses in a single request. Each entry must contain valid user information and an associated wallet address. Upon successful processing, all users will be created and linked to their respective wallets.    
@@ -147,7 +148,6 @@ Registers multiple users along with their corresponding wallet addresses in a si
     ]
 }
 ```
-To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_register)
 
 **Response:**
 ```json
@@ -341,5 +341,5 @@ usersWalletsInfo: [
   },
   "status": 200
 }
-To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_bulkRegisterWalletsWithAddresses)
 ```
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_bulkRegisterWalletsWithAddresses)
