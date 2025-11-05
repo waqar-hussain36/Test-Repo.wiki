@@ -213,35 +213,16 @@ Register user along with their corresponding wallet addresses in a single reques
     "message": "User registered successfully with their wallet addresses",
     "data": {
         "user": {
-            "id": "6486530255",
-            "createdAt": "2025-11-04T13:39:55.070Z",
-            "updatedAt": "2025-11-04T13:39:55.070Z",
+            "id": "9923673548",
+            "createdAt": "2025-11-04T23:22:29.731Z",
+            "updatedAt": "2025-11-04T23:22:29.731Z",
             "userDeviceId": {
-                "deviceId": "02f1rd8806843",
+                "deviceId": "02f1rd88t06843",
                 "deviceType": "ANDROID",
-                "referralCode": "gbs68f6dhdbt",
                 "fcmToken": "dummy",
-                "socialLoginId": {
-                    "id": 9,
-                    "socialId": "1862115887316369408",
-                    "displayName": "zaigham_mrhb",
-                    "username": "zaigham_mrhb",
-                    "email": null,
-                    "secretKey": "fae812bc1619",
-                    "socialProvider": "Twitter",
-                    "createdAt": "2024-11-28T08:39:14.990Z",
-                    "updatedAt": "2024-11-28T08:39:14.990Z"
-                },
-                "countryId": 137,
+                "userApp": "SAHAL",
                 "userAccountId": {
                     "commissionRate": 10,
-                    "referredBy": {
-                        "id": 1000,
-                        "referralCode": "gbs68f6dhdbt",
-                        "referralType": "SIMPLE",
-                        "orgId": null
-                    },
-                    "referralExpiryTime": 1793817595118,
                     "countryId": {
                         "id": 137,
                         "name": "Jordan",
@@ -252,31 +233,40 @@ Register user along with their corresponding wallet addresses in a single reques
                         "phoneCode": "+962",
                         "isEnabled": true,
                         "createdAt": "2025-02-17T12:41:04.893Z",
-                        "updatedAt": "2025-11-03T19:00:03.132Z"
+                        "updatedAt": "2025-11-04T19:00:03.500Z"
                     },
-                    "accountId": "UzEnCacRWaMV",
-                    "referralCode": "vo6wjndvfkbq",
-                    "id": 1001,
+                    "accountId": "7gpQWoJ1U3CH",
+                    "referralCode": "owrn2olmcgzs",
+                    "id": 1003,
                     "referralType": "SIMPLE",
-                    "createdAt": "2025-11-04T13:39:55.070Z",
-                    "updatedAt": "2025-11-04T13:39:55.070Z"
+                    "createdAt": "2025-11-04T23:22:29.731Z",
+                    "updatedAt": "2025-11-04T23:22:29.731Z"
                 },
-                "callSecret": "BvvoywXiE0Ef",
-                "id": 835,
+                "socialLoginId": {
+                    "id": 9,
+                    "socialId": "1862115887316369408",
+                    "displayName": "zaigham_mrhb",
+                    "username": "zaigham_mrhb",
+                    "email": null,
+                    "socialProvider": "Twitter",
+                    "createdAt": "2024-11-28T08:39:14.990Z",
+                    "updatedAt": "2024-11-28T08:39:14.990Z"
+                },
+                "callSecret": "QZy3cxScko8V",
+                "id": 836,
                 "isBlocked": false,
                 "pushNotification": true,
-                "userApp": "SAHAL",
                 "lastActiveTimestamp": "1762252369281",
-                "createdAt": "2025-11-04T13:39:55.070Z",
-                "updatedAt": "2025-11-04T13:39:55.070Z"
+                "createdAt": "2025-11-04T23:22:29.731Z",
+                "updatedAt": "2025-11-04T23:22:29.731Z"
             },
             "userWalletId": [
                 {
-                    "id": 402,
-                    "masterPubKey": "xpub03dd3a082r371226adb588fbfd0247920745fe3fd2cf535f2becc5dbcc92ac30095bde36fa769",
-                    "legacyMasterPubKey": "03a08337dd1236ad8r922b8fbfd0e479075fe3fd2cf535f2becc5dbcc92ac30095bde36fc499",
-                    "createdAt": "2025-11-04T13:39:55.070Z",
-                    "updatedAt": "2025-11-04T13:39:55.070Z",
+                    "id": 403,
+                    "masterPubKey": "xpub03dd3at82r371226adb588fbfd0247920745fe3fd2cf535f2becc5dbcc92ac30095bde36fa769",
+                    "legacyMasterPubKey": "03a083t37dd1236ad8r922b8fbfd0e479075fe3fd2cf535f2becc5dbcc92ac30095bde36fc499",
+                    "createdAt": "2025-11-04T23:22:29.731Z",
+                    "updatedAt": "2025-11-04T23:22:29.731Z",
                     "walletAddresses": {
                         "evm": "0xfd45742d17eef5fa754364253807989c675b6e17",
                         "svm": "Fa9W7czbB3VCAbPteQ7vef7vAUyHKA42hoeu97aHocRt",
@@ -327,31 +317,30 @@ Register multiple wallets (with addresses) against an existing(authorized) user/
     "message": "Wallets registered successfully with their wallet addresses",
     "data": {
         "user": {
-            "id": "7788855874",
-            "createdAt": "2025-11-04T13:02:22.398Z",
-            "updatedAt": "2025-11-04T13:22:56.328Z",
+            "id": "5049461283",
+            "createdAt": "2025-11-04T23:25:21.102Z",
+            "updatedAt": "2025-11-04T23:25:21.102Z",
             "userDeviceId": {
-                "id": 833,
-                "callSecret": "gOKykxvekoQB",
-                "deviceId": "02f235228806843",
+                "id": 836,
+                "callSecret": "QZy3cxScko8V",
+                "deviceId": "02f1rd88t06843",
                 "deviceType": "ANDROID",
                 "fcmToken": "dummy",
                 "isBlocked": false,
                 "pushNotification": true,
                 "userApp": "SAHAL",
                 "lastActiveTimestamp": "1762252369281",
-                "createdAt": "2025-11-04T12:09:16.234Z",
-                "updatedAt": "2025-11-04T12:09:16.234Z",
+                "createdAt": "2025-11-04T23:22:29.731Z",
+                "updatedAt": "2025-11-04T23:22:29.731Z",
                 "userAccountId": {
-                    "id": 999,
-                    "accountId": "aDTcpWeTGIRT",
-                    "referralCode": "ipjlrgsktjwh",
-                    "referralExpiryTime": "1793814974982",
+                    "id": 1003,
+                    "accountId": "7gpQWoJ1U3CH",
+                    "referralCode": "owrn2olmcgzs",
                     "referralType": "SIMPLE",
                     "commissionRate": 10,
                     "orgId": null,
-                    "createdAt": "2025-11-04T12:56:14.544Z",
-                    "updatedAt": "2025-11-04T12:56:14.544Z",
+                    "createdAt": "2025-11-04T23:22:29.731Z",
+                    "updatedAt": "2025-11-04T23:22:29.731Z",
                     "countryId": {
                         "id": 137,
                         "name": "Jordan",
@@ -362,16 +351,19 @@ Register multiple wallets (with addresses) against an existing(authorized) user/
                         "phoneCode": "+962",
                         "isEnabled": true,
                         "createdAt": "2025-02-17T12:41:04.893Z",
-                        "updatedAt": "2025-11-03T19:00:03.132Z"
-                    },
-                    "referredBy": {
-                        "id": 991,
-                        "referralCode": "qygo3zxuzkeg",
-                        "referralType": "SIMPLE",
-                        "orgId": null
+                        "updatedAt": "2025-11-04T19:00:03.500Z"
                     }
                 },
-                "socialLoginId": null
+                "socialLoginId": {
+                    "id": 9,
+                    "socialId": "1862115887316369408",
+                    "displayName": "zaigham_mrhb",
+                    "username": "zaigham_mrhb",
+                    "email": null,
+                    "socialProvider": "Twitter",
+                    "createdAt": "2024-11-28T08:39:14.990Z",
+                    "updatedAt": "2024-11-28T08:39:14.990Z"
+                }
             },
             "userWalletId": [
                 {
