@@ -779,9 +779,7 @@ blockChain: enum //optional and possible enums are (60,20000714,966,10009000,100
 
 **Version** and **walletInfo** attributes added in the payload
 
-**walletAddresses** is deprecated and will be removed after the upcoming minor release.
-
-**Version**, **walletAddresses** and **walletInfo** will be removed after the upcoming minor release.
+**Version** and **walletAddresses** are deprecated and will be removed after the upcoming minor release.
 
 **Version** 2 has been introduced to support accountId.
 
