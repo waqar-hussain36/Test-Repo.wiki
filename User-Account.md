@@ -1,9 +1,7 @@
 We are introducing **accountId** for users to consolidate all wallet-related data, such as portfolios, at a single place. To support this, we have updated some existing backend APIs and created new ones, reducing the need for multiple API calls for the same process. With this enhancement, user registration along with wallet and address creation can now be achieved through a single API.   
 
-`NOTE`
-```json
-This document covers only the endpoints affected by accountId. For information about all other endpoints, please refer to their respective documentation.
-```
+**NOTE:**       
+`This document covers only the endpoints affected by accountId. For information about all other endpoints, please refer to their respective documentation.`
 
 ## User. 
 ### Register User. 
