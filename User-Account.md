@@ -556,7 +556,14 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 * **Version** 4 is added for accountId 
 
 * **walletsInfo** is an attribute that accepts an array of objects, where each object contains wallet addresses along with the corresponding wallet call secret    
-* **callSecret **  will be removed in the next release from the **walletsInfo** array of object.  
+
+* **callSecret**  will be removed in the next release from the **walletsInfo** array of object. 
+ 
+* Use the call secret against the userDeviceId provided in the registration API.
+
+* For the registration API, the call secret received with version 2 should be used in the header.
+
+* It is no longer necessary to use it individually with each wallet in version 4.
 
 **Params:**
 ```
