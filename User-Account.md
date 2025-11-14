@@ -783,7 +783,7 @@ blockChain: enum //optional and possible enums are (60,20000714,966,10009000,100
 
 **Version** 2 has been introduced to support accountId.
 
-**Payload:**
+**Params:**
 ```
 blockChain: enum // optional
 tokenId: number // optional
