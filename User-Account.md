@@ -844,3 +844,1582 @@ walletInfo: {
 }
 ```
 **For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_getUserCustomTokens)). 
+
+
+## Ambassador APIs for User 
+
+### Submit Ambassador Request
+**API:**  
+```
+{{baseUrl}}/user/ambassador/request
+```
+**Method:** POST  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId.
+
+**Payload:**
+```json
+ {
+  "fullName": "waqar",
+  "email": "waqar@yopmail.com",
+  "walletAddress": "0x43e76d71d64c25692F02659D5808EdD5F7B678CD",
+  "countryId": 137,
+  "ambassadorReason": "referral more user and earn",
+  "ambassadorExperience": "No",
+  "communityExperience": "No community experience",
+  "totalAudience": 230000000,
+  "avgEngagementRate": "77%",
+  "audienceTopCountries": [137],
+  "socialLinks": {
+    "telegram": "Http://user.com"
+  },
+  "availabilityPerWeek": "more_than_10",
+  "interestedActivities": [
+    "content_creation",
+    "community_building",
+    "translation"
+  ],
+  "personalValuesConnection": "personal values connection",
+  "ambassadorRecognition": [
+    "exclusive_rewards"
+  ],
+  "requiredSupport": "Hhhhs jsssss hd",
+  "version": 2 // required to retrieve latest response
+}
+```
+
+**Response With Version 2:**
+```
+{
+    "message": "Ambassador request submitted",
+    "data": {
+        "ambReq": {
+            "fullName": "waqar",
+            "email": "waqar@yopmail.com",
+            "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+            "countryId": {
+                "id": 137,
+                "name": "Jordan",
+                "isoCode2": "jo",
+                "isoCode3": "jor",
+                "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                "currencySymbol": "JOD",
+                "phoneCode": "+962",
+                "isEnabled": true,
+                "createdAt": "2025-02-17T17:41:04.893Z",
+                "updatedAt": "2025-11-14T00:00:04.100Z"
+            },
+            "ambassadorReason": "referral more user and earn",
+            "ambassadorExperience": "No",
+            "communityExperience": "No community experience",
+            "totalAudience": 230000000,
+            "avgEngagementRate": "77%",
+            "audienceTopCountries": [
+                {
+                    "id": 137,
+                    "name": "Jordan",
+                    "isoCode2": "jo",
+                    "isoCode3": "jor",
+                    "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                    "currencySymbol": "JOD",
+                    "phoneCode": "+962",
+                    "isEnabled": true,
+                    "createdAt": "2025-02-17T17:41:04.893Z",
+                    "updatedAt": "2025-11-14T00:00:04.100Z"
+                }
+            ],
+            "socialLinks": {
+                "telegram": "Http://user.com"
+            },
+            "availabilityPerWeek": "more_than_10",
+            "interestedActivities": [
+                "content_creation",
+                "community_building",
+                "translation"
+            ],
+            "personalValuesConnection": "personal values connection",
+            "ambassadorRecognition": [
+                "exclusive_rewards"
+            ],
+            "requiredSupport": "Hhhhs jsssss hd",
+            "version": 2,
+            "userAccountId": {
+                "id": 1041,
+                "referralCode": "kiqruj2hi722",
+                "referralExpiryTime": "1794486588769",
+                "referralType": "SIMPLE",
+                "commissionRate": 10,
+                "orgId": null,
+                "createdAt": "2025-11-12T12:29:48.426Z",
+                "updatedAt": "2025-11-12T12:29:48.426Z"
+            },
+            "id": 45,
+            "status": "PENDING",
+            "createdAt": "2025-11-14T11:11:58.063Z",
+            "updatedAt": "2025-11-14T11:11:58.063Z"
+        }
+    },
+    "status": 200
+}
+```
+
+**Deprecated Response Without Version**
+```json
+{
+    "message": "Ambassador request submitted",
+    "data": {
+        "ambReq": {
+            "firstName": "Zaigham",
+            "lastName": "Javed",
+            "email": "zaigham.javed@tacticminds.com",
+            "phoneNumber": "+923464960368",
+            "country": "Pakisan",
+            "preferredContactMethod": "Email or WhatsApp",
+            "socialLinks": "youtube, linkedIn",
+            "promotionMethodDescription": "dummy description",
+            "userWallet": {
+                "id": 84,
+                "masterPubKey": "c038a99f4c667bfe8a8d526aaf857a2f6efeff6f3bd5c9c2568",
+                "legacyMasterPubKey": "c038a99f4c667bfe8a8d526aaf857a2f6efeff6f3bd5c9c2568",
+                "referralCode": "1lcerbf7sbga",
+                "walletType": "AMBASSADOR",
+                "commissionRate": 10,
+                "createdAt": "2025-05-30T01:45:30.591Z",
+                "updatedAt": "2025-07-22T07:28:35.270Z"
+            },
+            "id": 3,
+            "status": "PENDING",
+            "createdAt": "2025-07-25T01:13:21.415Z",
+            "updatedAt": "2025-07-25T01:13:21.415Z"
+        }
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_submitAmbassadorRequest)).
+
+### Get Ambassador Requests
+**API:**  
+```
+{{baseUrl}}/user/ambassador/request
+```
+**Method:** GET  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId. 
+
+**Params**
+```
+id: number // Optional
+version: number // Optional and required to retrieve latest response with account detail
+pageNum: number // Optional
+pageSize: number // Optional
+
+```
+**Response With Version 2:**
+```
+{
+    "message": "Ambassador requests listed",
+    "data": {
+        "ambReqs": [
+            {
+                "id": 44,
+                "fullName": "waqar",
+                "email": "waqar@yopmail.com",
+                "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+                "ambassadorReason": "referral more user and earn",
+                "ambassadorExperience": "No",
+                "communityExperience": "No community experience",
+                "totalAudience": 230000000,
+                "avgEngagementRate": "77%",
+                "audienceTopCountries": [
+                    137
+                ],
+                "socialLinks": {
+                    "telegram": "Http://user.com"
+                },
+                "availabilityPerWeek": "more_than_10",
+                "interestedActivities": [
+                    "content_creation",
+                    "community_building",
+                    "translation"
+                ],
+                "personalValuesConnection": "personal values connection",
+                "ambassadorRecognition": [
+                    "exclusive_rewards"
+                ],
+                "requiredSupport": "Hhhhs jsssss hd",
+                "status": "APPROVED",
+                "commissionRate": 20,
+                "adminNote": "approve with custom note",
+                "createdAt": "2025-11-11T07:56:25.035Z",
+                "updatedAt": "2025-11-11T07:56:25.035Z",
+                "userAccountId": {
+                    "id": 860,
+                    "referralCode": "59zyczmgqds4",
+                    "referralExpiryTime": null,
+                    "referralType": "AMBASSADOR",
+                    "commissionRate": 20,
+                    "orgId": null,
+                    "createdAt": "2025-11-03T13:37:51.706Z",
+                    "updatedAt": "2025-11-06T05:58:24.001Z"
+                },
+                "countryId": {
+                    "id": 137,
+                    "name": "Jordan",
+                    "isoCode2": "jo",
+                    "isoCode3": "jor",
+                    "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                    "currencySymbol": "JOD",
+                    "phoneCode": "+962",
+                    "isEnabled": true,
+                    "createdAt": "2025-02-17T17:41:04.893Z",
+                    "updatedAt": "2025-11-14T00:00:04.100Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+**Deprecated Response Without version:**
+```
+{
+    "message": "Ambassador requests listed",
+    "data": {
+        "ambReqs": [
+            {
+                "id": 44,
+                "fullName": "waqar",
+                "email": "waqar@yopmail.com",
+                "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+                "ambassadorReason": "referral more user and earn",
+                "ambassadorExperience": "No",
+                "communityExperience": "No community experience",
+                "totalAudience": 230000000,
+                "avgEngagementRate": "77%",
+                "audienceTopCountries": [
+                    137
+                ],
+                "socialLinks": {
+                    "telegram": "Http://user.com"
+                },
+                "availabilityPerWeek": "more_than_10",
+                "interestedActivities": [
+                    "content_creation",
+                    "community_building",
+                    "translation"
+                ],
+                "personalValuesConnection": "personal values connection",
+                "ambassadorRecognition": [
+                    "exclusive_rewards"
+                ],
+                "requiredSupport": "Hhhhs jsssss hd",
+                "status": "APPROVED",
+                "commissionRate": 20,
+                "adminNote": "approve with custom note",
+                "createdAt": "2025-11-11T07:56:25.035Z",
+                "updatedAt": "2025-11-11T07:56:25.035Z",
+                "userWallet": {
+                    "id": 84,
+                    "referralCode": "waqar_referr",
+                    "referralExpiryTime": null,
+                    "walletType": "AMBASSADOR",
+                    "commissionRate": 20,
+                    "orgId": null,
+                    "createdAt": "2025-05-30T06:45:30.591Z",
+                    "updatedAt": "2025-11-06T07:49:44.864Z"
+                },
+                "countryId": {
+                    "id": 137,
+                    "name": "Jordan",
+                    "isoCode2": "jo",
+                    "isoCode3": "jor",
+                    "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                    "currencySymbol": "JOD",
+                    "phoneCode": "+962",
+                    "isEnabled": true,
+                    "createdAt": "2025-02-17T17:41:04.893Z",
+                    "updatedAt": "2025-11-14T00:00:04.100Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_getAmbassadorRequest)).
+
+
+## Ambassador APIs For Admin
+
+### Get Ambassador Requests
+**API:**  
+```
+{{baseUrl}}/admin/ambassador/request
+```
+**Method:** GET  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId. 
+
+**Params**
+```
+id: number // Optional
+version: number // Optional and required to retrieve latest response with account detail
+pageNum: number // Optional
+pageSize: number // Optional
+
+```
+**Response With Version 2:**
+```
+{
+    "message": "Ambassador requests listed",
+    "data": {
+        "ambReqs": [
+            {
+                "id": 45,
+                "fullName": "waqar",
+                "email": "waqar@yopmail.com",
+                "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+                "ambassadorReason": "referral more user and earn",
+                "ambassadorExperience": "No",
+                "communityExperience": "No community experience",
+                "totalAudience": 230000000,
+                "avgEngagementRate": "77%",
+                "audienceTopCountries": [
+                    137
+                ],
+                "socialLinks": {
+                    "telegram": "Http://user.com"
+                },
+                "availabilityPerWeek": "more_than_10",
+                "interestedActivities": [
+                    "content_creation",
+                    "community_building",
+                    "translation"
+                ],
+                "personalValuesConnection": "personal values connection",
+                "ambassadorRecognition": [
+                    "exclusive_rewards"
+                ],
+                "requiredSupport": "Hhhhs jsssss hd",
+                "status": "PENDING",
+                "commissionRate": null,
+                "adminNote": null,
+                "createdAt": "2025-11-14T11:11:58.063Z",
+                "updatedAt": "2025-11-14T11:11:58.063Z",
+                "userAccountId": {
+                    "id": 1041,
+                    "referralCode": "kiqruj2hi722",
+                    "referralExpiryTime": "1794486588769",
+                    "referralType": "SIMPLE",
+                    "commissionRate": 10,
+                    "orgId": null,
+                    "createdAt": "2025-11-12T12:29:48.426Z",
+                    "updatedAt": "2025-11-12T12:29:48.426Z"
+                },
+                "countryId": {
+                    "id": 137,
+                    "name": "Jordan",
+                    "isoCode2": "jo",
+                    "isoCode3": "jor",
+                    "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                    "currencySymbol": "JOD",
+                    "phoneCode": "+962",
+                    "isEnabled": true,
+                    "createdAt": "2025-02-17T17:41:04.893Z",
+                    "updatedAt": "2025-11-14T00:00:04.100Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+**Deprecated Response Without version:**
+```
+{
+    "message": "Ambassador requests listed",
+    "data": {
+        "ambReqs": [
+            {
+                "id": 45,
+                "fullName": "waqar",
+                "email": "waqar@yopmail.com",
+                "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+                "ambassadorReason": "referral more user and earn",
+                "ambassadorExperience": "No",
+                "communityExperience": "No community experience",
+                "totalAudience": 230000000,
+                "avgEngagementRate": "77%",
+                "audienceTopCountries": [
+                    137
+                ],
+                "socialLinks": {
+                    "telegram": "Http://user.com"
+                },
+                "availabilityPerWeek": "more_than_10",
+                "interestedActivities": [
+                    "content_creation",
+                    "community_building",
+                    "translation"
+                ],
+                "personalValuesConnection": "personal values connection",
+                "ambassadorRecognition": [
+                    "exclusive_rewards"
+                ],
+                "requiredSupport": "Hhhhs jsssss hd",
+                "status": "PENDING",
+                "commissionRate": null,
+                "adminNote": null,
+                "createdAt": "2025-11-14T11:11:58.063Z",
+                "updatedAt": "2025-11-14T11:11:58.063Z",
+                "userWallet": {
+                    "id": 408,
+                    "referralCode": "q7816jecg22h",
+                    "referralExpiryTime": null,
+                    "walletType": "SIMPLE",
+                    "commissionRate": 10,
+                    "orgId": 1,
+                    "createdAt": "2025-11-12T09:23:18.425Z",
+                    "updatedAt": "2025-11-12T09:23:18.425Z"
+                },
+                "countryId": {
+                    "id": 137,
+                    "name": "Jordan",
+                    "isoCode2": "jo",
+                    "isoCode3": "jor",
+                    "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                    "currencySymbol": "JOD",
+                    "phoneCode": "+962",
+                    "isEnabled": true,
+                    "createdAt": "2025-02-17T17:41:04.893Z",
+                    "updatedAt": "2025-11-14T00:00:04.100Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_listAmbassadorRequests)).
+
+### Update Ambassador Request
+**API:**  
+```
+{{baseUrl}}/admin/ambassador/request
+```
+**Method:** PUT  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId. 
+
+**Payload**
+```json
+{
+    "id":44,
+    "commissionRate":20,
+    "status":"APPROVED",
+    "adminNote":"approve with custom note",
+    "version": 2
+}
+
+```
+**Response With Version 2:**
+```
+{
+    "message": "Ambassador request updated",
+    "data": {
+        "ambReq": {
+            "id": 44,
+            "fullName": "waqar",
+            "email": "waqar@yopmail.com",
+            "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+            "ambassadorReason": "referral more user and earn",
+            "ambassadorExperience": "No",
+            "communityExperience": "No community experience",
+            "totalAudience": 230000000,
+            "avgEngagementRate": "77%",
+            "audienceTopCountries": [
+                137
+            ],
+            "socialLinks": {
+                "telegram": "Http://user.com"
+            },
+            "availabilityPerWeek": "more_than_10",
+            "interestedActivities": [
+                "content_creation",
+                "community_building",
+                "translation"
+            ],
+            "personalValuesConnection": "personal values connection",
+            "ambassadorRecognition": [
+                "exclusive_rewards"
+            ],
+            "requiredSupport": "Hhhhs jsssss hd",
+            "status": "APPROVED",
+            "commissionRate": 20,
+            "adminNote": "approve with custom note",
+            "createdAt": "2025-11-11T07:56:25.035Z",
+            "updatedAt": "2025-11-11T07:56:25.035Z",
+            "userAccountId": {
+                "id": 860,
+                "referralCode": "59zyczmgqds4",
+                "referralExpiryTime": null,
+                "referralType": "AMBASSADOR",
+                "commissionRate": 20,
+                "orgId": null,
+                "createdAt": "2025-11-03T13:37:51.706Z",
+                "updatedAt": "2025-11-06T05:58:24.001Z"
+            },
+            "countryId": {
+                "id": 137,
+                "name": "Jordan",
+                "isoCode2": "jo",
+                "isoCode3": "jor",
+                "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                "currencySymbol": "JOD",
+                "phoneCode": "+962",
+                "isEnabled": true,
+                "createdAt": "2025-02-17T17:41:04.893Z",
+                "updatedAt": "2025-11-14T00:00:04.100Z"
+            }
+        }
+    },
+    "status": 200
+}
+```
+**Deprecated Response Without Version:**
+```
+{
+    "message": "Ambassador request updated",
+    "data": {
+        "ambReq": {
+            "id": 44,
+            "fullName": "waqar",
+            "email": "waqar@yopmail.com",
+            "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+            "ambassadorReason": "referral more user and earn",
+            "ambassadorExperience": "No",
+            "communityExperience": "No community experience",
+            "totalAudience": 230000000,
+            "avgEngagementRate": "77%",
+            "audienceTopCountries": [
+                137
+            ],
+            "socialLinks": {
+                "telegram": "Http://user.com"
+            },
+            "availabilityPerWeek": "more_than_10",
+            "interestedActivities": [
+                "content_creation",
+                "community_building",
+                "translation"
+            ],
+            "personalValuesConnection": "personal values connection",
+            "ambassadorRecognition": [
+                "exclusive_rewards"
+            ],
+            "requiredSupport": "Hhhhs jsssss hd",
+            "status": "APPROVED",
+            "commissionRate": 20,
+            "adminNote": "approve with custom note",
+            "createdAt": "2025-11-11T07:56:25.035Z",
+            "updatedAt": "2025-11-11T07:56:25.035Z",
+            "userWallet": {
+                "id": 84,
+                "referralCode": "waqar_referr",
+                "referralExpiryTime": null,
+                "walletType": "AMBASSADOR",
+                "commissionRate": 20,
+                "orgId": null,
+                "createdAt": "2025-05-30T06:45:30.591Z",
+                "updatedAt": "2025-11-06T07:49:44.864Z"
+            },
+            "countryId": {
+                "id": 137,
+                "name": "Jordan",
+                "isoCode2": "jo",
+                "isoCode3": "jor",
+                "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                "currencySymbol": "JOD",
+                "phoneCode": "+962",
+                "isEnabled": true,
+                "createdAt": "2025-02-17T17:41:04.893Z",
+                "updatedAt": "2025-11-14T00:00:04.100Z"
+            }
+        }
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_updateAmbassadorRequest)).
+
+### Mark Referral As Ambassador
+We previously marked wallets as ambassadors, but that endpoint is now deprecated and will be removed in the next release. Ambassador status is now applied at the user account level. Please use the endpoint provided below for this purpose.  
+
+**Deprecated endpoint:** `{{baseUrl}}/admin/wallet/ambassador`, please use the endpoint mentioned below going forward.  
+**API:**             
+```
+{{baseUrl}}/admin/account/ambassador     
+```
+**Method:** PUT  
+
+**Payload**
+```json
+{
+    "id": 1041, // user accountId
+    "referralCode": "Waqar-Referl",
+    "commissionRate": 45
+}
+
+```
+**Response**
+```
+{
+    "message": "Referral code updated",
+    "data": {
+        "userAccount": {
+            "id": 1041,
+            "referralCode": "waqar-referl",
+            "referralExpiryTime": "1794486588769",
+            "referralType": "AMBASSADOR",
+            "commissionRate": 45,
+            "orgId": null,
+            "createdAt": "2025-11-12T12:29:48.426Z",
+            "updatedAt": "2025-11-12T12:29:48.426Z"
+        }
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_markReferralAsAmbassador)).
+
+## Revenue APIs For User
+
+### Get Earning History
+**API:**  
+```
+{{baseUrl}}/revenue/earning/history
+```
+**Method:** GET  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId.
+
+**Params:**
+```
+supportedTokenId: number // optional
+startDate: Date // optional
+endDate: Date // optional
+balanceStatus: enum // optional
+version: 2 // required to retrieve latest response
+```
+**Response With Version2:**
+```json
+{
+    "message": "Success",
+    "data": {
+        "userAccountId": {
+            "id": 1041,
+            "referralCode": "waqar-referl",
+            "referralExpiryTime": "1794486588769",
+            "referralType": "AMBASSADOR",
+            "commissionRate": 45,
+            "orgId": null,
+            "createdAt": "2025-11-12T12:29:48.426Z",
+            "updatedAt": "2025-11-14T11:32:32.238Z"
+        },
+        "earningHistory": [
+            {
+                "id": 255,
+                "amount": "40",
+                "balanceStatus": "Pending Conversion",
+                "conversionRate": null,
+                "usdAmount": null,
+                "createdAt": "2025-11-13T08:29:00.211Z",
+                "updatedAt": "2025-11-13T08:29:00.211Z",
+                "supportedTokenId": {
+                    "id": 461,
+                    "name": "tether usdt",
+                    "symbol": "usdt",
+                    "unit": null,
+                    "blockChain": 20000714,
+                    "decimals": 18,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                    "address": "0xccf333f913cc3de37b05de0087489907265ef524"
+                }
+            },
+            ```........................```
+        ]
+    },
+    "status": 200
+}
+```
+
+**Deprecated Response Without Version:**
+```json
+{
+    "message": "Success",
+    "data": {
+        "earningHistory": [
+            {
+                "id": 83,
+                "amount": "0.0023272659",
+                "balanceStatus": "EARNED",
+                "supportedTokenId": {
+                    "name": "solana",
+                    "symbol": "sol",
+                    "unit": null,
+                    "blockChain": 501,
+                    "decimals": 9,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                    "address": "0x0000000000dead"
+                }
+            },
+            ```...........................```
+        ]
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Revenue/RevenueController_getWalletEarningHistory)).
+
+### Referral Leaderboard.  
+**API:**  
+```
+{{baseUrl}}/revenue/leaderboard
+```
+**Method:** GET  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId.
+
+**Params:**
+```
+month: dateString // optional, default: current month
+version: 2
+```
+**Response With Version 2:**
+```
+{
+    "message": "Referral leaderboard",
+    "data": {
+        "month": "2025-09",
+        "simpleReferrals": [
+            {
+                "userAccountId": "83...834",
+                "totalEarningsUSD": 370.74004274361073,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "202",
+                        "amountUSD": 202.6530612244898
+                    },
+                    {
+                        "tokenId": 214,
+                        "tokenName": "solana",
+                        "tokenSymbol": "sol",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                        "amount": "0.18137048",
+                        "amountUSD": 38.20365385667037
+                    },
+                    {
+                        "tokenId": 461,
+                        "tokenName": "tether usdt",
+                        "tokenSymbol": "usdt",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                        "amount": "129.912470117",
+                        "amountUSD": 129.88332766245054
+                    }
+                ],
+                "referredUsersCount": 1
+            },
+            {
+                "userAccountId": "83...835",
+                "totalEarningsUSD": 168.3469387755102,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 461,
+                        "tokenName": "tether usdt",
+                        "tokenSymbol": "usdt",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                        "amount": "37.500280182",
+                        "amountUSD": 38
+                    },
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "115.51100000000001",
+                        "amountUSD": 130.3469387755102
+                    }
+                ],
+                "referredUsersCount": 0
+            },
+            {
+                "userAccountId": "82...823",
+                "totalEarningsUSD": 4.501,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "4.501",
+                        "amountUSD": 4.501
+                    }
+                ],
+                "referredUsersCount": 0
+            },
+            {
+                "userAccountId": "75...757",
+                "totalEarningsUSD": 4.03490560154673,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 214,
+                        "tokenName": "solana",
+                        "tokenSymbol": "sol",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                        "amount": "0.01915557",
+                        "amountUSD": 4.03490560154673
+                    }
+                ],
+                "referredUsersCount": 0
+            }
+        ],
+        "ambassadors": [
+            {
+                "userAccountId": "82...825",
+                "totalEarningsUSD": 324.2139142595502,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 461,
+                        "tokenName": "tether usdt",
+                        "tokenSymbol": "usdt",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                        "amount": "82.266027837",
+                        "amountUSD": 82.2475736118202
+                    },
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "182.05634064773005",
+                        "amountUSD": 182.05634064773005
+                    },
+                    {
+                        "tokenId": 214,
+                        "tokenName": "solana",
+                        "tokenSymbol": "sol",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                        "amount": "0.01914766",
+                        "amountUSD": 59.91
+                    }
+                ],
+                "referredUsersCount": 1
+            }
+        ]
+    },
+    "status": 200
+}
+```
+**Deprecated Response Without Version:**
+```
+{
+    "message": "Referral leaderboard",
+    "data": {
+        "month": "2025-09",
+        "simpleReferrals": [
+            {
+                "masterPubKey": "user...-key5",
+                "totalEarningsUSD": 4.501,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "4.501",
+                        "amountUSD": 4.501
+                    }
+                ],
+                "referredUsersCount": 2
+            },
+            {
+                "masterPubKey": "mast...-key7",
+                "totalEarningsUSD": 4.03490560154673,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 214,
+                        "tokenName": "solana",
+                        "tokenSymbol": "sol",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                        "amount": "0.01915557",
+                        "amountUSD": 4.03490560154673
+                    }
+                ],
+                "referredUsersCount": 10
+            }
+        ],
+        "ambassadors": [
+            {
+                "masterPubKey": "user...key15",
+                "totalEarningsUSD": 370.74004274361073,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "202",
+                        "amountUSD": 202.6530612244898
+                    },
+                    {
+                        "tokenId": 461,
+                        "tokenName": "tether usdt",
+                        "tokenSymbol": "usdt",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                        "amount": "129.912470117",
+                        "amountUSD": 129.88332766245054
+                    },
+                    {
+                        "tokenId": 214,
+                        "tokenName": "solana",
+                        "tokenSymbol": "sol",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                        "amount": "0.18137048",
+                        "amountUSD": 38.20365385667037
+                    }
+                ],
+                "referredUsersCount": 15
+            },
+            {
+                "masterPubKey": "user...-key7",
+                "totalEarningsUSD": 324.2139142595502,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 461,
+                        "tokenName": "tether usdt",
+                        "tokenSymbol": "usdt",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                        "amount": "82.266027837",
+                        "amountUSD": 82.24757361182021
+                    },
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "182.05634064773008",
+                        "amountUSD": 182.05634064773008
+                    },
+                    {
+                        "tokenId": 214,
+                        "tokenName": "solana",
+                        "tokenSymbol": "sol",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                        "amount": "0.01914766",
+                        "amountUSD": 59.91
+                    }
+                ],
+                "referredUsersCount": 6
+            },
+            {
+                "masterPubKey": "user...key20",
+                "totalEarningsUSD": 168.3469387755102,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "115.511",
+                        "amountUSD": 130.3469387755102
+                    },
+                    {
+                        "tokenId": 461,
+                        "tokenName": "tether usdt",
+                        "tokenSymbol": "usdt",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                        "amount": "37.500280182",
+                        "amountUSD": 38
+                    }
+                ],
+                "referredUsersCount": 10
+            }
+        ]
+    },
+    "status": 200
+}
+```
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Revenue/RevenueController_getReferralLeaderboard)).
+
+
+## Revenue APIs For Admin.  
+### List Revenue Entries
+**API:**  
+```
+{{baseUrl}}/admin/revenue
+```
+**Method:** GET  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId.
+
+**Params:**
+```
+id: number // optional
+revenueModule: enum // optional
+userAccountId: number // optional
+userWalletId: number // optional
+supportedTokenId: number // optional
+storeOrderId: number // optional
+syncedWithEarning: boolean // optional
+minRevenueUSD: number // optional
+maxRevenueUSD: number // optional
+minRevenueInToken: string // optional
+maxRevenueInToken: string // optional
+startDate: dateString // optional
+endDate: dateString // optional
+search: string // optional
+version: 2 // optional
+
+```
+
+**Response With Version 2:**
+```
+{
+    "message": "Success",
+    "data": {
+        "revenues": [
+            {
+                "id": 292,
+                "walletAddress": "HPLvKb8pJRU3Vsd1Xgh5spYT6bJXPGHN4we44pA5Usf7",
+                "revenueUSD": 100,
+                "revenueInToken": "0.44828127",
+                "tokenPrice": "223.07423228",
+                "revenueModule": "MRHB STORE",
+                "txHash": null,
+                "syncedWithEarning": true,
+                "createdAt": "2025-10-09T07:38:09.951Z",
+                "updatedAt": "2025-11-11T02:35:11.836Z",
+                "userAccountId": {
+                    "id": "10...018",
+                    "commissionRate": 10,
+                    "orgId": null,
+                    "referralCode": "3mecmm6htetz",
+                    "referralType": "SIMPLE"
+                },
+                "swapRevenueId": null,
+                "storeOrderId": {
+                    "id": 8382,
+                    "blockChain": 501
+                },
+                "supportedTokenId": {
+                    "id": 214,
+                    "name": "solana",
+                    "symbol": "sol",
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                    "blockChain": 501,
+                    "address": "0x0000000000dead"
+                },
+                "earningBalance": {
+                    "id": 250,
+                    "referralCommission": 40,
+                    "amount": "0.179312508",
+                    "balanceStatus": "Pending Conversion",
+                    "createdAt": "2025-10-09T07:39:00.220Z",
+                    "updatedAt": "2025-11-05T13:58:28.006Z",
+                    "userAccountId": {
+                        "id": "83...835",
+                        "commissionRate": 10,
+                        "orgId": null,
+                        "referralCode": "tnpjuhi0a6hm",
+                        "referralType": "SIMPLE"
+                    }
+                },
+                "subOrgBalance": {
+                    "id": 61,
+                    "referralCommission": 40,
+                    "commission": 0,
+                    "amount": "0",
+                    "balanceStatus": "Earned",
+                    "subOrgId": 1,
+                    "createdAt": "2025-10-09T07:39:00.220Z",
+                    "updatedAt": "2025-11-05T09:34:04.682Z",
+                    "userAccountId": {
+                        "id": "83...835",
+                        "commissionRate": 10,
+                        "orgId": null,
+                        "referralCode": "tnpjuhi0a6hm",
+                        "referralType": "SIMPLE"
+                    }
+                },
+                "mrhbRevenue": {
+                    "amount": "0.268968762",
+                    "amountUSD": 60.00000009045204
+                }
+            }
+        ],
+        "totalCount": 1
+    },
+    "status": 200
+}
+```
+
+**Deprecated Response Without Version**
+```
+{
+    "message": "Success",
+    "data": {
+        "revenues": [
+            {
+                "id": 292,
+                "walletAddress": "HPLvKb8pJRU3Vsd1Xgh5spYT6bJXPGHN4we44pA5Usf7",
+                "revenueUSD": 100,
+                "revenueInToken": "0.44828127",
+                "tokenPrice": "223.07423228",
+                "revenueModule": "MRHB STORE",
+                "txHash": null,
+                "syncedWithEarning": true,
+                "createdAt": "2025-10-09T12:38:09.951Z",
+                "updatedAt": "2025-11-11T07:35:11.836Z",
+                "userWalletId": {
+                    "id": 217,
+                    "masterPubKey": "0367...94a7b",
+                    "commissionRate": 10,
+                    "orgId": null,
+                    "walletType": "SIMPLE"
+                },
+                "swapRevenueId": null,
+                "storeOrderId": {
+                    "id": 8382,
+                    "blockChain": 501
+                },
+                "supportedTokenId": {
+                    "id": 214,
+                    "name": "solana",
+                    "symbol": "sol",
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                    "blockChain": 501,
+                    "address": "0x0000000000dead"
+                },
+                "earningBalance": {
+                    "id": 250,
+                    "referralCommission": 40,
+                    "amount": "0.179312508",
+                    "balanceStatus": "Pending Conversion",
+                    "createdAt": "2025-10-09T12:39:00.220Z",
+                    "updatedAt": "2025-11-05T18:58:28.006Z",
+                    "userWalletId": {
+                        "id": 271,
+                        "masterPubKey": "user...key20",
+                        "commissionRate": 40,
+                        "orgId": 1,
+                        "walletType": "AMBASSADOR"
+                    }
+                },
+                "subOrgBalance": {
+                    "id": 61,
+                    "referralCommission": 40,
+                    "commission": 0,
+                    "amount": "0",
+                    "balanceStatus": "Earned",
+                    "subOrgId": 1,
+                    "createdAt": "2025-10-09T12:39:00.220Z",
+                    "updatedAt": "2025-11-05T14:34:04.682Z",
+                    "userWalletId": {
+                        "id": 276,
+                        "masterPubKey": "user...key22",
+                        "commissionRate": 10,
+                        "orgId": 1,
+                        "walletType": "SIMPLE"
+                    }
+                },
+                "mrhbRevenue": {
+                    "amount": "0.268968762",
+                    "amountUSD": 60.00000009045204
+                }
+            }
+        ],
+        "totalCount": 1
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Revenue/AdminRevenueController_listRevenue)).
+
+### List Withdrawal Requests
+**API:**  
+```
+{{baseUrl}}/admin/withdrawal/requests
+```
+**Method:** GET  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId.
+
+**Params:**
+```
+id: number // optional
+pageNum: number // optional
+pageSize: number // optional
+startDate: dateString //optional
+endDate: dateString //optional
+search: string //optional
+userWalletId: number // optional
+payoutTokenId: number // optional
+minPayoutAmount: number // optional
+maxPayoutAmount: number // optional
+version: 2
+```
+**Response With Version 2:**
+```
+{
+    "message": "Success",
+    "data": {
+        "total": 1,
+        "withdrawalRequests": [
+            {
+                "id": 44,
+                "payoutAmountUSD": 81,
+                "payoutTokenAmount": "55025.48718334584",
+                "status": "COMPLETED",
+                "payoutTxHash": "0x7f92abbd76e00c8afd0589f6fba250e98d6833c7f3bcf27eebdc1750beca3dfd",
+                "walletAddress": "0xcd567c7f896cd2d80d51a496f3aac9a817ed13a9",
+                "remarks": null,
+                "manualReview": false,
+                "failedReason": null,
+                "createdAt": "2025-10-08T14:13:00.918Z",
+                "updatedAt": "2025-11-05T14:33:26.182Z",
+                "earningBalances": [
+                    {
+                        "id": 245,
+                        "referralCommission": 40,
+                        "amount": "40",
+                        "balanceStatus": "Withdrawn",
+                        "conversionRate": 1.025,
+                        "usdAmount": 41,
+                        "convertedAt": "2025-10-08T14:08:09.927Z",
+                        "createdAt": "2025-10-08T14:07:00.250Z",
+                        "supportedTokenId": {
+                            "id": 217,
+                            "name": "usd coin",
+                            "symbol": "usdc",
+                            "unit": null,
+                            "blockChain": 501,
+                            "decimals": 6,
+                            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                            "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr",
+                            "chainId": 103
+                        },
+                        "revenueId": {
+                            "id": 284,
+                            "walletAddress": "HPLvKb8pJRU3Vsd1Xgh5spYT6bJXPGHN4we44pA5Usf7",
+                            "revenueUSD": 100,
+                            "revenueInToken": "100",
+                            "tokenPrice": "1",
+                            "revenueModule": "MRHB STORE",
+                            "createdAt": "2025-10-08T14:06:11.169Z",
+                            "txHash": null,
+                            "syncedWithEarning": true
+                        },
+                        "treasuryConversionId": {
+                            "id": 15,
+                            "tokenAmount": 40,
+                            "usdAmount": 41,
+                            "conversionRate": 1.025,
+                            "createdAt": "2025-10-08T14:08:09.911Z",
+                            "tokenId": {
+                                "id": 217,
+                                "name": "usd coin",
+                                "symbol": "usdc",
+                                "unit": null,
+                                "blockChain": 501,
+                                "decimals": 6,
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                                "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr",
+                                "chainId": 103
+                            }
+                        }
+                    },
+                    {
+                        "id": 246,
+                        "referralCommission": 40,
+                        "amount": "39.981495364",
+                        "balanceStatus": "Withdrawn",
+                        "conversionRate": 1.000462830012523,
+                        "usdAmount": 40,
+                        "convertedAt": "2025-10-08T14:12:33.325Z",
+                        "createdAt": "2025-10-08T14:11:00.208Z",
+                        "supportedTokenId": {
+                            "id": 461,
+                            "name": "tether usdt",
+                            "symbol": "usdt",
+                            "unit": null,
+                            "blockChain": 20000714,
+                            "decimals": 18,
+                            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                            "address": "0xccf333f913cc3de37b05de0087489907265ef524",
+                            "chainId": 97
+                        },
+                        "revenueId": {
+                            "id": 285,
+                            "walletAddress": "0x70bfe307276e150b5858ab7e0418544f98028701",
+                            "revenueUSD": 100,
+                            "revenueInToken": "99.95373841",
+                            "tokenPrice": "1.00046283",
+                            "revenueModule": "MRHB STORE",
+                            "createdAt": "2025-10-08T14:10:46.776Z",
+                            "txHash": null,
+                            "syncedWithEarning": true
+                        },
+                        "treasuryConversionId": {
+                            "id": 16,
+                            "tokenAmount": 39.981495364,
+                            "usdAmount": 40,
+                            "conversionRate": 1.000462830012523,
+                            "createdAt": "2025-10-08T14:12:33.320Z",
+                            "tokenId": {
+                                "id": 461,
+                                "name": "tether usdt",
+                                "symbol": "usdt",
+                                "unit": null,
+                                "blockChain": 20000714,
+                                "decimals": 18,
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                                "address": "0xccf333f913cc3de37b05de0087489907265ef524",
+                                "chainId": 97
+                            }
+                        }
+                    }
+                ],
+                "payoutTokenId": {
+                    "id": 58342,
+                    "name": "tmrhb",
+                    "symbol": "tmrhb",
+                    "unit": null,
+                    "blockChain": 20000714,
+                    "decimals": 18,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/12414.png",
+                    "address": "0x5d1508be70e32f3d3384a83409a69efc5c466ec3",
+                    "chainId": 97
+                },
+                "userAccountId": {
+                    "id": 835,
+                    "accountId": "IuYFVeNakEyJ",
+                    "referralCode": "tnpjuhi0a6hm",
+                    "referralExpiryTime": null,
+                    "referralType": "SIMPLE",
+                    "commissionRate": 10,
+                    "orgId": null,
+                    "createdAt": "2025-11-03T13:37:51.706Z",
+                    "updatedAt": "2025-11-03T13:37:51.706Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+**Deprecated Response Without Version:**
+```
+{
+    "message": "Success",
+    "data": {
+        "total": 1,
+        "withdrawalRequests": [
+            {
+                "id": 44,
+                "payoutAmountUSD": 81,
+                "payoutTokenAmount": "55025.48718334584",
+                "status": "COMPLETED",
+                "payoutTxHash": "0x7f92abbd76e00c8afd0589f6fba250e98d6833c7f3bcf27eebdc1750beca3dfd",
+                "walletAddress": "0xcd567c7f896cd2d80d51a496f3aac9a817ed13a9",
+                "remarks": null,
+                "manualReview": false,
+                "failedReason": null,
+                "createdAt": "2025-10-08T14:13:00.918Z",
+                "updatedAt": "2025-11-05T14:33:26.182Z",
+                "earningBalances": [
+                    {
+                        "id": 245,
+                        "referralCommission": 40,
+                        "amount": "40",
+                        "balanceStatus": "Withdrawn",
+                        "conversionRate": 1.025,
+                        "usdAmount": 41,
+                        "convertedAt": "2025-10-08T14:08:09.927Z",
+                        "createdAt": "2025-10-08T14:07:00.250Z",
+                        "supportedTokenId": {
+                            "id": 217,
+                            "name": "usd coin",
+                            "symbol": "usdc",
+                            "unit": null,
+                            "blockChain": 501,
+                            "decimals": 6,
+                            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                            "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr",
+                            "chainId": 103
+                        },
+                        "revenueId": {
+                            "id": 284,
+                            "walletAddress": "HPLvKb8pJRU3Vsd1Xgh5spYT6bJXPGHN4we44pA5Usf7",
+                            "revenueUSD": 100,
+                            "revenueInToken": "100",
+                            "tokenPrice": "1",
+                            "revenueModule": "MRHB STORE",
+                            "createdAt": "2025-10-08T14:06:11.169Z",
+                            "txHash": null,
+                            "syncedWithEarning": true
+                        },
+                        "treasuryConversionId": {
+                            "id": 15,
+                            "tokenAmount": 40,
+                            "usdAmount": 41,
+                            "conversionRate": 1.025,
+                            "createdAt": "2025-10-08T14:08:09.911Z",
+                            "tokenId": {
+                                "id": 217,
+                                "name": "usd coin",
+                                "symbol": "usdc",
+                                "unit": null,
+                                "blockChain": 501,
+                                "decimals": 6,
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                                "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr",
+                                "chainId": 103
+                            }
+                        }
+                    },
+                    {
+                        "id": 246,
+                        "referralCommission": 40,
+                        "amount": "39.981495364",
+                        "balanceStatus": "Withdrawn",
+                        "conversionRate": 1.000462830012523,
+                        "usdAmount": 40,
+                        "convertedAt": "2025-10-08T14:12:33.325Z",
+                        "createdAt": "2025-10-08T14:11:00.208Z",
+                        "supportedTokenId": {
+                            "id": 461,
+                            "name": "tether usdt",
+                            "symbol": "usdt",
+                            "unit": null,
+                            "blockChain": 20000714,
+                            "decimals": 18,
+                            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                            "address": "0xccf333f913cc3de37b05de0087489907265ef524",
+                            "chainId": 97
+                        },
+                        "revenueId": {
+                            "id": 285,
+                            "walletAddress": "0x70bfe307276e150b5858ab7e0418544f98028701",
+                            "revenueUSD": 100,
+                            "revenueInToken": "99.95373841",
+                            "tokenPrice": "1.00046283",
+                            "revenueModule": "MRHB STORE",
+                            "createdAt": "2025-10-08T14:10:46.776Z",
+                            "txHash": null,
+                            "syncedWithEarning": true
+                        },
+                        "treasuryConversionId": {
+                            "id": 16,
+                            "tokenAmount": 39.981495364,
+                            "usdAmount": 40,
+                            "conversionRate": 1.000462830012523,
+                            "createdAt": "2025-10-08T14:12:33.320Z",
+                            "tokenId": {
+                                "id": 461,
+                                "name": "tether usdt",
+                                "symbol": "usdt",
+                                "unit": null,
+                                "blockChain": 20000714,
+                                "decimals": 18,
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                                "address": "0xccf333f913cc3de37b05de0087489907265ef524",
+                                "chainId": 97
+                            }
+                        }
+                    }
+                ],
+                "payoutTokenId": {
+                    "id": 58342,
+                    "name": "tmrhb",
+                    "symbol": "tmrhb",
+                    "unit": null,
+                    "blockChain": 20000714,
+                    "decimals": 18,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/12414.png",
+                    "address": "0x5d1508be70e32f3d3384a83409a69efc5c466ec3",
+                    "chainId": 97
+                },
+                "userWalletId": {
+                    "id": 271,
+                    "masterPubKey": "user-master-pub-key20",
+                    "legacyMasterPubKey": "user-master-pub-key20",
+                    "referralCode": "9b9cpc8kntbs",
+                    "referralExpiryTime": "1790317995959",
+                    "walletType": "AMBASSADOR",
+                    "commissionRate": 40,
+                    "orgId": 1,
+                    "createdAt": "2025-09-25T06:33:15.998Z",
+                    "updatedAt": "2025-09-25T06:33:15.998Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Revenue/AdminRevenueController_listWithdrawalRequests)).
+
