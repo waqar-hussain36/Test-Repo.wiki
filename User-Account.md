@@ -90,6 +90,21 @@ This endpoint is deprecated and will be removed once the frontend has fully migr
 To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_register)
 
 ### Bulk Register User and wallets with addresses. 
+
+`isForUpdate Flag in the payload:`   
+* We assign a default **accountId** to existing users based on their **deviceId** and **deviceType**.
+* A flag named `isForUpdate` has been added to the payload to prevent syncing data for existing users.
+
+* The **frontend** must ensure that when updating existing users to assign an **accountId** according to our latest release (using the API shown below), the `isForUpdate` flag should be passed without `userAccountId` in the payload if the user did not previously have an **accountId**.
+
+* There is no need to pass the `isForUpdate` flag for users who already have an **accountId**.
+
+* If both `isForUpdate` and `userAccountId` are passed in the payload, then `userAccountId` will be considered.
+
+* If the `isForUpdate` flag is not passed or is passed as **false** for existing users, they will lose their revenue, portfolio, and other related data.
+
+* There is also no need to pass the `isForUpdate` flag for new users or for users who have never had an **accountId**.
+
 Register user along with their corresponding wallet addresses in a single request. Each entry must contain valid user information and an associated wallet address. Upon successful processing, user will be created and linked to their respective wallets.    
 `Note:`
 * Use the bulk register API only once when a new user is registering.
@@ -125,6 +140,7 @@ Register user along with their corresponding wallet addresses in a single reques
     fcmToken: string // optional
     countryId: number // optional
     version: number // Optional. Required to be 2 if you want the user account to be created and returned in the response.
+    isForUpdate: boolean // optional, Set the required flag to true to ensure the default accountId is assigned to the existing user, preventing any loss of synced data.
     userAccountId: string // Optional. Used to bind the user to an existing account; otherwise, a new account will be created and linked by default. 
     usersWalletsInfo: [
         {
