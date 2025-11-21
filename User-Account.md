@@ -452,7 +452,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
     "status": 200
 }
 ```
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_enableToken)). 
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_enableToken)]. 
 
 ### Disable User Token
 **API:**  
@@ -486,7 +486,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
     "status": 200
 }
 ```
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_disableToken)). 
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_disableToken)]. 
 
 ### Bulk Enable User Tokens
 **API:**  
@@ -524,7 +524,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
     "status": 200
 }
 ```
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_enableBulkToken)). 
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_enableBulkToken)]. 
 
 ### User Favourite Token
 **API:**  
@@ -558,7 +558,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
     "status": 200
 }
 ```
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_favouriteToken)). 
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_favouriteToken)]. 
 
 ### Get User Enabled Tokens   
 **API:**  
@@ -793,7 +793,7 @@ blockChain: enum //optional and possible enums are (60,20000714,966,10009000,100
     "status": 200
 }
 ``` 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_getUserTokens)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_getUserTokens)].
 
 ### User Custom Tokens
 **API:**  
@@ -869,7 +869,7 @@ walletInfo: {
     "status": 200
 }
 ```
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_getUserCustomTokens)). 
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Tokens/UserTokenController_getUserCustomTokens)]. 
 
 
 ## Ambassador APIs for User 
@@ -1028,7 +1028,7 @@ walletInfo: {
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_submitAmbassadorRequest)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_submitAmbassadorRequest)].
 
 ### Get Ambassador Requests
 **API:**  
@@ -1185,7 +1185,7 @@ pageSize: number // Optional
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_getAmbassadorRequest)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_getAmbassadorRequest)].
 
 
 ## Ambassador APIs For Admin
@@ -1345,7 +1345,7 @@ pageSize: number // Optional
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_listAmbassadorRequests)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_listAmbassadorRequests)].
 
 ### Update Ambassador Request
 **API:**  
@@ -1501,7 +1501,7 @@ pageSize: number // Optional
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_updateAmbassadorRequest)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_updateAmbassadorRequest)].
 
 ### Mark Referral As Ambassador
 We previously marked wallets as ambassadors, but that endpoint is now deprecated and will be removed in the next release. Ambassador status is now applied at the user account level. Please use the endpoint provided below for this purpose.  
@@ -1542,7 +1542,7 @@ We previously marked wallets as ambassadors, but that endpoint is now deprecated
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_markReferralAsAmbassador)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_markReferralAsAmbassador)].
 
 ## Revenue APIs For User
 
@@ -1637,7 +1637,7 @@ version: 2 // required to retrieve latest response
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Revenue/RevenueController_getWalletEarningHistory)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Revenue/RevenueController_getWalletEarningHistory)].
 
 ### Referral Leaderboard.  
 **API:**  
@@ -1916,7 +1916,7 @@ version: 2
     "status": 200
 }
 ```
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Revenue/RevenueController_getReferralLeaderboard)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Revenue/RevenueController_getReferralLeaderboard)].
 
 
 ## Revenue APIs For Admin.  
@@ -2116,7 +2116,7 @@ version: 2 // optional
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Revenue/AdminRevenueController_listRevenue)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Revenue/AdminRevenueController_listRevenue)].
 
 ### List Withdrawal Requests
 **API:**  
@@ -2447,7 +2447,7 @@ version: 2
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Revenue/AdminRevenueController_listWithdrawalRequests)).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Revenue/AdminRevenueController_listWithdrawalRequests)].
 
 
 ## Referrals
@@ -2556,4 +2556,4 @@ version: 2 // optional
 }
 ```
 
-**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_getReferralStats).
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_getReferralStats)].
