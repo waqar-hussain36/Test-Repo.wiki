@@ -2449,3 +2449,111 @@ version: 2
 
 **For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Revenue/AdminRevenueController_listWithdrawalRequests)).
 
+
+## Referrals
+
+### Referrals Stats
+**API:**  
+```
+{{baseUrl}}/user/referral/stats
+```
+**Method:** GET  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId.
+
+**Params:**
+```
+version: 2 // optional
+```
+**Response With Version 2:**
+```
+{
+    "message": "Referral stats",
+    "data": {
+        "referralType": "SIMPLE",
+        "referralCode": "psdqc0rg4kmf",
+        "allowAmbReq": true,
+        "earningSummary": {
+            "totalEarnedUSD": 0,
+            "totalWithdrawnUSD": 0,
+            "totalInProcessWithdrawalUSD": 0,
+            "withdrawableUSD": 0,
+            "pendingConversionsByToken": []
+        },
+        "referredUsers": {
+            "total": 3,
+            "users": [
+                {
+                    "userAccountId": "11***143",
+                    "createdAt": "2025-11-20T07:47:26.906Z"
+                },
+                {
+                    "userAccountId": "11***144",
+                    "createdAt": "2025-11-20T07:55:16.544Z"
+                },
+                {
+                    "userAccountId": "11***157",
+                    "createdAt": "2025-11-21T07:12:14.397Z"
+                }
+            ]
+        }
+    },
+    "status": 200
+}
+```
+
+**Deprecated Response Without Version:**
+```
+{
+    "message": "Referral stats",
+    "data": {
+        "referralType": "SIMPLE",
+        "referralCode": "psdqc0rg4kmf",
+        "allowAmbReq": true,
+        "earningSummary": {
+            "totalEarnedUSD": 0,
+            "totalWithdrawnUSD": 0,
+            "totalInProcessWithdrawalUSD": 0,
+            "withdrawableUSD": 0,
+            "pendingConversionsByToken": []
+        },
+        "referredUsers": {
+            "total": 6,
+            "users": [
+                {
+                    "masterPubKey": "****11121",
+                    "createdAt": "2025-11-20T02:47:26.906Z"
+                },
+                {
+                    "masterPubKey": "****33998",
+                    "createdAt": "2025-11-20T02:55:16.544Z"
+                },
+                {
+                    "masterPubKey": "****9dww8",
+                    "createdAt": "2025-11-21T02:12:14.397Z"
+                },
+                {
+                    "masterPubKey": "****sdsff",
+                    "createdAt": "2025-11-21T02:12:57.358Z"
+                },
+                {
+                    "masterPubKey": "****e4sff",
+                    "createdAt": "2025-11-21T02:15:10.585Z"
+                },
+                {
+                    "masterPubKey": "****e4sff",
+                    "createdAt": "2025-11-21T03:01:45.946Z"
+                }
+            ]
+        }
+    },
+    "status": 200
+}
+```
+
+**For more detail please visit** [[SWAGGER-DOC](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_getReferralStats).
