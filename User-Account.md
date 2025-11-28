@@ -3004,3 +3004,32 @@ version: 2 // optional
     "status": 200
 }
 ```
+## Earning Withdrawal Request 
+### Submit Request for Earning Wthdrawal.   
+**API:**  
+```
+{{baseUrl}}/revenue/earning/withdrawal/request
+```
+**Method:** POST  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 2 has been introduced to support accountId.
+**Response** will be the same in both cases, but earning balances will be calculated based on the accountId when using version 2, and based on the walletId when no version is provided.
+
+**Payload:**
+```
+evm: string // required
+version: 2 // optional
+```  
+**Response:**
+```json
+{
+    "message": "Referral earning withdrawal request submitted successfully",
+    "data": "",
+    "status": 200
+}
+```
