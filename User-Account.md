@@ -3029,7 +3029,7 @@ version: 2 // optional
 ```json
 {
     "message": "Referral earning withdrawal request submitted successfully",
-    "data": "",
+    "data": {},
     "status": 200
 }
 ```
