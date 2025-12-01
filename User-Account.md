@@ -3052,8 +3052,8 @@ version: 2 // optional
 
 **Payload:**
 ```
-walletsInfo: {"evm":"0xfd45742d17eef5fa754364253807989c675b6e17", ................} // required with version 3
-walletAddresses: [{"walletAddress":"0xfd45742d17eef5fa754364253807989c675b6e17", "chainType":"evm"}] // Deprecated and currently will be required with version 2
+walletsInfo: {"evm":"0xfd45742d17eef5fa754364253807989c675b6e17", "svm":"5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd", "btc":"tb1q7pvgnyknwpdjaw26y0lx8tyax0ge4v4kpe77s8" } // required with version 3
+walletAddresses: [{"walletAddress":"0xfd45742d17eef5fa754364253807989c675b6e17", "chainType":"evm"},............] // Deprecated and currently will be required with version 2
 pageNumber: number // optional
 pageSize: number // optional
 cursor: string // optional
