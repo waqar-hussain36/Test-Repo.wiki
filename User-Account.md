@@ -3038,7 +3038,8 @@ version: 2 // optional
 ### Get NFTs.   
 **API:**  
 ```
-{{baseUrl}}/supported/addresses/nfts```
+{{baseUrl}}/supported/addresses/nfts
+```
 **Method:** POST  
 `Note:`
 
