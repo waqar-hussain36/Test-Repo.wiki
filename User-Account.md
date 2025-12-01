@@ -3033,3 +3033,67 @@ version: 2 // optional
     "status": 200
 }
 ```
+
+## NFT 
+### Get NFTs.   
+**API:**  
+```
+{{baseUrl}}/supported/addresses/nfts```
+**Method:** POST  
+`Note:`
+
+**Version** attribute added in the payload
+
+**Version** will be removed after the upcoming minor release.
+
+**Version** 3 has been introduced to support accountId.
+**Response** will be the same in both cases, but wallet validations will be applied based on the accountId when using version 2, and based on the walletId when no version is provided.
+
+**Payload:**
+```
+walletsInfo: {"evm":"0xfd45742d17eef5fa754364253807989c675b6e17", ................} // required with version 3
+walletAddresses: [{"walletAddress":"0xfd45742d17eef5fa754364253807989c675b6e17", "chainType":"evm"}] // Deprecated and currently will be required with version 2
+pageNumber: number // optional
+pageSize: number // optional
+cursor: string // optional
+blockChain: enum // optional
+version: 2 || 3 // optional
+```  
+**Response:**
+```json
+{
+    "message": "Nfts",
+    "data": {
+        "cursor": "eyJhbGciOiJIUzI1NiJ9.eyJwYWdlIjoxLCJrZXkiOnsid2FsbGV0QWRkcmVzcyI6eyJTIjoiMHhmZDQ1NzQyZDE3ZWVmNWZhNzU0MzY0MjUzODA3OTg5YzY3NWI2ZTE3In0sInRva2VuQWRkcmVzc1Rva2VuSWQiOnsiUyI6IjB4ZWE5MTUyZTQ5MzJkNTk3ZWM0NWM3MWU3OWYwNDc3MjhmZjA4YmMzNDoxIn0sImlzWmVyb0JhbGFuY2UiOnsiUyI6IjB4ZmQ0NTc0MmQxN2VlZjVmYTc1NDM2NDI1MzgwNzk4OWM2NzViNmUxNzpmYWxzZSJ9fX0.xc1z4C2C2M9lmMwV-pgPPtD4cejR45PX7Ldk5cifBk8",
+        "nfts": [
+            {
+                "tokenAddress": "0xea9152e4932d597ec45c71e79f047728ff08bc34",
+                "tokenId": "1",
+                "quantity": "1",
+                "tokenType": "ERC1155",
+                "name": "10BNB Reward at web3airdrop.lol",
+                "symbol": "10BNB Airdrop at web3airdrop.lol",
+                "tokenUri": "https://coral-delicate-lobster-984.mypinata.cloud/ipfs/QmSoESGkLEamLfNmatgXsmfB4vTvviHkzpzf6Aye1aS4xC",
+                "tokenMetadata": {
+                    "tokenId": "1",
+                    "imageUrl": "https://ipfs.io/ipfs/bafkreiejxborpni2k5hankivonwmb2hspshpxw4isbn7w5mi4bvxnidwo4",
+                    "tokenUri": "https://coral-delicate-lobster-984.mypinata.cloud/ipfs/QmSoESGkLEamLfNmatgXsmfB4vTvviHkzpzf6Aye1aS4xC",
+                    "tokenName": "10BNB Reward at web3airdrop.lol",
+                    "description": "Owning this badge indicates that the user has received 10BNB Airdrop. Visit official website：web3airdrop.lol",
+                    "attributes": [
+                        {
+                            "trait_type": "Website",
+                            "value": "web3airdrop.lol"
+                        }
+                    ],
+                    "blockChain": 20000714,
+                    "contractAddress": "0xea9152e4932d597ec45c71e79f047728ff08bc34",
+                    "createdAt": "2025-03-21T06:19:00.421Z"
+                }
+            }
+        ],
+        "total": 1
+    },
+    "status": 200
+}
+```
