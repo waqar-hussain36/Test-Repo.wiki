@@ -2672,9 +2672,11 @@ version: 2 // optional
   
 The **pushNotification** flag will now be taken from the **userDeviceId** object in the response moving forward.   
 
-**Params:**
+**Payload:**
 ```
-version: 2 // optional
+{
+  version: 2 // optional
+}
 ```  
 
 **Response With Version 2:**
