@@ -22,7 +22,7 @@ This endpoint is used to register users in bulk with addresses.
 * version
 
 **Always returns the latest response Response:**
-```
+```json
 {
     "message": "User registered successfully with their wallet addresses",
     "data": {
@@ -85,8 +85,7 @@ This endpoint is used to register users in bulk with addresses.
 }
 ```
 
-### Logout User     
-This endpoint is used to register users in bulk with addresses.         
+### Logout User            
 
 **Method:** POST   
 **API:** `{{baseUrl}}/user/logout`.   
@@ -96,8 +95,7 @@ This endpoint is used to register users in bulk with addresses.
 * version
 * walletAddresses
 
-### Logout User     
-This endpoint is used to register users in bulk with addresses.         
+### Notification Toggle.                
 
 **Method:** PUT   
 **API:** `{{baseUrl}}/user/toggleNotification`.   
@@ -107,7 +105,7 @@ This endpoint is used to register users in bulk with addresses.
 * version
 
 **Always returns the latest response Response:**
-```
+```json
 {
     "message": "Success",
     "data": {
@@ -131,3 +129,204 @@ This endpoint is used to register users in bulk with addresses.
     "status": 200
 }
 ```
+
+### Submit Ambassador Request.                
+
+**Method:** POST   
+**API:** `{{baseUrl}}/user/ambassador/request`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+
+**Always returns the latest response Response:**
+```json
+{
+    "message": "Ambassador request submitted",
+    "data": {
+        "ambReq": {
+            "fullName": "maha",
+            "email": "a@gamilc.com",
+            "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+            "countryId": {
+                "id": 137,
+                "name": "Jordan",
+                "isoCode2": "jo",
+                "isoCode3": "jor",
+                "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                "currencySymbol": "JOD",
+                "phoneCode": "+962",
+                "isEnabled": true,
+                "createdAt": "2025-02-17T12:41:04.893Z",
+                "updatedAt": "2025-12-10T19:00:06.228Z"
+            },
+            "ambassadorReason": "referral more user and earn",
+            "ambassadorExperience": "No",
+            "communityExperience": "No community experience",
+            "totalAudience": 230000000,
+            "avgEngagementRate": "77%",
+            "audienceTopCountries": [
+                {
+                    "id": 137,
+                    "name": "Jordan",
+                    "isoCode2": "jo",
+                    "isoCode3": "jor",
+                    "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                    "currencySymbol": "JOD",
+                    "phoneCode": "+962",
+                    "isEnabled": true,
+                    "createdAt": "2025-02-17T12:41:04.893Z",
+                    "updatedAt": "2025-12-10T19:00:06.228Z"
+                }
+            ],
+            "socialLinks": {
+                "telegram": "Http://user.com"
+            },
+            "availabilityPerWeek": "more_than_10",
+            "interestedActivities": [
+                "content_creation",
+                "community_building",
+                "translation"
+            ],
+            "personalValuesConnection": "Hhhhhhh hhhhhhhhh",
+            "ambassadorRecognition": [
+                "exclusive_rewards"
+            ],
+            "requiredSupport": "Hhhhs jsssss hd",
+            "userAccountId": {
+                "id": 3889,
+                "referralCode": "jynm75abvigf",
+                "referralExpiryTime": null,
+                "referralType": "SIMPLE",
+                "commissionRate": 10,
+                "orgId": 1,
+                "lastActiveTimestamp": "1765431841789",
+                "createdAt": "2025-12-11T00:43:59.644Z",
+                "updatedAt": "2025-12-11T00:43:59.644Z"
+            },
+            "id": 49,
+            "status": "PENDING",
+            "createdAt": "2025-12-11T00:44:23.344Z",
+            "updatedAt": "2025-12-11T00:44:23.344Z"
+        }
+    },
+    "status": 200
+}
+```
+
+### Get Ambassador Request.                
+
+**Method:** GET   
+**API:** `{{baseUrl}}/user/ambassador/request`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+
+**Always returns the latest response Response:**
+```json
+{
+    "message": "Ambassador requests listed",
+    "data": {
+        "userAccountId": {
+            "id": 3624,
+            "referralCode": "i3fw0luzlr8i",
+            "referralExpiryTime": null,
+            "referralType": "SIMPLE",
+            "commissionRate": 10,
+            "orgId": null,
+            "lastActiveTimestamp": "1764827842988",
+            "createdAt": "2025-12-02T00:28:22.768Z",
+            "updatedAt": "2025-12-10T02:10:41.335Z"
+        },
+        "ambReqs": [
+            {
+                "id": 48,
+                "fullName": "waqar",
+                "email": "waqar@yopmail.com",
+                "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+                "ambassadorReason": "referral more user and earn",
+                "ambassadorExperience": "No",
+                "communityExperience": "No community experience",
+                "totalAudience": 230000000,
+                "avgEngagementRate": "77%",
+                "audienceTopCountries": [
+                    137
+                ],
+                "socialLinks": {
+                    "telegram": "Http://user.com"
+                },
+                "availabilityPerWeek": "more_than_10",
+                "interestedActivities": [
+                    "content_creation",
+                    "community_building",
+                    "translation"
+                ],
+                "personalValuesConnection": "personal values connection",
+                "ambassadorRecognition": [
+                    "exclusive_rewards"
+                ],
+                "requiredSupport": "Hhhhs jsssss hd",
+                "status": "PENDING",
+                "commissionRate": null,
+                "adminNote": null,
+                "createdAt": "2025-12-02T00:57:03.631Z",
+                "updatedAt": "2025-12-02T00:57:03.631Z",
+                "countryId": {
+                    "id": 137,
+                    "name": "Jordan",
+                    "isoCode2": "jo",
+                    "isoCode3": "jor",
+                    "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                    "currencySymbol": "JOD",
+                    "phoneCode": "+962",
+                    "isEnabled": true,
+                    "createdAt": "2025-02-17T12:41:04.893Z",
+                    "updatedAt": "2025-12-10T19:00:06.228Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+### Get Referral Stats.                
+
+**Method:** GET   
+**API:** `{{baseUrl}}/user/referral/stats`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+
+**Always returns the latest response Response:**
+```json
+{
+    "message": "Referral stats",
+    "data": {
+        "referralType": "SIMPLE",
+        "referralCode": "ngrhqhnrnmnq",
+        "allowAmbReq": true,
+        "earningSummary": {
+            "totalEarnedUSD": 395.2665458384976,
+            "totalWithdrawnUSD": 0,
+            "totalInProcessWithdrawalUSD": 241.96634064773008,
+            "withdrawableUSD": 153.30020519076754,
+            "pendingConversionsByToken": []
+        },
+        "referredUsers": {
+            "total": 8,
+            "users": [
+                {
+                    "userAccountId": "38***803",
+                    "createdAt": "2025-12-02T02:21:09.345Z"
+                },
+                ..............
+            ]
+        }
+    },
+    "status": 200
+}
+```
+
