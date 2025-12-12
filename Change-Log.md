@@ -2,7 +2,7 @@
 
 All deprecated and unused code segments have been identified and removed to improve project maintainability, reduce technical debt, and ensure cleaner, more efficient future development. This update includes the removal of outdated methods, unused modules, and legacy logic that is no longer required.  
 
-# 09-12-2025.  
+# 12-12-2025.  
 ## User.  
 ### User Registration.  
  
