@@ -1215,3 +1215,478 @@ This endpoint was deprecated and is not further available. Please use the altern
 }
 ``` 
 
+## MRHB-Store APIs For User.     
+### Get Supported Countries.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available. Please use the alternative endpoint: `{{baseUrl}}/geo/countries`. 
+**Method:** GET   
+**API:** `{{baseUrl}}/mrhb/store/countries`.   // removed.    
+  
+### Get Supported Regions.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available. Please use the alternative endpoint: `{{baseUrl}}/geo/regions`. 
+**Method:** GET   
+**API:** `{{baseUrl}}/mrhb/store/regions`.   // removed.  
+
+### Get Esim Orders History.                  
+
+**Method:** GET   
+**API:** `{{baseUrl}}/store/esim/order`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the response, all other fields remain unchanged.**  
+* masterPubKey 
+
+### Get Gift Card Orders History.                  
+
+**Method:** GET   
+**API:** `{{baseUrl}}/store/gift/card/order`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the response, all other fields remain unchanged.**  
+* masterPubKey  
+
+### Get Operator Orders History.                  
+
+**Method:** GET   
+**API:** `{{baseUrl}}/store/operator/order`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the response, all other fields remain unchanged.**  
+* masterPubKey 
+
+### Get Order Transactions.                  
+
+**Method:** GET   
+**API:** `{{baseUrl}}/mrhb/store/order`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the response, all other fields remain unchanged.**  
+* masterPubKey
+  
+## MRHB-Store APIs For Admin.     
+### Get Supported Countries.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available. Please use the alternative endpoint: `{{baseUrl}}/admin/geo/countries`. 
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/store/country`.     // removed.    
+  
+### Get Supported Regions.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available. Please use the alternative endpoint: `{{baseUrl}}/admin/geo/regions`. 
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/store/region`.     // removed.  
+
+### Enable/Disable Country.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available. Please use the alternative endpoint: `{{baseUrl}}/admin/geo/country/enable/toggle`.   
+ 
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/store/country/toggle`.     // removed.  
+
+### Get Order Transactions.                  
+
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/store/order`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the response, all other fields remain unchanged.**  
+* masterPubKey
+
+
+## Esim APIs For User.     
+### Get Esim Supported Countries.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/esim/countries`.   // removed.         
+  
+### Get Esim Supported Regions.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.        
+**Method:** GET   
+**API:** `{{baseUrl}}/esim/regions`.   // removed.  
+
+### Get Esim Packages.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.        
+**Method:** GET   
+**API:** `{{baseUrl}}/esim/packages`.   // removed.  
+
+### Get Esim Orders History.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.        
+**Method:** GET   
+**API:** `{{baseUrl}}/esim/orders/history`.   // removed. 
+
+### Place a Pre-Order for Esim.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.        
+**Method:** POST   
+**API:** `{{baseUrl}}/esim/purchase/package`.   // removed. 
+
+### Update Order Payment Info.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.        
+**Method:** PUT   
+**API:** `{{baseUrl}}/esim/order/update`.   // removed. 
+
+### Update Pre-Order Request.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.        
+**Method:** PUT   
+**API:** `{{baseUrl}}/esim/preorder`.   // removed. 
+
+### Check Device Compatibility.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.        
+**Method:** GET        
+**API:** `{{baseUrl}}/esim/device/compatible`.   // removed. 
+
+### Get Esim Supported Networks.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.        
+**Method:** GET   
+**API:** `{{baseUrl}}/esim/network/coverage`.   // removed. 
+
+## Esim APIs For Admin.     
+### Get Esim Supported Countries.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/esim/countries`.   // removed.         
+
+### Get Esim Supported Regions.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/esim/regions`.   // removed.  
+
+### Get Esim Packages.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/esim/packages`.   // removed.  
+
+### Get Esims.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/esim/esims`.   // removed.  
+
+### Get Esim Orders History.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/esim/orders`.   // removed.  
+
+### Country Enable/Disable Toggle.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/country/enable/toggle`.   // removed.     
+
+### Update Esim Package.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/package`.   // removed.  
+
+### Resolve Esim Orders.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/resolve/order`.   // removed.  
+
+### Set Refund Hash for Esim Orders.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/sahal/refund`.   // removed.  
+
+### Refresh Glosim Countries.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/refresh/glosim/countries`.   // removed.  
+
+### Refresh Glosim Regions.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/refresh/glosim/regions`.   // removed.  
+
+### Refresh Glosim Local Packages.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/refresh/glosim/local/packages`.   // removed.  
+
+### Refresh Glosim Global Packages.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/refresh/glosim/global/packages`.   // removed.  
+
+### Refresh Glosim Regional Packages.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/refresh/glosim/regional/packages`.   // removed.  
+
+### Retry Order.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/esim/retry/order`.   // removed.  
+
+### Miniapp Refund.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/admin/esim/miniapp/refund`.   // removed.  
+
+
+## Reloadly APIs For User.     
+### Get Receiver Wallets.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/reloadly/receiver/wallets`.   // removed.         
+
+### Get Countries.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/reloadly/countries`.   // removed.         
+  
+### Get Order Transactions.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/reloadly/order/txs`.   // removed.         
+
+### Get Reloadly Products.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/reloadly/products`.   // removed.         
+  
+### Get Reloadly Operators.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/reloadly/operators`.   // removed.         
+  
+### Redeem Gift Card.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/reloadly/gift/redeem`.   // removed.         
+
+### Place Order.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/reloadly/place/order`.   // removed.         
+  
+### Place a Pre-Order for Airtime or Gift Cards.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/reloadly/request/order`.   // removed.         
+  
+### Update Sahal Order Payment Info.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/reloadly/order/update`.   // removed.         
+  
+### Update Pre-Order Request.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/reloadly/preorder`.   // removed.         
+  
+### Validate Phone Number.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/reloadly/validate/phone/number`.   // removed.         
+  
+### Reloadly Webhook to Update Order Status.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/reloadly/order/webhook`.   // removed.         
+  
+### Get Product Categories for Gift Cards.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/reloadly/product/categories`.   // removed.         
+  
+## Reloadly APIs For Admin.     
+### Get Reloadly Products.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/reloadly/products`.   // removed.         
+
+### Get Reloadly Operators.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/reloadly/operators`.   // removed.         
+
+### Get Reloadly orders.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/reloadly/orders`.   // removed.         
+
+### Update Reloadly Products.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/product`.   // removed.         
+
+### Update Reloadly Operator.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/operator`.   // removed.         
+
+### Resolve Reloadly Orders.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/resolve/order`.   // removed.         
+
+### Set Refund Hash for Reloadly Orders.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/refund`.   // removed.         
+
+### Refresh Reloadly Products.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/refresh/products`.   // removed.         
+
+### Refresh Reloadly Operators.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/refresh/operators`.   // removed.         
+
+### Refresh Reloadly Countries.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/refresh/countries`.   // removed.         
+
+### Items Enable/Disable Toggle.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/resouces/enable/toggle`.   // removed.         
+
+### Get Refund Contracts.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/reloadly/refund/contract`.   // removed.         
+
+### Retry Order.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** PUT   
+**API:** `{{baseUrl}}/admin/reloadly/retry/order`.   // removed.         
+
+### Miniapp Refund.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/admin/reloadly/miniapp/refund`.   // removed.         
+
+### Get Product Categories for Gift Cards.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/reloadly/product/categories`.   // removed.         
+
+### Redeem Gift Card.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/reloadly/gift/redeem`.   // removed.         
+
+
+## Gate APIs For User.     
+### Gate Order Status.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available.      
+**Method:** POST   
+**API:** `{{baseUrl}}/mpower/gate/order/status`.   // removed. 
