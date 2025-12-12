@@ -1215,6 +1215,77 @@ This endpoint was deprecated and is not further available. Please use the altern
 }
 ``` 
 
+
+## Sub-Organizations.     
+### Get Sub-Organizations User Wallets.    
+              
+**Removed**.     
+This endpoint was deprecated and is not further available. Please use the alternative endpoint: `{{baseUrl}}/sub/orgs/user/accounts`   
+**Method:** GET   
+**API:** `{{baseUrl}}/sub/orgs/user/wallets`.   // removed.        
+
+### Get Sub-Organization Revenue List.    
+                
+**Method:** GET   
+**API:** `{{baseUrl}}/sub/orgs/revenue`.   // removed. 
+
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+* userWalletId
+
+**Always returns the latest response:**
+```json
+ {
+    "message": "Success",
+    "data": {
+        "totalEarnedRevenue": 0.5625,
+        "total": 61,
+        "revenues": [
+            {
+                "amount": "0.5625",
+                "referralCommission": 10,
+                "commission": 50,
+                "balanceStatus": "Earned",
+                "createdAt": "2025-08-18T06:33:59.674Z",
+                "userAccountId": 748,
+                "token": {
+                    "id": 217,
+                    "name": "usd coin",
+                    "symbol": "usdc",
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                    "decimals": 6,
+                    "blockChain": "501",
+                    "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJrrrrr"
+                },
+                "revenue": {
+                    "walletAddress": "F5D6gtmZ5ApRTRVKycj5HcQAjR4dv7EoXViwQGNCerNV",
+                    "revenueUSD": 1.25,
+                    "revenueInToken": "1.25",
+                    "tokenPrice": "1",
+                    "revenueModule": "MRHB STORE",
+                    "createdAt": "2025-08-13T00:58:05.189Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+### Get Sub-Organization Earnings Graph Data.    
+                
+**Method:** GET   
+**API:** `{{baseUrl}}/sub/orgs/earnings/graph`.   // removed. 
+
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* userWalletId
+
+**The API response format has not been modified**. 
+
+
+
 ## MRHB-Store APIs For User.     
 ### Get Supported Countries.    
               
