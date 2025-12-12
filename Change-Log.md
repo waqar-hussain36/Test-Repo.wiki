@@ -859,3 +859,359 @@ This endpoint was deprecated and is not further available. Please use the altern
 **Removed**.    
 **Following deprecated attributes have been removed from the payload**  
 * version
+
+## Revenue APIs For User.      
+
+### Get wallet earning history.                
+
+**Method:** GET   
+**API:** `{{baseUrl}}/revenue/earning/history`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+* userWalletId and replaced with **userAccountId**
+
+**Always returns the latest response:**.   
+```json
+{
+    "message": "Success",
+    "data": {
+        "userAccountId": {
+            "id": 3823,
+            "referralCode": "dlkx4ezxjvrn",
+            "referralExpiryTime": null,
+            "referralType": "SIMPLE",
+            "commissionRate": 10,
+            "orgId": null,
+            "lastActiveTimestamp": "1764229090180",
+            "createdAt": "2025-12-02T02:21:09.345Z",
+            "updatedAt": "2025-12-11T03:01:15.405Z"
+        },
+        "earningHistory": [
+            {
+                "id": 320,
+                "amount": "0",
+                "balanceStatus": "Earned",
+                "conversionRate": 1,
+                "usdAmount": 0,
+                "createdAt": "2025-12-01T01:53:00.328Z",
+                "updatedAt": "2025-12-09T09:19:24.345Z",
+                "supportedTokenId": {
+                    "id": 461,
+                    "name": "tether usdt",
+                    "symbol": "usdt",
+                    "unit": null,
+                    "blockChain": 20000714,
+                    "decimals": 18,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                    "address": "0xccf333f913cc3de37b05de0087489907265ef524"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+``` 
+
+### Earning Withdrawal Request.                
+
+**Method:** POST   
+**API:** `{{baseUrl}}/revenue/earning/withdrawal/request`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+
+**The API response format has not been modified**.      
+
+### Get Referral Leaderboard.                
+
+**Method:** GET   
+**API:** `{{baseUrl}}/revenue/leaderboard`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+
+**Always returns the latest response:**.   
+```json
+{
+    "message": "Referral leaderboard",
+    "data": {
+        "month": "2025-12",
+        "simpleReferrals": [
+            {
+                "userAccountId": "36***686",
+                "totalEarningsUSD": 4.5,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 217,
+                        "tokenName": "usd coin",
+                        "tokenSymbol": "usdc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "amount": "4.501",
+                        "amountUSD": 4.5
+                    }
+                ],
+                "referredUsersCount": 1
+            },
+            {
+                "userAccountId": "38***823",
+                "totalEarningsUSD": 0,
+                "totalEarningsByToken": [
+                    {
+                        "tokenId": 170,
+                        "tokenName": "btc",
+                        "tokenSymbol": "btc",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+                        "amount": "0",
+                        "amountUSD": 0
+                    },
+                    {
+                        "tokenId": 461,
+                        "tokenName": "tether usdt",
+                        "tokenSymbol": "usdt",
+                        "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                        "amount": "0",
+                        "amountUSD": 0
+                    }
+                ],
+                "referredUsersCount": 0
+            }
+        ],
+        "ambassadors": []
+    },
+    "status": 200
+}
+```   
+
+## Revenue APIs For Admin.      
+
+### List Revenue Entries.                
+
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/revenue/list`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+* userWalletId and replaced with **userAccountId**
+
+**Always returns the latest response:**.   
+```json
+{
+    "message": "Success",
+    "data": {
+        "totalCount": 306,
+        "revenues": [
+            {
+                "id": 430,
+                "walletAddress": "0xfd45742d17eef5fa754364253807989c675b6e17",
+                "revenueUSD": 0,
+                "revenueInToken": "0",
+                "tokenPrice": "1",
+                "revenueModule": "MRHB STORE",
+                "txHash": "0xd3d4fe96b65c5ed31b9858cbc3854f85d775859c068697bd6bea09d5542b5ead",
+                "syncedWithEarning": true,
+                "createdAt": "2025-12-02T01:08:15.146Z",
+                "updatedAt": "2025-12-02T02:45:22.406Z",
+                "userAccountId": {
+                    "id": "37***729",
+                    "commissionRate": 10,
+                    "orgId": null,
+                    "referralCode": "s3f9amwhyga8",
+                    "referralType": "SIMPLE"
+                },
+                "swapRevenueId": null,
+                "storeOrderId": {
+                    "id": 8594,
+                    "blockChain": 20000714
+                },
+                "supportedTokenId": {
+                    "id": 461,
+                    "name": "tether usdt",
+                    "symbol": "usdt",
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                    "blockChain": 20000714,
+                    "address": "0xccf333f913cc3de37b05de0087489907265ef524"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+``` 
+
+### Get Revenue Statistics.                
+
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/revenue/stats`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+* userWalletId and replaced with **userAccountId**
+
+**Always returns the latest response:**.   
+```json
+{
+    "message": "Success",
+    "data": {
+        "overall": {
+            "totalGeneratedRevenueUSD": 7031.069000000002,
+            "totalReferralRevenueUSD": 1734.2621496767722,
+            "totalSubOrgRevenueUSD": 0.5625,
+            "mrhbRevenueUSD": 5296.24435032323
+        },
+        "byToken": [
+            {
+                "tokenId": 461,
+                "tokenName": "tether usdt",
+                "tokenSymbol": "usdt",
+                "tokenLogoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                "blockChain": "20000714",
+                "tokenAddress": "0xccf333f913cc3de37b05de0087489907265ef524",
+                "totalGeneratedRevenue": {
+                    "amount": "3151.03520936",
+                    "amountUSD": 3151.7089999919044
+                },
+                "totalReferralRevenue": {
+                    "amount": "624.750737128",
+                    "amountUSD": 624.9201499985883
+                },
+                "totalSubOrgRevenue": {
+                    "amount": "0",
+                    "amountUSD": 0
+                },
+                "mrhbRevenue": {
+                    "amount": "2526.284472232",
+                    "amountUSD": 2526.788849993316
+                }
+            },
+            .......................
+        ],
+        "byModule": [
+            {
+                "revenueModule": "MRHB STORE",
+                "totalGeneratedRevenueUSD": 6273.039000000002,
+                "totalReferralRevenueUSD": 1534.0591496767722,
+                "totalSubOrgRevenueUSD": 0.5625,
+                "mrhbRevenueUSD": 4738.41735032323
+            },
+            ....................
+        ]
+    },
+    "status": 200
+}
+``` 
+
+### List Withdrawal Requests.                
+
+**Method:** GET   
+**API:** `{{baseUrl}}/admin/revenue/withdrawal/requests`.   
+  
+**Removed**.    
+**Following deprecated attributes have been removed from the payload**  
+* version
+* userWalletId and replaced with **userAccountId**
+
+**Always returns the latest response:**.   
+```json
+{
+    "message": "Success",
+    "data": {
+        "total": 3,
+        "withdrawalRequests": [
+            {
+                "id": 52,
+                "payoutAmountUSD": 11,
+                "payoutTokenAmount": "11",
+                "status": "COMPLETED",
+                "payoutTxHash": "0xb2a951133e46b95bede945708776fd4afda78875631c56c0e437cf08b702c3b5",
+                "walletAddress": "0xcd567c7f896cd2d80d51a496f3aac9a817ed13a9",
+                "remarks": "Irrelevant withdrawal wallet address",
+                "manualReview": true,
+                "failedReason": null,
+                "createdAt": "2025-12-01T00:35:37.771Z",
+                "updatedAt": "2025-12-02T02:45:42.248Z",
+                "earningBalances": [
+                    {
+                        "id": 318,
+                        "referralCommission": 10,
+                        "amount": "10",
+                        "balanceStatus": "Withdrawn",
+                        "conversionRate": 1.1,
+                        "usdAmount": 11,
+                        "convertedAt": "2025-12-01T00:35:09.599Z",
+                        "createdAt": "2025-12-01T00:33:00.234Z",
+                        "supportedTokenId": {
+                            "id": 217,
+                            "name": "usd coin",
+                            "symbol": "usdc",
+                            "unit": null,
+                            "blockChain": 501,
+                            "decimals": 6,
+                            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                            "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr",
+                            "chainId": 103
+                        },
+                        "revenueId": {
+                            "id": 415,
+                            "walletAddress": "98bEa6H6LKAntkwp14h5b2G3XaW2cUU9fppehKEGemGb",
+                            "revenueUSD": 100,
+                            "revenueInToken": "100",
+                            "tokenPrice": "1",
+                            "revenueModule": "MRHB STORE",
+                            "createdAt": "2025-12-01T00:32:56.043Z",
+                            "txHash": "2HMJaq5r1uE7sN1STuhonJwAyC3ViNcoqjH2XvTwDG1H4iNgYgNsEDPEfb7foMzFHJ9xoNJuo2SECY9JyfqxY7Zn",
+                            "syncedWithEarning": true
+                        },
+                        "treasuryConversionId": {
+                            "id": 32,
+                            "tokenAmount": null,
+                            "usdAmount": 11,
+                            "conversionRate": 1.1,
+                            "createdAt": "2025-12-01T00:35:09.587Z",
+                            "tokenId": {
+                                "id": 217,
+                                "name": "usd coin",
+                                "symbol": "usdc",
+                                "unit": null,
+                                "blockChain": 501,
+                                "decimals": 6,
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                                "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr",
+                                "chainId": 103
+                            }
+                        }
+                    },
+                    ..............................
+                ],
+                "payoutTokenId": {
+                    "id": 461,
+                    "name": "tether usdt",
+                    "symbol": "usdt",
+                    "unit": null,
+                    "blockChain": 20000714,
+                    "decimals": 18,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+                    "address": "0xccf333f913cc3de37b05de0087489907265ef524",
+                    "chainId": 97
+                },
+                "userAccountId": {
+                    "id": 3686,
+                    "referralCode": "cptgc9jegh9c",
+                    "referralExpiryTime": "1796196512639",
+                    "referralType": "SIMPLE",
+                    "commissionRate": 10,
+                    "orgId": null,
+                    "createdAt": "2025-12-02T02:21:08.786Z"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+``` 
+
