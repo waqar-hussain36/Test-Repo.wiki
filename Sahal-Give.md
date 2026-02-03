@@ -1,7 +1,7 @@
 ## Sahal Info   
 ### Get sahal info    
 
-**Note:** The **zakatCalc** object is deprecated and no longer in use. Please use **sahalGiveOrgsConfig** instead.    
+**Note:** The **zakatCalc** object is deprecated and no longer in use. Please use **sahalGiveConfig** instead.    
 
 **API:**   
 ```
@@ -88,43 +88,52 @@ onlyAppVersion: boolean // optional and default false
                     }
                 ]
             },
-            "sahalGiveOrgsConfig": {
-                "name": "National Zakat Foundation",
-                "description": "National Zakat Foundation is a ground-breaking initiative which aims to utilise Zakat funds and voluntary donations collected in Australia for the benefit of local, deserving recipients",
-                "walletAddresses": {
-                    "zakat": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    },
-                    "fidya": {
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2",
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd"
-                    },
-                    "sadaqah": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    },
-                    "zakatAlFitr": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    },
-                    "waqf": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    },
-                    "aqeeqa": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    }
+            "sahalGiveConfig": {
+                "feeReceiverWallets": {
+                    "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                    "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                    "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
                 },
-                "logoUrl": "https://www.nzf.org.au/favicon-32x32.png",
-                "link": "https://www.nzf.org.au/"
+                "sahalGiveOrgs": [
+                    {
+                        "name": "National Zakat Foundation",
+                        "description": "National Zakat Foundation is a ground-breaking initiative which aims to utilise Zakat funds and voluntary donations collected in Australia for the benefit of local, deserving recipients",
+                        "logoUrl": "https://www.nzf.org.au/favicon-32x32.png",
+                        "link": "https://www.nzf.org.au/",
+                        "walletAddresses": {
+                            "zakat": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "sadaqah": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "zakatAlFitr": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "waqf": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "aqeeqa": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "fidya": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            }
+                        }
+                    }
+                ]
             },
             "referralCommission": 10,
             "coinformanceConfig": {
@@ -132,23 +141,8 @@ onlyAppVersion: boolean // optional and default false
                 "ipv4": "62.72.33.230",
                 "ipv6": "2a02:4780:c:bb0b::1"
             },
-            "sahalSocialUrls": {
-                "twitter": "https://x.com/MarhabaDeFi",
-                "youtube": "https://www.youtube.com/@MarhabaDeFi",
-                "telegram": "https://t.me/mdf_official",
-                "discord": "https://discord.com/invite/mkn5rYc2Xe"
-            },
-            "providerUrls": {
-                "lifedao": "https://thelifedao.io/?ref=DzZhfyah&utm_source=mrhb&utm_medium=referral",
-                "dexScreener": "https://dexscreener.com"
-            },
-            "sahalDocUrls": {
-                "brandCompliance": "https://mrhb.network/docs/",
-                "fraudPolicy": "https://mrhb.network/docs",
-                "referralGuide": "https://mrhb.network/docs/referral-program/"
-            },
-            "createdAt": "2022-06-24T07:45:46.305Z",
-            "updatedAt": "2026-02-02T13:53:09.169Z"
+            "createdAt": "2022-06-24T02:45:46.305Z",
+            "updatedAt": "2026-02-03T02:47:46.681Z"
         }
     },
     "status": 200
@@ -171,7 +165,7 @@ onlyAppVersion: boolean // optional and default false
 }
 ```
 
-### Update SahalInfo.    
+### Update SahalInfo (API for admin) 
 **API:**   
 ```
 {{baseUrl}}/sahalinfo
@@ -181,7 +175,13 @@ onlyAppVersion: boolean // optional and default false
 **Payload Example: **   
 ```json
 {
-    "sahalGiveOrgsConfig":{
+    "sahalGiveConfig":{
+        "feeReceiverWallets": {
+                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+            },
+        "sahalGiveOrgs": [{
         "name": "National Zakat Foundation",
         "description": "National Zakat Foundation is a ground-breaking initiative which aims to utilise Zakat funds and voluntary donations collected in Australia for the benefit of local, deserving recipients",
         "link":"https://www.nzf.org.au/",
@@ -216,10 +216,14 @@ onlyAppVersion: boolean // optional and default false
                 "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
                 "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
                 "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-            }
+            },
+            *......................*
         }
-    },
-    *...................*
+        },
+        *........................*
+        ]
+    }
+    *...............(
 }
 ```
 
@@ -297,43 +301,52 @@ onlyAppVersion: boolean // optional and default false
                     }
                 ]
             },
-            "sahalGiveOrgsConfig": {
-                "name": "National Zakat Foundation",
-                "description": "National Zakat Foundation is a ground-breaking initiative which aims to utilise Zakat funds and voluntary donations collected in Australia for the benefit of local, deserving recipients",
-                "walletAddresses": {
-                    "zakat": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    },
-                    "fidya": {
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2",
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd"
-                    },
-                    "sadaqah": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    },
-                    "zakatAlFitr": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    },
-                    "waqf": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    },
-                    "aqeeqa": {
-                        "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                        "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                        "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                    }
+            "sahalGiveConfig": {
+                "feeReceiverWallets": {
+                    "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                    "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                    "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
                 },
-                "logoUrl": "https://www.nzf.org.au/favicon-32x32.png",
-                "link": "https://www.nzf.org.au/"
+                "sahalGiveOrgs": [
+                    {
+                        "name": "National Zakat Foundation",
+                        "description": "National Zakat Foundation is a ground-breaking initiative which aims to utilise Zakat funds and voluntary donations collected in Australia for the benefit of local, deserving recipients",
+                        "logoUrl": "https://www.nzf.org.au/favicon-32x32.png",
+                        "link": "https://www.nzf.org.au/",
+                        "walletAddresses": {
+                            "zakat": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "sadaqah": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "zakatAlFitr": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "waqf": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "aqeeqa": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "fidya": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            }
+                        }
+                    }
+                ]
             },
             "referralCommission": 10,
             "coinformanceConfig": {
@@ -341,23 +354,8 @@ onlyAppVersion: boolean // optional and default false
                 "ipv4": "62.72.33.230",
                 "ipv6": "2a02:4780:c:bb0b::1"
             },
-            "sahalSocialUrls": {
-                "twitter": "https://x.com/MarhabaDeFi",
-                "youtube": "https://www.youtube.com/@MarhabaDeFi",
-                "telegram": "https://t.me/mdf_official",
-                "discord": "https://discord.com/invite/mkn5rYc2Xe"
-            },
-            "providerUrls": {
-                "lifedao": "https://thelifedao.io/?ref=DzZhfyah&utm_source=mrhb&utm_medium=referral",
-                "dexScreener": "https://dexscreener.com"
-            },
-            "sahalDocUrls": {
-                "brandCompliance": "https://mrhb.network/docs/",
-                "fraudPolicy": "https://mrhb.network/docs",
-                "referralGuide": "https://mrhb.network/docs/referral-program/"
-            },
-            "createdAt": "2022-06-24T07:45:46.305Z",
-            "updatedAt": "2026-02-02T13:53:09.169Z"
+            "createdAt": "2022-06-24T02:45:46.305Z",
+            "updatedAt": "2026-02-03T02:47:46.681Z"
         }
     },
     "status": 200
