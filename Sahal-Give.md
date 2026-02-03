@@ -111,11 +111,6 @@ onlyAppVersion: boolean // optional and default false
                                 "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
                                 "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
                             },
-                            "zakatAlFitr": {
-                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                            },
                             "waqf": {
                                 "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
                                 "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
@@ -130,6 +125,11 @@ onlyAppVersion: boolean // optional and default false
                                 "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
                                 "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
                                 "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "zakat-al-fitr": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
                             }
                         }
                     }
@@ -141,8 +141,11 @@ onlyAppVersion: boolean // optional and default false
                 "ipv4": "62.72.33.230",
                 "ipv6": "2a02:4780:c:bb0b::1"
             },
+            "sahalSocialUrls": null,
+            "providerUrls": null,
+            "sahalDocUrls": null,
             "createdAt": "2022-06-24T02:45:46.305Z",
-            "updatedAt": "2026-02-03T02:47:46.681Z"
+            "updatedAt": "2026-02-03T06:03:55.537Z"
         }
     },
     "status": 200
@@ -324,11 +327,6 @@ onlyAppVersion: boolean // optional and default false
                                 "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
                                 "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
                             },
-                            "zakatAlFitr": {
-                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
-                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
-                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
-                            },
                             "waqf": {
                                 "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
                                 "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
@@ -343,6 +341,11 @@ onlyAppVersion: boolean // optional and default false
                                 "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
                                 "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
                                 "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
+                            },
+                            "zakat-al-fitr": {
+                                "evm": "0x57acb29702ed629a9e81a0936e5428ff84a5c278",
+                                "svm": "5FLTnmW4iuY5uWLrwvTqnHBeXpwkWvjxK7nk2d4DgGDd",
+                                "btc": "tb1qu4t00dewfs4ag2n5qqkgzpe5hx9h7dfqapnhn2"
                             }
                         }
                     }
@@ -354,8 +357,11 @@ onlyAppVersion: boolean // optional and default false
                 "ipv4": "62.72.33.230",
                 "ipv6": "2a02:4780:c:bb0b::1"
             },
+            "sahalSocialUrls": null,
+            "providerUrls": null,
+            "sahalDocUrls": null,
             "createdAt": "2022-06-24T02:45:46.305Z",
-            "updatedAt": "2026-02-03T02:47:46.681Z"
+            "updatedAt": "2026-02-03T06:03:55.537Z"
         }
     },
     "status": 200
@@ -374,7 +380,7 @@ onlyAppVersion: boolean // optional and default false
 ```json
 {
     "type": "DONATION", // Optional and possible enums are(TRANSFER, RECEIVED, SENT, SWAP, HALAL SCREENER, MRHB STORE, COINFORMANCE, TIJARX, MINI APP, DONATION)
-    "donationType": "SADAQAH", // Optional and possible enums are(ZAKAT, ZAKAT-AL-FITR, SADAQAH, WAQF, AQEEQA, FIDYA)
+    "donationType": "SADAQAH", // Optional and possible enums are(zakat, zakat-al-fitr, sadaqah, waqf, aqeeqa, fidya)
     *..................*
 }
 ```
@@ -403,7 +409,7 @@ onlyAppVersion: boolean // optional and default false
       "gasFeeTokenId": 57,
       "swapId": "string",
       "type":"DONATION", // Optional and possible enums are(TRANSFER, RECEIVED, SENT, SWAP, HALAL SCREENER, MRHB STORE, COINFORMANCE, TIJARX, MINI APP, DONATION)
-      "donationType": "SADAQAH", // Optional and possible enums are(ZAKAT, ZAKAT-AL-FITR, SADAQAH, WAQF, AQEEQA, FIDYA)
+      "donationType": "SADAQAH", // Optional and possible enums are(zakat, zakat-al-fitr, sadaqah, waqf, aqeeqa, fidya)
       "protocol":"lifi" // Optional and will be mandatory eith type SWAP and possible enums are(lifi, letsexchange, socket, change now, stonfi)
     }
   ]
