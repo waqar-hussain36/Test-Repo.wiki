@@ -260,7 +260,7 @@ To view the detailed response and schema, please visit the
       "slug": "sahal-foundation",
       "name": "Sahal Foundation",
       "description": "A nonprofit organization focused on community development and aid.",
-      "logoUrl": null
+      "logoUrl": "https://example.com/logo.png"
       "contactEmail": "contact@sahal.org",
       "isActive": true,
       "createdAt": "2026-02-11T12:00:00.000Z",
@@ -333,7 +333,7 @@ To view the detailed response and schema, please visit the
       "id": 1,
       "slug": "sahal-foundation",
       "name": "Sahal Foundation",
-      "logoUrl": null
+      "logoUrl": "https://example.com/logo.png"
       "description": "A nonprofit organization focused on community development and aid.",
       "contactEmail": "contact@sahal.org",
       "isActive": true
@@ -413,7 +413,7 @@ To view the detailed response and schema, please visit the
                 "slug": "sahal-foundation",
                 "description": "A nonprofit organization focused on community development and aid",
                 "contactEmail": null,
-                "logoUrl": null,
+                "logoUrl": "https://example.com/logo.png",
                 "isActive": true,
                 "createdAt": "2026-02-16T14:08:24.846Z",
                 "updatedAt": "2026-02-16T14:08:24.846Z",
@@ -493,7 +493,7 @@ To view the detailed response and schema, please visit the
             "orgId": {
                 "id": 1,
                 "name": "sahal-foundation",
-                "logoUrl": null,
+                "logoUrl": "https://example.com/logo.png",
                 "description": "A nonprofit organization focused on community development and aid",
                 "slug": "sahal-foundation",
                 "contactEmail": null,
@@ -669,7 +669,7 @@ To view the detailed response and schema, please visit the
 
 ### List User Donations
 **Note:** A relational (detailed) response will be returned only when the `id` filter is applied. Otherwise, a limited response will be provided to ensure API performance and efficiency.       
- 
+
 **API:** `{{baseUrl}}/sahal/give/user/donation`  
 **Method:** `GET`  
 **Auth:** `UserAuthGuard`
