@@ -668,7 +668,8 @@ To view the detailed response and schema, please visit the
 ---
 
 ### List User Donations
-**Note:** A relational (detailed) response will be returned only when the `id` filter is applied. Otherwise, a limited response will be provided to ensure API performance and efficiency.      
+**Note:** A relational (detailed) response will be returned only when the `id` filter is applied. Otherwise, a limited response will be provided to ensure API performance and efficiency.       
+ 
 **API:** `{{baseUrl}}/sahal/give/user/donation`  
 **Method:** `GET`  
 **Auth:** `UserAuthGuard`
