@@ -135,6 +135,7 @@ To view the detailed response and schema, please visit the
 {
   id: number // required
   name: string // optional
+  slug: string // optional
   description: string // optional
   isActive: boolean // optional
   logoUrl:  string // optional
@@ -333,6 +334,7 @@ To view the detailed response and schema, please visit the
   id: number // required
   name: string // optional
   logoUrl: string // optional
+  slug: string // optional
   description: string // optional
   contactEmail: string // optional
   isActive: boolean // optional
