@@ -20,7 +20,6 @@ For Swagger details, see: [Swagger Documentation](https://api-sahal-v2-staging.m
 {
   id: number // optional
   slug: string // optional
-  isActive: boolean // optional
   search: string // optional, search by name or slug
   pageNum: number // optional, default 0
   pageSize: number // optional, default 10
@@ -67,6 +66,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
   name: string // required, 1–150 chars
   description: string // required, 1–500 chars
   isActive: boolean // optional, default true
+  logoUrl: string // optional
 }
 ```
 
@@ -81,6 +81,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
       "name": "zakat",
       "description": "description",
       "isActive": false,
+      "logoUrl": "https://example.com/logo.png",
       "id": 1,
       "createdAt": "2026-02-16T14:04:51.001Z",
       "updatedAt": "2026-02-16T14:04:51.001Z",
@@ -102,7 +103,18 @@ To view the detailed response and schema, please visit the
 **Method:** `GET`  
 **Auth:** `AdminAuthGuard`
 
-**Payload (Query):** same as **Get Donation Types (User)**.
+**Payload (Query):**
+
+```json
+{
+  id: number // optional
+  slug: string // optional
+  isActive: boolean // optional
+  search: string // optional, search by name or slug
+  pageNum: number // optional, default 0
+  pageSize: number // optional, default 10
+}
+```
 
 **Response:** same shape as user `GET`, message: `Donation types listed successfully`.
 
@@ -122,10 +134,10 @@ To view the detailed response and schema, please visit the
 ```json
 {
   id: number // required
-  slug: string // optional
   name: string // optional
   description: string // optional
   isActive: boolean // optional
+  logoUrl:  string // optional
 }
 ```
 
@@ -141,6 +153,7 @@ To view the detailed response and schema, please visit the
       "name": "Zakat Fitr",
       "description": "Donation category for Zakat ul Fitr",
       "isActive": true,
+      "logoUrl": "https://example.com/logo.png",
       "createdAt": "2026-02-11T12:00:00.000Z",
       "updatedAt": "2026-02-11T12:00:00.000Z"
     }
@@ -217,6 +230,8 @@ To view the detailed response and schema, please visit the
         "description": "A nonprofit organization focused on community development and aid.",
         "contactEmail": "contact@sahal.org",
         "isActive": true,
+        "logoUrl": "https://example.com/logo.png",
+        "link": "https://example.com",
         "createdAt": "2026-02-11T12:00:00.000Z",
         "updatedAt": "2026-02-11T12:00:00.000Z"
       }
@@ -245,6 +260,7 @@ To view the detailed response and schema, please visit the
   name: string // required
   description: string // required
   logoUrl: string // optional
+  link: string // optional
   contactEmail: string // optional
   isActive: boolean // optional
 }
@@ -261,6 +277,7 @@ To view the detailed response and schema, please visit the
       "name": "Sahal Foundation",
       "description": "A nonprofit organization focused on community development and aid.",
       "logoUrl": "https://example.com/logo.png"
+      "link": "https://example.com",
       "contactEmail": "contact@sahal.org",
       "isActive": true,
       "createdAt": "2026-02-11T12:00:00.000Z",
@@ -314,7 +331,6 @@ To view the detailed response and schema, please visit the
 ```json
 {
   id: number // required
-  slug: string // optional
   name: string // optional
   logoUrl: string // optional
   description: string // optional
@@ -638,7 +654,7 @@ To view the detailed response and schema, please visit the
 
 ```json
 {
-  walletAddressId: number // required
+  walletAddressId: number // require. Should be retrieved from the walletAddresses.id field in the orgDonationType listing API response.
   tokenId: number // required
   gasFeeTokenId: number // optional
   tokenAmount: string // required, base units, numeric string
@@ -684,6 +700,8 @@ To view the detailed response and schema, please visit the
   txHash: string // optional
   status: enum // optional, and possible enums are (PENDING, COMPLETED, FAILED, COMPLETED WITH INVALID ORGANIZATION)
   search: string // optional, txHash or remarks
+  startDate: Date  // optional
+  endDate: Date  // optional
   pageNum: number // optional
   pageSize: number // optional
 }
