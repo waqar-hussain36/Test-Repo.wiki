@@ -230,7 +230,7 @@ To view the detailed response and schema, please visit the
 **Method:** `DELETE`  
 **Auth:** `AdminAuthGuard`
 
-**Payload:**
+**Payload (Query):**
 
 ```json
 {
@@ -327,6 +327,7 @@ To view the detailed response and schema, please visit the
   contactEmail: string // optional
   isActive: boolean // optional
 }
+```
 
 **Response:**
 
@@ -451,7 +452,7 @@ To view the detailed response and schema, please visit the
 **Method:** `DELETE`  
 **Auth:** `AdminAuthGuard`
 
-**Payload:**
+**Payload (Query):**
 
 ```json
 {
@@ -792,7 +793,7 @@ To view the detailed response and schema, please visit the
 **Method:** `DELETE`  
 **Auth:** `AdminAuthGuard`
 
-**Payload:**
+**Payload (Query):**
 
 ```json
 {
@@ -837,10 +838,10 @@ Records a new on-chain donation transaction. The system validates the transactio
   tokenId: number // required
   gasFeeTokenId: number // optional
   tokenAmount: string // required, base units, numeric string
-  tipTokenAmount: string // optional, base units, numeric string
+  tipTokenAmount: string // optional, base units, numeric string, contribution amount
   tokenPrice: string // required, FE price in USD
   txHash: string // required
-  tipAddress: string // required if tipTokenAmount is set
+  tipAddress: string // required if tipTokenAmount is set, The contribution address is provided by the SahalInfo API in `feeReceivedAddresses` within `sahanGiveConfig`.
   fromAddress: string // required, validated per chain
   remarks: string // optional, 1–500 chars
 }
