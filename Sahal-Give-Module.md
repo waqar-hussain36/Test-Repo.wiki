@@ -894,7 +894,7 @@ Retrieves the authenticated user's donation history with filtering and paginatio
 {
     "message": "User donations listed successfully",
     "data": {
-         "totals": {
+         "total": {
             "usdAmount": 0.001234,
             "tipUsdAmount": 0
         },
