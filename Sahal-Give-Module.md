@@ -936,6 +936,8 @@ Retrieves the authenticated user's donation history with filtering and paginatio
                         "name": "sahal-foundation",
                         "description": "A nonprofit organization focused on community development and aid",
                         "slug": "sahal-foundation",
+                        "logoUrl": "https://example.com/logo.png",
+                        "link": "https://example.com",
                         "isActive": true,
                         "createdAt": "2026-02-16T14:08:24.846Z"
                     }
