@@ -1,4 +1,4 @@
-# System Architecture Overview.    
+# System Architecture Overview for shariah tokens.         
 Coin Manager acts as the source of truth for Shariah-compliant tokens.
 Any admin action (add, update, review, enable/disable) triggers a synchronization call to Sahal BE.
 Sahal BE updates its supported tokens list accordingly.     
