@@ -148,7 +148,8 @@ query{TokenDecimalsByAddr(address:"0x559abc72c6f18eea58a8e963e483c921c47d39d3",b
 ```
 
 ### Add New Shariah Token   
-Note: Please include complete blockchain details (such as address, decimals, chainId, etc.) in sahalSupportedChains so they can be properly added to Sahal BE.    
+Note: Ensure that all blockchain details (including address, decimals, chainId, etc.) are included in the sahalSupportedChains object so they can be correctly added to Sahal BE. Any missing blockchain information in this object will result in the token being treated as a custom token.
+
 * Admin can add and manage shariah token manually.      
 **Request:** mutation     
 **API:** AddNewShariahToken()   
@@ -259,7 +260,9 @@ mutation{AddNewShariahToken(args:{coinGeckoId:"coinzoom-token",reviewStatus:"PEN
 ```
 
 ### Update Shariah Token   
-Note: Super admin can update everything like status, symbol, name and all other metadata          
+**Note: **
+**Super admin can update everything like status, symbol, name and all other metadata    **
+**Ensure that all blockchain details (including address, decimals, chainId, etc.) are included in the sahalSupportedChains object so they can be correctly added to Sahal BE. Any missing blockchain information in this object will result in the token being treated as a custom token.**      
 **Request:** mutation     
 **API:** UpdateShariahToken()   
 **Example Request:**     
