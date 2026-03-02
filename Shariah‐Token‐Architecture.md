@@ -92,7 +92,7 @@ We have multiple administrative roles with clearly defined permissions:
 * Shariah Admin: Responsible for reviewing tokens and updating their Shariah compliance status.  
 
 ### Get Token Metadata      
-Note: For token metadata, we only pass the **coinGeckoId** or token **symbol** from the Admin Portal. Sahal BE then retrieves the complete token metadata (such as name, logo, market data, and other relevant details) directly from the corresponding external provider based on the provided identifier.     
+**Note:** For token metadata, we only pass the **coinGeckoId** or token **symbol** from the Admin Portal. Sahal BE then retrieves the complete token metadata (such as name, logo, market data, and other relevant details) directly from the corresponding external provider based on the provided identifier.     
 **Request:** mutation     
 **API:** GetTokenMetadataByCoinGecko()   
 **Example Request:**     
@@ -131,7 +131,7 @@ query{GetTokenMetadataByCoinGecko(symbol:"ZOOM"){
 ```
 
 ### Get Token Decimals     
-Note: This will be used when an admin adds Sahal-supported chains through the Admin Portal. During this process, the relevant blockchain details (such as chain ID, contract address, and network configuration) will be captured from the Shariah token and related enums. However, since decimals are not stored there, we will consume the dedicated endpoint to fetch token decimals dynamically based on the contract address and selected blockchain.    
+**Note:** This will be used when an admin adds Sahal-supported chains through the Admin Portal. During this process, the relevant blockchain details (such as chain ID, contract address, and network configuration) will be captured from the Shariah token and related enums. However, since decimals are not stored there, we will consume the dedicated endpoint to fetch token decimals dynamically based on the contract address and selected blockchain.    
 **Request:** mutation     
 **API:** TokenDecimalsByAddr()   
 **Example Request:**     
@@ -148,7 +148,7 @@ query{TokenDecimalsByAddr(address:"0x559abc72c6f18eea58a8e963e483c921c47d39d3",b
 ```
 
 ### Add New Shariah Token   
-Note: Ensure that all blockchain details (including address, decimals, chainId, etc.) are included in the sahalSupportedChains object so they can be correctly added to Sahal BE. Any missing blockchain information in this object will result in the token being treated as a custom token.
+**Note:** Ensure that all blockchain details (including address, decimals, chainId, etc.) are included in the sahalSupportedChains object so they can be correctly added to Sahal BE. Any missing blockchain information in this object will result in the token being treated as a custom token.
 
 * Admin can add and manage shariah token manually.      
 **Request:** mutation     
@@ -260,9 +260,9 @@ mutation{AddNewShariahToken(args:{coinGeckoId:"coinzoom-token",reviewStatus:"PEN
 ```
 
 ### Update Shariah Token   
-**Note: **
-**Super admin can update everything like status, symbol, name and all other metadata    **
-**Ensure that all blockchain details (including address, decimals, chainId, etc.) are included in the sahalSupportedChains object so they can be correctly added to Sahal BE. Any missing blockchain information in this object will result in the token being treated as a custom token.**      
+**Note:**
+* Super admin can update everything like status, symbol, name and all other metadata.  
+* Ensure that all blockchain details (including address, decimals, chainId, etc.) are included in the sahalSupportedChains object so they can be correctly added to Sahal BE. Any missing blockchain information in this object will result in the token being treated as a custom token.      
 **Request:** mutation     
 **API:** UpdateShariahToken()   
 **Example Request:**     
@@ -457,7 +457,7 @@ mutation{ToggleSahalWalletStatus(id:3366){
 ```
 
 ### Review Shariah Token   
-Note: Super admin and Shariah admin can review and update token status.              
+**Note:** Super admin and Shariah admin can review and update token status.              
 **Request:** mutation     
 **API:** ReviewShariahToken()   
 **Example Request:**     
