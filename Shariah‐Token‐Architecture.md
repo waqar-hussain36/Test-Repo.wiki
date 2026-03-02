@@ -83,12 +83,69 @@ Coin Manager triggers a synchronization mechanism to update Sahal BE accordingly
 
 Additionally, a scheduled cron job runs every midnight to ensure data consistency and synchronization between both systems.
 
-**Admin Endpoints(coin manager)**.    
+## **Admin Endpoints(coin manager)**.   
+ 
 We have multiple administrative roles with clearly defined permissions:
 
 * Super Admin: Has full access to all APIs, including adding, updating, and managing tokens, as well as performing any system-level changes.
 
-* Shariah Admin: Responsible for reviewing tokens and updating their Shariah compliance status.
+* Shariah Admin: Responsible for reviewing tokens and updating their Shariah compliance status.  
+
+### Get Token Metadata      
+Note: For token metadata, we only pass the **coinGeckoId** or token **symbol** from the Admin Portal. Sahal BE then retrieves the complete token metadata (such as name, logo, market data, and other relevant details) directly from the corresponding external provider based on the provided identifier.     
+**Request:** mutation     
+**API:** GetTokenMetadataByCoinGecko()   
+**Example Request:**     
+```json
+query{GetTokenMetadataByCoinGecko(symbol:"ZOOM"){
+  coinGeckoId
+  name
+  symbol
+  logoURI
+  marketCapRank
+  circulatingSupply
+  totalSupply
+  totalVolume
+  maxSupply
+  price
+}}
+```
+**Response:**    
+```json
+{
+  "data": {
+    "GetTokenMetadataByCoinGecko": {
+      "coinGeckoId": "coinzoom-token",
+      "name": "CoinZoom",
+      "symbol": "ZOOM",
+      "logoURI": "https://coin-images.coingecko.com/coins/images/15060/large/Coinzoom.png?1696514718",
+      "marketCapRank": 1324,
+      "circulatingSupply": 402601512.3304,
+      "totalSupply": 600000000,
+      "totalVolume": 23949,
+      "maxSupply": null,
+      "price": 0.0188451
+    }
+  }
+}
+```
+
+### Get Token Decimals     
+Note: This will be used when an admin adds Sahal-supported chains through the Admin Portal. During this process, the relevant blockchain details (such as chain ID, contract address, and network configuration) will be captured from the Shariah token and related enums. However, since decimals are not stored there, we will consume the dedicated endpoint to fetch token decimals dynamically based on the contract address and selected blockchain.    
+**Request:** mutation     
+**API:** TokenDecimalsByAddr()   
+**Example Request:**     
+```
+query{TokenDecimalsByAddr(address:"0x559abc72c6f18eea58a8e963e483c921c47d39d3",blockChain:60)}
+```
+**Response:**    
+```json
+{
+  "data": {
+    "TokenDecimalsByAddr": 18
+  }
+}
+```
 
 ### Add New Shariah Token   
 Note: Please include complete blockchain details (such as address, decimals, chainId, etc.) in sahalSupportedChains so they can be properly added to Sahal BE.    
@@ -299,7 +356,7 @@ mutation{UpdateShariahToken(args:{id:3366, symbol: "ZOOM"}){
 }
 ```
 
-### Review Shariah Token                 
+### Enable/Disable Toggle For Sahal                     
 **Request:** mutation     
 **API:** ToggleSahalWalletStatus()   
 **Example Request:**     
@@ -494,63 +551,9 @@ mutation{ReviewShariahToken(tokenId:3366, status: "APPROVED"){
 }
 ```
 
-### Get Token Metadata      
-Note: For token metadata, we only pass the **coinGeckoId** or token **symbol** from the Admin Portal. Sahal BE then retrieves the complete token metadata (such as name, logo, market data, and other relevant details) directly from the corresponding external provider based on the provided identifier.     
-**Request:** mutation     
-**API:** GetTokenMetadataByCoinGecko()   
-**Example Request:**     
-```json
-query{GetTokenMetadataByCoinGecko(symbol:"ZOOM"){
-  coinGeckoId
-  name
-  symbol
-  logoURI
-  marketCapRank
-  circulatingSupply
-  totalSupply
-  totalVolume
-  maxSupply
-  price
-}}
-```
-**Response:**    
-```json
-{
-  "data": {
-    "GetTokenMetadataByCoinGecko": {
-      "coinGeckoId": "coinzoom-token",
-      "name": "CoinZoom",
-      "symbol": "ZOOM",
-      "logoURI": "https://coin-images.coingecko.com/coins/images/15060/large/Coinzoom.png?1696514718",
-      "marketCapRank": 1324,
-      "circulatingSupply": 402601512.3304,
-      "totalSupply": 600000000,
-      "totalVolume": 23949,
-      "maxSupply": null,
-      "price": 0.0188451
-    }
-  }
-}
-```
+-------------------------------------------------------------
 
-### Get Token Decimals     
-Note: This will be used when an admin adds Sahal-supported chains through the Admin Portal. During this process, the relevant blockchain details (such as chain ID, contract address, and network configuration) will be captured from the Shariah token and related enums. However, since decimals are not stored there, we will consume the dedicated endpoint to fetch token decimals dynamically based on the contract address and selected blockchain.    
-**Request:** mutation     
-**API:** TokenDecimalsByAddr()   
-**Example Request:**     
-```
-query{TokenDecimalsByAddr(address:"0x559abc72c6f18eea58a8e963e483c921c47d39d3",blockChain:60)}
-```
-**Response:**    
-```json
-{
-  "data": {
-    "TokenDecimalsByAddr": 18
-  }
-}
-```
-
-**Admin Endpoints(sahal BE)**.      
+## **Admin Endpoints(sahal BE)**.      
 ### Update Supported tokens.    
 **Note:** The complete Shariah token object will be passed as the payload, and Sahal BE will extract and process only the required data accordingly.     
 **API:** {{baseUrl}}/supported/tokens       
