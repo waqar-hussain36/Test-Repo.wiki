@@ -13,9 +13,29 @@ Sahal-Give enables organizations to receive donations and manage different types
 
 This document explains the purpose of each initiative type, how they function, and what is required from the Admin side to successfully configure and publish them on the platform.         
 
-**Note:** This document focuses on functional requirements and operational flow only. API and response details are intentionally excluded.   
+**Note:** This document focuses on functional requirements and operational flow only. API and response details are intentionally excluded. 
 
-## 1. Intention-Based Organizations.  
+## Add Organizations.  
+
+**Admin Requirements**
+
+* To make an organization live, Admin must:
+
+**Add organization profile details:**
+
+* **Name**
+
+* **Description**
+
+* **Logo**
+
+* **contactEmail**
+
+* **link**
+
+* **logoUrl**  
+
+### 1. Intention-Based Organizations.  
  **Purpose**
 
 Intention-based organizations allow donors to contribute funds under specific Islamic giving categories such as:
@@ -36,28 +56,17 @@ Intention-based organizations allow donors to contribute funds under specific Is
 
 These intentions define the religious classification of the donation and ensure proper fund allocation and Shariah compliance.
 
-
 **Admin Requirements**
 
-* To make an organization live, Admin must:
+To publish a organization donation types, Admin must:
 
-**Add organization profile details:**
+* Link the organization donation types to an existing organization or create a new organization.
 
-* **Name**
-
-* **Description**
-
-* **Logo**
-
-* **contactEmail**
-
-* **link**
-
-* **logoUrl**
+* To add a new organization, provide the details mentioned above.
 
 * **orgDonationTypes**(e.g., Zakat, Waqf, Sadaqah, etc.). At least one wallet address is required for each donation type through which funds will be received (EVM, SVM, and BTC)
 
-## 2. Projects. 
+### 2. Projects. 
 **Purpose**
 
 Projects represent specific, focused initiatives under an organization.
