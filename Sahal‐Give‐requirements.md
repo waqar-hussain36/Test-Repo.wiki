@@ -97,7 +97,7 @@ To publish a project, Admin must:
 
 * **fundsBreakdown:** What percentage of the funds will be allocated to categories such as labor, materials, and other expenses?  
 
-* **walletAddresses:** Wallet addresses in which funds will be received(evm, svm and btc)
+* **walletAddresses:** At least one wallet address must be provided for each project to receive funds (EVM, SVM, and BTC).   
 
 * **fundingInitiativeTypes:** Donation types like zakat, waqf, etc...
 
@@ -138,6 +138,6 @@ To publish a campaign, Admin must:
 
 * **fundsBreakdown:** What percentage of the funds will be allocated to categories such as labor, materials, and other expenses?  
 
-* **walletAddresses:** Wallet addresses in which funds will be received(evm, svm and btc)
+* **walletAddresses:** At least one wallet address must be provided for each campaign to receive funds (EVM, SVM, and BTC).   
 
 * **fundingInitiativeTypes:** Donation types like zakat, waqf, etc...
