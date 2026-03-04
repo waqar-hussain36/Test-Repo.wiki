@@ -93,9 +93,9 @@ To publish a project, Admin must:
 
 * **coverImage**
 
-* **media**
+* **media:** (images and vdeos)
 
-* **documents**
+* **documents:** (pdf document)
 
 * **fundsBreakdown:** What percentage of the funds will be allocated to categories such as labor, materials, and other expenses?  
 
@@ -136,9 +136,9 @@ To publish a campaign, Admin must:
 
 * **coverImage**
 
-* **media**
+* **media:** (images and vdeos)
 
-* **documents**
+* **documents:** (pdf document)
 
 * **fundsBreakdown:** What percentage of the funds will be allocated to categories such as labor, materials, and other expenses?  
 
