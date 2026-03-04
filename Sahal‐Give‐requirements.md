@@ -69,7 +69,9 @@ Projects are usually goal-based and may have a target amount.
 
 To publish a project, Admin must:
 
-* Link project to an existing organization
+* Link the project to an existing organization or create a new organization.
+
+* To add a new organization, provide the details mentioned above.
 
 **Add project details:**
 
@@ -110,7 +112,9 @@ Admin Requirements
 
 To publish a campaign, Admin must:
 
-* Link campaign to an active organization
+* Link the project to an existing organization or create a new organization.
+
+* To add a new organization, provide the details mentioned above.
 
 **Add campaign details:**.  
 
