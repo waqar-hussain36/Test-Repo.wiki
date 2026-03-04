@@ -93,7 +93,7 @@ To publish a project, Admin must:
 
 * **coverImage**
 
-* **media:** (images and vdeos)
+* **media:** (images and videos)
 
 * **documents:** (pdf document)
 
@@ -136,7 +136,7 @@ To publish a campaign, Admin must:
 
 * **coverImage**
 
-* **media:** (images and vdeos)
+* **media:** (images and videos)
 
 * **documents:** (pdf document)
 
