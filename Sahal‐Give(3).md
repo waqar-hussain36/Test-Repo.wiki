@@ -45,87 +45,120 @@ Response:
 {
   "message": "Funding initiative created successfully",
   "data": {
-                "fundingInitiative": {
-                    "id": 3,
-                    "slug": "flood-relief-2026",
-                    "title": "Flood Relief Fund 2026",
-                    "conciseDescription": "Providing immediate relief to flood-affected families",
-                    "description": null,
-                    "isActive": true,
-                    "goalAmountUsd": 1000,
-                    "startAt": "2026-03-01T00:00:00.000Z",
-                    "endAt": "2026-03-01T00:00:00.000Z",
-                    "link": null,
-                    "coverImage": "https://example.com/flood-relief",
-                    "media": {
-                        "images": [
-                            {
-                                "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
-                            },
-                            {
-                                "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
-                                "caption": "2"
-                            },
-                            {
-                                "key": "1689918098465images.jpg-1772446463771",
-                                "caption": "caption added"
-                            }
-                        ]
+        "fundingInitiative": {
+            "id": 3,
+            "slug": "flood-relief-2026",
+            "title": "Flood Relief Fund 2026",
+            "conciseDescription": "Providing immediate relief to flood-affected families",
+            "description": null,
+            "isActive": true,
+            "goalAmountUsd": 1000,
+            "startAt": "2026-03-01T00:00:00.000Z",
+            "endAt": "2026-03-01T00:00:00.000Z",
+            "link": null,
+            "coverImage": "https://example.com/flood-relief",
+            "media": {
+                "images": [
+                    {
+                        "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
                     },
-                    "documents": null,
-                    "fundsBreakdown": null,
-                    "type": "CAMPAIGN",
-                    "createdAt": "2026-03-01T09:50:41.802Z",
-                    "updatedAt": "2026-03-02T10:31:58.246Z",
-                    "orgId": {
-                        "id": 2,
-                        "name": "organization 1",
-                        "logoUrl": null,
-                        "description": "description",
-                        "slug": "organization-1",
-                        "contactEmail": null,
-                        "isActive": true,
-                        "createdAt": "2026-02-12T10:03:02.171Z",
-                        "updatedAt": "2026-02-13T06:59:47.627Z"
+                    {
+                        "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
+                        "caption": "2"
                     },
-                    "walletAddresses": [
-                        {
-                            "id": 11,
-                            "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
-                            "chainType": "svm",
-                            "label": null,
-                            "isActive": true,
-                            "createdAt": "2026-03-03T04:40:46.425Z",
-                            "updatedAt": "2026-03-03T04:42:50.947Z"
-                        },
-                        {
-                            "id": 8,
-                            "address": "0xfd45742d17eef5fa754364253807989c675b6e17",
-                            "chainType": "evm",
-                            "label": null,
-                            "isActive": false,
-                            "createdAt": "2026-03-01T09:50:41.802Z",
-                            "updatedAt": "2026-03-03T05:26:03.364Z"
-                        }
-                    ],
-                    "initiativeDonationTypes": [
-                        {
-                            "id": 1,
-                            "createdAt": "2026-03-01T09:50:41.802Z",
-                            "updatedAt": "2026-03-03T05:26:03.364Z",
-                            "donationType": {
-                                "id": 1,
-                                "name": "Donation",
-                                "slug": "donation",
-                                "description": "Donation",
-                                "isActive": true,
-                                "createdAt": "2026-03-01T09:50:41.802Z",
-                                "updatedAt": "2026-03-03T05:26:03.364Z"
-                            }
-                        }
-                    ]
-                }
+                    {
+                        "key": "1689918098465images.jpg-1772446463771",
+                        "caption": "caption added"
+                    },
+                    {
+                        "key": "1689918098465images.jpg-1772523798544"
+                    }
+                ]
             },
+            "documents": [
+                {
+                    "key": "Referral & Ambassador Program.pdf-1773214569824",
+                    "name": "Referral & Ambassador Program.pdf",
+                    "mimeType": "application/pdf"
+                }
+            ],
+            "fundsBreakdown": {
+                "Clean Water": 40
+            },
+            "type": "CAMPAIGN",
+            "fundingInitiativeTypes": [
+                {
+                    "donationTypeId": {
+                        "id": 3,
+                        "slug": "zakata",
+                        "name": "zakat",
+                        "description": "description",
+                        "isActive": true,
+                        "logoUrl": null,
+                        "rank": 0,
+                        "createdAt": "2026-02-12T06:29:34.603Z",
+                        "updatedAt": "2026-02-12T06:29:34.603Z",
+                        "deletedAt": null
+                    },
+                    "id": 10,
+                    "createdAt": "2026-03-06T09:01:33.522Z",
+                    "updatedAt": "2026-03-11T08:00:37.185Z",
+                    "deletedAt": null
+                },
+                {
+                    "donationTypeId": {
+                        "id": 4,
+                        "slug": "zakat-al-fiter",
+                        "name": "zakat",
+                        "description": "description",
+                        "isActive": true,
+                        "logoUrl": null,
+                        "rank": 0,
+                        "createdAt": "2026-02-12T08:06:11.290Z",
+                        "updatedAt": "2026-02-12T08:06:11.290Z",
+                        "deletedAt": null
+                    },
+                    "id": 14,
+                    "createdAt": "2026-03-11T07:45:31.585Z",
+                    "updatedAt": "2026-03-11T08:00:37.185Z",
+                    "deletedAt": null
+                }
+            ],
+            "createdAt": "2026-03-01T09:50:41.802Z",
+            "updatedAt": "2026-03-11T07:36:09.817Z",
+            "orgId": {
+                "id": 2,
+                "name": "organization 1",
+                "logoUrl": null,
+                "description": "description",
+                "slug": "organization-1",
+                "contactEmail": null,
+                "isActive": true,
+                "createdAt": "2026-02-12T10:03:02.171Z",
+                "updatedAt": "2026-02-13T06:59:47.627Z"
+            },
+            "walletAddresses": [
+                {
+                    "id": 11,
+                    "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
+                    "chainType": "svm",
+                    "label": null,
+                    "isActive": true,
+                    "createdAt": "2026-03-03T04:40:46.425Z",
+                    "updatedAt": "2026-03-03T04:42:50.947Z"
+                },
+                {
+                    "id": 8,
+                    "address": "0xfd45742d17eef5fa754364253807989c675b6e17",
+                    "chainType": "evm",
+                    "label": null,
+                    "isActive": false,
+                    "createdAt": "2026-03-01T09:50:41.802Z",
+                    "updatedAt": "2026-03-03T05:26:03.364Z"
+                }
+            ]
+        }
+    },
   "status": 200
 }
 ```
@@ -156,88 +189,113 @@ Payload (Query):
 Response:
 ```json
 {
-  "message": "Funding initiatives listed successfully",
-  "data": {
-                "fundingInitiatives": [
+    "message": "Funding initiatives listed successfully",
+    "data": {
+        "fundingInitiatives": [
+            {
+                "id": 3,
+                "slug": "flood-relief-2026",
+                "title": "Flood Relief Fund 2026",
+                "conciseDescription": "Providing immediate relief to flood-affected families",
+                "description": null,
+                "isActive": true,
+                "goalAmountUsd": 1000,
+                "startAt": "2026-03-01T00:00:00.000Z",
+                "endAt": "2026-03-01T00:00:00.000Z",
+                "link": null,
+                "coverImage": "https://example.com/flood-relief",
+                "media": {
+                    "images": [
+                        {
+                            "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
+                        },
+                        {
+                            "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
+                            "caption": "2"
+                        },
+                        {
+                            "key": "1689918098465images.jpg-1772446463771",
+                            "caption": "caption added"
+                        },
+                        {
+                            "key": "1689918098465images.jpg-1772523798544"
+                        }
+                    ]
+                },
+                "documents": [
                     {
-                        "id": 3,
-                        "slug": "flood-relief-2026",
-                        "title": "Flood Relief Fund 2026",
-                        "conciseDescription": "Providing immediate relief to flood-affected families",
-                        "description": null,
-                        "isActive": true,
-                        "goalAmountUsd": 1000,
-                        "startAt": "2026-03-01T00:00:00.000Z",
-                        "endAt": "2026-03-01T00:00:00.000Z",
-                        "link": null,
-                        "coverImage": "https://example.com/flood-relief",
-                        "media": {
-                            "images": [
-                                {
-                                    "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
-                                },
-                                {
-                                    "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
-                                    "caption": "2"
-                                },
-                                {
-                                    "key": "1689918098465images.jpg-1772446463771",
-                                    "caption": "caption added"
-                                }
-                            ]
-                        },
-                        "documents": null,
-                        "fundsBreakdown": null,
-                        "type": "CAMPAIGN",
-                        "createdAt": "2026-03-01T09:50:41.802Z",
-                        "updatedAt": "2026-03-02T10:31:58.246Z",
-                        "orgId": {
-                            "id": 2,
-                            "name": "organization 1",
-                            "slug": "organization-1",
+                        "key": "Referral & Ambassador Program.pdf-1773214569824",
+                        "name": "Referral & Ambassador Program.pdf",
+                        "mimeType": "application/pdf"
+                    }
+                ],
+                "fundsBreakdown": {
+                    "Clean Water": 40
+                },
+                "type": "CAMPAIGN",
+                "createdAt": "2026-03-01T09:50:41.802Z",
+                "updatedAt": "2026-03-11T07:36:09.817Z",
+                "orgId": {
+                    "id": 2,
+                    "name": "organization 1",
+                    "slug": "organization-1",
+                    "description": "description",
+                    "contactEmail": null,
+                    "logoUrl": null,
+                    "isActive": true,
+                    "createdAt": "2026-02-12T15:03:02.171",
+                    "updatedAt": "2026-02-13T11:59:47.627"
+                },
+                "initiativeDonationTypes": [
+                    {
+                        "id": 14,
+                        "createdAt": "2026-03-11T12:45:31.58538",
+                        "updatedAt": "2026-03-11T13:00:37.185057",
+                        "donationTypeId": {
+                            "id": 4,
+                            "name": "zakat",
+                            "slug": "zakat-al-fiter",
                             "description": "description",
-                            "contactEmail": null,
-                            "logoUrl": null,
                             "isActive": true,
-                            "createdAt": "2026-02-12T15:03:02.171",
-                            "updatedAt": "2026-02-13T11:59:47.627"
-                        },
-                        "initiativeDonationTypes": [
-                            {
-                                "id": 1,
-                                "createdAt": "2026-03-01T09:50:41.802Z",
-                                "updatedAt": "2026-03-03T05:26:03.364Z",
-                                "donationType": {
-                                    "id": 1,
-                                    "name": "Donation",
-                                    "slug": "donation",
-                                    "description": "Donation",
-                                    "isActive": true,
-                                    "createdAt": "2026-03-01T09:50:41.802Z",
-                                    "updatedAt": "2026-03-03T05:26:03.364Z"
-                                }
-                            }
-                        ],
-                        "walletAddresses": [
-                            {
-                                "id": 11,
-                                "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
-                                "chainType": "svm",
-                                "label": null,
-                                "isActive": true,
-                                "createdAt": "2026-03-03T09:40:46.425074",
-                                "updatedAt": "2026-03-03T09:42:50.947478"
-                            }
-                        ],
-                        "total": {
-                            "doners": 2,
-                            "donationUsdAmount": 318902.62,
-                            "tipUsdAmount": 3101.16
+                            "createdAt": "2026-02-12T13:06:11.290168",
+                            "updatedAt": "2026-02-12T13:06:11.290168"
+                        }
+                    },
+                    {
+                        "id": 10,
+                        "createdAt": "2026-03-06T14:01:33.522785",
+                        "updatedAt": "2026-03-11T13:00:37.185057",
+                        "donationTypeId": {
+                            "id": 3,
+                            "name": "zakat",
+                            "slug": "zakata",
+                            "description": "description",
+                            "isActive": true,
+                            "createdAt": "2026-02-12T11:29:34.603",
+                            "updatedAt": "2026-02-12T11:29:34.603"
                         }
                     }
-                ]
-            },
-  "status": 200
+                ],
+                "walletAddresses": [
+                    {
+                        "id": 11,
+                        "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
+                        "chainType": "svm",
+                        "label": null,
+                        "isActive": true,
+                        "createdAt": "2026-03-03T09:40:46.425074",
+                        "updatedAt": "2026-03-03T09:42:50.947478"
+                    }
+                ],
+                "total": {
+                    "donors": 2,
+                    "donationUsdAmount": 318902.62,
+                    "tipUsdAmount": 3101.16
+                }
+            }
+        ]
+    },
+    "status": 200
 }
 ```
 
@@ -284,89 +342,120 @@ Media Uploads (Form-Data Files):
 Response:
 ```json
 {
-  "message": "Funding initiative updated successfully",
-  "data": {
-                "fundingInitiatives": [
+        "fundingInitiative": {
+            "id": 3,
+            "slug": "flood-relief-2026",
+            "title": "Flood Relief Fund 2026",
+            "conciseDescription": "Providing immediate relief to flood-affected families",
+            "description": null,
+            "isActive": true,
+            "goalAmountUsd": 1000,
+            "startAt": "2026-03-01T00:00:00.000Z",
+            "endAt": "2026-03-01T00:00:00.000Z",
+            "link": null,
+            "coverImage": "https://example.com/flood-relief",
+            "media": {
+                "images": [
                     {
-                        "id": 3,
-                        "slug": "flood-relief-2026",
-                        "title": "Flood Relief Fund 2026",
-                        "conciseDescription": "Providing immediate relief to flood-affected families",
-                        "description": null,
-                        "isActive": true,
-                        "goalAmountUsd": 1000,
-                        "startAt": "2026-03-01T00:00:00.000Z",
-                        "endAt": "2026-03-01T00:00:00.000Z",
-                        "link": null,
-                        "coverImage": "https://example.com/flood-relief",
-                        "media": {
-                            "images": [
-                                {
-                                    "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
-                                },
-                                {
-                                    "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
-                                    "caption": "2"
-                                },
-                                {
-                                    "key": "1689918098465images.jpg-1772446463771",
-                                    "caption": "caption added"
-                                }
-                            ]
-                        },
-                        "documents": null,
-                        "fundsBreakdown": null,
-                        "type": "CAMPAIGN",
-                        "createdAt": "2026-03-01T09:50:41.802Z",
-                        "updatedAt": "2026-03-02T10:31:58.246Z",
-                        "orgId": {
-                            "id": 2,
-                            "name": "organization 1",
-                            "slug": "organization-1",
-                            "description": "description",
-                            "contactEmail": null,
-                            "logoUrl": null,
-                            "isActive": true,
-                            "createdAt": "2026-02-12T15:03:02.171",
-                            "updatedAt": "2026-02-13T11:59:47.627"
-                        },
-                        "initiativeDonationTypes": [
-                            {
-                                "id": 1,
-                                "createdAt": "2026-03-01T09:50:41.802Z",
-                                "updatedAt": "2026-03-03T05:26:03.364Z",
-                                "donationType": {
-                                    "id": 1,
-                                    "name": "Donation",
-                                    "slug": "donation",
-                                    "description": "Donation",
-                                    "isActive": true,
-                                    "createdAt": "2026-03-01T09:50:41.802Z",
-                                    "updatedAt": "2026-03-03T05:26:03.364Z"
-                                }
-                            }
-                        ],
-                        "walletAddresses": [
-                            {
-                                "id": 11,
-                                "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
-                                "chainType": "svm",
-                                "label": null,
-                                "isActive": true,
-                                "createdAt": "2026-03-03T09:40:46.425074",
-                                "updatedAt": "2026-03-03T09:42:50.947478"
-                            }
-                        ],
-                        "total": {
-                            "doners": 2,
-                            "donationUsdAmount": 318902.62,
-                            "tipUsdAmount": 3101.16
-                        }
+                        "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
+                    },
+                    {
+                        "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
+                        "caption": "2"
+                    },
+                    {
+                        "key": "1689918098465images.jpg-1772446463771",
+                        "caption": "caption added"
+                    },
+                    {
+                        "key": "1689918098465images.jpg-1772523798544"
                     }
                 ]
             },
-  "status": 200
-}
+            "documents": [
+                {
+                    "key": "Referral & Ambassador Program.pdf-1773214569824",
+                    "name": "Referral & Ambassador Program.pdf",
+                    "mimeType": "application/pdf"
+                }
+            ],
+            "fundsBreakdown": {
+                "Clean Water": 40
+            },
+            "type": "CAMPAIGN",
+            "fundingInitiativeTypes": [
+                {
+                    "donationTypeId": {
+                        "id": 3,
+                        "slug": "zakata",
+                        "name": "zakat",
+                        "description": "description",
+                        "isActive": true,
+                        "logoUrl": null,
+                        "rank": 0,
+                        "createdAt": "2026-02-12T06:29:34.603Z",
+                        "updatedAt": "2026-02-12T06:29:34.603Z",
+                        "deletedAt": null
+                    },
+                    "id": 10,
+                    "createdAt": "2026-03-06T09:01:33.522Z",
+                    "updatedAt": "2026-03-11T08:00:37.185Z",
+                    "deletedAt": null
+                },
+                {
+                    "donationTypeId": {
+                        "id": 4,
+                        "slug": "zakat-al-fiter",
+                        "name": "zakat",
+                        "description": "description",
+                        "isActive": true,
+                        "logoUrl": null,
+                        "rank": 0,
+                        "createdAt": "2026-02-12T08:06:11.290Z",
+                        "updatedAt": "2026-02-12T08:06:11.290Z",
+                        "deletedAt": null
+                    },
+                    "id": 14,
+                    "createdAt": "2026-03-11T07:45:31.585Z",
+                    "updatedAt": "2026-03-11T08:00:37.185Z",
+                    "deletedAt": null
+                }
+            ],
+            "createdAt": "2026-03-01T09:50:41.802Z",
+            "updatedAt": "2026-03-11T07:36:09.817Z",
+            "orgId": {
+                "id": 2,
+                "name": "organization 1",
+                "logoUrl": null,
+                "description": "description",
+                "slug": "organization-1",
+                "contactEmail": null,
+                "isActive": true,
+                "createdAt": "2026-02-12T10:03:02.171Z",
+                "updatedAt": "2026-02-13T06:59:47.627Z"
+            },
+            "walletAddresses": [
+                {
+                    "id": 11,
+                    "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
+                    "chainType": "svm",
+                    "label": null,
+                    "isActive": true,
+                    "createdAt": "2026-03-03T04:40:46.425Z",
+                    "updatedAt": "2026-03-03T04:42:50.947Z"
+                },
+                {
+                    "id": 8,
+                    "address": "0xfd45742d17eef5fa754364253807989c675b6e17",
+                    "chainType": "evm",
+                    "label": null,
+                    "isActive": false,
+                    "createdAt": "2026-03-01T09:50:41.802Z",
+                    "updatedAt": "2026-03-03T05:26:03.364Z"
+                }
+            ]
+        }
+    }
 ```
 
 To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Sahal%20Give%20Admin%20Funding%20Initiative/AdminFundingInitiativeController_updateFundingInitiative)
@@ -394,88 +483,113 @@ Payload (Query):
 Response:
 ```json
 {
-  "message": "Funding initiatives listed successfully",
-  "data": {
-                "fundingInitiatives": [
+    "message": "Funding initiatives listed successfully",
+    "data": {
+        "fundingInitiatives": [
+            {
+                "id": 3,
+                "slug": "flood-relief-2026",
+                "title": "Flood Relief Fund 2026",
+                "conciseDescription": "Providing immediate relief to flood-affected families",
+                "description": null,
+                "isActive": true,
+                "goalAmountUsd": 1000,
+                "startAt": "2026-03-01T00:00:00.000Z",
+                "endAt": "2026-03-01T00:00:00.000Z",
+                "link": null,
+                "coverImage": "https://example.com/flood-relief",
+                "media": {
+                    "images": [
+                        {
+                            "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
+                        },
+                        {
+                            "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
+                            "caption": "2"
+                        },
+                        {
+                            "key": "1689918098465images.jpg-1772446463771",
+                            "caption": "caption added"
+                        },
+                        {
+                            "key": "1689918098465images.jpg-1772523798544"
+                        }
+                    ]
+                },
+                "documents": [
                     {
-                        "id": 3,
-                        "slug": "flood-relief-2026",
-                        "title": "Flood Relief Fund 2026",
-                        "conciseDescription": "Providing immediate relief to flood-affected families",
-                        "description": null,
-                        "isActive": true,
-                        "goalAmountUsd": 1000,
-                        "startAt": "2026-03-01T00:00:00.000Z",
-                        "endAt": "2026-03-01T00:00:00.000Z",
-                        "link": null,
-                        "coverImage": "https://example.com/flood-relief",
-                        "media": {
-                            "images": [
-                                {
-                                    "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
-                                },
-                                {
-                                    "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
-                                    "caption": "2"
-                                },
-                                {
-                                    "key": "1689918098465images.jpg-1772446463771",
-                                    "caption": "caption added"
-                                }
-                            ]
-                        },
-                        "documents": null,
-                        "fundsBreakdown": null,
-                        "type": "CAMPAIGN",
-                        "createdAt": "2026-03-01T09:50:41.802Z",
-                        "updatedAt": "2026-03-02T10:31:58.246Z",
-                        "orgId": {
-                            "id": 2,
-                            "name": "organization 1",
-                            "slug": "organization-1",
+                        "key": "Referral & Ambassador Program.pdf-1773214569824",
+                        "name": "Referral & Ambassador Program.pdf",
+                        "mimeType": "application/pdf"
+                    }
+                ],
+                "fundsBreakdown": {
+                    "Clean Water": 40
+                },
+                "type": "CAMPAIGN",
+                "createdAt": "2026-03-01T09:50:41.802Z",
+                "updatedAt": "2026-03-11T07:36:09.817Z",
+                "orgId": {
+                    "id": 2,
+                    "name": "organization 1",
+                    "slug": "organization-1",
+                    "description": "description",
+                    "contactEmail": null,
+                    "logoUrl": null,
+                    "isActive": true,
+                    "createdAt": "2026-02-12T15:03:02.171",
+                    "updatedAt": "2026-02-13T11:59:47.627"
+                },
+                "initiativeDonationTypes": [
+                    {
+                        "id": 14,
+                        "createdAt": "2026-03-11T12:45:31.58538",
+                        "updatedAt": "2026-03-11T13:00:37.185057",
+                        "donationTypeId": {
+                            "id": 4,
+                            "name": "zakat",
+                            "slug": "zakat-al-fiter",
                             "description": "description",
-                            "contactEmail": null,
-                            "logoUrl": null,
                             "isActive": true,
-                            "createdAt": "2026-02-12T15:03:02.171",
-                            "updatedAt": "2026-02-13T11:59:47.627"
-                        },
-                        "initiativeDonationTypes": [
-                            {
-                                "id": 1,
-                                "createdAt": "2026-03-01T09:50:41.802Z",
-                                "updatedAt": "2026-03-03T05:26:03.364Z",
-                                "donationType": {
-                                    "id": 1,
-                                    "name": "Donation",
-                                    "slug": "donation",
-                                    "description": "Donation",
-                                    "isActive": true,
-                                    "createdAt": "2026-03-01T09:50:41.802Z",
-                                    "updatedAt": "2026-03-03T05:26:03.364Z"
-                                }
-                            }
-                        ],
-                        "walletAddresses": [
-                            {
-                                "id": 11,
-                                "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
-                                "chainType": "svm",
-                                "label": null,
-                                "isActive": true,
-                                "createdAt": "2026-03-03T09:40:46.425074",
-                                "updatedAt": "2026-03-03T09:42:50.947478"
-                            }
-                        ],
-                        "total": {
-                            "doners": 2,
-                            "donationUsdAmount": 318902.62,
-                            "tipUsdAmount": 3101.16
+                            "createdAt": "2026-02-12T13:06:11.290168",
+                            "updatedAt": "2026-02-12T13:06:11.290168"
+                        }
+                    },
+                    {
+                        "id": 10,
+                        "createdAt": "2026-03-06T14:01:33.522785",
+                        "updatedAt": "2026-03-11T13:00:37.185057",
+                        "donationTypeId": {
+                            "id": 3,
+                            "name": "zakat",
+                            "slug": "zakata",
+                            "description": "description",
+                            "isActive": true,
+                            "createdAt": "2026-02-12T11:29:34.603",
+                            "updatedAt": "2026-02-12T11:29:34.603"
                         }
                     }
-                ]
-            },
-  "status": 200
+                ],
+                "walletAddresses": [
+                    {
+                        "id": 11,
+                        "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
+                        "chainType": "svm",
+                        "label": null,
+                        "isActive": true,
+                        "createdAt": "2026-03-03T09:40:46.425074",
+                        "updatedAt": "2026-03-03T09:42:50.947478"
+                    }
+                ],
+                "total": {
+                    "donors": 2,
+                    "donationUsdAmount": 318902.62,
+                    "tipUsdAmount": 3101.16
+                }
+            }
+        ]
+    },
+    "status": 200
 }
 ```
 
