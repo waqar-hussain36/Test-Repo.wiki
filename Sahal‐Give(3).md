@@ -342,6 +342,8 @@ Media Uploads (Form-Data Files):
 Response:
 ```json
 {
+    "message": "Funding initiative updated successfully",
+    "data": {
         "fundingInitiative": {
             "id": 3,
             "slug": "flood-relief-2026",
@@ -455,7 +457,9 @@ Response:
                 }
             ]
         }
-    }
+    },
+    "status": 200
+}
 ```
 
 To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Sahal%20Give%20Admin%20Funding%20Initiative/AdminFundingInitiativeController_updateFundingInitiative)
