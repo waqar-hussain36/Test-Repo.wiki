@@ -1,0 +1,286 @@
+# Sahal Config
+
+Sahal configurations manage global settings for the platform, including referral levels, ambassador tiers, and eligibility criteria.
+
+## Admin APIs
+### Get Sahal Config
+**Description:** Retrieves the global Sahal configurations such as referral levels, ambassador tiers, and the ambassador eligibility criteria.
+
+**API Endpoint:** `{{baseUrl}}/sahal/config`  
+**Method:** `GET`  
+**Auth:** AdminAuthGuard (Authorization header required).        
+
+**Payload (Query):**  
+No filters applied.
+
+**Response:**
+```json
+{
+    "message": "sahal config",
+    "data": {
+        "sahalConfig": {
+            "id": 1,
+            "referralConfig": {
+                "ambassadorTiers": {
+                    "tier_1": {
+                        "commission": 10,
+                        "maxTierLimitUsd": 1000
+                    },
+                    "tier_2": {
+                        "commission": 20,
+                        "maxTierLimitUsd": 2000
+                    },
+                    "tier_3": {
+                        "commission": 30,
+                        "maxTierLimitUsd": 3000
+                    },
+                    "tier_4": {
+                        "commission": 40,
+                        "maxTierLimitUsd": 4000
+                    },
+                    "elite": {
+                        "commission": 50,
+                        "maxTierLimitUsd": 5000
+                    }
+                },
+                "ambassadorEligibilityCriteria": {
+                    "minReferrals": 500
+                },
+                "referralLevels": {
+                    "level_1": 10,
+                    "level_2": 5,
+                    "level_3": 2
+                }
+            },
+            "createdAt": "2026-03-11T05:42:27.759Z",
+            "updatedAt": "2026-03-15T16:46:17.748Z"
+        }
+    },
+    "status": 200
+}
+```
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Sahal%20Config/SahalConfigController_getSahalConfig)
+
+---
+### Update Sahal Config
+**Description:** Updates the global Sahal configurations, including Ambassador tier rules (`ambassadorTiers`), criteria required to become an Ambassador (`ambassadorEligibilityCriteria`), and regular referral commission structure (`referralLevels`). Only administrators can access this endpoint.
+
+**API Endpoint:** `{{baseUrl}}/sahal/config`  
+**Method:** `PUT`  
+**Auth:** AdminAuthGuard (Authorization header required).
+
+**Payload (JSON Body):**
+- `referralConfig` *(object, required)*: Container for referral configuration settings.
+  - `ambassadorTiers` *(object, required)*: Configuration for each tier (`tier_1`, `tier_2`, `tier_3`, `tier_4`, `elite`).
+    - `commission` *(number, required)*: Commission percentage awarded to an Ambassador in this tier.
+    - `maxTierLimitUsd` *(number, required)*: The cumulative revenue limit required to progress *out* of this tier.
+  - `ambassadorEligibilityCriteria` *(object, required)*: Rules governing how regular users become Ambassadors.
+    - `minReferrals` *(number, required)*: Minimum number of revenue-generating referred users required.
+  - `referralLevels` *(object, required)*: System-wide commission rates for multi-level simple referrers.
+    - `level_1` *(number, required)*: Commission percentage for direct referrals.
+    - `level_2` *(number, required)*: Commission percentage for 2nd-degree referrals.
+    - `level_3` *(number, required)*: Commission percentage for 3rd-degree referrals.
+
+**Example Payload:**
+```json
+{
+    "referralConfig": {
+        "ambassadorTiers": {
+            "tier_1": {
+                "commission": 10,
+                "maxTierLimitUsd": 1000
+            },
+            "tier_2": {
+                "commission": 20,
+                "maxTierLimitUsd": 2000
+            },
+            "tier_3": {
+                "commission": 30,
+                "maxTierLimitUsd": 3000
+            },
+            "tier_4": {
+                "commission": 40,
+                "maxTierLimitUsd": 4000
+            },
+            "elite": {
+                "commission": 50,
+                "maxTierLimitUsd": 5000
+            }
+        },
+        "ambassadorEligibilityCriteria": {
+            "minReferrals": 500
+        },
+        "referralLevels": {
+            "level_1": 10,
+            "level_2": 5,
+            "level_3": 2
+        }
+    }
+}
+```
+
+**Response:**
+```json
+{
+    "message": "sahal config updated",
+    "data": {
+        "sahalConfig": {
+            "id": 1,
+            "referralConfig": { ... },
+            "createdAt": "2026-03-11T05:42:27.759Z",
+            "updatedAt": "2026-03-15T16:46:17.748Z"
+        }
+    },
+    "status": 200
+}
+```
+To view the detailed response schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Sahal%20Config/SahalConfigController_updateSahalConfig)         
+
+---
+
+# User         
+
+## Admin APIs
+
+### Update Ambassador Request
+**Description:** Allows administrators to evaluate (Approve/Reject) a pending Ambassador request. Through this endpoint, an admin assigns the ambassador a specific operating tier (`ambassadorTier`) and optionally attaches an admin note concerning the decision.
+
+**API Endpoint:** `{{baseUrl}}/admin/ambassador/request`  
+**Method:** `PUT`  
+**Auth:** AdminAuthGuard (Authorization header required).
+
+**Payload (JSON Body):**
+- `ambassadorTier` *(enum, required)*: Defines the specific tier an approved Ambassador is placed in.
+  - Accepted values: `tier_1`, `tier_2`, `tier_3`, `tier_4`, `elite`
+- `status` *(enum, required)*: The new status of the user's Ambassador request.
+  - Accepted values: `PENDING`, `APPROVED`, `REJECTED`, `DEBATABLE`
+- `adminNote` *(string, optional)*: A custom note or reason left by the administrator regarding the status update.
+
+**Example Payload:**
+```json
+{
+    "ambassadorTier": "tier_1",
+    "status": "APPROVED",
+    "adminNote": "approve with custom note"
+}
+```
+
+**Response:**
+```json
+{
+    "message": "Ambassador request updated",
+    "data": {
+        "ambReq": {
+            "id": 39,
+            "fullName": "maha",
+            "email": "a@gamilc.com",
+            "walletAddress": "0x43e76d71d64c25692f02659d5808edd5f7b678cd",
+            "ambassadorReason": "referral more user and earn",
+            "ambassadorExperience": "No",
+            "communityExperience": "No community experience",
+            "totalAudience": 230000000,
+            "avgEngagementRate": "77%",
+            "audienceTopCountries": [
+                137
+            ],
+            "socialLinks": {
+                "telegram": "Http://user.com"
+            },
+            "availabilityPerWeek": "more_than_10",
+            "interestedActivities": [
+                "content_creation",
+                "community_building",
+                "translation"
+            ],
+            "personalValuesConnection": "Hhhhhhh hhhhhhhhh",
+            "ambassadorRecognition": [
+                "exclusive_rewards"
+            ],
+            "requiredSupport": "Hhhhs jsssss hd",
+            "status": "APPROVED",
+            "commissionRate": 20,
+            "adminNote": "approve with custom note",
+            "createdAt": "2025-11-06T00:53:18.454Z",
+            "updatedAt": "2025-12-02T02:45:58.135Z",
+            "userAccountId": {
+                "id": 3854,
+                "referralCode": "vkpwkdlodjj4",
+                "referralExpiryTime": "1796196512639",
+                "referralType": "AMBASSADOR",
+                "commissionRate": 10,
+                "orgId": null,
+                "createdAt": "2025-05-29T07:46:24.989Z",
+                "updatedAt": "2025-12-12T08:12:51.643Z",
+                "ambassadorTier": {
+                    "tierName": "tier_1",
+                    "commission": 10,
+                    "maxTierLimitUsd": 1000
+                }
+            },
+            "countryId": {
+                "id": 137,
+                "name": "Jordan",
+                "isoCode2": "jo",
+                "isoCode3": "jor",
+                "flagUrl": "https://s3.amazonaws.com/rld-flags/jo.svg",
+                "currencySymbol": "JOD",
+                "phoneCode": "+962",
+                "isEnabled": true,
+                "createdAt": "2025-02-17T12:41:04.893Z",
+                "updatedAt": "2026-03-14T19:00:32.989Z"
+            }
+        }
+    },
+    "status": 200
+}
+```
+
+To view the detailed response schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_updateAmbassadorRequest)   
+
+---
+
+### Mark Referral Account As Ambassador                 
+**Description:** Manually overrides standard rules to immediately promote an existing User Account to an Ambassador status. Using this endpoint, the admin directly assigns an `ambassadorTier` rather than evaluating an external application request.
+
+**API Endpoint:** `{{baseUrl}}/admin/account/ambassador`  
+**Method:** `PUT`  
+**Auth:** AdminAuthGuard (Authorization header required).
+
+**Payload (JSON Body):**
+- `id` *(number, required)*: The unique database `id` of the UserAccount entity being promoted.
+- `ambassadorTier` *(enum, required)*: The specific tier the user is being assigned to. 
+  - Accepted values: `tier_1`, `tier_2`, `tier_3`, `tier_4`, `elite`
+
+**Example Payload:**
+```json
+{
+    "id": 3624,
+    "ambassadorTier": "tier_2"
+}
+```
+
+**Response:**
+```json
+{
+    "userAccount": {
+        "id": 3624,
+        "referralCode": "i3fw0luzlr8i",
+        "referralExpiryTime": null,
+        "referralType": "AMBASSADOR",
+        "referralLevels": null,
+        "ambassadorTier": {
+            "tierName": "tier_2",
+            "commission": 20,
+            "maxTierLimitUsd": 2000
+        },
+        "orgId": null,
+        "lastActiveTimestamp": "1772150413777",
+        "isPortfolioCreated": true,
+        "createdAt": "2025-12-02T00:28:22.768Z",
+        "updatedAt": "2026-02-26T19:00:13.777Z"
+    }
+}
+```
+
+To view the detailed response schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_markReferralAccountAsAmbassador)   
