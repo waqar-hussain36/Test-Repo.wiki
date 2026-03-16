@@ -34,10 +34,18 @@ Payload (multipart/form-data fields):
 
 Media Uploads (Form-Data Files):
 ```
-- images - Optional. Array of image files (Max: 10).
-- videos - Optional. Array of video files (Max: 5).
-- documents - Optional. Array of document files (Max: 5).
-- coverImage - Optional. Single cover image file (Max: 1).
+- images - Optional. Array of image files (Max: 10). Each image must not exceed 10 MB in size.
+- videos - Optional. Array of video files (Max: 5). Each video must not exceed 100 MB in size.
+- documents - Optional. Array of document files (Max: 5). Each document must not exceed 10 MB in size.
+- coverImage - Required. Single cover image file (Max: 1). CoverImage must not exceed 10 MB in size.
+```
+
+**Note:** We only store the media keys for images, videos, cover images, and documents. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
+**Example:**      
+```
+mediaBaseUrl = https://d1dswspz4uioax.cloudfront.net   // Retrieved from the Sahal Info API               
+imageKey = any-media-key..........                     // Retrieved from the funding initiative                
+imageUrl = https://d1dswspz4uioax.cloudfront.net/any-media-key..........
 ```
 
 Response:
@@ -166,7 +174,15 @@ Response:
 To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Sahal%20Give%20Admin%20Funding%20Initiative/AdminFundingInitiativeController_createFundingInitiative)
 
 #### Get Funding Initiatives
-**Description**: Lists all funding initiatives with their related data (donation types, wallets), supporting optional filtering, searching, and pagination.               
+**Description**: Lists all funding initiatives with their related data (donation types, wallets), supporting optional filtering, searching, and pagination.           
+**Note:** We only store the media keys for images, videos, cover images, and documents. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
+**Example:**      
+```
+mediaBaseUrl = https://d1dswspz4uioax.cloudfront.net   // Retrieved from the Sahal Info API               
+imageKey = any-media-key..........                     // Retrieved from the funding initiative                
+imageUrl = https://d1dswspz4uioax.cloudfront.net/any-media-key..........
+```
+      
 API: `{{baseUrl}}/admin/sahal/give/funding/initiative`    
 Method: `GET`             .   
 Auth: AdminAuthGuard (Authorization header).   
@@ -333,11 +349,20 @@ Payload (multipart/form-data fields):
 
 Media Uploads (Form-Data Files):
 ```
-- images - Optional. Array of image files to add.
-- videos - Optional. Array of video files to add.
-- documents - Optional. Array of document files to add.
-- coverImage - Optional. Single cover image file to replace current.
+- images - Optional. Array of image files (Max: 10). Each image must not exceed 10 MB in size.
+- videos - Optional. Array of video files (Max: 5). Each video must not exceed 100 MB in size.
+- documents - Optional. Array of document files (Max: 5). Each document must not exceed 10 MB in size.
+- coverImage - Optional. Single cover image file (Max: 1). CoverImage must not exceed 10 MB in size.
 ```
+
+**Note:** We only store the media keys for images, videos, cover images, and documents. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
+**Example:**      
+```
+mediaBaseUrl = https://d1dswspz4uioax.cloudfront.net   // Retrieved from the Sahal Info API               
+imageKey = any-media-key..........                     // Retrieved from the funding initiative                
+imageUrl = https://d1dswspz4uioax.cloudfront.net/any-media-key..........
+```
+
 
 Response:
 ```json
