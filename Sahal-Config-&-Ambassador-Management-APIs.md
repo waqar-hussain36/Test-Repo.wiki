@@ -251,7 +251,6 @@ To view the detailed response schema, please visit the [Swagger Documentation](h
 - `id` *(number, required)*: The unique database `id` of the UserAccount entity being promoted.
 - `ambassadorTier` *(enum, required)*: The specific tier the user is being assigned to. 
   - Accepted values: `tier_1`, `tier_2`, `tier_3`, `tier_4`, `elite`
-- `referralCode`, *(number, optional)*: Assign referral code manually
 
 **Example Payload:**
 ```json
