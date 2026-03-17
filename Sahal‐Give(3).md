@@ -6,7 +6,7 @@ Funding initiatives (such as a campaign or project) manage charitable goals alon
 ### Admin APIs
 
 #### Create Funding Initiative
-**Description**: Creates a new funding initiative (such as a campaign or project) along with its associated wallet addresses, funds breakdown, and optional media uploads (images, videos, documents, cover image).                 
+**Description**: Creates a new funding initiative (such as a campaign or project) along with its associated wallet addresses, funds breakdown, and optional media uploads (images, videos, transparencyDocs, cover image).                 
 API: `{{baseUrl}}/admin/sahal/give/funding/initiative`     
 Method: POST.  
 Auth: AdminAuthGuard (Authorization header).      
@@ -36,11 +36,11 @@ Media Uploads (Form-Data Files):
 ```
 - images - Optional. Array of image files (Max: 10). Each image must not exceed 10 MB in size.
 - videos - Optional. Array of video files (Max: 5). Each video must not exceed 100 MB in size.
-- documents - Optional. Array of document files (Max: 5). Each document must not exceed 10 MB in size.
+- transparencyDocs - Optional. Array of transparencyDocs files (Max: 5). Each document must not exceed 10 MB in size.
 - coverImage - Required. Single cover image file (Max: 1). CoverImage must not exceed 10 MB in size.
 ```
 
-**Note:** We only store the media keys for images, videos, cover images, and documents. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
+**Note:** We only store the media keys for images, videos, cover images, and transparencyDocs. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
 **Example:**      
 ```
 mediaBaseUrl = https://d1dswspz4uioax.cloudfront.net   // Retrieved from the Sahal Info API               
@@ -73,7 +73,7 @@ Response:
                     ............
                 ]
             },
-            "documents": [
+            "transparencyDocs": [
                 {
                     "key": "Referral & Ambassador Program.pdf-1773214569824",
                     "name": "Referral & Ambassador Program.pdf",
@@ -149,7 +149,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 
 #### Get Funding Initiatives
 **Description**: Lists all funding initiatives with their related data (donation types, wallets), supporting optional filtering, searching, and pagination.           
-**Note:** We only store the media keys for images, videos, cover images, and documents. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
+**Note:** We only store the media keys for images, videos, cover images, and transparencyDocs. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
 **Example:**      
 ```
 mediaBaseUrl = https://d1dswspz4uioax.cloudfront.net   // Retrieved from the Sahal Info API               
@@ -205,7 +205,7 @@ Response:
                         ..............
                     ]
                 },
-                "documents": [
+                "transparencyDocs": [
                     {
                         "key": "Referral & Ambassador Program.pdf-1773214569824",
                         "name": "Referral & Ambassador Program.pdf",
@@ -305,11 +305,11 @@ Media Uploads (Form-Data Files):
 ```
 - images - Optional. Array of image files (Max: 10). Each image must not exceed 10 MB in size.
 - videos - Optional. Array of video files (Max: 5). Each video must not exceed 100 MB in size.
-- documents - Optional. Array of document files (Max: 5). Each document must not exceed 10 MB in size.
+- transparencyDocs - Optional. Array of transparencyDocs files (Max: 5). Each document must not exceed 10 MB in size.
 - coverImage - Optional. Single cover image file (Max: 1). CoverImage must not exceed 10 MB in size.
 ```
 
-**Note:** We only store the media keys for images, videos, cover images, and documents. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
+**Note:** We only store the media keys for images, videos, cover images, and transparencyDocs. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
 **Example:**      
 ```
 mediaBaseUrl = https://d1dswspz4uioax.cloudfront.net   // Retrieved from the Sahal Info API               
@@ -347,7 +347,7 @@ Response:
                     ...............
                 ]
             },
-            "documents": [
+            "transparencyDocs": [
                 {
                     "key": "Referral & Ambassador Program.pdf-1773214569824",
                     "name": "Referral & Ambassador Program.pdf",
@@ -456,7 +456,7 @@ Payload (Query):
                         ...............
                     ]
                 },
-                "documents": [
+                "transparencyDocs": [
                     {
                         "key": "Referral & Ambassador Program.pdf-1773214569824",
                         "name": "Referral & Ambassador Program.pdf",
@@ -639,7 +639,7 @@ Response:
               ............
             ]
           },
-          "documents": null,
+          "transparencyDocs": null,
           "fundsBreakdown": null,
           "type": "CAMPAIGN",
           "createdAt": "2026-03-01T09:50:41.802Z",
