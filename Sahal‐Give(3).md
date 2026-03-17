@@ -398,14 +398,8 @@ Response:
                         "isActive": true,
                         "logoUrl": null,
                         "rank": 0,
-                        "createdAt": "2026-02-12T06:29:34.603Z",
-                        "updatedAt": "2026-02-12T06:29:34.603Z",
-                        "deletedAt": null
                     },
                     "id": 10,
-                    "createdAt": "2026-03-06T09:01:33.522Z",
-                    "updatedAt": "2026-03-11T08:00:37.185Z",
-                    "deletedAt": null
                 },
                 {
                     "donationTypeId": {
@@ -416,18 +410,11 @@ Response:
                         "isActive": true,
                         "logoUrl": null,
                         "rank": 0,
-                        "createdAt": "2026-02-12T08:06:11.290Z",
-                        "updatedAt": "2026-02-12T08:06:11.290Z",
-                        "deletedAt": null
                     },
                     "id": 14,
-                    "createdAt": "2026-03-11T07:45:31.585Z",
-                    "updatedAt": "2026-03-11T08:00:37.185Z",
-                    "deletedAt": null
                 }
             ],
             "createdAt": "2026-03-01T09:50:41.802Z",
-            "updatedAt": "2026-03-11T07:36:09.817Z",
             "orgId": {
                 "id": 2,
                 "name": "organization 1",
@@ -436,8 +423,6 @@ Response:
                 "slug": "organization-1",
                 "contactEmail": null,
                 "isActive": true,
-                "createdAt": "2026-02-12T10:03:02.171Z",
-                "updatedAt": "2026-02-13T06:59:47.627Z"
             },
             "walletAddresses": [
                 {
@@ -446,8 +431,6 @@ Response:
                     "chainType": "svm",
                     "label": null,
                     "isActive": true,
-                    "createdAt": "2026-03-03T04:40:46.425Z",
-                    "updatedAt": "2026-03-03T04:42:50.947Z"
                 },
                 {
                     "id": 8,
@@ -455,8 +438,6 @@ Response:
                     "chainType": "evm",
                     "label": null,
                     "isActive": false,
-                    "createdAt": "2026-03-01T09:50:41.802Z",
-                    "updatedAt": "2026-03-03T05:26:03.364Z"
                 }
             ]
         }
