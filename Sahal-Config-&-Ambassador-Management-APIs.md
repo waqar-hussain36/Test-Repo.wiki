@@ -139,7 +139,65 @@ To view the detailed response schema, please visit the [Swagger Documentation](h
 
 ---
 
-# User         
+# User     
+## User APIs         
+### Get Referral Stats
+- **Description:** Returns the current user's referral statistics (e.g., number of referred users, total earnings).        
+**NOTE:**         
+`ambassadorTier` is returned for `AMBASSADOR` referral types; otherwise, `referralLevels` info is returned in the response.”.            
+
+API: `{{baseUrl}}/user/referral/stats`              
+Method: `GET`                         
+Auth: `UserAuthGuard` (Authorization header)           
+
+**Response:**
+```json
+{
+    "message": "Referral stats",
+    "data": {
+        "referralType": "AMBASSADOR",
+        "referralCode": "fzmihpbenv4b",
+        "customReferralCode": "customReferralCode",
+        "referralLevels": { // Returned when referralType is SIMPLE
+            "level_1": 10
+            "level_2": 5
+            "level_3": 2
+        }
+        "ambassadorTier": { // Returned when referralType is AMBASSADOR
+            "currentTier": {
+                "tierName": "tier_1",
+                "commission": 10,
+                "maxTierLimitUsd": 1000
+            },
+            "nextTier": {
+                "tierName": "tier_2",
+                "commission": 20,
+                "maxTierLimitUsd": 2
+            }
+        },
+        "allowAmbReq": false,
+        "earningSummary": {
+            "totalEarnedUSD": 0,
+            "totalWithdrawnUSD": 0,
+            "totalInProcessWithdrawalUSD": 0,
+            "withdrawableUSD": 0,
+            "pendingConversionsByToken": []
+        },
+        "referredUsers": {
+            "total": 13,
+            "users": [
+                {
+                    "userAccountId": "Iy***Uly",
+                    "createdAt": "2026-03-16T10:23:49.312Z"
+                },
+                 ......
+            ]
+        }
+    },
+    "status": 200
+}
+```     
+To view the detailed response schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_getReferralStats)
 
 ## Admin APIs
 
@@ -283,4 +341,4 @@ To view the detailed response schema, please visit the [Swagger Documentation](h
 }
 ```
 
-To view the detailed response schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_markReferralAccountAsAmbassador)   
+To view the detailed response schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User%20Admin/AdminController_markReferralAccountAsAmbassador)  
