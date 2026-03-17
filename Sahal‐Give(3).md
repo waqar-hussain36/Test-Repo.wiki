@@ -70,17 +70,7 @@ Response:
                     {
                         "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
                     },
-                    {
-                        "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
-                        "caption": "2"
-                    },
-                    {
-                        "key": "1689918098465images.jpg-1772446463771",
-                        "caption": "caption added"
-                    },
-                    {
-                        "key": "1689918098465images.jpg-1772523798544"
-                    }
+                    ............
                 ]
             },
             "documents": [
@@ -88,7 +78,8 @@ Response:
                     "key": "Referral & Ambassador Program.pdf-1773214569824",
                     "name": "Referral & Ambassador Program.pdf",
                     "mimeType": "application/pdf"
-                }
+                },
+                ...........
             ],
             "fundsBreakdown": {
                 "Clean Water": 40
@@ -118,7 +109,8 @@ Response:
                         "rank": 0,
                     },
                     "id": 14,
-                }
+                },
+                ..........
             ],
             "createdAt": "2026-03-01T09:50:41.802Z",
             "orgId": {
@@ -144,7 +136,8 @@ Response:
                     "chainType": "evm",
                     "label": null,
                     "isActive": false,
-                }
+                },
+                 ...........
             ]
         }
     },
@@ -209,24 +202,7 @@ Response:
                         {
                             "key": "1773397923102-Screenshot 2026-03-12 at 11.31.30 AM.png}"
                         },
-                        {
-                            "key": "1773398027763-Screenshot 2026-03-13 at 7.24.10 AM.png"
-                        },
-                        {
-                            "key": "1773398027790-Screenshot 2026-03-12 at 11.31.30 AM.png"
-                        },
-                        {
-                            "key": "1773560998539-Screenshot 2026-02-27 at 11.58.35 AM.png"
-                        },
-                        {
-                            "key": "1773560998576-Screenshot 2026-03-02 at 9.59.18 AM.png"
-                        },
-                        {
-                            "key": "1773560998582-Screenshot 2026-03-05 at 2.55.30 PM.png"
-                        },
-                        {
-                            "key": "1773560998601-Screenshot 2026-03-05 at 11.55.49 AM.png"
-                        }
+                        ..............
                     ]
                 },
                 "documents": [
@@ -368,13 +344,7 @@ Response:
                         "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
                         "caption": "2"
                     },
-                    {
-                        "key": "1689918098465images.jpg-1772446463771",
-                        "caption": "caption added"
-                    },
-                    {
-                        "key": "1689918098465images.jpg-1772523798544"
-                    }
+                    ...............
                 ]
             },
             "documents": [
@@ -412,7 +382,8 @@ Response:
                         "rank": 0,
                     },
                     "id": 14,
-                }
+                },
+                 .................
             ],
             "createdAt": "2026-03-01T09:50:41.802Z",
             "orgId": {
@@ -482,24 +453,7 @@ Payload (Query):
                         {
                             "key": "1773397923102-Screenshot 2026-03-12 at 11.31.30 AM.png}"
                         },
-                        {
-                            "key": "1773398027763-Screenshot 2026-03-13 at 7.24.10 AM.png"
-                        },
-                        {
-                            "key": "1773398027790-Screenshot 2026-03-12 at 11.31.30 AM.png"
-                        },
-                        {
-                            "key": "1773560998539-Screenshot 2026-02-27 at 11.58.35 AM.png"
-                        },
-                        {
-                            "key": "1773560998576-Screenshot 2026-03-02 at 9.59.18 AM.png"
-                        },
-                        {
-                            "key": "1773560998582-Screenshot 2026-03-05 at 2.55.30 PM.png"
-                        },
-                        {
-                            "key": "1773560998601-Screenshot 2026-03-05 at 11.55.49 AM.png"
-                        }
+                        ...............
                     ]
                 },
                 "documents": [
@@ -682,11 +636,7 @@ Response:
                 "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
                 "caption": "2"
               },
-              {
-                "key": "1689918098465images.jpg-1772446463771",
-                "caption": "caption added"
-              },
-              { "key": "1689918098465images.jpg-1772523798544" }
+              ............
             ]
           },
           "documents": null,
