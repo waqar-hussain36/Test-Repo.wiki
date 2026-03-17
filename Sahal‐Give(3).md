@@ -749,9 +749,9 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 
 # Referral Module       
 ### Get Referral Stats
-- **Description:** Returns the current user's referral statistics (e.g., number of referred users, total earnings).
+- **Description:** Returns the current user's referral statistics (e.g., number of referred users, total earnings).        
 **NOTE:**         
-`ambassadorTier` is returned for `AMBASSADOR` referral types; otherwise, `referralLevels` is returned.            
+`ambassadorTier` is returned for `AMBASSADOR` referral types; otherwise, `referralLevels` is returned in the response.            
 
 API: `{{baseUrl}}/user/referral/stats`              
 Method: `GET`                         
@@ -765,12 +765,12 @@ Auth: `UserAuthGuard` (Authorization header)
         "referralType": "AMBASSADOR",
         "referralCode": "fzmihpbenv4b",
         "customReferralCode": "customReferralCode",
-        "referralLevels": {
+        "referralLevels": { // Returned when referralType is SIMPLE
             "level_1": 10
             "level_2": 5
             "level_3": 2
         }
-        "ambassadorTier": {
+        "ambassadorTier": { // returned when referralType is AMBASSADOR
             "currentTier": {
                 "tierName": "tier_1",
                 "commission": 10,
@@ -797,7 +797,7 @@ Auth: `UserAuthGuard` (Authorization header)
                     "userAccountId": "Iy***Uly",
                     "createdAt": "2026-03-16T10:23:49.312Z"
                 },
-                `......`
+                 ......
             ]
         }
     },
