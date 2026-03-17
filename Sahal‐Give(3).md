@@ -623,8 +623,17 @@ Response:
               ............
             ]
           },
-          "transparencyDocs": null,
-          "fundsBreakdown": null,
+           "transparencyDocs": [
+                {
+                    "key": "Referral & Ambassador Program.pdf-1773214569824",
+                    "name": "Referral & Ambassador Program.pdf",
+                    "mimeType": "application/pdf"
+                },
+                ...........
+            ],
+            "fundsBreakdown": {
+                "Clean Water": 40
+            },
           "type": "CAMPAIGN",
           "createdAt": "2026-03-01T09:50:41.802Z",
           "orgId": {
