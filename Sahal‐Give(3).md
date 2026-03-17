@@ -104,14 +104,8 @@ Response:
                         "isActive": true,
                         "logoUrl": null,
                         "rank": 0,
-                        "createdAt": "2026-02-12T06:29:34.603Z",
-                        "updatedAt": "2026-02-12T06:29:34.603Z",
-                        "deletedAt": null
                     },
                     "id": 10,
-                    "createdAt": "2026-03-06T09:01:33.522Z",
-                    "updatedAt": "2026-03-11T08:00:37.185Z",
-                    "deletedAt": null
                 },
                 {
                     "donationTypeId": {
@@ -122,18 +116,11 @@ Response:
                         "isActive": true,
                         "logoUrl": null,
                         "rank": 0,
-                        "createdAt": "2026-02-12T08:06:11.290Z",
-                        "updatedAt": "2026-02-12T08:06:11.290Z",
-                        "deletedAt": null
                     },
                     "id": 14,
-                    "createdAt": "2026-03-11T07:45:31.585Z",
-                    "updatedAt": "2026-03-11T08:00:37.185Z",
-                    "deletedAt": null
                 }
             ],
             "createdAt": "2026-03-01T09:50:41.802Z",
-            "updatedAt": "2026-03-11T07:36:09.817Z",
             "orgId": {
                 "id": 2,
                 "name": "organization 1",
@@ -142,8 +129,6 @@ Response:
                 "slug": "organization-1",
                 "contactEmail": null,
                 "isActive": true,
-                "createdAt": "2026-02-12T10:03:02.171Z",
-                "updatedAt": "2026-02-13T06:59:47.627Z"
             },
             "walletAddresses": [
                 {
@@ -152,8 +137,6 @@ Response:
                     "chainType": "svm",
                     "label": null,
                     "isActive": true,
-                    "createdAt": "2026-03-03T04:40:46.425Z",
-                    "updatedAt": "2026-03-03T04:42:50.947Z"
                 },
                 {
                     "id": 8,
@@ -161,8 +144,6 @@ Response:
                     "chainType": "evm",
                     "label": null,
                     "isActive": false,
-                    "createdAt": "2026-03-01T09:50:41.802Z",
-                    "updatedAt": "2026-03-03T05:26:03.364Z"
                 }
             ]
         }
@@ -217,24 +198,34 @@ Response:
                 "isActive": true,
                 "goalAmountUsd": 1000,
                 "startAt": "2026-03-01T00:00:00.000Z",
-                "endAt": "2026-03-01T00:00:00.000Z",
+                "endAt": null,
                 "link": null,
-                "coverImage": "https://example.com/flood-relief",
+                "coverImage": "1773558489956-Screenshot 2026-03-13 at 7.24.10 AM.png",
                 "media": {
                     "images": [
                         {
-                            "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
+                            "key": "1773397923079-Screenshot 2026-03-13 at 7.24.10 AM.png}"
                         },
                         {
-                            "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
-                            "caption": "2"
+                            "key": "1773397923102-Screenshot 2026-03-12 at 11.31.30 AM.png}"
                         },
                         {
-                            "key": "1689918098465images.jpg-1772446463771",
-                            "caption": "caption added"
+                            "key": "1773398027763-Screenshot 2026-03-13 at 7.24.10 AM.png"
                         },
                         {
-                            "key": "1689918098465images.jpg-1772523798544"
+                            "key": "1773398027790-Screenshot 2026-03-12 at 11.31.30 AM.png"
+                        },
+                        {
+                            "key": "1773560998539-Screenshot 2026-02-27 at 11.58.35 AM.png"
+                        },
+                        {
+                            "key": "1773560998576-Screenshot 2026-03-02 at 9.59.18 AM.png"
+                        },
+                        {
+                            "key": "1773560998582-Screenshot 2026-03-05 at 2.55.30 PM.png"
+                        },
+                        {
+                            "key": "1773560998601-Screenshot 2026-03-05 at 11.55.49 AM.png"
                         }
                     ]
                 },
@@ -257,31 +248,27 @@ Response:
                     "description": "description",
                     "contactEmail": null,
                     "logoUrl": null,
-                    "isActive": true,
+                    "isActive": true
                 },
                 "initiativeDonationTypes": [
                     {
                         "id": 14,
-                        "createdAt": "2026-03-11T12:45:31.58538",
-                        "updatedAt": "2026-03-11T13:00:37.185057",
                         "donationTypeId": {
                             "id": 4,
                             "name": "zakat",
                             "slug": "zakat-al-fiter",
                             "description": "description",
-                            "isActive": true,
+                            "isActive": true
                         }
                     },
                     {
                         "id": 10,
-                        "createdAt": "2026-03-06T14:01:33.522785",
-                        "updatedAt": "2026-03-11T13:00:37.185057",
                         "donationTypeId": {
                             "id": 3,
                             "name": "zakat",
                             "slug": "zakata",
                             "description": "description",
-                            "isActive": true,
+                            "isActive": true
                         }
                     }
                 ],
@@ -291,7 +278,7 @@ Response:
                         "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
                         "chainType": "svm",
                         "label": null,
-                        "isActive": true,
+                        "isActive": true
                     }
                 ],
                 "total": {
@@ -491,18 +478,6 @@ Auth: `UserAuthGuard` (Authorization header)
 Payload (Query):
 ```
 {
-  pageNum: number // optional, default: 0
-  pageSize: number // optional, default: 10
-  orgId: number // optional
-  type: string // optional, CAMPAIGN or PROJECT
-  chainType: string // optional, evm or svm
-  search: string // optional, search by title, slug, org name, or wallet address
-}
-```
-
-Response:
-```json
-{
     "message": "Funding initiatives listed successfully",
     "data": {
         "fundingInitiatives": [
@@ -515,24 +490,34 @@ Response:
                 "isActive": true,
                 "goalAmountUsd": 1000,
                 "startAt": "2026-03-01T00:00:00.000Z",
-                "endAt": "2026-03-01T00:00:00.000Z",
+                "endAt": null,
                 "link": null,
-                "coverImage": "https://example.com/flood-relief",
+                "coverImage": "1773558489956-Screenshot 2026-03-13 at 7.24.10 AM.png",
                 "media": {
                     "images": [
                         {
-                            "key": "Screenshot 2026-02-26 at 10.33.23 AM.png-1772358651678"
+                            "key": "1773397923079-Screenshot 2026-03-13 at 7.24.10 AM.png}"
                         },
                         {
-                            "key": "Screenshot 2026-02-26 at 12.40.10 PM.png-1772358651681",
-                            "caption": "2"
+                            "key": "1773397923102-Screenshot 2026-03-12 at 11.31.30 AM.png}"
                         },
                         {
-                            "key": "1689918098465images.jpg-1772446463771",
-                            "caption": "caption added"
+                            "key": "1773398027763-Screenshot 2026-03-13 at 7.24.10 AM.png"
                         },
                         {
-                            "key": "1689918098465images.jpg-1772523798544"
+                            "key": "1773398027790-Screenshot 2026-03-12 at 11.31.30 AM.png"
+                        },
+                        {
+                            "key": "1773560998539-Screenshot 2026-02-27 at 11.58.35 AM.png"
+                        },
+                        {
+                            "key": "1773560998576-Screenshot 2026-03-02 at 9.59.18 AM.png"
+                        },
+                        {
+                            "key": "1773560998582-Screenshot 2026-03-05 at 2.55.30 PM.png"
+                        },
+                        {
+                            "key": "1773560998601-Screenshot 2026-03-05 at 11.55.49 AM.png"
                         }
                     ]
                 },
@@ -555,31 +540,27 @@ Response:
                     "description": "description",
                     "contactEmail": null,
                     "logoUrl": null,
-                    "isActive": true,
+                    "isActive": true
                 },
                 "initiativeDonationTypes": [
                     {
                         "id": 14,
-                        "createdAt": "2026-03-11T12:45:31.58538",
-                        "updatedAt": "2026-03-11T13:00:37.185057",
                         "donationTypeId": {
                             "id": 4,
                             "name": "zakat",
                             "slug": "zakat-al-fiter",
                             "description": "description",
-                            "isActive": true,
+                            "isActive": true
                         }
                     },
                     {
                         "id": 10,
-                        "createdAt": "2026-03-06T14:01:33.522785",
-                        "updatedAt": "2026-03-11T13:00:37.185057",
                         "donationTypeId": {
                             "id": 3,
                             "name": "zakat",
                             "slug": "zakata",
                             "description": "description",
-                            "isActive": true,
+                            "isActive": true
                         }
                     }
                 ],
@@ -589,7 +570,7 @@ Response:
                         "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
                         "chainType": "svm",
                         "label": null,
-                        "isActive": true,
+                        "isActive": true
                     }
                 ],
                 "total": {
