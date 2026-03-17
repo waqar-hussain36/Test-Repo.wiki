@@ -24,7 +24,7 @@ This endpoint assigns a personalized referral code to the user's account. The sy
 ### Attributes and Validation
 | Attribute | Type | Description | Validation Rules |
 | :--- | :--- | :--- | :--- |
-| `customReferralCode` | `string` | The personalized referral string desired by the user. | • Required<br>• 12 to 20 characters<br>• Alphanumeric and special characters<br>• No spaces allowed |
+| `customReferralCode` | `string` | The personalized referral string desired by the user. | • Required<br>• 3 to 20 characters<br>• Alphanumeric and special characters<br>• No spaces allowed |
 
 ---
 
