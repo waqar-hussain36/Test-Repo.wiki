@@ -475,28 +475,15 @@ Payload (Query):
                     "description": "description",
                     "contactEmail": null,
                     "logoUrl": null,
-                    "isActive": true
                 },
                 "initiativeDonationTypes": [
                     {
-                        "id": 14,
-                        "donationTypeId": {
-                            "id": 4,
-                            "name": "zakat",
-                            "slug": "zakat-al-fiter",
-                            "description": "description",
-                            "isActive": true
-                        }
+                        "name": "zakat",
+                        "slug": "zakat-al-fiter",
                     },
                     {
-                        "id": 10,
-                        "donationTypeId": {
-                            "id": 3,
-                            "name": "zakat",
-                            "slug": "zakata",
-                            "description": "description",
-                            "isActive": true
-                        }
+                        "name": "zakat",
+                        "slug": "zakata",
                     }
                 ],
                 "walletAddresses": [
@@ -505,7 +492,6 @@ Payload (Query):
                         "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
                         "chainType": "svm",
                         "label": null,
-                        "isActive": true
                     }
                 ],
                 "total": {
@@ -611,8 +597,6 @@ Response:
           "id": 11,
           "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
           "chainType": "svm",
-          "isActive": true,
-          "createdAt": "2026-03-03T04:40:46.425Z"
         },
         "orgDonationTypeId": null,
         "fundingInitiativeId": {
@@ -648,27 +632,16 @@ Response:
             "name": "organization 1",
             "description": "description",
             "slug": "organization-1",
-            "isActive": true,
             "link": null,
             "logoUrl": null,
-            "createdAt": "2026-02-12T10:03:02.171Z"
           },
           "fundingInitiativeTypes": [
             {
               "id": 10,
-              "createdAt": "2026-03-06T09:01:33.522Z",
-              "updatedAt": "2026-03-06T09:01:46.509Z",
-              "deletedAt": null,
               "donationTypeId": {
                 "id": 3,
                 "slug": "zakata",
                 "name": "zakat",
-                "description": "description",
-                "isActive": true,
-                "logoUrl": null,
-                "createdAt": "2026-02-12T06:29:34.603Z",
-                "updatedAt": "2026-02-12T06:29:34.603Z",
-                "deletedAt": null
               }
             }
           ]
@@ -684,7 +657,6 @@ Response:
           "isEnabled": true,
           "shariahTokenId": 183,
           "tokenType": "SYSTEM",
-          "createdAt": "2025-08-21T14:25:00.734Z"
         },
         "gasFeeTokenId": null
       }
@@ -696,61 +668,3 @@ Response:
 ```
 
 To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Sahal%20Give%20User%20Donation/UserDonationController_getUserDonations)
-
-# Referral Module       
-### Get Referral Stats
-- **Description:** Returns the current user's referral statistics (e.g., number of referred users, total earnings).        
-**NOTE:**         
-`ambassadorTier` is returned for `AMBASSADOR` referral types; otherwise, `referralLevels` is returned in the response.            
-
-API: `{{baseUrl}}/user/referral/stats`              
-Method: `GET`                         
-Auth: `UserAuthGuard` (Authorization header)           
-
-**Response:**
-```json
-{
-    "message": "Referral stats",
-    "data": {
-        "referralType": "AMBASSADOR",
-        "referralCode": "fzmihpbenv4b",
-        "customReferralCode": "customReferralCode",
-        "referralLevels": { // Returned when referralType is SIMPLE
-            "level_1": 10
-            "level_2": 5
-            "level_3": 2
-        }
-        "ambassadorTier": { // returned when referralType is AMBASSADOR
-            "currentTier": {
-                "tierName": "tier_1",
-                "commission": 10,
-                "maxTierLimitUsd": 1000
-            },
-            "nextTier": {
-                "tierName": "tier_2",
-                "commission": 20,
-                "maxTierLimitUsd": 2
-            }
-        },
-        "allowAmbReq": false,
-        "earningSummary": {
-            "totalEarnedUSD": 0,
-            "totalWithdrawnUSD": 0,
-            "totalInProcessWithdrawalUSD": 0,
-            "withdrawableUSD": 0,
-            "pendingConversionsByToken": []
-        },
-        "referredUsers": {
-            "total": 13,
-            "users": [
-                {
-                    "userAccountId": "Iy***Uly",
-                    "createdAt": "2026-03-16T10:23:49.312Z"
-                },
-                 ......
-            ]
-        }
-    },
-    "status": 200
-}
-```
