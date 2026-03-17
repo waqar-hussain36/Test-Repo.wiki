@@ -250,7 +250,6 @@ Response:
                 },
                 "type": "CAMPAIGN",
                 "createdAt": "2026-03-01T09:50:41.802Z",
-                "updatedAt": "2026-03-11T07:36:09.817Z",
                 "orgId": {
                     "id": 2,
                     "name": "organization 1",
@@ -259,8 +258,6 @@ Response:
                     "contactEmail": null,
                     "logoUrl": null,
                     "isActive": true,
-                    "createdAt": "2026-02-12T15:03:02.171",
-                    "updatedAt": "2026-02-13T11:59:47.627"
                 },
                 "initiativeDonationTypes": [
                     {
@@ -273,8 +270,6 @@ Response:
                             "slug": "zakat-al-fiter",
                             "description": "description",
                             "isActive": true,
-                            "createdAt": "2026-02-12T13:06:11.290168",
-                            "updatedAt": "2026-02-12T13:06:11.290168"
                         }
                     },
                     {
@@ -287,8 +282,6 @@ Response:
                             "slug": "zakata",
                             "description": "description",
                             "isActive": true,
-                            "createdAt": "2026-02-12T11:29:34.603",
-                            "updatedAt": "2026-02-12T11:29:34.603"
                         }
                     }
                 ],
@@ -299,8 +292,6 @@ Response:
                         "chainType": "svm",
                         "label": null,
                         "isActive": true,
-                        "createdAt": "2026-03-03T09:40:46.425074",
-                        "updatedAt": "2026-03-03T09:42:50.947478"
                     }
                 ],
                 "total": {
@@ -557,7 +548,6 @@ Response:
                 },
                 "type": "CAMPAIGN",
                 "createdAt": "2026-03-01T09:50:41.802Z",
-                "updatedAt": "2026-03-11T07:36:09.817Z",
                 "orgId": {
                     "id": 2,
                     "name": "organization 1",
@@ -566,8 +556,6 @@ Response:
                     "contactEmail": null,
                     "logoUrl": null,
                     "isActive": true,
-                    "createdAt": "2026-02-12T15:03:02.171",
-                    "updatedAt": "2026-02-13T11:59:47.627"
                 },
                 "initiativeDonationTypes": [
                     {
@@ -580,8 +568,6 @@ Response:
                             "slug": "zakat-al-fiter",
                             "description": "description",
                             "isActive": true,
-                            "createdAt": "2026-02-12T13:06:11.290168",
-                            "updatedAt": "2026-02-12T13:06:11.290168"
                         }
                     },
                     {
@@ -594,8 +580,6 @@ Response:
                             "slug": "zakata",
                             "description": "description",
                             "isActive": true,
-                            "createdAt": "2026-02-12T11:29:34.603",
-                            "updatedAt": "2026-02-12T11:29:34.603"
                         }
                     }
                 ],
@@ -606,8 +590,6 @@ Response:
                         "chainType": "svm",
                         "label": null,
                         "isActive": true,
-                        "createdAt": "2026-03-03T09:40:46.425074",
-                        "updatedAt": "2026-03-03T09:42:50.947478"
                     }
                 ],
                 "total": {
