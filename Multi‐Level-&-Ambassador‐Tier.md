@@ -157,6 +157,7 @@ Auth: `UserAuthGuard` (Authorization header)
     "data": {
         "referralType": "AMBASSADOR",
         "referralCode": "fzmihpbenv4b",
+        "successfulReferrals": 2,
         "customReferralCode": "customReferralCode",
         "referralLevels": { // Returned when referralType is SIMPLE
             "level_1": 10
