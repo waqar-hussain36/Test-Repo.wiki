@@ -210,6 +210,17 @@ A critical design aspect of this feature is that **both the system-generated `re
 - **Personalization:** Once a `customReferralCode` is set, users can share this more memorable string. The platform's logic seamlessly recognizes both codes during the registration of new referees.
 - **One-Time Assignment:** To ensure stability in the referral network, a user can set their `customReferralCode` **only once**. It cannot be modified after successful assignment.
 
+**Note:**
+* The `referralCode` field will contain a system-generated value.
+
+* The `customReferralCode` field will initially be null.
+
+* The frontend may allow users to set a custom referral code only if the `customReferralCode` is null.
+
+* Once a custom referral code has been set, it cannot be modified again.
+
+* The frontend should display the `customReferralCode` if it is available, otherwise it should display the `referralCode`.
+
 ---
 ### Endpoint Specification
 API Endpoint: `{{baseUrl}}/user/custom/referral/code`  
