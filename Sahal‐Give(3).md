@@ -422,7 +422,15 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### User APIs
 
 #### Get Active Funding Initiatives
-**Description**: Fetches a list of active funding initiatives available for user donation, along with related wallet addresses.      
+**Description**: Fetches a list of active funding initiatives available for user donation, along with related wallet addresses.     
+
+**Note:** We only store the media keys for images, videos, cover images, and transparencyDocs. The base URL is provided through the Sahal Info API `({{baseUrl}}/sahalinfo)` under the sahalGive object. To construct the full media URL, you need to combine the base URL with the media key.        
+**Example:**      
+```
+mediaBaseUrl = https://d1dswspz4uioax.cloudfront.net   // Retrieved from the Sahal Info API               
+imageKey = any-media-key..........                     // Retrieved from the funding initiative                
+imageUrl = https://d1dswspz4uioax.cloudfront.net/any-media-key..........                         
+``` 
 API: `{{baseUrl}}/sahal/give/funding/initiative`         
 Method: `GET`                          
 Auth: `UserAuthGuard` (Authorization header)          
