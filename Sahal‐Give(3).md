@@ -430,6 +430,18 @@ Auth: `UserAuthGuard` (Authorization header)
 Payload (Query):
 ```
 {
+  pageNum: number // optional, default: 0
+  pageSize: number // optional, default: 10
+  orgId: number // optional
+  type: string // optional, CAMPAIGN or PROJECT
+  chainType: string // optional, evm or svm
+  search: string // optional, search by title, slug, org name, or wallet address
+}
+```
+
+****Response:****      
+```
+{
     "message": "Funding initiatives listed successfully",
     "data": {
         "fundingInitiatives": [
