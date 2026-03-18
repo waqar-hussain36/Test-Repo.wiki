@@ -222,22 +222,22 @@ A critical design aspect of this feature is that **both the system-generated `re
 * The frontend should display the `customReferralCode` if it is available, otherwise it should display the `referralCode`.
 
 ---
-### Endpoint Specification
+**Endpoint Specification**        
 API Endpoint: `{{baseUrl}}/user/custom/referral/code`  
 **Method:** `PUT`  
 **Authentication:** Required (User CallSecret)
 
-### Description
+**Description**         
 This endpoint assigns a personalized referral code to the user's account. The system validates that the proposed code is unique across all existing standard and custom referral codes in the platform.
 
-### Attributes and Validation
+**Attributes and Validation**            
 | Attribute | Type | Description | Validation Rules |
 | :--- | :--- | :--- | :--- |
 | `customReferralCode` | `string` | The personalized referral string desired by the user. | • Required<br>• 3 to 20 characters<br>• Alphanumeric and special characters<br>• No spaces allowed |
 
 ---
 
-### Request Payload Example
+**Request Payload Example**           
 ```json
 {
   "customReferralCode": "Satoshi_2024"
