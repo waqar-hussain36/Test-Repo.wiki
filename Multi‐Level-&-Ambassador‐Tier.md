@@ -201,10 +201,10 @@ To view the detailed response schema, please visit the [Swagger Documentation](h
 
 ### Set Custom Referral Code API
 
-## Overview
+**Overview**         
 The Sahal Wallet platform now supports **Custom Referral Codes**, allowing users to personalize their referral identity. This feature coexists with the system-generated random referral codes to provide flexibility while maintaining robust tracking.
 
-### Coexistence of Referral Codes
+**Coexistence of Referral Codes**          
 A critical design aspect of this feature is that **both the system-generated `referralCode` and the user-defined `customReferralCode` are valid identifiers for the platform's referral system.** 
 - **Legacy Support:** The original, randomly assigned `referralCode` remains active and can still be used to refer new users.
 - **Personalization:** Once a `customReferralCode` is set, users can share this more memorable string. The platform's logic seamlessly recognizes both codes during the registration of new referees.
