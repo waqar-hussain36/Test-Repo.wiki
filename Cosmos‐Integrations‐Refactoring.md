@@ -1,17 +1,13 @@
-# Cosmos Integrations Refactoring
-
-## Gasless Transactions (Cosmos Module)
-
-### User APIs
-
-#### **Issue Fee Grant**
+# **Cosmos Integrations Refactoring**            
+# User APIs                
+## Gasless Transactions (Cosmos Module)                      
+### **Issue Fee Grant**            
 **Description**: Issues a fee grant to enable gasless transactions on Cosmos-based chains. The relayer pays transaction fees on behalf of the user for a limited time.                 
 
 **API**: `{{baseUrl}}/cosmos/fee/grant`                              
 **Method**: `POST`                          
          
 **Payload Changes**:                                                                
-* sourceChainId -> blockChain
 
 * msgTYPE -> msgType
 
@@ -21,171 +17,11 @@
 * Response is same as before
 
 ---
+## Sahal Earn           
 
-## Sahal Earn                 
-
-### Admin APIs                                   
-
-* Main controller route is changed from `sahal-earn` to `sahal/earn`               
-* Old route `{{baseUrl}}/admin/sahal-earn` is changed to `{{baseUrl}}/admin/sahal/earn`               
-
-#### **Get All Validators**                   
-**Description**: Retrieves all staking validators for a supported chain.               
- 
-**API**: `{{baseUrl}}/admin/sahal/earn/validators`                
-**Method**: `GET`                   
-**Response Changes**:                                                               
-* chainId -> blockChain // enum       
-
-* chainIdString -> chainId // enum                  
-
-**Latest Response:**        
-```
-{
-    message: 'Validator providers retrieved successfully',
-    status: 200,
-    data: [
-      {
-        providerId: 'ethicalnode',
-        blockChain: 118,                      // old was chainId
-        chainId: 'cosmoshub-4',               // old was chainIdString
-        validatorAPR: 16.08914103627024,
-        validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
-        validatorCommission: 0.05,
-        validatorName: 'EthicalNode',
-        validatorPower: 0.06899702692701323,
-        validatorUnbondingPeriod: '21 days'
-      },
-      ..............
-    ]
-  }
-```         
-
-#### **Add Validator**                                  
-**Description**: Adds a new validator for a supported chain.                                  
-
-**API**: `{{baseUrl}}/admin/sahal/earn/validator/add`                                
-**Method**: `POST`                                 
-**Payload Changes**:                                                                        
-* chainId -> blockChain
-  
-* chainIdString -> chainId
-
-* other attributes are same
-
-**Response Changes**                                            
-* chainId -> blockChain
-
-* chainIdString -> chainId       
-
-**Latest Response**
-```
-{
-    message: 'Validator added/updated successfully',
-    status: 200,
-    data: {
-      providerId: 'ethicalnode',
-      blockChain: 118,                      // old was chainId
-      chainId: 'cosmoshub-4',               // old was chainIdString
-      validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
-      isEnabled: true,
-      providerlogo: 'https://example.com/ethicalnode-logo.png'
-    }
-  }
-```
-
-#### **Remove Validator**                                  
-**Description**: Removes a specific staking validator for a supported chain.                                  
-
-**API**: `{{baseUrl}}/admin/sahal/earn/validator/remove`                                   
-**Method**: `DELETE`                                 
-**Payload Changes**:                                                                          
-* chainId -> blockChain
-
-* other attributes are same
-
-**Response Changes**                                            
-* chainId -> blockChain
-
-* chainIdString -> chainId       
-
-**Latest Response**
-```
-{
-    message: 'Validator removed successfully',
-    status: 200,
-    data: {
-      removedValidator: {
-        providerId: 'ethicalnode',
-        blockChain: 118,
-        chainId: 'cosmoshub-4',
-        validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
-        isEnabled: true,
-        providerlogo: 'https://example.com/ethicalnode-logo.png'
-      },
-      remainingValidators: [
-        {
-          providerId: 'stakewithus',
-          blockChain: 118,
-          chainId: 'cosmoshub-4',
-          validatorAddress: 'cosmosvaloper1we6knm8qartmmh2r0qfpsz6pq0s7emv3e0meuw',
-          isEnabled: true,
-          providerlogo: 'https://example.com/stakewithus-logo.png'
-        }
-      ]
-    }
-  }
-  ```
-
-#### **Toggle Validator Status**                   
-**Description**: Enables or disables a specific staking validator for a supported chain.                
-
-**API**: `{{baseUrl}}/admin/sahal/earn/validator/toggle`                                   
-**Method**: `POST`                                 
-**Payload Changes**:                                                                          
-* chainId -> blockChain
-
-* other attributes are same              
-
-**Response Changes**                                            
-* chainId -> blockChain
-
-* chainIdString -> chainId       
-
-**Latest Response**
-```
-{
-    message: 'Validator status toggled successfully',
-    status: 200,
-    data: {
-      providerId: 'ethicalnode',
-      blockChain: 118,                  // old was chainId
-      chainId: 'cosmoshub-4',           // old was chainIdString
-      validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
-      isEnabled: false
-    }
-  }
-```
-
-#### **Toggle Staking Status**                                  
-**Description**: Enables or disables a chain for staking.                                  
-
-**API**: `{{baseUrl}}/admin/sahal/earn/chain/toggle/staking`                                   
-**Method**: `PUT`                                 
-**Payload Changes**:                                   
-* chainId -> blockChain       
-
-* other attributes are same 
-
-**Response Changes**:                                   
-* Response is same as before        
-
----
-
-### User APIs            
 * Main controller route is changed from `sahal-earn` to `sahal/earn`                
 * Old route `{{baseUrl}}/sahal-earn/user` is changed to `{{baseUrl}}/sahal/earn/user`        
-#### **Get All Validators**                   
+### **Get All Validators**                   
 **Description**: Retrieves all staking validators for a supported chain.                   
 
 **API**: `{{baseUrl}}/sahal/earn/user/validators`                                   
@@ -253,7 +89,7 @@
 
 ```             
 
-#### **Register User On EthicalNode**                     
+### **Register User On EthicalNode**                     
 **Description**: Registers a user on EthicalNode for staking.                     
 
 **API**: `{{baseUrl}}/sahal/earn/user/register`                                   
@@ -264,7 +100,7 @@
 **Response Changes**:                                    
 * No change           
 
-#### **Get User Portfolio**                     
+### **Get User Portfolio**                     
 **Description**: Retrieves user staking positions, unstaking positions, and balances.                     
     
 **API**: `{{baseUrl}}/sahal/earn/user/portfolio`                                   
@@ -351,7 +187,7 @@
   }
 ```  
 
-#### **Submit transaction to EthicalNode**                     
+### **Submit transaction to EthicalNode**                     
 **Description**: Submits a transaction to EthicalNode for staking.                      
        
 **API**: `{{baseUrl}}/sahal/earn/user/transaction`                                   
@@ -365,12 +201,10 @@
 * chainId -> blockChain
 
 * chainIdString -> chainId   
+---             
+## Swap & Bridging                               
 
-## Swap & Bridging           
-
-### User APIs                        
-
-#### **Get Quote**                      
+### **Get Quote**                      
 **Description**: Retrieves a quote for a swap transaction.                               
 
 **API**: `{{baseUrl}}/swap/quote`                                   
@@ -442,7 +276,7 @@
 }
 ```
 
-#### **Build Transaction**                      
+### **Build Transaction**                      
 **Description**: Builds a transaction for a swap transaction.                           
 
 **API**: `{{baseUrl}}/swap/transaction`                                   
@@ -511,3 +345,161 @@
     "status": 200
 }
 ```
+---             
+# Admin APIs                                          
+## Sahal Earn  
+* Main controller route is changed from `sahal-earn` to `sahal/earn`               
+* Old route `{{baseUrl}}/admin/sahal-earn` is changed to `{{baseUrl}}/admin/sahal/earn`               
+
+### **Get All Validators**                   
+**Description**: Retrieves all staking validators for a supported chain.               
+ 
+**API**: `{{baseUrl}}/admin/sahal/earn/validators`                
+**Method**: `GET`                   
+**Response Changes**:                                                               
+* chainId -> blockChain // enum       
+
+* chainIdString -> chainId // enum                  
+
+**Latest Response:**        
+```
+{
+    message: 'Validator providers retrieved successfully',
+    status: 200,
+    data: [
+      {
+        providerId: 'ethicalnode',
+        blockChain: 118,                      // old was chainId
+        chainId: 'cosmoshub-4',               // old was chainIdString
+        validatorAPR: 16.08914103627024,
+        validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
+        validatorCommission: 0.05,
+        validatorName: 'EthicalNode',
+        validatorPower: 0.06899702692701323,
+        validatorUnbondingPeriod: '21 days'
+      },
+      ..............
+    ]
+  }
+```         
+
+### **Add Validator**                                  
+**Description**: Adds a new validator for a supported chain.                                  
+
+**API**: `{{baseUrl}}/admin/sahal/earn/validator/add`                                
+**Method**: `POST`                                 
+**Payload Changes**:                                                                        
+* chainId -> blockChain
+  
+* chainIdString -> chainId
+
+* other attributes are same
+
+**Response Changes**                                            
+* chainId -> blockChain
+
+* chainIdString -> chainId       
+
+**Latest Response**
+```
+{
+    message: 'Validator added/updated successfully',
+    status: 200,
+    data: {
+      providerId: 'ethicalnode',
+      blockChain: 118,                      // old was chainId
+      chainId: 'cosmoshub-4',               // old was chainIdString
+      validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
+      isEnabled: true,
+      providerlogo: 'https://example.com/ethicalnode-logo.png'
+    }
+  }
+```
+
+### **Remove Validator**                                  
+**Description**: Removes a specific staking validator for a supported chain.                                  
+
+**API**: `{{baseUrl}}/admin/sahal/earn/validator/remove`                                   
+**Method**: `DELETE`                                 
+**Payload Changes**:                                                                          
+* chainId -> blockChain
+
+* other attributes are same
+
+**Response Changes**                                            
+* chainId -> blockChain
+
+* chainIdString -> chainId       
+
+**Latest Response**
+```
+{
+    message: 'Validator removed successfully',
+    status: 200,
+    data: {
+      removedValidator: {
+        providerId: 'ethicalnode',
+        blockChain: 118,
+        chainId: 'cosmoshub-4',
+        validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
+        isEnabled: true,
+        providerlogo: 'https://example.com/ethicalnode-logo.png'
+      },
+      remainingValidators: [
+        {
+          providerId: 'stakewithus',
+          blockChain: 118,
+          chainId: 'cosmoshub-4',
+          validatorAddress: 'cosmosvaloper1we6knm8qartmmh2r0qfpsz6pq0s7emv3e0meuw',
+          isEnabled: true,
+          providerlogo: 'https://example.com/stakewithus-logo.png'
+        }
+      ]
+    }
+  }
+  ```
+
+### **Toggle Validator Status**                   
+**Description**: Enables or disables a specific staking validator for a supported chain.                
+
+**API**: `{{baseUrl}}/admin/sahal/earn/validator/toggle`                                   
+**Method**: `POST`                                 
+**Payload Changes**:                                                                          
+* chainId -> blockChain
+
+* other attributes are same              
+
+**Response Changes**                                            
+* chainId -> blockChain
+
+* chainIdString -> chainId       
+
+**Latest Response**
+```
+{
+    message: 'Validator status toggled successfully',
+    status: 200,
+    data: {
+      providerId: 'ethicalnode',
+      blockChain: 118,                  // old was chainId
+      chainId: 'cosmoshub-4',           // old was chainIdString
+      validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
+      isEnabled: false
+    }
+  }
+```
+
+### **Toggle Staking Status**                                  
+**Description**: Enables or disables a chain for staking.                                  
+
+**API**: `{{baseUrl}}/admin/sahal/earn/chain/toggle/staking`                                   
+**Method**: `PUT`                                 
+**Payload Changes**:                                   
+* chainId -> blockChain       
+
+* other attributes are same 
+
+**Response Changes**:                                   
+* Response is same as before        
+
+---
