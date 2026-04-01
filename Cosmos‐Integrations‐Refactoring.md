@@ -27,7 +27,7 @@
 ### Admin APIs                                   
 
 * Main controller route is changed from `sahal-earn` to `sahal/earn`               
-* Old route `{{baseUrl}}/admin/sahal-earn/validators` is changed to `{{baseUrl}}/admin/sahal/earn/validators`               
+* Old route `{{baseUrl}}/admin/sahal-earn` is changed to `{{baseUrl}}/admin/sahal/earn`               
 
 #### **Get All Validators**                   
 **Description**: Retrieves all staking validators for a supported chain.               
@@ -184,7 +184,7 @@
 
 ### User APIs            
 * Main controller route is changed from `sahal-earn` to `sahal/earn`                
-* Old route `{{baseUrl}}/sahal-earn/user/validators` is changed to `{{baseUrl}}/sahal/earn/user/validators`        
+* Old route `{{baseUrl}}/sahal-earn/user` is changed to `{{baseUrl}}/sahal/earn/user`        
 #### **Get All Validators**                   
 **Description**: Retrieves all staking validators for a supported chain.                   
 
@@ -450,7 +450,7 @@
 **Payload Changes**:                                    
 * Removed `slippage`, `fromAddress` and `toAddress` from the payload.    
        
-* Other attributes are same     ]\
+* Other attributes are same     
                      
 **Response Changes:**               
 * Removed `txType` from the response.        
