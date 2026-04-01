@@ -268,7 +268,7 @@
 **Description**: Retrieves user staking positions, unstaking positions, and balances.                     
     
 **API**: `{{baseUrl}}/sahal/earn/user/portfolio`                                   
-**Method**: `POST`                                 
+**Method**: `GET`                                 
 **Payload Changes**:                                   
 * No change
 
@@ -374,7 +374,7 @@
 **Description**: Retrieves a quote for a swap transaction.                               
 
 **API**: `{{baseUrl}}/swap/quote`                                   
-**Method**: `POST`                                 
+**Method**: `GET`                                 
 **Payload Changes**:                                   
 * No change                
 
