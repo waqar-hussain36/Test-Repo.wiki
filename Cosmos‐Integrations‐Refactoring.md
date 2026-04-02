@@ -14,7 +14,9 @@
 * other attributes are same
 
 **Response Changes**:                                                        
-* Response is same as before
+* Response is same as before       
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Cosmos/CosmosController_issueFeeGrant)
 
 ---
 ## Sahal Earn           
@@ -89,6 +91,8 @@
 
 ```             
 
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20User/UserController_getValidators)
+
 ### **Register User On EthicalNode**                     
 **Description**: Registers a user on EthicalNode for staking.                     
 
@@ -99,6 +103,8 @@
 
 **Response Changes**:                                    
 * No change           
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20User/UserController_registerUser)
 
 ### **Get User Portfolio**                     
 **Description**: Retrieves user staking positions, unstaking positions, and balances.                     
@@ -187,6 +193,8 @@
   }
 ```  
 
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20User/UserController_getUserPortfolio)
+
 ### **Submit transaction to EthicalNode**                     
 **Description**: Submits a transaction to EthicalNode for staking.                      
        
@@ -201,6 +209,9 @@
 * chainId -> blockChain
 
 * chainIdString -> chainId   
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20User/UserController_submitTransaction)
+
 ---             
 ## Swap & Bridging                               
 
@@ -217,7 +228,9 @@
 
 * Previously, `routesId` stored the complete response from the quote API, which was used to build the transaction payload.
 
-* Now, `routesId` will store only the route ID for the swap transaction, which will be used to build the transaction.
+* Now, `routesId` will store only the route ID for the swap transaction, which will be used to build the transaction.    
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Swap%20Tokens/SwapController_qoute)
 
 **Latest Response:**                  
 ```
@@ -275,6 +288,8 @@
     "status": 200
 }
 ```
+
+To view the detailed response and schema, please visit the [Swagger Documentation]()
 
 ### **Build Transaction**                      
 **Description**: Builds a transaction for a swap transaction.                           
@@ -345,6 +360,260 @@
     "status": 200
 }
 ```
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Swap%20Tokens/SwapController_buildTxs)
+
+---
+## Transaction History         
+### **Insert Bulk Transactions**                       
+**Description**: Insert multiple transactions across different blockchains.                
+ 
+**API**: `{{baseUrl}}/transaction/history/bulk/insert`                
+**Method**: `POST`                   
+**Payload Changes**:      
+* Initially, for the Cosmos chain, the `type` field contained values like S`AHAL EARN DELEGATE, SAHAL EARN UNDELEGATE, SAHAL EARN CLAIM REWARD`, and `SAHAL EARN CANCEL_UNDELEGATE`. It has now been simplified to `SAHAL EARN`.
+
+* The detailed action types have been moved to the subType field. You should now pass values such as `SAHAL EARN DELEGATE, SAHAL EARN UNDELEGATE, SAHAL EARN CLAIM REWARD`, and `SAHAL EARN CANCEL_UNDELEGATE` in `subType`.      
+
+**Response Changes**:     
+* No Change                      
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/Transaction%20History/TransactionHistoryController_insertBulkTxns)      
+
+## User          
+### **Bulk Register User With Addresses**                       
+**Description**: Registers a user with multiple wallets                                                
+ 
+**API**: `{{baseUrl}}/user/bulk/register`                
+**Method**: `POST`                   
+**Payload Changes**:      
+* Bulk user registration is now updated to support cosmos chain.           
+
+* `usersWalletsInfo` array now supports `cosmos` chain and `cosmosPublicKey`.
+
+* `cosmosPublicKey` is the public key of the cosmos chain.
+
+**New payload:**
+
+```
+{
+usersWalletsInfo: [
+        {
+            "masterPubKey": "xpub03a08716ad89b588fbfd0247920745fe3fd2cf535f2becc5dbcc92ac30095bde36fa769",
+            "cosmosPublicKey": "032ad30f7dfbed4e329a6734dcdb597b7b03227bc7c6700086e03dc1238f880c7b",   // new added attribute
+            "svm": "Fa9W7czbB3VCAbPteQ7vef7vAUyHKA42hoeu97aHocRt",   
+            .................       // other attributes will be same as before
+            "cosmos": [             // new added attribute
+                {
+                    "blockChain": 118,
+                    "address": "cosmos14jvxcaw3p333uznmv5jah7sm9mp5jfq03fha29"
+                },
+                ...............
+                ]
+        }
+    ],
+    ............                     // other attributes will be same as before
+}
+```
+
+**Response Changes:**     
+* `cosmosPublicKey` is added in the userWalletId object                 
+
+* `cosmos` array is added in the walletAddresses object                  
+
+**Latest Response:**        
+
+```
+{
+    "message": "User registered successfully with their wallet addresses",
+    "data": {
+        "user": {
+            "id": "3838372657",
+            "createdAt": "2025-12-08T02:47:12.397Z",
+            "updatedAt": "2026-04-02T02:37:47.473Z",
+            "userDeviceId": {
+                "id": 1190,
+                "callSecret": "MxmQ7JlQUZGZ",
+                "deviceId": "4B98F665-3752-45F2-935E-C5765D99DB24",
+                "deviceType": "IOS",
+                "fcmToken": "dummy",
+                "isBlocked": false,
+                "pushNotification": true,
+                "userApp": "SAHAL",
+                "lastActiveTimestamp": "1775115467987",
+                "createdAt": "2025-12-08T02:42:20.998Z",
+                "updatedAt": "2025-12-12T07:59:46.957Z",
+                "socialLoginId": null,
+                "userAccountId": {
+                    "commissionRate": 10,
+                    "orgId": 1,
+                    "countryId": {
+                        "id": 167,
+                        "name": "Pakistan",
+                        "isoCode2": "pk",
+                        "isoCode3": "pak",
+                        "flagUrl": "https://s3.amazonaws.com/rld-flags/pk.svg",
+                        "currencySymbol": "PKR",
+                        "phoneCode": "+92",
+                        "isEnabled": true,
+                        "createdAt": "2025-02-17T12:41:13.874Z",
+                        "updatedAt": "2026-04-01T19:00:02.979Z"
+                    },
+                    "lastActiveTimestamp": "1775115467512",
+                    "accountId": "hnQ8SH0oJnzp",
+                    "referralCode": "siamvmedtmuw",
+                    "id": 3978,
+                    "referralType": "SIMPLE",
+                    "isPortfolioCreated": false,
+                    "createdAt": "2026-04-02T02:37:47.473Z",
+                    "updatedAt": "2026-04-02T02:37:47.473Z"
+                }
+            },
+            "userWalletId": [
+                {
+                    "id": 354,
+                    "masterPubKey": "xpub03a08716ad89b588fbfd0247920745fe3fd2cf535f2becc5dbcc92ac30095bde36fa769",
+                    "legacyMasterPubKey": "03a08716ad89b588fbfd0e479075fe3fd2cf535f2becc5dbcc92ac30095bde36fc499",
+                    "cosmosPublicKey": "032ad30f7dfbed4e329a6734dcdb597b7b03227bc7c6700086e03dc1238f880c7b",
+                    "createdAt": "2025-10-29T13:50:04.285Z",
+                    "updatedAt": "2025-10-30T08:48:54.710Z",
+                    "walletAddresses": {
+                        "svm": "Fa9W7czbB3VCAbPteQ7vef7vAUyHKA42hoeu97aHocRt",
+                        "btc": "tb1qansv5ay3r886ewq2vwn9r6v8tljhktvn2hmhs0",
+                        "tvm": "0QCF0VFIF_Rv13ZNplUYQeF2hVGiOqslilhAelzvr5t6MJSH",
+                        "cosmos": [
+                            {
+                                "blockChain": 118,
+                                "address": "cosmos14jvxcaw3p333uznmv5jah7sm9mp5jfq03fha29"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "status": 200
+}
+```
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_bulkRegisterUsersWithAddresses)      
+
+### **Register Bulk addresses**                       
+**Description**: Registers multiple wallets for existing user                                   
+ 
+**API**: `{{baseUrl}}/user/bulk/register/wallet`                
+**Method**: `POST`                   
+**Payload Changes**:      
+* Bulk wallet registration is now updated to support cosmos chain.           
+
+* `usersWalletsInfo` array now supports `cosmos` chain and `cosmosPublicKey`.
+
+* `cosmosPublicKey` is the public key of the cosmos chain.
+
+**New payload:**
+
+```
+{
+usersWalletsInfo: [
+        {
+            "masterPubKey": "xpub03a08716ad89b588fbfd0247920745fe3fd2cf535f2becc5dbcc92ac30095bde36fa769",
+            "cosmosPublicKey": "032ad30f7dfbed4e329a6734dcdb597b7b03227bc7c6700086e03dc1238f880c7b",   // new added attribute
+            "svm": "Fa9W7czbB3VCAbPteQ7vef7vAUyHKA42hoeu97aHocRt", 
+            .................       // other attributes will be same as before
+            "cosmos": [             // new added attribute
+                {
+                    "blockChain": 118,
+                    "address": "cosmos14jvxcaw3p333uznmv5jah7sm9mp5jfq03fha29"
+                },
+                ...............
+                ]
+        }
+    ],
+}
+```
+
+**Response Changes:**     
+* `cosmosPublicKey` is added in the userWalletId object     
+
+* `cosmos` array is added in the walletAddresses object         
+
+**Latest Response:**        
+
+```
+{
+    "message": "User registered successfully with their wallet addresses",
+    "data": {
+        "user": {
+            "id": "3838372657",
+            "createdAt": "2025-12-08T02:47:12.397Z",
+            "updatedAt": "2026-04-02T02:37:47.473Z",
+            "userDeviceId": {
+                "id": 1190,
+                "callSecret": "MxmQ7JlQUZGZ",
+                "deviceId": "4B98F665-3752-45F2-935E-C5765D99DB24",
+                "deviceType": "IOS",
+                "fcmToken": "dummy",
+                "isBlocked": false,
+                "pushNotification": true,
+                "userApp": "SAHAL",
+                "lastActiveTimestamp": "1775115467987",
+                "createdAt": "2025-12-08T02:42:20.998Z",
+                "updatedAt": "2025-12-12T07:59:46.957Z",
+                "socialLoginId": null,
+                "userAccountId": {
+                    "commissionRate": 10,
+                    "orgId": 1,
+                    "countryId": {
+                        "id": 167,
+                        "name": "Pakistan",
+                        "isoCode2": "pk",
+                        "isoCode3": "pak",
+                        "flagUrl": "https://s3.amazonaws.com/rld-flags/pk.svg",
+                        "currencySymbol": "PKR",
+                        "phoneCode": "+92",
+                        "isEnabled": true,
+                        "createdAt": "2025-02-17T12:41:13.874Z",
+                        "updatedAt": "2026-04-01T19:00:02.979Z"
+                    },
+                    "lastActiveTimestamp": "1775115467512",
+                    "accountId": "hnQ8SH0oJnzp",
+                    "referralCode": "siamvmedtmuw",
+                    "id": 3978,
+                    "referralType": "SIMPLE",
+                    "isPortfolioCreated": false,
+                    "createdAt": "2026-04-02T02:37:47.473Z",
+                    "updatedAt": "2026-04-02T02:37:47.473Z"
+                }
+            },
+            "userWalletId": [
+                {
+                    "id": 354,
+                    "masterPubKey": "xpub03a08716ad89b588fbfd0247920745fe3fd2cf535f2becc5dbcc92ac30095bde36fa769",
+                    "legacyMasterPubKey": "03a08716ad89b588fbfd0e479075fe3fd2cf535f2becc5dbcc92ac30095bde36fc499",
+                    "cosmosPublicKey": "032ad30f7dfbed4e329a6734dcdb597b7b03227bc7c6700086e03dc1238f880c7b",
+                    "createdAt": "2025-10-29T13:50:04.285Z",
+                    "updatedAt": "2025-10-30T08:48:54.710Z",
+                    "walletAddresses": {
+                        "svm": "Fa9W7czbB3VCAbPteQ7vef7vAUyHKA42hoeu97aHocRt",
+                        "btc": "tb1qansv5ay3r886ewq2vwn9r6v8tljhktvn2hmhs0",
+                        "tvm": "0QCF0VFIF_Rv13ZNplUYQeF2hVGiOqslilhAelzvr5t6MJSH",
+                        "cosmos": [
+                            {
+                                "blockChain": 118,
+                                "address": "cosmos14jvxcaw3p333uznmv5jah7sm9mp5jfq03fha29"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "status": 200
+}
+```     
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/User/UserController_bulkRegisterWalletsWithAddresses)        
+
 ---             
 # Admin APIs                                          
 ## Sahal Earn  
@@ -354,7 +623,7 @@
 ### **Get All Validators**                   
 **Description**: Retrieves all staking validators for a supported chain.               
  
-**API**: `{{baseUrl}}/admin/sahal/earn/validators`                
+**API**: `{{baseUrl}}/admin/sahal/earn/validator/providers`                
 **Method**: `GET`                   
 **Response Changes**:                                                               
 * chainId -> blockChain // enum       
@@ -383,6 +652,8 @@
   }
 ```         
 
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20Admin/AdminController_getValidatorProviders)
+
 ### **Add Validator**                                  
 **Description**: Adds a new validator for a supported chain.                                  
 
@@ -391,12 +662,15 @@
 **Payload Changes**:                                                                        
 * chainId -> blockChain
   
-* chainIdString -> chainId
+* chainIdString -> chainId        
+* providerlogo -> providerLogo
 
 * other attributes are same
 
 **Response Changes**                                            
 * chainId -> blockChain
+
+* providerlogo -> providerLogo      
 
 * chainIdString -> chainId       
 
@@ -411,10 +685,12 @@
       chainId: 'cosmoshub-4',               // old was chainIdString
       validatorAddress: 'cosmosvaloper15uarq305pfjftjv532jakjx0p52zflzxfr8e42',
       isEnabled: true,
-      providerlogo: 'https://example.com/ethicalnode-logo.png'
+      providerLogo: 'https://example.com/ethicalnode-logo.png'
     }
   }
 ```
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20Admin/AdminController_addValidator)
 
 ### **Remove Validator**                                  
 **Description**: Removes a specific staking validator for a supported chain.                                  
@@ -459,11 +735,13 @@
   }
   ```
 
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20Admin/AdminController_removeValidator)
+
 ### **Toggle Validator Status**                   
 **Description**: Enables or disables a specific staking validator for a supported chain.                
 
 **API**: `{{baseUrl}}/admin/sahal/earn/validator/toggle`                                   
-**Method**: `POST`                                 
+**Method**: `PUT`                                 
 **Payload Changes**:                                                                          
 * chainId -> blockChain
 
@@ -489,6 +767,8 @@
   }
 ```
 
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20Admin/AdminController_toggleValidator)
+
 ### **Toggle Staking Status**                                  
 **Description**: Enables or disables a chain for staking.                                  
 
@@ -501,5 +781,7 @@
 
 **Response Changes**:                                   
 * Response is same as before        
+
+To view the detailed response and schema, please visit the [Swagger Documentation](https://api-sahal-v2-staging.mrhb.network/api#/SahalEarn%20Admin/AdminController_toggleChainStaking)
 
 ---
