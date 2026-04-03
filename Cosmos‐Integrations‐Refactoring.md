@@ -22,11 +22,11 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ## Sahal Earn           
 
 * Main controller route is changed from `sahal-earn` to `sahal/earn`                
-* Old route `{{baseUrl}}/sahal-earn/user` is changed to `{{baseUrl}}/sahal/earn/user`        
+* Old route `{{baseUrl}}/sahal-earn/user` is changed to `{{baseUrl}}/sahal/stake/user`        
 ### **Get All Validators**                   
 **Description**: Retrieves all staking validators for a supported chain.                   
 
-**API**: `{{baseUrl}}/sahal/earn/user/validators`                                   
+**API**: `{{baseUrl}}/sahal/stake/user/validators`                                   
 **Method**: `GET`                                 
 **Payload Changes**:                                   
 * chainId -> blockChain // enum
@@ -96,7 +96,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### **Register User On EthicalNode**                     
 **Description**: Registers a user on EthicalNode for staking.                     
 
-**API**: `{{baseUrl}}/sahal/earn/user/register`                                   
+**API**: `{{baseUrl}}/sahal/stake/user/register`                                   
 **Method**: `POST`                                 
 **Payload Changes**:                                               
 * No change         
@@ -109,7 +109,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### **Get User Portfolio**                     
 **Description**: Retrieves user staking positions, unstaking positions, and balances.                     
     
-**API**: `{{baseUrl}}/sahal/earn/user/portfolio`                                   
+**API**: `{{baseUrl}}/sahal/stake/user/portfolio`                                   
 **Method**: `GET`                                 
 **Payload Changes**:                                   
 * No change
@@ -198,7 +198,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### **Submit transaction to EthicalNode**                     
 **Description**: Submits a transaction to EthicalNode for staking.                      
        
-**API**: `{{baseUrl}}/sahal/earn/user/transaction`                                   
+**API**: `{{baseUrl}}/sahal/stake/user/transaction`                                   
 **Method**: `POST`                                 
 **Payload Changes**:                                   
 * chainId -> blockChain
@@ -294,7 +294,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### **Build Transaction**                      
 **Description**: Builds a transaction for a swap transaction.                           
 
-**API**: `{{baseUrl}}/swap/transaction`                                   
+**API**: `{{baseUrl}}/swap/transactions`                                   
 **Method**: `POST`                                 
 **Payload Changes**:                                    
 * Removed `slippage`, `fromAddress` and `toAddress` from the payload.    
@@ -304,9 +304,11 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 **Response Changes:**               
 * Removed `txType` from the response.        
 
-* Initially, `txReq` was a stringified object. It is now an object that contains data encoded as a Base64 string.  
+* Initially, `txReq` was a stringified object. It is now an object that contains data as a stringified object.  
 
-* To decode the `data` field in `txReq`, use: `JSON.parse(Buffer.from(data, 'base64').toString('utf-8'))`.          
+* `txType` is included in the stringified data object, use it from there if needed              
+
+* To parse the `data` field in `txReq`, use: `JSON.parse(data)`.                
 
 **Latest Response**               
 ``` 
@@ -353,7 +355,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
                 }
             },
             "txReq": {
-                "data": "eyJ0eXBlVXJsIjoiL2liYy5hcHBsaWNhdGlvbnMudHJhbnNmZXIudjEuTXNnVHJhbnNmZXIiLCJ2YWx1ZSI6eyJzb3VyY2VQb3J0IjoidHJhbnNmZXIiLCJzb3VyY2VDaGFubmVsIjoiY2hhbm5lbC0xNDEiLCJ0b2tlbiI6eyJkZW5vbSI6InVhdG9tIiwiYW1vdW50IjoiMjIzMTgwIn0sInNlbmRlciI6ImNvc21vczE0anZ4Y2F3M3AzMzN1em5tdjVqYWg3c205bXA1amZxMDNmaGEyOSIsInJlY2VpdmVyIjoib3NtbzEwYTNrNGh2azM3Y2M0aG54Y3R3NHA5NWZoc2NkMno2aDJybXgwYXVrYzZybTh1OXFxeDlzbWZzaDd1IiwidGltZW91dEhlaWdodCI6eyJyZXZpc2lvbk51bWJlciI6IjAiLCJyZXZpc2lvbkhlaWdodCI6IjAifSwidGltZW91dFRpbWVzdGFtcCI6IjE3NzQ2NDg4NDA2OTk4NDE3OTIiLCJtZW1vIjoie1wid2FzbVwiOntcImNvbnRyYWN0XCI6XCJvc21vMTBhM2s0aHZrMzdjYzRobnhjdHc0cDk1ZmhzY2QyejZoMnJteDBhdWtjNnJtOHU5cXF4OXNtZnNoN3VcIixcIm1zZ1wiOntcInN3YXBfYW5kX2FjdGlvblwiOntcInVzZXJfc3dhcFwiOntcInN3YXBfZXhhY3RfYXNzZXRfaW5cIjp7XCJzd2FwX3ZlbnVlX25hbWVcIjpcIm9zbW9zaXMtcG9vbG1hbmFnZXJcIixcIm9wZXJhdGlvbnNcIjpbe1wicG9vbFwiOlwiNFwiLFwiZGVub21faW5cIjpcImliYy8yNzM5NEZCMDkyRDJFQ0NENTYxMjNDNzRGMzZFNEMxRjkyNjAwMUNFQURBOUNBOTdFQTYyMkIyNUY0MUU1RUIyXCIsXCJkZW5vbV9vdXRcIjpcImliYy8xNDgwQjhGRDIwQUQ1RkNBRTgxRUE4NzU4NEQyNjk1NDdERDRENDM2ODQzQzFEMjBGMTVFMDBFQjY0NzQzRUY0XCJ9XX19LFwibWluX2Fzc2V0XCI6e1wibmF0aXZlXCI6e1wiZGVub21cIjpcImliYy8xNDgwQjhGRDIwQUQ1RkNBRTgxRUE4NzU4NEQyNjk1NDdERDRENDM2ODQzQzFEMjBGMTVFMDBFQjY0NzQzRUY0XCIsXCJhbW91bnRcIjpcIjc4Mjk1NFwifX0sXCJ0aW1lb3V0X3RpbWVzdGFtcFwiOjE3NzQ2NDg4NDA2OTk4NjI0NDQsXCJwb3N0X3N3YXBfYWN0aW9uXCI6e1wiaWJjX3RyYW5zZmVyXCI6e1wiaWJjX2luZm9cIjp7XCJzb3VyY2VfY2hhbm5lbFwiOlwiY2hhbm5lbC0xXCIsXCJyZWNlaXZlclwiOlwiYWthc2gxNGp2eGNhdzNwMzMzdXpubXY1amFoN3NtOW1wNWpmcTB1ajY2bmxcIixcIm1lbW9cIjpcIlwiLFwicmVjb3Zlcl9hZGRyZXNzXCI6XCJvc21vMTBxbXJzZHQ2cGhhNmt4bW1xZG1zeG0wanJ1OWQ5YXdqaHoyeTZ3XCJ9fX0sXCJhZmZpbGlhdGVzXCI6W3tcImJhc2lzX3BvaW50c19mZWVcIjpcIjYwXCIsXCJhZGRyZXNzXCI6XCJvc21vMXA3NzdzNXdsMzRkdXlseW5tam1seGFzaDB1dXY4ZzZndXd6cmpqXCJ9LHtcImJhc2lzX3BvaW50c19mZWVcIjpcIjIwXCIsXCJhZGRyZXNzXCI6XCJvc21vMTRnZjZ4c2x3ZTlwaG4yejk2NXQ0ZGN1N3ZjaGh0aGZndjJsaHl5XCJ9XX19fX0ifSwidHhUeXBlIjoiY29zbW9zIn0="
+                "data": "{\"typeUrl\":\"/ibc.applications.transfer.v1.MsgTransfer\",\"value\":{\"sourcePort\":\"transfer\",\"sourceChannel\":\"channel-141\",\"token\":{\"denom\":\"uatom\",\"amount\":\"223180\"},\"sender\":\"cosmos14jvxcaw3p333uznmv5jah7sm9mp5jfq03fha29\",\"receiver\":\"osmo10a3k4hvk37cc4hnxctw4p95fhscd2z6h2rmx0aukc6rm8u9qqx9smfsh7u\",\"timeoutHeight\":{\"revisionNumber\":\"0\",\"revisionHeight\":\"0\"},\"timeoutTimestamp\":\"1775210677391282432\",\"memo\":\"{\\\"wasm\\\":{\\\"contract\\\":\\\"osmo10a3k4hvk37cc4hnxctw4p95fhscd2z6h2rmx0aukc6rm8u9qqx9smfsh7u\\\",\\\"msg\\\":{\\\"swap_and_action\\\":{\\\"user_swap\\\":{\\\"swap_exact_asset_in\\\":{\\\"swap_venue_name\\\":\\\"osmosis-poolmanager\\\",\\\"operations\\\":[{\\\"pool\\\":\\\"4\\\",\\\"denom_in\\\":\\\"ibc/27394FB092D2ECCD56123C74F36E4C1F926001CEADA9CA97EA622B25F41E5EB2\\\",\\\"denom_out\\\":\\\"ibc/1480B8FD20AD5FCAE81EA87584D269547DD4D436843C1D20F15E00EB64743EF4\\\"}]}},\\\"min_asset\\\":{\\\"native\\\":{\\\"denom\\\":\\\"ibc/1480B8FD20AD5FCAE81EA87584D269547DD4D436843C1D20F15E00EB64743EF4\\\",\\\"amount\\\":\\\"815053\\\"}},\\\"timeout_timestamp\\\":1775210677391309065,\\\"post_swap_action\\\":{\\\"ibc_transfer\\\":{\\\"ibc_info\\\":{\\\"source_channel\\\":\\\"channel-1\\\",\\\"receiver\\\":\\\"akash14jvxcaw3p333uznmv5jah7sm9mp5jfq0uj66nl\\\",\\\"memo\\\":\\\"\\\",\\\"recover_address\\\":\\\"osmo14jvxcaw3p333uznmv5jah7sm9mp5jfq0ejyduh\\\"}}},\\\"affiliates\\\":[{\\\"basis_points_fee\\\":\\\"60\\\",\\\"address\\\":\\\"osmo14jvxcaw3p333uznmv5jah7sm9mp5jfq0ejyduh\\\"},{\\\"basis_points_fee\\\":\\\"20\\\",\\\"address\\\":\\\"osmo14gf6xslwe9phn2z965t4dcu7vchhthfgv2lhyy\\\"}]}}}}\"},\"txType\":\"cosmos\"}"
             }
         }
     ],
@@ -618,12 +620,12 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 # Admin APIs                                          
 ## Sahal Earn  
 * Main controller route is changed from `sahal-earn` to `sahal/earn`               
-* Old route `{{baseUrl}}/admin/sahal-earn` is changed to `{{baseUrl}}/admin/sahal/earn`               
+* Old route `{{baseUrl}}/admin/sahal-earn` is changed to `{{baseUrl}}/admin/sahal/stake`               
 
 ### **Get All Validators**                   
 **Description**: Retrieves all staking validators for a supported chain.               
  
-**API**: `{{baseUrl}}/admin/sahal/earn/validator/providers`                
+**API**: `{{baseUrl}}/admin/sahal/stake/validator/providers`                
 **Method**: `GET`                   
 **Response Changes**:                                                               
 * chainId -> blockChain // enum       
@@ -657,7 +659,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### **Add Validator**                                  
 **Description**: Adds a new validator for a supported chain.                                  
 
-**API**: `{{baseUrl}}/admin/sahal/earn/validator/add`                                
+**API**: `{{baseUrl}}/admin/sahal/stake/validator/add`                                
 **Method**: `POST`                                 
 **Payload Changes**:                                                                        
 * chainId -> blockChain
@@ -695,7 +697,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### **Remove Validator**                                  
 **Description**: Removes a specific staking validator for a supported chain.                                  
 
-**API**: `{{baseUrl}}/admin/sahal/earn/validator/remove`                                   
+**API**: `{{baseUrl}}/admin/sahal/stake/validator/remove`                                   
 **Method**: `DELETE`                                 
 **Payload Changes**:                                                                          
 * chainId -> blockChain
@@ -740,7 +742,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### **Toggle Validator Status**                   
 **Description**: Enables or disables a specific staking validator for a supported chain.                
 
-**API**: `{{baseUrl}}/admin/sahal/earn/validator/toggle`                                   
+**API**: `{{baseUrl}}/admin/sahal/stake/validator/toggle`                                   
 **Method**: `PUT`                                 
 **Payload Changes**:                                                                          
 * chainId -> blockChain
@@ -772,7 +774,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 ### **Toggle Staking Status**                                  
 **Description**: Enables or disables a chain for staking.                                  
 
-**API**: `{{baseUrl}}/admin/sahal/earn/chain/toggle/staking`                                   
+**API**: `{{baseUrl}}/admin/sahal/stake/chain/toggle/staking`                                   
 **Method**: `PUT`                                 
 **Payload Changes**:                                   
 * chainId -> blockChain       
