@@ -302,13 +302,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 * Other attributes are same     
                      
 **Response Changes:**               
-* Removed `txType` from the response.        
-
-* Initially, `txReq` was a stringified object. It is now an object that contains data as a stringified object.  
-
-* `txType` is included in the stringified data object, use it from there if needed              
-
-* To parse the `data` field in `txReq`, use: `JSON.parse(data)`.                
+* NO Change                                     
 
 **Latest Response**               
 ``` 
@@ -322,7 +316,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
             "fromAmountUSD": 0.0003,
             "gasCostUSD": 0.8,
             "fromToken": {
-                "address": "0x000000000000dead",
+                "address": "uatom",
                 "name": "Cosmos Hub",
                 "symbol": "atom",
                 "decimals": 6,
@@ -332,18 +326,18 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
                 "priceUSD": "0.0013"
             },
             "toToken": {
-                "address": "0x0000000000000dead",
+                "address": "uakt",
                 "name": "Akash",
                 "symbol": "akt",
                 "decimals": 6,
                 "chainId": "akashnet-2",
                 "logoURI": "https://raw.githubusercontent.com/cosmos/chain-registry/master/akash/images/akt.png",
                 "blockChain": 17000118,
-                "priceUSD": "0.2691"
+                "priceUSD": "0.2697"
             },
-            "toAmount": "786888",
-            "toAmountUSD": 0.2117,
-            "executionTime": 299,
+            "toAmount": "817605",
+            "toAmountUSD": 0.2205,
+            "executionTime": 301,
             "sender": "cosmos14jvxcaw3p333uznmv5jah7sm9mp5jfq03fha29",
             "receiver": "akash14jvxcaw3p333uznmv5jah7sm9mp5jfq0uj66nl",
             "toolDetails": {
@@ -355,8 +349,25 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
                 }
             },
             "txReq": {
-                "data": "{\"typeUrl\":\"/ibc.applications.transfer.v1.MsgTransfer\",\"value\":{\"sourcePort\":\"transfer\",\"sourceChannel\":\"channel-141\",\"token\":{\"denom\":\"uatom\",\"amount\":\"223180\"},\"sender\":\"cosmos14jvxcaw3p333uznmv5jah7sm9mp5jfq03fha29\",\"receiver\":\"osmo10a3k4hvk37cc4hnxctw4p95fhscd2z6h2rmx0aukc6rm8u9qqx9smfsh7u\",\"timeoutHeight\":{\"revisionNumber\":\"0\",\"revisionHeight\":\"0\"},\"timeoutTimestamp\":\"1775210677391282432\",\"memo\":\"{\\\"wasm\\\":{\\\"contract\\\":\\\"osmo10a3k4hvk37cc4hnxctw4p95fhscd2z6h2rmx0aukc6rm8u9qqx9smfsh7u\\\",\\\"msg\\\":{\\\"swap_and_action\\\":{\\\"user_swap\\\":{\\\"swap_exact_asset_in\\\":{\\\"swap_venue_name\\\":\\\"osmosis-poolmanager\\\",\\\"operations\\\":[{\\\"pool\\\":\\\"4\\\",\\\"denom_in\\\":\\\"ibc/27394FB092D2ECCD56123C74F36E4C1F926001CEADA9CA97EA622B25F41E5EB2\\\",\\\"denom_out\\\":\\\"ibc/1480B8FD20AD5FCAE81EA87584D269547DD4D436843C1D20F15E00EB64743EF4\\\"}]}},\\\"min_asset\\\":{\\\"native\\\":{\\\"denom\\\":\\\"ibc/1480B8FD20AD5FCAE81EA87584D269547DD4D436843C1D20F15E00EB64743EF4\\\",\\\"amount\\\":\\\"815053\\\"}},\\\"timeout_timestamp\\\":1775210677391309065,\\\"post_swap_action\\\":{\\\"ibc_transfer\\\":{\\\"ibc_info\\\":{\\\"source_channel\\\":\\\"channel-1\\\",\\\"receiver\\\":\\\"akash14jvxcaw3p333uznmv5jah7sm9mp5jfq0uj66nl\\\",\\\"memo\\\":\\\"\\\",\\\"recover_address\\\":\\\"osmo14jvxcaw3p333uznmv5jah7sm9mp5jfq0ejyduh\\\"}}},\\\"affiliates\\\":[{\\\"basis_points_fee\\\":\\\"60\\\",\\\"address\\\":\\\"osmo14jvxcaw3p333uznmv5jah7sm9mp5jfq0ejyduh\\\"},{\\\"basis_points_fee\\\":\\\"20\\\",\\\"address\\\":\\\"osmo14gf6xslwe9phn2z965t4dcu7vchhthfgv2lhyy\\\"}]}}}}\"},\"txType\":\"cosmos\"}"
-            }
+                "typeUrl": "/ibc.applications.transfer.v1.MsgTransfer",
+                "value": {
+                    "sourcePort": "transfer",
+                    "sourceChannel": "channel-141",
+                    "token": {
+                        "denom": "uatom",
+                        "amount": "223180"
+                    },
+                    "sender": "cosmos14jvxcaw3p333uznmv5jah7sm9mp5jfq03fha29",
+                    "receiver": "osmo10a3k4hvk37cc4hnxctw4p95fhscd2z6h2rmx0aukc6rm8u9qqx9smfsh7u",
+                    "timeoutHeight": {
+                        "revisionNumber": "0",
+                        "revisionHeight": "0"
+                    },
+                    "timeoutTimestamp": "1775212267095925504",
+                    "memo": "{\"wasm\":{\"contract\":\"osmo10a3k4hvk37cc4hnxctw4p95fhscd2z6h2rmx0aukc6rm8u9qqx9smfsh7u\",\"msg\":{\"swap_and_action\":{\"user_swap\":{\"swap_exact_asset_in\":{\"swap_venue_name\":\"osmosis-poolmanager\",\"operations\":[{\"pool\":\"611\",\"denom_in\":\"ibc/27394FB092D2ECCD56123C74F36E4C1F926001CEADA9CA97EA622B25F41E5EB2\",\"denom_out\":\"ibc/987C17B11ABC2B20019178ACE62929FE9840202CE79498E29FE8E5CB02B7C0A4\"},{\"pool\":\"3003\",\"denom_in\":\"ibc/987C17B11ABC2B20019178ACE62929FE9840202CE79498E29FE8E5CB02B7C0A4\",\"denom_out\":\"ibc/1480B8FD20AD5FCAE81EA87584D269547DD4D436843C1D20F15E00EB64743EF4\"}]}},\"min_asset\":{\"native\":{\"denom\":\"ibc/1480B8FD20AD5FCAE81EA87584D269547DD4D436843C1D20F15E00EB64743EF4\",\"amount\":\"813517\"}},\"timeout_timestamp\":1775212267095945600,\"post_swap_action\":{\"ibc_transfer\":{\"ibc_info\":{\"source_channel\":\"channel-1\",\"receiver\":\"akash14jvxcaw3p333uznmv5jah7sm9mp5jfq0uj66nl\",\"memo\":\"\",\"recover_address\":\"osmo14jvxcaw3p333uznmv5jah7sm9mp5jfq0ejyduh\"}}},\"affiliates\":[{\"basis_points_fee\":\"60\",\"address\":\"osmo14jvxcaw3p333uznmv5jah7sm9mp5jfq0ejyduh\"},{\"basis_points_fee\":\"20\",\"address\":\"osmo14gf6xslwe9phn2z965t4dcu7vchhthfgv2lhyy\"}]}}}}"
+                }
+            },
+            "txType": "cosmos"
         }
     ],
     "status": 200
