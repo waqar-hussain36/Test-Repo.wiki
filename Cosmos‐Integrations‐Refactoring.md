@@ -302,7 +302,7 @@ To view the detailed response and schema, please visit the [Swagger Documentatio
 * Other attributes are same     
                      
 **Response Changes:**               
-* NO Change                                     
+* No Change                                     
 
 **Latest Response**               
 ``` 
