@@ -154,7 +154,7 @@ Result: old account context restored, associated data visible again.
 
 ---
 
-## Final summary
+## Summary
 
 This proposal defines a secure and user-friendly implementation plan to recover original `accountId` using verified email and 2FA, preventing loss of access to account-linked data when backup code is unavailable. It satisfies both product reliability and marketing requirements, while preparing the platform for future integrations that depend on verified email identity.
 
