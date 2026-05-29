@@ -1,6 +1,4 @@
-# AFPool — Investment Pool API Wiki
-
-> **Version:** 2.0 &nbsp;|&nbsp; **Environment:** Staging &nbsp;|&nbsp; **Last Updated:** May 2026
+# AFPool — Investment Pool       
 
 ---
 
