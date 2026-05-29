@@ -125,7 +125,7 @@ AFPool {
 ```
 AFPoolHistory {
   id                   PK — Auto-increment
-  investmentPoolId     FK → AFPool
+  afPoolId             FK → AFPool
   userAccountId        FK → UserAccount
   supportedTokenId     FK → SupportedToken
   amountUSD            Transaction amount in USD (Decimal 20,8)
@@ -854,7 +854,7 @@ Returns `AFPoolHistory` records for the authenticated user — always returns an
         "failedReason": null,
         "createdAt": "2026-05-29T07:46:38.506Z",
         "updatedAt": "2026-05-29T07:46:38.506Z",
-        "investmentPoolId": {
+        "afPoolId": {
           "id": 3,
           "slug": "pool1",
           "name": "afPool",
@@ -965,7 +965,7 @@ Records an on-chain Smart Contract event as an `AFPoolHistory` row. This endpoin
       "type": "invested",
       "status": "pending",
       "manualReview": false,
-      "investmentPoolId": {
+      "afPoolId": {
         "id": 3,
         "slug": "pool1",
         "name": "afPool",
