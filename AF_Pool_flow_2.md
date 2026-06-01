@@ -1,4 +1,4 @@
-# AFPool — Investment Pool       
+# AFPool — Investment Pool          
 
 ---
 
@@ -221,33 +221,36 @@ UserKyc {
 
 ---
 
-## 5. Investment Flow Diagram
+## 5. Flow Diagram
 
 ```mermaid
 flowchart TD
     A([User Opens App]) --> B[Browse Pools\nGET /af/pool]
     B --> C[View Pool Detail\nGET /af/pool?slug=nexst-energy-pool-1]
     C --> D{KYC Status?}
-    D -- Not Verified --> E[Submit KYC\nPOST /user/kyc]
-    E --> F[KYC Provider Reviews]
-    F -- Approved --> G
-    F -- Rejected/Expired --> H([Access Denied])
-    D -- Verified --> G[User calls Smart Contract\nDirectly from Wallet]
+    D{KYC Status?}
+    D -- Not Verified --> G[User calls Smart Contract\nDirectly from Wallet]
+    D -- Verified --> G
     G --> I[SC executes transaction\nEmits on-chain event]
     I --> J[User records event on BE\nPOST /af/pool/history]
-    J --> K[AFPoolHistory record created\ntype: invested, status: pending]
-    K --> L[SC confirms & pool state updated]
-    L --> M{Pool minPoolSizeUSD\nReached?}
-    M -- Not Yet --> K
-    M -- Reached --> N[Pool status: funded\nCycle running]
-    N --> O[Investment cycle runs\ninvestCycleDuration]
-    O --> P[Cycle ends — Settlement on SC\nYield calculated on-chain]
-    P --> Q{User decision\nvia Smart Contract}
-    Q -- withdrawalFull --> R1[SC executes full withdrawal\nUser records event\nPOST /af/pool/history\ntype: withdrawalFull]
-    Q -- withdrawalYield --> R2[SC executes yield withdrawal\nPOST /af/pool/history\ntype: withdrawalYield]
-    Q -- withdrawalPartialYield --> R3[SC executes partial yield withdrawal\nPOST /af/pool/history\ntype: withdrawalPartialYield]
-    Q -- reInvest --> R4[SC re-invests for new cycle\nPOST /af/pool/history\ntype: reInvested]
-    R1 & R2 & R3 & R4 --> S([Cycle Complete])
+    J --> K{KYC Verified?}
+    K -- Yes --> L[AFPoolHistory record created\ntype: invested, status: completed]
+    K -- No --> M[AFPoolHistory record created\ntype: invested, status: kycPending]
+    M --> N{KYC Approved before timeout?}
+    N -- Yes --> L
+    N -- No --> O[Refund payment]
+    L --> P[SC confirms & pool state updated]
+    P --> Q{Pool minPoolSizeUSD\nReached?}
+    P -- Not Yet --> L
+    P -- Reached --> Q[Pool status: funded\nCycle running]
+    Q --> R[Investment cycle runs\ninvestCycleDuration]
+    R --> S[Cycle ends — Settlement on SC\nYield calculated on-chain]
+    S --> T{User decision\nvia Smart Contract}
+    T -- withdrawalFull --> U1[SC executes full withdrawal\nUser records event\nPOST /af/pool/history\ntype: withdrawalFull]
+    T -- withdrawalYield --> U2[SC executes yield withdrawal\nPOST /af/pool/history\ntype: withdrawalYield]
+    T -- withdrawalPartialYield --> U3[SC executes partial yield withdrawal\nPOST /af/pool/history\ntype: withdrawalPartialYield]
+    T -- reInvest --> U4[SC re-invests for new cycle\nPOST /af/pool/history\ntype: reInvested]
+    U1 & U2 & U3 & U4 --> V([Cycle Complete])
 ```
 
 ---
