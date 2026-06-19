@@ -20,7 +20,7 @@ AF Pool lets users discover open investment pools and track their on-chain reser
 
 ### Get Pools
 
-Returns a paginated list of **enabled** pools that are in a user-visible lifecycle state: `Subscription Open`, `Subscription Closed`, `Cycle Active`, `Decision Window`, `Settlement`, etc... .
+Returns a paginated list of **enabled** pools that are in a user-visible lifecycle state: `Subscription Open`, `Subscription Closed`, `Cycle Active`, `Expiry Pending Reconciliation`, `Decision Window`, `Settlement`, `Closed`.
 
 API: `{{baseUrl}}/af/pool/`
 
@@ -32,7 +32,7 @@ Method: `GET`
 {
   id: number          // optional, fetch a single pool by ID
   slug: string         // optional, fetch a single pool by slug
-  state: enum           // optional, one of: Subscription Open, Subscription Closed, Cycle Active, Expiry Pending Reconciliation, Decision Window, Settlement, Closed 
+  lifeCycleState: enum           // optional, one of: Subscription Open, Subscription Closed, Cycle Active, Expiry Pending Reconciliation, Decision Window, Settlement, Closed 
   category: string      // optional, e.g. "Commodity"
   risk: enum             // optional, enum AF_POOL_RISK: low | medium | high
   assetSymbol: string    // optional, e.g. "USDC"
@@ -63,16 +63,16 @@ Method: `GET`
         "slug": "pool1",
         "name": "afPool",
         "isEnabled": true,
-        "category": null,
+        "category": "Commodity",
         "risk": "low",
-        "summary": null,
-        "description": null,
-        "summaryTags": null,
-        "descriptionTags": null,
-        "poolManager": null,
-        "introMaterial": null,
-        "poolDocuments": null,
-        "lifecycleState": "SUBSCRIPTION_OPEN",
+        "summary": "A diversified pool focused on short-term commodity-backed assets.",
+        "description": "Channels investor capital into short-term commodity trade financing, targeting predictable returns with quarterly settlement cycles.",
+        "summaryTags": ["Low Risk", "Quarterly Payout"],
+        "descriptionTags": ["Shariah Compliant", "Quarterly Settlement", "Capital Protected"],
+        "poolManager": ["0x8f3CF7ad23Cd3CaDbD9735AFf958023239c6A063"],
+        "introMaterial": "https://cdn.sahal.com/pools/pool1/intro.mp4",
+        "poolDocuments": ["https://cdn.sahal.com/pools/pool1/prospectus.pdf"],
+        "lifecycleState": "Subscription Open",
         "isPaused": false,
         "minInvestment": "10",
         "maxPerMember": "500",
@@ -195,16 +195,16 @@ Method: `POST`
         "slug": "pool1",
         "name": "afPool",
         "isEnabled": true,
-        "category": null,
+        "category": "Commodity",
         "risk": "low",
-        "summary": null,
-        "description": null,
-        "summaryTags": null,
-        "descriptionTags": null,
-        "poolManager": null,
-        "introMaterial": null,
-        "poolDocuments": null,
-        "lifecycleState": "SUBSCRIPTION_OPEN",
+        "summary": "A diversified pool focused on short-term commodity-backed assets.",
+        "description": "Channels investor capital into short-term commodity trade financing, targeting predictable returns with quarterly settlement cycles.",
+        "summaryTags": ["Low Risk", "Quarterly Payout"],
+        "descriptionTags": ["Shariah Compliant", "Quarterly Settlement", "Capital Protected"],
+        "poolManager": ["0x8f3CF7ad23Cd3CaDbD9735AFf958023239c6A063"],
+        "introMaterial": "https://cdn.sahal.com/pools/pool1/intro.mp4",
+        "poolDocuments": ["https://cdn.sahal.com/pools/pool1/prospectus.pdf"],
+        "lifecycleState": "Subscription Open",
         "isPaused": false,
         "minInvestment": "10",
         "maxPerMember": "50",
@@ -304,8 +304,8 @@ Method: `GET`
         "tokenAmount": "10",
         "chainId": "11155111",
         "blockChain": 60,
-        "blockNumber": null,
-        "blockTimestamp": null,
+        "blockNumber": 8345210,
+        "blockTimestamp": "1781853396",
         "createdAt": "2026-06-10T10:27:06.647Z",
         "updatedAt": "2026-06-10T10:28:35.105Z",
         "afPoolId": {
@@ -320,7 +320,7 @@ Method: `GET`
           "slug": "pool1",
           "name": "afPool",
           "isEnabled": true,
-          "lifecycleState": "SUBSCRIPTION_OPEN",
+          "lifecycleState": "Subscription Open",
           "isPaused": false,
           "minInvestment": "10",
           "maxPerMember": "500",
@@ -405,19 +405,19 @@ Method: `POST`
   "data": {
     "userKyc": {
       "id": 1,
-      "status": "PENDING",
+      "status": "APPROVED",
       "firstName": "John",
       "lastName": "Doe",
       "email": "john.doe@example.com",
-      "isEmailVerified": false,
-      "verifiedBy": null,
-      "verifiedAt": null,
+      "isEmailVerified": true,
+      "verifiedBy": "Admin",
+      "verifiedAt": "2026-05-29T08:24:50.927Z",
       "remarks": null,
       "createdAt": "2026-05-29T08:24:50.927Z",
       "userAccountId": {
         "id": 1,
         "referralCode": "abc123def456",
-        "customReferralCode": null,
+        "customReferralCode": "JOHN2026",
         "referralType": "SIMPLE"
       }
     }
@@ -458,7 +458,7 @@ Method: `GET`
       "userAccountId": {
         "id": 1,
         "referralCode": "abc123def456",
-        "customReferralCode": null,
+        "customReferralCode": "JOHN2026",
         "referralType": "SIMPLE"
       }
     }
@@ -499,7 +499,7 @@ Method: `POST`
       "userAccountId": {
         "id": 1,
         "referralCode": "abc123def456",
-        "customReferralCode": null,
+        "customReferralCode": "JOHN2026",
         "referralType": "SIMPLE"
       }
     }
@@ -548,7 +548,7 @@ Method: `PUT`
       "userAccountId": {
         "id": 1,
         "referralCode": "abc123def456",
-        "customReferralCode": null,
+        "customReferralCode": "JOHN2026",
         "referralType": "SIMPLE"
       }
     }
@@ -613,14 +613,14 @@ Method: `POST`
       "blockChain": 60,
       "slug": "pool1",
       "name": "afPool",
-      "category": null,
+      "category": "Commodity",
       "risk": "low",
       "isEnabled": true,
-      "summary": null,
-      "description": null,
-      "summaryTags": null,
-      "descriptionTags": null,
-      "lifecycleState": "SUBSCRIPTION_OPEN",
+      "summary": "A diversified pool focused on short-term commodity-backed assets.",
+      "description": "Channels investor capital into short-term commodity trade financing, targeting predictable returns with quarterly settlement cycles.",
+      "summaryTags": ["Low Risk", "Quarterly Payout"],
+      "descriptionTags": ["Shariah Compliant", "Quarterly Settlement", "Capital Protected"],
+      "lifecycleState": "Subscription Open",
       "isPaused": false,
       "assetTokenId": {
         "id": 22,
@@ -659,7 +659,7 @@ Method: `POST`
       "p.targetYield": "12.5",
       "deployTxHash": "0x950a5b51733d8903472477323db6cb797cc45616c6761d164b9cf09380cbc5f1",
       "poolId": 2,
-      "poolManager": null,
+      "poolManager": ["0x8f3CF7ad23Cd3CaDbD9735AFf958023239c6A063"],
       "id": 6,
       "createdAt": "2026-06-10T08:26:35.982Z",
       "updatedAt": "2026-06-10T08:26:35.982Z"
@@ -719,16 +719,16 @@ Method: `PUT`
       "slug": "pool1",
       "name": "afPool",
       "isEnabled": true,
-      "category": null,
+      "category": "Commodity",
       "risk": "low",
-      "summary": null,
-      "description": null,
-      "summaryTags": null,
-      "descriptionTags": null,
-      "poolManager": null,
-      "introMaterial": null,
-      "poolDocuments": null,
-      "lifecycleState": "SUBSCRIPTION_OPEN",
+      "summary": "A diversified pool focused on short-term commodity-backed assets.",
+      "description": "Channels investor capital into short-term commodity trade financing, targeting predictable returns with quarterly settlement cycles.",
+      "summaryTags": ["Low Risk", "Quarterly Payout"],
+      "descriptionTags": ["Shariah Compliant", "Quarterly Settlement", "Capital Protected"],
+      "poolManager": ["0x8f3CF7ad23Cd3CaDbD9735AFf958023239c6A063"],
+      "introMaterial": "https://cdn.sahal.com/pools/pool1/intro.mp4",
+      "poolDocuments": ["https://cdn.sahal.com/pools/pool1/prospectus.pdf"],
+      "lifecycleState": "Subscription Open",
       "isPaused": false,
       "minInvestment": "10",
       "maxPerMember": "50",
@@ -811,16 +811,16 @@ Method: `PUT`
       "slug": "pool1",
       "name": "afPool",
       "isEnabled": true,
-      "category": null,
+      "category": "Commodity",
       "risk": "low",
-      "summary": null,
-      "description": null,
-      "summaryTags": null,
-      "descriptionTags": null,
-      "poolManager": null,
-      "introMaterial": null,
-      "poolDocuments": null,
-      "lifecycleState": "SUBSCRIPTION_OPEN",
+      "summary": "A diversified pool focused on short-term commodity-backed assets.",
+      "description": "Channels investor capital into short-term commodity trade financing, targeting predictable returns with quarterly settlement cycles.",
+      "summaryTags": ["Low Risk", "Quarterly Payout"],
+      "descriptionTags": ["Shariah Compliant", "Quarterly Settlement", "Capital Protected"],
+      "poolManager": ["0x8f3CF7ad23Cd3CaDbD9735AFf958023239c6A063"],
+      "introMaterial": "https://cdn.sahal.com/pools/pool1/intro.mp4",
+      "poolDocuments": ["https://cdn.sahal.com/pools/pool1/prospectus.pdf"],
+      "lifecycleState": "Subscription Open",
       "isPaused": false,
       "minInvestment": "10",
       "maxPerMember": "50",
@@ -918,16 +918,16 @@ Method: `GET`
         "slug": "pool1",
         "name": "afPool",
         "isEnabled": true,
-        "category": null,
+        "category": "Commodity",
         "risk": "low",
-        "summary": null,
-        "description": null,
-        "summaryTags": null,
-        "descriptionTags": null,
-        "poolManager": null,
-        "introMaterial": null,
-        "poolDocuments": null,
-        "lifecycleState": "SUBSCRIPTION_OPEN",
+        "summary": "A diversified pool focused on short-term commodity-backed assets.",
+        "description": "Channels investor capital into short-term commodity trade financing, targeting predictable returns with quarterly settlement cycles.",
+        "summaryTags": ["Low Risk", "Quarterly Payout"],
+        "descriptionTags": ["Shariah Compliant", "Quarterly Settlement", "Capital Protected"],
+        "poolManager": ["0x8f3CF7ad23Cd3CaDbD9735AFf958023239c6A063"],
+        "introMaterial": "https://cdn.sahal.com/pools/pool1/intro.mp4",
+        "poolDocuments": ["https://cdn.sahal.com/pools/pool1/prospectus.pdf"],
+        "lifecycleState": "Subscription Open",
         "isPaused": false,
         "minInvestment": "10",
         "maxPerMember": "500",
@@ -1055,7 +1055,7 @@ Method: `GET`
         "userAccountId": {
           "id": 1,
           "referralCode": "abc123def456",
-          "customReferralCode": null,
+          "customReferralCode": "JOHN2026",
           "referralType": "SIMPLE"
         }
       }
@@ -1101,15 +1101,15 @@ Method: `PUT`
       "lastName": "Doe",
       "email": "john.doe@example.com",
       "isEmailVerified": true,
-      "verifiedBy": "ADMIN",
+      "verifiedBy": "Admin",
       "verifiedAt": "2026-06-18T10:00:00.000Z",
       "remarks": "Document is clear and valid",
       "createdAt": "2026-05-29T08:24:50.927Z",
       "userAccountId": {
         "id": 1,
         "referralCode": "abc123def456",
-        "customReferralCode": null,
-        "referralType": "SIMPLE"
+        "customReferralCode": "JOHN2026",
+Subscription Open        "referralType": "SIMPLE"
       }
     }
   },
@@ -1159,6 +1159,11 @@ Unset | Withdraw All | Withdraw Half | Withdraw Profit Only | Reinvest Everythin
 **TRANSACTON_STATUS**
 ```
 CONFIRMED | PENDING | FAILED
+```
+
+**KYC_VERIFIED_BY**
+```
+Admin | System | KycProvider
 ```
 
 **SORRT_BY_ENUM**
