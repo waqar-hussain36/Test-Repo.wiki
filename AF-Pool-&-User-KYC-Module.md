@@ -1163,7 +1163,7 @@ CONFIRMED | PENDING | FAILED
 
 **KYC_VERIFIED_BY**
 ```
-Admin | System | KycProvider
+Admin | System | KYC Provider
 ```
 
 **SORRT_BY_ENUM**
