@@ -172,8 +172,8 @@ Method: `POST`
     "history": {
       "txHash": "0xffe555a31d95131ac94bc41d880c2f5d2c42fc1a47d38e18f346e49cf940d9eb",
       "userWalletAddr": "0x57acB29702Ed629A9e81a0936E5428FF84a5c278",
-      "type": "RESERVATION_CREATED",
-      "status": "PENDING",
+      "type": "Reservation Created",
+      "status": "Pending",
       "txStatus": "CONFIRMED",
       "metadata":{
         "amount": "200000000000000000000",
@@ -293,8 +293,8 @@ Method: `GET`
         "id": 9,
         "txHash": "0xffe555a31d95131ac94bc41d880c2f5d2c42fc1a47d38e18f346e49cf940d9eb",
         "userWalletAddr": "0x57acB29702Ed629A9e81a0936E5428FF84a5c278",
-        "type": "RESERVATION_CREATED",
-        "status": "PENDING",
+        "type": "Reservation Created",
+        "status": "Pending",
         "txStatus": "CONFIRMED",
         "metadata": {
            "amount": "200000000000000000000",
