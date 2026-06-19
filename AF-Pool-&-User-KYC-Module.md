@@ -32,7 +32,7 @@ Method: `GET`
 {
   id: number          // optional, fetch a single pool by ID
   slug: string         // optional, fetch a single pool by slug
-  state: enum           // optional, one of: Subscription Open, Subscription Closed, Cycle Active, Decision Window, Settlement, etc...
+  state: enum           // optional, one of: Subscription Open, Subscription Closed, Cycle Active, Expiry Pending Reconciliation, Decision Window, Settlement, Closed 
   category: string      // optional, e.g. "Commodity"
   risk: enum             // optional, enum AF_POOL_RISK: low | medium | high
   assetSymbol: string    // optional, e.g. "USDC"
