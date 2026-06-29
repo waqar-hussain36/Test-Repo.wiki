@@ -140,7 +140,7 @@ Method: `POST`
   userWalletAddr: string        // required, lowercased, 26–62 chars, member wallet address
   tokenAmount: string             // required, numeric string, base units
   metadata: object                  // optional, shape depends on `type` — see table below
-  status: enum                        // optional, enum SAHAL_POOL_HISTORY_STATUS, overrides the derived status (required when type = RESERVATION_INVALIDATED, to distinguish Rejected vs Expired)
+  status: enum                        // optional, enum SAHAL_POOL_HISTORY_STATUS, overrides the derived status (required when type = Reservation Invalidated, to distinguish Rejected vs Expired)
   txStatus: enum                        // optional, enum TRANSACTON_STATUS: CONFIRMED | PENDING | FAILED, default CONFIRMED
 }
 ```
