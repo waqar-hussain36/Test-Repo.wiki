@@ -96,7 +96,7 @@ Method: `GET`
         "protocolAumFeeBps": "100",
         "hurdleBps": "800",
         "receiptTokenAddr": "0x0700d439A7990A28F912E63f0c99B1FBc1C319FE",
-        "p.targetYield": "12.5",
+        "targetYield": "12.5",
         "createdAt": "2026-06-10T08:26:35.982Z",
         "assetTokenId": {
           "id": 22,
@@ -228,7 +228,7 @@ Method: `POST`
         "protocolAumFeeBps": "100",
         "hurdleBps": "800",
         "receiptTokenAddr": "0x0700d439A7990A28F912E63f0c99B1FBc1C319FE",
-        "p.targetYield": "12.5",
+        "targetYield": "12.5",
         "createdAt": "2026-06-10T08:26:35.982Z",
         "updatedAt": "2026-06-10T08:42:21.566Z",
         "assetTokenId": {
@@ -344,7 +344,7 @@ Method: `GET`
           "protocolAumFeeBps": "100",
           "hurdleBps": "800",
           "receiptTokenAddr": "0x0700d439A7990A28F912E63f0c99B1FBc1C319FE",
-          "p.targetYield": "12.5",
+          "targetYield": "12.5",
           "createdAt": "2026-06-10T08:26:35.982Z",
           "assetTokenId": {
             "id": 22,
@@ -656,7 +656,7 @@ Method: `POST`
       "protocolAumFeeBps": "100",
       "hurdleBps": "800",
       "receiptTokenAddr": "0x0700d439A7990A28F912E63f0c99B1FBc1C319FE",
-      "p.targetYield": "12.5",
+      "targetYield": "12.5",
       "deployTxHash": "0x950a5b51733d8903472477323db6cb797cc45616c6761d164b9cf09380cbc5f1",
       "poolId": 2,
       "poolManager": ["0x8f3CF7ad23Cd3CaDbD9735AFf958023239c6A063"],
@@ -752,7 +752,7 @@ Method: `PUT`
       "protocolAumFeeBps": "100",
       "hurdleBps": "800",
       "receiptTokenAddr": "0x0700d439A7990A28F912E63f0c99B1FBc1C319FE",
-      "p.targetYield": "12.5",
+      "targetYield": "12.5",
       "createdAt": "2026-06-10T07:58:06.865Z",
       "updatedAt": "2026-06-10T07:58:06.865Z",
       "assetTokenId": {
@@ -844,7 +844,7 @@ Method: `PUT`
       "protocolAumFeeBps": "100",
       "hurdleBps": "800",
       "receiptTokenAddr": "0x0700d439A7990A28F912E63f0c99B1FBc1C319FE",
-      "p.targetYield": "12.5",
+      "targetYield": "12.5",
       "createdAt": "2026-06-10T08:26:35.982Z",
       "updatedAt": "2026-06-10T08:40:47.074Z",
       "assetTokenId": {
@@ -951,7 +951,7 @@ Method: `GET`
         "protocolAumFeeBps": "100",
         "hurdleBps": "800",
         "receiptTokenAddr": "0x0700d439A7990A28F912E63f0c99B1FBc1C319FE",
-        "p.targetYield": "12.5",
+        "targetYield": "12.5",
         "createdAt": "2026-06-10T08:26:35.982Z",
         "assetTokenId": {
           "id": 22,
