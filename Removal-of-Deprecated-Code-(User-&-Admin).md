@@ -197,8 +197,13 @@ This endpoint was deprecated and is not further available.
 * `blockChain`               // replaced with blockChains                         
 * `enabledForReloadly`                         
 * `enabledForMpower`         // enabledForReloadly and enabledForMpower are replaced with isEnabledForMrhbStore                         
-* `version`                         
+* `version`         
+**Following deprecated attributes have been removed from the response**        
+* `enabledForReloadly`                         
+* `enabledForMpower`         // enabledForReloadly and enabledForMpower are replaced with isEnabledForMrhbStore                       
                          
+**Use the most recent response fetched via version 3.**                                  
+
 ## Supported Addresses.                         
 ### Add Public Addresses.                         
 This endpoint was deprecated and is not further available. Please use the alternative endpoint: `{{baseUrl}}/user/bulk/register/wallet`.                         
@@ -247,14 +252,17 @@ Following deprecated attributes have been removed from the payload**
 **Method:** GET                         
 **API:** `{{baseUrl}}/notifications`.                         
 **Following deprecated attributes have been removed from the payload**                         
-* `version`                         
+* `version`        
+
+**Use the most recent response fetched via version 2.**                  
                          
 ### Update Notification.                         
 **Method:** PUT                         
 **API:** `{{baseUrl}}/notifications`.                         
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
-                         
+ **Use the most recent response fetched via version 2.**                                  
+
 ## Swap.                         
 ### Get Transaction Data.                         
 **Method:** GET                         
