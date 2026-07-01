@@ -2,7 +2,7 @@
 
 All deprecated and unused code segments have been identified and removed to improve project maintainability, reduce technical debt, and ensure cleaner, more efficient future development. This update includes the removal of outdated methods, unused modules, and legacy logic that is no longer required.
 
-**Date:** 30-06-2026
+**Date:** 01-07-2026
 
 The document is split into two parts. The **User** part (at the top) lists all user-facing APIs module-wise, and the **Admin** part (below) lists all admin APIs module-wise.
                          
@@ -22,7 +22,7 @@ This endpoint was deprecated and is not further available.
 * `isForUpdate`                         
 * `legacyMasterPubKey` // will be removed from the usersWalletsInfo array of objects                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Bulk Wallet Registration With Addresses                         
 **Method:** POST                         
@@ -35,9 +35,7 @@ This endpoint was deprecated and is not further available.
 **API:** `{{baseUrl}}/user/logout`.                         
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
-* `walletAddresses` // replaced with **walletAddressInfo**                         
-                         
-**Use the most recent response fetched via version 2.**                         
+* `walletAddresses` // replaced with **walletAddressInfo**                                                 
                          
 ### Notification Toggle.                         
 **Method:** PUT                         
@@ -51,7 +49,7 @@ This endpoint was deprecated and is not further available.
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Get Ambassador Request.                         
 **Method:** GET                         
@@ -59,7 +57,7 @@ This endpoint was deprecated and is not further available.
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Get Referral Stats.                         
 **Method:** GET                         
@@ -67,12 +65,7 @@ This endpoint was deprecated and is not further available.
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
-                         
-### User Accounts.                         
-This endpoint was deprecated and is not further available.                         
-**Method:** GET                         
-**API:** `{{baseUrl}}/wallet/accounts`.                         
+**Use the most recent response (previously fetched via version 2).**                                               
                          
 ### Attach Email and Enable 2FA.                         
 This endpoint was deprecated and is not further available.                         
@@ -178,7 +171,7 @@ This endpoint was deprecated and is not further available.
 * `walletAddresses`        // replaced with walletsInfo                         
 * callSecret             // will be removed from the **walletsInfo** array of objects                         
                          
-**Use the most recent response fetched via version 4.**                         
+**Use the most recent response (previously fetched via version 4).**                         
                          
 ### Get User Custom Tokens.                         
 **Method:** GET                         
@@ -187,7 +180,7 @@ This endpoint was deprecated and is not further available.
 * `version`                         
 * `walletAddresses`         // replaced with walletInfo                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ## Supported Token.                         
 ### Get System Supported Tokens.                         
@@ -202,7 +195,16 @@ This endpoint was deprecated and is not further available.
 * `enabledForReloadly`                         
 * `enabledForMpower`         // enabledForReloadly and enabledForMpower are replaced with isEnabledForMrhbStore                       
                          
-**Use the most recent response fetched via version 3.**                                  
+**Use the most recent response (previously fetched via version 3).**                                    
+
+## Supported Chains.                                                  
+### Get Supported Chains for Wallet.                                     
+**Method:** GET                                               
+**API:** `{{baseUrl}}/supported/chains/wallet`.                                          
+**Following deprecated attributes have been removed from the payload**                                      
+* `version`                                              
+     
+**Use the most recent response (previously fetched via version 2).**                                                            
 
 ## Supported Addresses.                         
 ### Add Public Addresses.                         
@@ -232,7 +234,7 @@ This endpoint was deprecated and is not further available. Please use the altern
 ### Insert Bulk Transactions.                         
 **Method:** POST                         
 **API:** `{{baseUrl}}/transaction/history/bulk/insert`.                         
-Following deprecated attributes have been removed from the payload**                         
+**Following deprecated attributes have been removed from the payload**                         
 * `tokenAddress`                         
 * `blockChain`                         
 * `walletAddress`                         
@@ -254,14 +256,14 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`        
 
-**Use the most recent response fetched via version 2.**                  
+**Use the most recent response (previously fetched via version 2).**                  
                          
 ### Update Notification.                         
 **Method:** PUT                         
 **API:** `{{baseUrl}}/notifications`.                         
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
- **Use the most recent response fetched via version 2.**                                  
+ **Use the most recent response (previously fetched via version 2).**                                  
 
 ## Swap.                         
 ### Get Transaction Data.                         
@@ -278,7 +280,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Delete Portfolio.                         
 **Method:** DELETE                         
@@ -286,7 +288,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Get All Portfolios.                         
 **Method:** GET                         
@@ -294,7 +296,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Portfolio Trades.                         
 **Method:** GET                         
@@ -302,7 +304,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Portfolio API.                         
 **Method:** POST                         
@@ -311,7 +313,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Portfolio Pay txs.                         
 **Method:** POST                         
@@ -319,7 +321,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Portfolio Pay.                         
 **Method:** POST                         
@@ -327,7 +329,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Portfolio Pay Done.                         
 **Method:** POST                         
@@ -335,7 +337,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ## Revenue.                         
 ### Get wallet earning history.                         
@@ -344,7 +346,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Earning Withdrawal Request.                         
 **Method:** POST                         
@@ -358,7 +360,7 @@ Following deprecated attributes have been removed from the payload**
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ## Sub-Organizations.                         
 ### Get Sub-Organizations User Wallets.                         
@@ -551,7 +553,7 @@ This endpoint was deprecated and is not further available.
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### List User Wallets.                         
 This endpoint was deprecated and is not further available. Please use the alternative endpoint: `{{baseUrl}}/admin/user/accounts`.                         
@@ -576,7 +578,7 @@ This endpoint was deprecated and is not further available. Please use the altern
 * `version`                         
 * `userWalletId` and replaced with **userAccountId**                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ### Get Revenue Statistics.                         
 **Method:** GET                         
@@ -592,7 +594,7 @@ This endpoint was deprecated and is not further available. Please use the altern
 * `version`                         
 * `userWalletId` // replaced with **userAccountId**                         
                          
-**Use the most recent response fetched via version 2.**                         
+**Use the most recent response (previously fetched via version 2).**                         
                          
 ## Sahal Info.                         
 ### Update Sahal Info.                         
