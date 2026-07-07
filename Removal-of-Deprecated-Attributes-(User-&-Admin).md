@@ -201,8 +201,7 @@ This endpoint was deprecated and is not further available.
 ### Get System Supported Tokens.                         
 **Method:** GET                         
 **API:** `{{baseUrl}}/supported/tokens`.                         
-**Following deprecated attributes have been removed from the payload**                         
-* `blockChain`               // replaced with blockChains                         
+**Following deprecated attributes have been removed from the payload**                                                
 * `enabledForReloadly`                         
 * `enabledForMpower`         // enabledForReloadly and enabledForMpower are replaced with isEnabledForMrhbStore                         
 * `version`         
@@ -256,7 +255,7 @@ This endpoint was deprecated and is not further available. Please use the altern
 * letsExcSwapId          // inside each `bulkTxns[]` item, replaced with `swapId`                         
                          
 ### Get Transaction History.                         
-**Method:** PUT                         
+**Method:** GET                         
 **API:** `{{baseUrl}}/transaction/history`.                         
 **Following deprecated attributes have been removed from the payload**                         
 * `version`                         
