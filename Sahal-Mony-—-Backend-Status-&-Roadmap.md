@@ -316,7 +316,7 @@ flowchart LR
     classDef existing fill:#E7F5EF,stroke:#1D9E75,color:#1D9E75;
     classDef enhance fill:#F6E9D8,stroke:#B5892C,color:#B5892C;
 
-    User["UserAccount -- id, email, referralCode, referralLevels, ambassadorTier"]:::existing
+    User["UserAccount -- id, referralCode, referralLevels, ambassadorTier"]:::existing
     UserWallet["UserWallet -- masterPubKey, cosmosPublicKey"]:::existing
     UserKyc["UserKyc -- name, email (no document fields)"]:::existing
     UserToken["UserToken -- userAccountId, tokenId, balance"]:::existing
@@ -327,7 +327,7 @@ flowchart LR
     UserDonation["UserDonation -- tokenAmount, usdAmount, status"]:::existing
     FundingInitiative["FundingInitiative -- goalAmountUsd, fundsBreakdown, org, donationType"]:::existing
     EarningBalance["EarningBalance / Revenue -- balanceStatus, treasury conv."]:::existing
-    AddressWorthMonthly["AddressWorthMonthly -- totalValueUsd (cron disabled)"]:::enhance
+    AddressWorthMonthly["AddressWorthMonthly -- totalValueUsd"]:::enhance
     ShariahTokens["ShariahTokens, Market Data Service -- reviewStatus, shariahComments"]:::existing
     Portfolio["PortfolioAsset/Snapshot, Market Data Service -- tokenBalance, snapshots"]:::existing
     StoreOrder["StoreOrder, MRHB Store -- platformFee, providerFee, status"]:::existing
