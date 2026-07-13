@@ -1,13 +1,13 @@
 # Sahal Wallet — Backend Status & Roadmap    
-    
+
 *What's already built, what's in progress, what's pending, and how long the rest will take.*    
-    
-9 July 2026    
-    
+
+10 July 2026    
+
 ---    
-    
+
 ## Table of Contents    
-    
+
 1. [Summary](#1-summary)    
 2. [Questions We Need Answered](#2-questions-we-need-answered)    
 3. [Feature Status: Done / Partial / Pending](#3-feature-status-done--partial--pending)    
@@ -24,61 +24,61 @@
 5. [Data Model](#5-data-model)    
 6. [Roadmap & Timeline](#6-roadmap--timeline)    
 7. [Recommendation](#7-recommendation)    
-    
+
 ---    
-    
+
 ## 1. Summary    
-    
+
 This document compares the Sahal Wallet app design against what the backend can already do today, screen by screen. Every balance, calculation, and record is a backend job — the app should only display data, never calculate or store it on its own.    
-    
+
 Most of the wallet is already built: multi-currency crypto balances, swaps, transaction history, giving, pool investing, Cosmos staking, the store, and the price/screening service are all live and working.    
-    
+
 The one big piece missing is Sahal Money — sending, receiving and holding regular currency (USD/EUR/GBP) the way a bank account would. That needs new backend work plus a banking partner, and it's the main reason the timeline below isn't shorter.    
-    
-**Total remaining work: roughly 2–2.5 months** (40–50 days) of calendar time with a team of 2–3 backend developers — **60–75 developer-days** (8-hour days) in total. The range depends on the 7 questions in Section 2 — once those are answered we can commit to one number instead of a range.    
-    
+
+**Total remaining work: 26–35 developer-days**, or roughly **3.5–4.5 weeks** with a team of 2. The range depends on the 7 questions in Section 2.    
+
 ---    
-    
+
 ## 2. Questions We Need Answered    
-    
+
 Seven questions, each affecting cost and timeline directly:    
-    
+
 **Q1. What should the backend track for mini-apps (Wholesome, TijarX, empliFai)?**    
-    
+
 The backend currently stores transaction history for supported mini-apps; however, it does not maintain a real-time view of a user's holdings, balances, investments, or net worth within those mini-apps. As a result, metrics such as the Home screen's "At Work" total cannot be calculated from the backend today.    
-    
+
 To support these features, the backend would need to track user-level portfolio data, including current holdings, balances, investments, and relevant permissions for each mini-app. Transaction history alone is insufficient to derive accurate real-time balances in all cases.    
-    
-**Q2. Withdraw and Convert — what should they actually allow?**    
-    
-Send shows the user a full review screen (rate, fees, confirm) before sending; Withdraw and Convert currently skip straight to "done." We need to know: which account(s) can a user withdraw from, and which destination accounts are allowed? Can Convert move money between two bank currencies, or also into crypto? And should Convert reuse the same engine as crypto swaps, or be built separately?    
-    
-**Q3. Which banking partner should power Sahal Money, and how open should Send be?**    
-    
-This is the single biggest cost driver in this roadmap, and it's a business decision, not an engineering one. Specifically: should a user be able to send money from their Sahal Money balance to any bank account they choose (any bank, any recipient), or only to pre-approved/saved recipients? That answer decides which banking partner we need and what it will cost.    
-    
-**Q4. How should scheduled & recurring payments work?**    
-    
+
+**Q2. How should scheduled & recurring payments work?**    
+
 The app shows a "Scheduled payments" option (recurring and future-dated transfers) under Sahal Money, but there's no backend logic behind it yet. We need to know: should the backend trigger these payments itself on a schedule, or does the app just tell the backend when to fire each one? And does this work the same way for both crypto and fiat transfers, or differently for each?    
-    
-**Q5. Does "Connect an outside wallet" mean bank accounts, crypto wallets, or both?**    
-    
-Today the prototype's connected wallets are view-only crypto addresses. Should users also be able to link an external bank account for viewing, or is this crypto-only? The answer changes what the backend needs to store, verify, and sync.    
-    
+
+**Q3. What should "Digital dollars" count as — crypto or cash?**    
+
+"Digital dollars" (USDC) shows up across Home, Available, and Wallets as a "100% halal, stable currency" — functionally it behaves like cash (a $1 peg), but today it's tracked as a crypto holding. Should backend totals treat Digital dollars as part of the crypto/Digital Assets split, or should it be broken out as its own cash-equivalent bucket alongside Sahal Money? This affects how splits like the Available screen's fiat/crypto breakdown get calculated.    
+
+**Q4. What do Ethereum and Polkadot staking need beyond what Cosmos already has?**    
+
+Sahal Stake today only supports Cosmos, through the existing SahalPool model (target yield, settlement rate, fees). Ethereum and Polkadot staking in the prototype show different terms — Ethereum is flexible with no lock-up, Polkadot has a 28-day unbonding period. Should these reuse the SahalPool structure, or do they need their own model to handle unbonding periods and per-network rules?    
+
+**Q5. What should the Available screen show — crypto only, or crypto and Sahal Money together?**    
+
+The prototype's Available screen already splits into "Sahal Money · cash" (USD/EUR/GBP) and "Digital Assets · crypto," combined into one total. Since Sahal Money doesn't exist in the backend yet, should Available show crypto only until Sahal Money ships, or should this screen wait until both sides exist before going live?    
+
 **Q6. Does "41 people reached" mean beneficiaries, or something else?**    
-    
+
 On the Give screen, the "Given this year" summary shows "$312 · Supporting 3 causes · 41 people reached." We need to confirm what this counts: the number of individual beneficiaries impacted by the causes this user supported, the total number of donors (including others) who gave to those same causes, or something else. The answer decides whether the backend stores a per-cause impact/beneficiary count or a donor-count aggregate.    
-    
+
 **Q7. What should the idle-funds earning nudge ("$8–$11/mo") be based on?**    
-    
+
 The Home screen tells the user their idle money "could earn around $8–11 a month," but the prototype doesn't specify which product or rate this is based on. Should it be a single configurable rate the backend sets (an assumed low-risk APY), or calculated dynamically from a specific real product's current rate (e.g. Sahal Pools)? And should it always be based on the user's full Available balance, or only the portion genuinely sitting idle?    
-    
+
 ---    
-    
+
 ## 3. Feature Status: Done / Partial / Pending    
-    
+
 🟢 Green = already working. 🟡 Amber = partly working — the table spells out exactly what part is done and what part is still needed. 🔴 Pink = not started.    
-    
+
 ```mermaid
 flowchart LR
     classDef done fill:#E7F5EF,stroke:#1D9E75,color:#1D9E75;
@@ -148,100 +148,99 @@ flowchart LR
         L3["Pending -- new build required"]:::pending
     end
 ```
-    
+
 *Figure 1 — Every screen, colour-coded by status.*    
-    
+
 ### 3.1 Home    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Total balance on Home | Partial | Done: crypto balances. Pending: fiat balance (needs Sahal Money, see 3.5). | 0 days (bundled in Sahal Money) |    
-| Weekly balance change / sparkline | Partial | Done: balance-history data already updates hourly, going back a year. Pending: a weekly view that includes fiat, wired to this screen. | 1–2 days |    
-| Idle-funds earning nudge ("$8–$11/mo") | Pending | No projection logic exists yet; needs a config-driven rate — see Q7. | 1–2 days |    
+| Weekly balance change / sparkline | Partial | Done: balance-history data already updates hourly, going back a year. Pending: a weekly view that includes fiat, wired to this screen. | 1 day |    
+| Idle-funds earning nudge ("$8–$11/mo") | Pending | No projection logic exists yet; needs a config-driven rate — see Q7. | 1 day |    
 | Halalytix score shown on Home | Pending | Depends on the Halalytix scoring work below. | 0 days (bundled in Halalytix) |    
-    
+
 ### 3.2 Halalytix    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Per-holding halal status + reason | Partial | Done: each token already has a real screening status and a written reason. Pending: connecting that to a user's actual holdings. | 0 days (folded into total below) |    
 | Portfolio-wide halal score + breakdown | Pending | No single score/breakdown exists yet — needs a new aggregation step. | 0 days (folded into total below) |    
 | Per-wallet halal % | Pending | Same aggregation, just scoped to one wallet. | 0 days (folded into total below) |    
-| Halalytix — total for this section | Pending | Faster than expected since the underlying holdings and screening data already exist. | 3–4 days |    
-    
+| Halalytix — total for this section | Pending | Faster than expected since the underlying holdings and screening data already exist. | 1–2 days |    
+
 ### 3.3 Invest    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Sahal Stake earnings (Cosmos) | Done | Live today. | 0 days |    
-| Sahal Stake earnings (Ethereum) | Pending | Not built yet. | 3–4 days |    
-| Sahal Stake earnings (Polkadot) | Pending | Not built yet. | 3–4 days |    
-| Emplifai earnings | Pending | Unclear if this should be a full in-house engine or a link to a partner platform — cost differs a lot depending on the answer. | 2–14 days (link to partner vs. build in-house) |    
+| Emplifai earnings | Pending | Assuming a link to a partner platform — the fastest path. Building a full in-house engine would take longer. | 1 day |    
 | Sahal Pools earnings | Done | Live today. | 0 days |    
-| Combined "money at work" total | Pending | No single summary of Stake + Pools + Emplifai exists yet. | 1–2 days |    
-    
+| Combined "money at work" total | Pending | No single summary of Stake + Pools + Emplifai exists yet. | 1 day |    
+
 ### 3.4 Available    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Cash vs. digital-asset split | Partial | Done: crypto side. Pending: fiat side (needs Sahal Money). | 0 days (bundled in Sahal Money) |    
 | Growth-simulator rate | Pending | Currently hardcoded in the app; should be set from the backend instead. | 1 day |    
-    
+
 ### 3.5 Sahal Money    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Multi-currency balances (USD/EUR/GBP) | Pending | No fiat balance system exists yet. | 0 days (counted in section total) |    
-| Named bank account ("Get paid") | Pending | Needs a banking partner — see Q3. | 0 days (counted in section total) |    
-| Add money — card / digital dollars | Pending | UI exists, but no live payment processor is integrated yet — nothing is actually charged or credited today. | 2–3 days |    
+| Named bank account ("Get paid") | Pending | Needs a banking partner. | 0 days (counted in section total) |    
+| Add money — card / digital dollars | Pending | UI exists, but no live payment processor is integrated yet — nothing is actually charged or credited today. | 1 day |    
 | Add money — bank transfer | Pending | No deposit-by-bank-transfer flow exists yet. | 0 days (counted in section total) |    
 | Send — crypto (Sahal-to-Sahal or to any external wallet) | Done | Live today — covers both sending to another Sahal user and to any external wallet address. | 0 days |    
-| Send — to a bank account / mobile money | Pending | No payout rail exists yet — see Q3. | 0 days (counted in section total) |    
+| Send — to a bank account / mobile money | Pending | No payout rail exists yet. | 0 days (counted in section total) |    
 | Send — fee & rate quote before confirming | Pending | Current fee logic is placeholder; needs a real backend quote. | 0 days (counted in section total) |    
-| Withdraw | Pending | No confirm/review step before it completes — see Q2. | 0 days (counted in section total) |    
-| Convert between currencies | Pending | Rate data already exists; the conversion itself still needs building — see Q2. | 2–3 days |    
-| Saved recipients | Pending | No saved-recipient list exists yet. | 1–2 days |    
-| **Sahal Money — total for this section** | Pending | The single largest item. Depends on choosing a banking partner — see Q3. | **19–23 days** |    
-    
+| Withdraw | Pending | No confirm/review step before it completes. | 0 days (counted in section total) |    
+| Convert between currencies | Pending | Rate data already exists; the conversion itself still needs building. | 1 day |    
+| Saved recipients | Pending | No saved-recipient list exists yet. | 1 day |    
+| **Sahal Money — total for this section** | Pending | The single largest item. Depends on choosing a banking partner. | **8–10 days** |    
+
 ### 3.6 Wallets    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Sahal wallets, multi-chain balances | Done | Live today. | 0 days |    
 | Digital Assets screen | Done | Live today. | 0 days |    
-| Connect an outside wallet (view-only) | Pending | Can't watch a third-party address yet — see Q5. | 3–4 days (see Q5) |    
-| Markets / screened token prices | Done | Live today; just needs a final check. | 1 day |    
-    
+| Connect an outside wallet (view-only) | Pending | Can't watch a third-party address yet. | 0 days (counted in section total) |    
+| Markets / screened token prices | Done | Live today; just needs a final check. | 0 days (counted in section total) |    
+| **Wallets — total for this section** | Pending | Remaining work across this section — mainly connecting outside wallets for view-only tracking. | **1 day** |    
+
 ### 3.7 Give    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Causes, campaigns, giving categories | Done | Live today. | 0 days |    
 | "Given this year" total | Done | Just needs a small reporting endpoint. | 1 day |    
-| Impact numbers ("41 people reached") | Pending | No field for this exists yet — see Q6. | 1–2 days |    
-    
+| Impact numbers ("41 people reached") | Pending | No field for this exists yet — see Q6. | 1 day |    
+
 ### 3.8 Profile & Settings    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Identity verification status shown | Partial | Done: a basic profile record. Pending: real document capture and verification levels. | 0 days (folded into KYC below) |    
-| KYC document capture | Pending | No document upload or verification partner yet. | 4–6 days |    
+| KYC document capture | Pending | No document upload or verification partner yet. | 2–3 days |    
 | Devices & sessions | Done | Live today. | 0 days |    
-| Sahal Plus subscription | Pending | Only referenced once, in a notification example, with no plan or billing screens — needs scope confirmed before a full estimate. | 4–7 days |    
-    
+| Sahal Plus subscription | Pending | Only referenced once, in a notification example, with no plan or billing screens — needs scope confirmed before a full estimate. | 2–3 days |    
+
 ### 3.9 Notifications    
-    
+
 | Feature | Status | What's done / what's pending | ETA |    
 |---|---|---|---|    
 | Notification feed, read/unread | Done | Live today. | 0 days |    
 | Alerts for new features (e.g. Sahal Plus) | Depends | Ready to go — just needs the source feature to exist first. | 0 days (included above) |    
-    
+
 ---    
-    
+
 ## 4. System Diagram    
-    
-Green = already built. Amber = exists but needs extending. Pink = new. The two pink boxes near the bottom are outside vendors we still need to choose (see Q3).    
-    
+
+Green = already built. Amber = exists but needs extending. Pink = new. The two pink boxes near the bottom are outside vendors we still need to choose.    
+
 ```mermaid
 flowchart TD
     classDef core fill:#E7F5EF,stroke:#1D9E75,color:#1D9E75;
@@ -302,15 +301,15 @@ flowchart TD
     Core --> DB
     CoinMgr --> DB
 ```
-    
+
 *Figure 2 — How the pieces fit together today, and what's still needed.*    
-    
+
 ---    
-    
+
 ## 5. Data Model    
-    
+
 ### 5.1 What's already there    
-    
+
 ```mermaid
 flowchart LR
     classDef existing fill:#E7F5EF,stroke:#1D9E75,color:#1D9E75;
@@ -344,11 +343,11 @@ flowchart LR
     User -.->|"synced from Coin Mgr"| Portfolio
     User --> StoreOrder
 ```
-    
+
 *Figure 3 — The core records already being stored today.*    
-    
+
 ### 5.2 What still needs to be built    
-    
+
 ```mermaid
 flowchart LR
     classDef existing fill:#E7F5EF,stroke:#1D9E75,color:#1D9E75;
@@ -385,36 +384,35 @@ flowchart LR
     User --> KycDocument
     User --> BalanceSnapshotWeekly
 ```
-    
+
 *Figure 4 — New records needed, colour-coded the same way.*    
-    
+
 ---    
-    
+
 ## 6. Roadmap & Timeline    
-    
+
 Six phases. Phase 3 (Sahal Money) is the critical path — most other work can run alongside it.    
-    
+
 | Phase | Scope | Duration | Notes |    
 |---|---|---|---|    
-| **Phase 1 Quick Wins** | Weekly balance view, idle-funds nudge, simulator rate. | 4–5 days | Q7 |    
-| **Phase 2 Identity** | KYC document capture + verification partner; Halalytix scoring. | 8–10 days | — |    
-| **Phase 3 Sahal Money** | Fiat balances, bank account, send/withdraw/convert, saved recipients, scheduled payments. Critical path. | 19–23 days | Q2, Q3, Q4 |    
-| **Phase 4 Investments** | Ethereum + Polkadot staking, Emplifai, Sahal Pools completion. | 12–15 days | Emplifai model |    
-| **Phase 5 Engagement** | Sahal Plus, Wholesome Coins, mini-app tracking & impact numbers. | 12–15 days | Q1, Q6 |    
-| **Phase 6 Testing & Hardening** | End-to-end testing, security review, staged rollout. | 5–7 days | — |    
-    
-- One developer, working alone: roughly 60–75 days.    
-- Team of 2: roughly 40–50 days (2–2.5 months), including final testing.    
-- Team of 3: roughly 30–38 days of building, plus final testing — the fastest realistic path, and only possible once the 7 questions in Section 2 are answered.    
-    
+| **Phase 1 Quick Wins** | Weekly balance view, idle-funds nudge, simulator rate. | 2–3 days | Q7 |    
+| **Phase 2 Identity** | KYC document capture + verification partner; Halalytix scoring. | 4–5 days | — |    
+| **Phase 3 Sahal Money** | Fiat balances, bank account, send/withdraw/convert, saved recipients, scheduled payments. Critical path. | 8–10 days | Q2, Q3 |    
+| **Phase 4 Investments** | Ethereum + Polkadot staking, Emplifai, Sahal Pools completion. | 5–7 days | Emplifai model |    
+| **Phase 5 Engagement** | Sahal Plus, Wholesome Coins, mini-app tracking & impact numbers. | 5–7 days | Q1, Q6 |    
+| **Phase 6 Testing & Hardening** | End-to-end testing, security review, staged rollout. | 2–3 days | — |    
+
+- One developer, working alone: roughly 26–35 days.    
+- Team of 2: roughly 17–23 days (3.5–4.5 weeks), including final testing.    
+- Team of 3: roughly 13–18 days of building, plus final testing — the fastest realistic path, and only possible once the 7 questions in Section 2 are answered.    
+
 ---    
-    
-## 7. Recommendation          
-    
+
+## 7. Recommendation    
+
 Most of the app is already backed by working, tested backend functionality. The real work ahead is Sahal Money (the biggest item, and the one that needs a banking partner), identity verification, staking on more networks, and the engagement features (Sahal Plus, rewards, mini-apps).    
-    
+
 We'd like to align on the 7 questions in Section 2 first — they don't block starting Phase 1, but they do block committing to a single number instead of the ranges shown above. Once we have answers, we'll turn Section 6 into a fixed schedule.    
-    
+
 ---    
 *Sahal Wallet — Backend Status & Roadmap | Confidential*    
-    
