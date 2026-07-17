@@ -1,0 +1,546 @@
+# Re-Ramp UI — API Changes 
+
+**Purpose:** This document lists every API contract change introduced by the new UI (re-ramp) work, module-wise. For each endpoint it shows the request payload, the **old (deprecated)** payload/response and the **new (versioned)** payload/response side by side, with every added, deprecated or replaced attribute called out.
+
+**Versioning convention used below:**
+
+| Label | Meaning |
+| --- | --- |
+| `v0 (legacy)` | The response returned when the `version` query param is **omitted**. ⚠️ **Deprecated — kept only for existing FE consumers and will be removed in a future minor release once FE fully migrates.** |
+| `v1 (latest)` | The response returned when `version=1` is passed. `1` is the **only** accepted value — anything else is rejected with `400`. |
+
+**Auth (applies to all endpoints in this document):** `UserAuthGuard` (Authorization header)
+
+---
+
+# 1. Sahal Give Module — User Donations
+
+## List User Donations *(response now versioned)*
+
+Lists the authenticated user's donations with optional filters and pagination. The response shape is now controlled by the new `version` query param.
+
+API: `{{baseUrl}}/sahal/give/user/donation`
+
+Method: `GET`
+
+### Payload (Query)
+
+```
+{
+  id: number                     // optional, fetch a single donation by ID (detail screen). gasFeeTokenId is ONLY retrieved when id is passed — list responses skip it (both v0 and v1)
+  walletAddressId: number        // optional, filter by donation wallet address ID
+  status: enum                   // optional, TRANSACTON_STATUS: CONFIRMED | PENDING | FAILED
+  subStatus: enum                // optional, USER_DONATION_SUB_STATUS
+  tokenId: number                // optional, filter by donated token ID
+  txHash: string                 // optional, filter by transaction hash
+  walletsAddresses: object       // optional, { evm, btc, svm, tvm, cosmos } — filters by fromAddress
+  startDate: string              // optional, ISO date, e.g. 2026-01-01
+  endDate: string                // optional, ISO date
+  donationInitiativeType: enum   // optional, DONATION_INITIATIVE_TYPE_ENUM, e.g. INTENTION | PROJECT | CAMPAIGN
+  pageNum: number                // optional, default 0
+  pageSize: number               // optional, default 10
+  version: number                // 🆕 New, optional. Pass 1 for the latest grouped-by-cause response. Omit for the legacy flat response. Any value other than 1 → 400.
+}
+```
+
+**New attribute in the payload:** `version` — this is the only request-side change on this endpoint. *(Marked in code with a TODO: the field itself will be dropped once the legacy response is removed.)*
+
+### Old payload — v0 (legacy) ⚠️ DEPRECATED
+
+Real-time request (no `version`):
+
+```
+GET {{baseUrl}}/sahal/give/user/donation?pageNum=0&pageSize=10
+```
+
+Real-time response:
+
+```json
+{
+    "message": "User donations listed successfully",
+    "data": {
+        "total": {
+            "donationUsdAmount": 106444.84,
+            "tipUsdAmount": 1035.12
+        },
+        "userDonations": [
+            {
+                "id": 7,
+                "tokenAmount": "1234",
+                "usdAmount": 106444.84,
+                "tokenPrice": "86.26",
+                "txHash": "3vsHie2AZZZPer3eTL2F1Gr1KB2QCGsr6JLMt8uT2V8gApNcgxSy4iRnrBhyVRfbHUHzqAma5XSGpdpaEzqGNEnG",
+                "status": "FAILED",
+                "subStatus": "PENDING",
+                "tipTokenAmount": "12",
+                "tipUsdAmount": 1035.12,
+                "tipAddress": "cEcuxaa9DByv3WKfaRiMEyqJTMFYuSJChsDrQB95dwh",
+                "fromAddress": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
+                "remarks": null,
+                "createdAt": "2026-03-03T05:18:37.300Z",
+                "walletAddressId": {
+                    "id": 11,
+                    "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
+                    "chainType": "svm",
+                    "isActive": true
+                },
+                "orgDonationTypeId": null,
+                "fundingInitiativeId": {
+                    "id": 3,
+                    "slug": "flood-relief-2026",
+                    "title": "Flood Relief Fund 2026",
+                    "conciseDescription": "Providing immediate relief to flood-affected families",
+                    "description": null,
+                    "isActive": true,
+                    "goalAmountUsd": 1000,
+                    "type": "CAMPAIGN",
+                    "orgId": {
+                        "id": 2,
+                        "name": "organization 1",
+                        "slug": "organization-1",
+                        "isActive": true,
+                        "logoUrl": "https://example.com/logo.png",
+                        "link": "https://example.com"
+                    },
+                    "fundingInitiativeTypes": [
+                        { "id": 10, "donationTypeId": { "id": 3, "slug": "zakata", "name": "zakat" } }
+                    ]
+                },
+                "tokenId": {
+                    "id": 217,
+                    "name": "usd coin",
+                    "symbol": "usdc",
+                    "blockChain": 501,
+                    "decimals": 6,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                    "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr",
+                    "isEnabled": true,
+                    "shariahTokenId": 178,
+                    "tokenType": "SYSTEM"
+                },
+                "gasFeeTokenId": {
+                    "id": 214,
+                    "name": "solana",
+                    "symbol": "sol",
+                    "blockChain": 501,
+                    "decimals": 9,
+                    "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+                    "address": "0x0000000000dead",
+                    "isEnabled": true,
+                    "shariahTokenId": 183,
+                    "tokenType": "SYSTEM"
+                }
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+**Deprecation notes on the v0 response:**
+
+| Attribute | Status | Comment |
+| --- | --- | --- |
+| `userDonations` (flat root list) | ⚠️ Deprecated | Replaced in v1 by donations **grouped under their cause** (`orgDonationTypes[]` / `fundingInitiatives[]`) to normalize the response for the new UI. |
+| `userDonations[].orgDonationTypeId` | ⚠️ Deprecated / removed in v1 | The cause relation is implied by the group the donation sits under — no longer repeated per donation. |
+| `userDonations[].fundingInitiativeId` | ⚠️ Deprecated / removed in v1 | Same as above — replaced by the parent `fundingInitiatives[]` group object. |
+| `userDonations[].walletAddressId.isActive` | ✅ Kept in v1 | v1 rows carry `id`, `address`, `chainType`, `isActive` — same as legacy. |
+| `userDonations[].gasFeeTokenId` | ✅ Kept in v1 — conditional | Only retrieved when `id` is passed in the payload (detail screen fetches by id); skipped on plain list responses to avoid the extra join/payload. |
+| `total` (only `donationUsdAmount` + `tipUsdAmount`) | Extended in v1 | v1 adds `totalTypes` and `peopleReached` impact stats. |
+
+### New payload — v1 (latest)
+
+Real-time request:
+
+```
+GET {{baseUrl}}/sahal/give/user/donation?version=1&pageNum=0&pageSize=10
+```
+
+Real-time response:
+
+```json
+{
+    "message": "User donations listed successfully",
+    "data": {
+        "total": {
+            "donationUsdAmount": 106444.84,
+            "tipUsdAmount": 1035.12,
+            "totalTypes": 2,
+            "peopleReached": 128
+        },
+        "orgDonationTypes": [
+            {
+                "id": 1,
+                "isActive": true,
+                "donationTypeId": {
+                    "id": 1,
+                    "slug": "zakat-al-fitr",
+                    "name": "Zakat-al-Fitr",
+                    "description": "Obligatory donation before Eid Prayer.",
+                    "isActive": true
+                },
+                "total": {
+                    "donationUsdAmount": 1.074085,
+                    "tipUsdAmount": 0.532691,
+                    "donationsCount": 1
+                },
+                "userDonations": [
+                    {
+                        "id": 124,
+                        "tokenAmount": "1234",
+                        "usdAmount": 1.074085,
+                        "tokenPrice": "0.000870409528693996",
+                        "txHash": "0x1981aa167bb5110184b3a60a67727a8155d29aa5511785016381455b9ecf917b",
+                        "status": "PENDING",
+                        "subStatus": "PENDING",
+                        "tipTokenAmount": "000000612",
+                        "tipUsdAmount": 0.532691,
+                        "tipAddress": "0xcd567c7F896cD2D80D51A496f3aAC9a817ED13A9",
+                        "fromAddress": "0x34e2F5c1e4D903294cB2714095678e716f97dFe4",
+                        "remarks": null,
+                        "createdAt": "2026-07-13T05:13:10.830Z",
+                        "walletAddressId": {
+                            "id": 3,
+                            "address": "0x12ea7bfafa01d5061bbd2744a48dda283ccda7be",
+                            "chainType": "evm",
+                            "isActive": true
+                        },
+                        "tokenId": {
+                            "id": 58342,
+                            "name": "mrhb defi network",
+                            "symbol": "mrhb",
+                            "blockChain": 20000714,
+                            "decimals": 18,
+                            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/12414.png",
+                            "address": "0x5d1508be70e32f3d3384a83409a69efc5c466ec3",
+                            "isEnabled": true,
+                            "shariahTokenId": 735,
+                            "tokenType": "SYSTEM"
+                        }
+                    }
+                ]
+            }
+        ],
+        "fundingInitiatives": [
+            {
+                "id": 3,
+                "slug": "flood-relief-2026",
+                "title": "Flood Relief Fund 2026",
+                "conciseDescription": "Providing immediate relief to flood-affected families",
+                "isActive": true,
+                "goalAmountUsd": 1000,
+                "type": "CAMPAIGN",
+                "orgId": {
+                    "id": 2,
+                    "name": "organization 1",
+                    "slug": "organization-1",
+                    "isActive": true,
+                    "logoUrl": "https://example.com/logo.png",
+                    "link": "https://example.com"
+                },
+                "total": {
+                    "donationUsdAmount": 106443.77,
+                    "tipUsdAmount": 1034.59,
+                    "donationsCount": 1
+                },
+                "userDonations": [
+                    {
+                        "id": 7,
+                        "tokenAmount": "1234",
+                        "usdAmount": 106443.77,
+                        "tokenPrice": "86.26",
+                        "txHash": "3vsHie2AZZZPer3eTL2F1Gr1KB2QCGsr6JLMt8uT2V8gApNcgxSy4iRnrBhyVRfbHUHzqAma5XSGpdpaEzqGNEnG",
+                        "status": "FAILED",
+                        "subStatus": "PENDING",
+                        "tipTokenAmount": "12",
+                        "tipUsdAmount": 1034.59,
+                        "tipAddress": "cEcuxaa9DByv3WKfaRiMEyqJTMFYuSJChsDrQB95dwh",
+                        "fromAddress": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
+                        "remarks": null,
+                        "createdAt": "2026-03-03T05:18:37.300Z",
+                        "walletAddressId": {
+                            "id": 11,
+                            "address": "DAdmbuHd2Viw3bhtpLCYHxq1pf655GHAkaU3AS5JwJff",
+                            "chainType": "svm",
+                            "isActive": true
+                        },
+                        "tokenId": {
+                            "id": 217,
+                            "name": "usd coin",
+                            "symbol": "usdc",
+                            "blockChain": 501,
+                            "decimals": 6,
+                            "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                            "address": "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr",
+                            "isEnabled": true,
+                            "shariahTokenId": 178,
+                            "tokenType": "SYSTEM"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+**New attributes in the v1 response:**
+
+| Attribute | Comment |
+| --- | --- |
+| `total.totalTypes` | 🆕 Count of distinct causes (orgDonationTypes + fundingInitiatives) the user donated to, matching applied filters. Shown to users as "causes". |
+| `total.peopleReached` | 🆕 Distinct people **across all users** who donated to those same causes (impact stat; account/wallet-specific filters excluded). |
+| `orgDonationTypes[]` | 🆕 Donations grouped by org donation type (cause), one entry per cause with its own subtotal and nested donations. Replaces part of the flat `userDonations` list. |
+| `fundingInitiatives[]` | 🆕 Donations grouped by funding initiative (cause). Replaces the other part of the flat list. |
+| `<cause>.total.donationUsdAmount` | 🆕 Per-cause donation subtotal. |
+| `<cause>.total.tipUsdAmount` | 🆕 Per-cause tip subtotal. |
+| `<cause>.total.donationsCount` | 🆕 Number of donation records under this cause. |
+| `<cause>.userDonations[]` | Donation rows normalized — same fields as legacy **minus** `orgDonationTypeId` / `fundingInitiativeId` (implied by grouping). `walletAddressId` keeps `isActive`; `gasFeeTokenId` is included **only when `id` is passed in the payload** (detail screen) and skipped on list responses. |
+
+**Pagination note (v1):** `orgDonationTypes` and `fundingInitiatives` paginate independently — page *N* returns up to `pageSize` causes of each. `total.totalTypes` always counts **all** matching causes, not just the current page. Causes are ordered by donation USD subtotal, descending.
+
+---
+
+# 2. MRHB Module — Invest
+
+## Get MRHB Invest Holdings 🆕 *(new endpoint)*
+
+Aggregates a user's **live, on-chain** investment holdings across all investment sources — **Sahal Stake** (Cosmos), **Sahal Pool** (EVM) and **Emplifai** (Arkonix vaults, EVM) — for one or more wallets. Sources are queried in parallel; one source failing never fails the others (it just contributes zero). Added to serve the new UI's investments screen. There is **no old payload/response** — this endpoint is entirely new.
+
+API: `{{baseUrl}}/mrhb/invest`
+
+Method: `GET`
+
+### Payload (Query)
+
+```
+{
+  walletsInfo: array    // required, min 1 wallet. Each entry optionally carries:
+                        //   evm: string                                  — EVM wallet address
+                        //   cosmos: [{ address: string, blockChain: number }] — per-chain cosmos addresses
+                        // Each address is format-validated (400 on malformed).
+}
+```
+
+Real-time request:
+
+```
+GET {{baseUrl}}/mrhb/invest?walletsInfo=[{"evm":"0x5b38da6a701c568545dcfcb03fcb875f56beddc4","cosmos":[{"address":"cosmos1x4cawtq39z49nkzqut29djeuqclt0aca7y8ru4","blockChain":118}]}]
+```
+
+Real-time response:
+
+```json
+{
+    "message": "Investment holdings retrieved successfully",
+    "data": {
+        "userWalletsInvestments": [
+            {
+                "walletAddresses": {
+                    "evm": "0x5b38da6a701c568545dcfcb03fcb875f56beddc4",
+                    "cosmos": [
+                        { "address": "cosmos1x4cawtq39z49nkzqut29djeuqclt0aca7y8ru4", "blockChain": 118 }
+                    ]
+                },
+                "investments": [
+                    {
+                        "sourceKey": "sahalStake",
+                        "sourceLabel": "Sahal Stake",
+                        "totalWorthInUsd": 540.12,
+                        "positions": [
+                            {
+                                "blockChain": 118,
+                                "chainName": "Cosmos Hub",
+                                "validatorAddress": "cosmosvaloper1...",
+                                "investedAmount": "62.5",
+                                "assetAddress": "uatom",
+                                "symbol": "ATOM",
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/3794.png",
+                                "worthInUsd": 540.12
+                            }
+                        ]
+                    },
+                    {
+                        "sourceKey": "sahalPool",
+                        "sourceLabel": "Sahal Pool",
+                        "totalWorthInUsd": 200,
+                        "positions": [
+                            {
+                                "poolId": 6,
+                                "poolName": "sahalPool",
+                                "slug": "pool1",
+                                "contractAddress": "0x6ba804ad57ac26933208b00f7dc461413a5eb8ba",
+                                "blockChain": 60,
+                                "chainName": "Ethereum",
+                                "assetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                                "investedAmount": "200",
+                                "symbol": "usdc",
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                                "worthInUsd": 200
+                            }
+                        ]
+                    },
+                    {
+                        "sourceKey": "emplifai",
+                        "sourceLabel": "Emplifai",
+                        "totalWorthInUsd": 150,
+                        "positions": [
+                            {
+                                "contractAddress": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a",
+                                "blockChain": 10042221,
+                                "chainName": "Arbitrum",
+                                "assetAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                                "symbol": "USDC",
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                                "investedAmount": "150",
+                                "sharePrice": 1.02,
+                                "sharePriceUSD": 1,
+                                "worthInUsd": 150
+                            }
+                        ]
+                    }
+                ],
+                "totalWorthInUsd": 890.12
+            }
+        ],
+        "totalsBySource": [
+            { "sourceKey": "sahalStake", "sourceLabel": "Sahal Stake", "totalWorthInUsd": 540.12 },
+            { "sourceKey": "sahalPool", "sourceLabel": "Sahal Pool", "totalWorthInUsd": 200 },
+            { "sourceKey": "emplifai", "sourceLabel": "Emplifai", "totalWorthInUsd": 150 }
+        ],
+        "allWalletsWorthInUsd": 890.12
+    },
+    "status": 200
+}
+```
+
+**Response attributes (all 🆕):**
+
+| Attribute | Comment |
+| --- | --- |
+| `userWalletsInvestments[]` | One entry per requested wallet: the echoed `walletAddresses`, per-source `investments[]`, and the wallet's `totalWorthInUsd`. |
+| `investments[].sourceKey` / `sourceLabel` | Stable machine key (`sahalStake` \| `sahalPool` \| `emplifai`) and display label for each source. |
+| `investments[].positions[]` | Per-position breakdown. **Field names are normalized across all three sources** — `blockChain`, `chainName`, `assetAddress`, `investedAmount` (human-readable, not base units), `symbol`, `logoURI`, `worthInUsd` mean the same thing everywhere. Source-specific extras: `validatorAddress` (stake), `poolId`/`poolName`/`slug`/`contractAddress` (pool), `contractAddress`/`sharePrice`/`sharePriceUSD` (Emplifai vaults). |
+| `totalsBySource[]` | Grand total per source, summed across every requested wallet. |
+| `allWalletsWorthInUsd` | Grand total across all wallets and all sources. |
+
+---
+
+# 3. User Token Module — Enabled Tokens (Multi-Wallet)
+
+## Get User Enabled Tokens *(response extended — Halal vs Other assets split)*
+
+Fetches user-enabled tokens with live balances, grouped by wallet. The re-ramp UI needs a **halal vs. other assets** worth breakdown; the response now includes it per wallet and across all wallets. **The request payload is unchanged** and the old response attributes are all still present — this change is purely **additive** (no version param needed).
+
+API: `{{baseUrl}}/user/token/`
+
+Method: `GET`
+
+### Payload (Query) — unchanged
+
+```
+{
+  walletsInfo: array          // required, min 1. Each entry optionally carries evm / btc / svm / tvm / cosmos addresses (shared WalletsInfoDTO)
+  blockChain: enum            // optional, BLOCKCHAINS enum value, e.g. 60
+  onlyFavourite: boolean      // optional, only favourite tokens
+  commodityTokens: boolean    // optional ⚠️ deprecated — will be removed once FE shifts to `userEnabledRWAs`
+}
+```
+
+Real-time request:
+
+```
+GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a","svm":"68ZjUxpeDJ48CrJp87uvfPLC9LQnheXBrHrrP9mCF2Nw"}]
+```
+
+### Old response — v0 (before this PR)
+
+```json
+{
+    "message": "User enabled tokens grouped by wallets",
+    "data": {
+        "allWalletsWorthInUsd": 54558.29039,
+        "userWalletsTokens": [
+            {
+                "walletAddresses": {
+                    "evm": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
+                    "svm": "68ZjUxpeDJ48CrJp87uvfPLC9LQnheXBrHrrP9mCF2Nw"
+                },
+                "totalWorthInUsd": 54558.29039,
+                "userEnabledTokens": [
+                    {
+                        "id": 139,
+                        "name": "USD COIN",
+                        "symbol": "USDC",
+                        "blockChain": 60,
+                        "decimals": 18,
+                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                        "address": "0x1b589fe7f47ac363be70f244ae6d2ced35418f1b",
+                        "tokenType": "SYSTEM",
+                        "price": 0.9997435835144204,
+                        "percentChange24h": -0.01986837,
+                        "bal": "48170.880259999999997388",
+                        "balance": 48170.88025999,
+                        "usdValue": 48158.355831132394
+                    }
+                ]
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+*(Token objects trimmed for brevity — all existing token fields are unchanged.)*
+
+### New response — with Halal/Other assets breakdown
+
+```json
+{
+    "message": "User enabled tokens grouped by wallets",
+    "data": {
+        "allWalletsWorthInUsd": 54558.29039,
+        "allWalletsHalalAssets": { "worthUSD": 48158.35583, "percent": 88.27, "tokensCount": 4 },
+        "allWalletsOtherAssets": { "worthUSD": 6399.93456, "percent": 11.73, "tokensCount": 2 },
+        "userWalletsTokens": [
+            {
+                "walletAddresses": {
+                    "evm": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
+                    "svm": "68ZjUxpeDJ48CrJp87uvfPLC9LQnheXBrHrrP9mCF2Nw"
+                },
+                "totalWorthInUsd": 54558.29039,
+                "halalAssets": { "worthUSD": 48158.35583, "percent": 88.27, "tokensCount": 4 },
+                "otherAssets": { "worthUSD": 6399.93456, "percent": 11.73, "tokensCount": 2 },
+                "userEnabledTokens": [ "… unchanged, same as v0 …" ],
+                "userEnabledRWAs": [ "… commodity/RWA tokens …" ]
+            }
+        ]
+    },
+    "status": 200
+}
+```
+
+**New attributes in the response (all additive):**
+
+| Attribute | Comment |
+| --- | --- |
+| `userWalletsTokens[].halalAssets` | 🆕 `{ worthUSD, percent, tokensCount }` — worth, share and number of this wallet's tokens whose `tokenType` is `SYSTEM` (halal-verified). |
+| `userWalletsTokens[].otherAssets` | 🆕 `{ worthUSD, percent, tokensCount }` — worth, share and number of everything else. |
+| `allWalletsHalalAssets` | 🆕 Same breakdown accumulated across every requested wallet — `tokensCount` counts **distinct** tokens (see note below). |
+| `allWalletsOtherAssets` | 🆕 Same breakdown accumulated across every requested wallet — `tokensCount` counts **distinct** tokens (see note below). |
+
+`worthUSD` is rounded to 5 decimals; `percent` to 2 decimals (0 when total worth is 0 — no divide-by-zero). `halalAssets.percent + otherAssets.percent ≈ 100` per scope.
+
+**`tokensCount` note (distinct counting):** per wallet, `tokensCount` is the number of tokens that wallet holds on that side of the split. At the all-wallets level, the same token held by several requested wallets is counted **once** — e.g. 3 wallets each holding USDT contribute 3 to their own wallets' counts but only 1 to `allWalletsHalalAssets.tokensCount` — while its **worth still sums across all wallets** exactly as before.
+
+---
+
+## Deprecation summary
+
+| Item | Status | Removal plan |
+| --- | --- | --- |
+| `GET /sahal/give/user/donation` legacy (no `version`) response | ⚠️ Deprecated | Removed once FE fully migrates to `version=1`; the `version` param itself is dropped at that point and v1 becomes the only response. |
+| `userDonations[].orgDonationTypeId` / `fundingInitiativeId` (flat rows) | ⚠️ Deprecated | Gone in v1 — implied by the cause grouping. |
+
+To view detailed schemas and live examples, please visit the Swagger documentation (both legacy and v1 examples are documented on the 200 response of the donation endpoint).
