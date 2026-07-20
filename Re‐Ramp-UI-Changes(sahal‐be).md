@@ -306,7 +306,7 @@ Real-time response:
 
 ## Get MRHB Invest Holdings 🆕 *(new endpoint)*
 
-Aggregates a user's **live, on-chain** investment holdings across all investment sources — **Sahal Stake** (Cosmos), **Sahal Pool** (EVM) and **Emplifai** (Arkonix vaults, EVM) — for one or more wallets. Sources are queried in parallel; one source failing never fails the others (it just contributes zero). Added to serve the new UI's investments screen. There is **no old payload/response** — this endpoint is entirely new.
+Aggregates a user's **live** investment holdings across all investment sources for the authenticated user: **wallet-scoped** sources — **Sahal Stake** (Cosmos), **Sahal Pool** (EVM), **Emplifai** (Arkonix vaults, EVM) and **Miro** (MRHB vote-escrow lock, BSC) — grouped per requested wallet, plus **account-scoped** sources — **Coinformance** (exchange portfolio holdings, resolved via the user's account, not a wallet address) — returned separately since they aren't tied to any one wallet. All sources are queried in parallel; one source failing never fails the others (it just contributes zero). Added to serve the new UI's investments screen. There is **no old payload/response** — this endpoint is entirely new.
 
 API: `{{baseUrl}}/mrhb/invest`
 
@@ -353,10 +353,11 @@ Real-time response:
                                 "blockChain": 118,
                                 "chainName": "Cosmos Hub",
                                 "validatorAddress": "cosmosvaloper1...",
-                                "investedAmount": "62.5",
                                 "assetAddress": "uatom",
                                 "symbol": "ATOM",
                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/3794.png",
+                                "investedAmount": "62.5",
+                                "price": 8.64,
                                 "worthInUsd": 540.12
                             }
                         ]
@@ -374,9 +375,10 @@ Real-time response:
                                 "blockChain": 60,
                                 "chainName": "Ethereum",
                                 "assetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-                                "investedAmount": "200",
                                 "symbol": "usdc",
                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+                                "investedAmount": "200",
+                                "price": 1,
                                 "worthInUsd": 200
                             }
                         ]
@@ -395,43 +397,86 @@ Real-time response:
                                 "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
                                 "investedAmount": "150",
                                 "sharePrice": 1.02,
-                                "sharePriceUSD": 1,
+                                "price": 1,
                                 "worthInUsd": 150
+                            }
+                        ]
+                    },
+                    {
+                        "sourceKey": "miro",
+                        "sourceLabel": "Miro",
+                        "totalWorthInUsd": 75.5,
+                        "positions": [
+                            {
+                                "contractAddress": "0x1234567890abcdef1234567890abcdef12345678",
+                                "blockChain": 20000714,
+                                "chainName": "BNB Smart Chain",
+                                "assetAddress": "0x5d1508be70e32f3d3384a83409a69efc5c466ec3",
+                                "symbol": "MRHB",
+                                "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/12414.png",
+                                "investedAmount": "5000",
+                                "price": 0.0151,
+                                "worthInUsd": 75.5,
+                                "endWeek": 208,
+                                "startWeek": 104
                             }
                         ]
                     }
                 ],
-                "totalWorthInUsd": 890.12
+                "totalWorthInUsd": 965.62
+            }
+        ],
+        "accountInvestments": [
+            {
+                "sourceKey": "coinformance",
+                "sourceLabel": "Coinformance",
+                "totalWorthInUsd": 320.4,
+                "positions": [
+                    {
+                        "portId": "port_9f8f72aa",
+                        "exchangeId": "binance",
+                        "blockChain": 20000714,
+                        "assetAddress": "0x0dead",
+                        "symbol": "BTC",
+                        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+                        "investedAmount": "0.005",
+                        "price": 64080,
+                        "worthInUsd": 320.4
+                    }
+                ]
             }
         ],
         "totalsBySource": [
             { "sourceKey": "sahalStake", "sourceLabel": "Sahal Stake", "totalWorthInUsd": 540.12 },
             { "sourceKey": "sahalPool", "sourceLabel": "Sahal Pool", "totalWorthInUsd": 200 },
-            { "sourceKey": "emplifai", "sourceLabel": "Emplifai", "totalWorthInUsd": 150 }
+            { "sourceKey": "emplifai", "sourceLabel": "Emplifai", "totalWorthInUsd": 150 },
+            { "sourceKey": "miro", "sourceLabel": "Miro", "totalWorthInUsd": 75.5 },
+            { "sourceKey": "coinformance", "sourceLabel": "Coinformance", "totalWorthInUsd": 320.4 }
         ],
-        "allWalletsWorthInUsd": 890.12
+        "allWalletsWorthInUsd": 1286.02
     },
     "status": 200
 }
 ```
 
-**Response attributes (all 🆕):**
+**Response attributes:**
 
 | Attribute | Comment |
 | --- | --- |
-| `userWalletsInvestments[]` | One entry per requested wallet: the echoed `walletAddresses`, per-source `investments[]`, and the wallet's `totalWorthInUsd`. |
-| `investments[].sourceKey` / `sourceLabel` | Stable machine key (`sahalStake` \| `sahalPool` \| `emplifai`) and display label for each source. |
-| `investments[].positions[]` | Per-position breakdown. **Field names are normalized across all three sources** — `blockChain`, `chainName`, `assetAddress`, `investedAmount` (human-readable, not base units), `symbol`, `logoURI`, `worthInUsd` mean the same thing everywhere. Source-specific extras: `validatorAddress` (stake), `poolId`/`poolName`/`slug`/`contractAddress` (pool), `contractAddress`/`sharePrice`/`sharePriceUSD` (Emplifai vaults). |
-| `totalsBySource[]` | Grand total per source, summed across every requested wallet. |
-| `allWalletsWorthInUsd` | Grand total across all wallets and all sources. |
+| `userWalletsInvestments[]` | One entry per requested wallet: the echoed `walletAddresses`, per-source `investments[]` (wallet-scoped sources only), and the wallet's `totalWorthInUsd`. |
+| `investments[].sourceKey` / `sourceLabel` | Stable machine key (`sahalStake` \| `sahalPool` \| `emplifai` \| `miro`) and display label for each wallet-scoped source. |
+| `accountInvestments[]` 🆕 | Account-scoped sources (currently just `coinformance`) — same `sourceKey`/`sourceLabel`/`totalWorthInUsd`/`positions[]` shape as a wallet-scoped source, but resolved once per user account rather than once per wallet, since Coinformance holdings aren't tied to any single wallet address. |
+| `investments[].positions[]` / `accountInvestments[].positions[]` | Per-position breakdown. **Field names are normalized across all five sources**: `assetAddress`, `symbol`, `logoURI`, `investedAmount` (human-readable, not base units), `price` (live unit price in USD), `worthInUsd` mean the same thing everywhere. Source-specific extras: `validatorAddress` (stake), `poolId`/`poolName`/`slug`/`contractAddress` (pool), `contractAddress`/`sharePrice` (Emplifai vault share price in the underlying asset, distinct from `price`), `contractAddress`/`endWeek`/`startWeek` (Miro lock schedule), `portId`/`exchangeId` (Coinformance). `blockChain`/`chainName` are present on all wallet-scoped sources; Coinformance only sets `blockChain` (always BSC — the only chain it supports) since it has no on-chain contract to name a chain for. |
+| `totalsBySource[]` | Grand total per source, summed across every requested wallet plus the account-scoped sources. |
+| `allWalletsWorthInUsd` | Grand total across all wallets and all sources (wallet-scoped + account-scoped). |
 
 ---
 
 # 3. User Token Module — Enabled Tokens (Multi-Wallet)
 
-## Get User Enabled Tokens *(response extended — Halal vs Other assets split)*
+## Get User Enabled Tokens *(response extended — Halal vs Other assets split, plus 7-day change)*
 
-Fetches user-enabled tokens with live balances, grouped by wallet. The re-ramp UI needs a **halal vs. other assets** worth breakdown; the response now includes it per wallet and across all wallets. **The request payload is unchanged** and the old response attributes are all still present — this change is purely **additive** (no version param needed).
+Fetches user-enabled tokens with live balances, grouped by wallet. The re-ramp UI needs a **halal vs. other assets** worth breakdown and a **7-day value change**; the response now includes both, per token, per wallet and across all wallets. **The request payload is unchanged** and the old response attributes are all still present — these changes are purely **additive** (no version param needed).
 
 API: `{{baseUrl}}/user/token/`
 
@@ -494,7 +539,7 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
 
 *(Token objects trimmed for brevity — all existing token fields are unchanged.)*
 
-### New response — with Halal/Other assets breakdown
+### New response — with Halal/Other assets breakdown + 7-day change
 
 ```json
 {
@@ -503,6 +548,8 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
         "allWalletsWorthInUsd": 54558.29039,
         "allWalletsHalalAssets": { "worthUSD": 48158.35583, "percent": 88.27, "tokensCount": 4 },
         "allWalletsOtherAssets": { "worthUSD": 6399.93456, "percent": 11.73, "tokensCount": 2 },
+        "allWalletsValueChangeUSD7d": 1284.62,
+        "allWalletsPercentChange7d": 2.35,
         "userWalletsTokens": [
             {
                 "walletAddresses": {
@@ -512,7 +559,16 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
                 "totalWorthInUsd": 54558.29039,
                 "halalAssets": { "worthUSD": 48158.35583, "percent": 88.27, "tokensCount": 4 },
                 "otherAssets": { "worthUSD": 6399.93456, "percent": 11.73, "tokensCount": 2 },
-                "userEnabledTokens": [ "… unchanged, same as v0 …" ],
+                "holdingAssetValueChangeUSD7d": 1284.62,
+                "holdingAssetPercentChange7d": 2.35,
+                "userEnabledTokens": [
+                    {
+                        "…unchanged fields…": "id, name, symbol, blockChain, decimals, logoURI, address, tokenType, price, percentChange24h, bal, balance, usdValue",
+                        "percentChange7d": 2.35,
+                        "holdingAssetValueChangeUSD7d": 1131.72,
+                        "holdingAssetPercentChange7d": 2.35
+                    }
+                ],
                 "userEnabledRWAs": [ "… commodity/RWA tokens …" ]
             }
         ]
@@ -525,10 +581,17 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
 
 | Attribute | Comment |
 | --- | --- |
-| `userWalletsTokens[].halalAssets` | 🆕 `{ worthUSD, percent, tokensCount }` — worth, share and number of this wallet's tokens whose `tokenType` is `SYSTEM` (halal-verified). |
-| `userWalletsTokens[].otherAssets` | 🆕 `{ worthUSD, percent, tokensCount }` — worth, share and number of everything else. |
-| `allWalletsHalalAssets` | 🆕 Same breakdown accumulated across every requested wallet — `tokensCount` counts **distinct** tokens (see note below). |
-| `allWalletsOtherAssets` | 🆕 Same breakdown accumulated across every requested wallet — `tokensCount` counts **distinct** tokens (see note below). |
+| `userWalletsTokens[].halalAssets` | `{ worthUSD, percent, tokensCount }` — worth, share and number of this wallet's tokens whose `tokenType` is `SYSTEM` (halal-verified). |
+| `userWalletsTokens[].otherAssets` | `{ worthUSD, percent, tokensCount }` — worth, share and number of everything else. |
+| `allWalletsHalalAssets` | Same breakdown accumulated across every requested wallet — `tokensCount` counts **distinct** tokens (see note below). |
+| `allWalletsOtherAssets` | Same breakdown accumulated across every requested wallet — `tokensCount` counts **distinct** tokens (see note below). |
+| `userEnabledTokens[].percentChange7d` | 🆕 This token's price % change over the trailing 7 days, from the coin-manager price feed (same source as `percentChange24h`). `null` when unavailable. |
+| `userEnabledTokens[].holdingAssetValueChangeUSD7d` | 🆕 This token's `usdValue` change over the trailing 7 days for the amount currently held, i.e. `usdValue - (usdValue / (1 + percentChange7d/100))`. |
+| `userEnabledTokens[].holdingAssetPercentChange7d` | 🆕 Same as `percentChange7d` on the position (mirrors the token's price % change since holdings didn't change size, only value). |
+| `userWalletsTokens[].holdingAssetValueChangeUSD7d` | 🆕 Sum of `holdingAssetValueChangeUSD7d` across this wallet's tokens. |
+| `userWalletsTokens[].holdingAssetPercentChange7d` | 🆕 This wallet's 7-day value change as a percent of its `totalWorthInUsd` 7 days ago. |
+| `allWalletsValueChangeUSD7d` | 🆕 Sum of `holdingAssetValueChangeUSD7d` across every requested wallet. |
+| `allWalletsPercentChange7d` | 🆕 All-wallets 7-day value change as a percent of the all-wallets worth 7 days ago. |
 
 `worthUSD` is rounded to 5 decimals; `percent` to 2 decimals (0 when total worth is 0 — no divide-by-zero). `halalAssets.percent + otherAssets.percent ≈ 100` per scope.
 
