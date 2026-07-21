@@ -29,10 +29,6 @@ These two optional arguments were added to **all four** queries:
 | `version` | `Int`           | Response-shape version. Only `1` is valid. Omit for the legacy (deprecated) shape.                                                                                                                                                                         |
 | `status`  | `REVIEW_STATUS` | `APPROVED` \| `DEBATABLE` \| `PENDING` \| `REJECTED`. Restricts results to assets with this halal-meter review status — all totals/metrics are **recomputed** as if only assets in this status existed. Tokens with no review status default to `PENDING`. |
 
-## Normalized `overall` Object (v1)
-
-One summary shape, returned **verbatim by all four endpoints** (`OverallPortfolioMetrics`). Two calls with the same effective filters always report identical totals (this also fixes the double-counting of tokens held on multiple accounts in imported portfolios).
-
 ```
 "overall": {
   "totalCostBasisUSD": 4917.73,
