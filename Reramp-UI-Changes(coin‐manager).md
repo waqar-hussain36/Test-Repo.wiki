@@ -1187,13 +1187,3 @@ query{GetPortfolioAccounts(portfolioId: 202, version: 1){
 
 ---
 
-## Notes
-
-- **Backward compatibility:** omitting `version` returns the exact pre-change response for every endpoint — nothing was removed in this release.
-- **Deprecation:** `GetPortfoliosSummary.assets`, `GetPortfolioAssets.portfolioAssets`, `GetPortfolios.overallPortfoliosSummary` and the count-less status-bucket shape are deprecated and will be removed once the FE is fully migrated to v1.
-- **Consistency guarantee:** for the same effective filters (`portfolioId` / `accountId` / `type` / `status` / `blockChain` / `tokenId`), all four endpoints return byte-identical `overall` values (imported-portfolio assets are de-duplicated globally, fixing prior double-counting across accounts).
-- **7D worth-change fields (v1 only):** every 24H worth-change metric now has a 7-day sibling, computed the same way (per-asset/portfolio worth × `percentChange7D`, summed and re-derived as a percentage). These are **only populated when `version: 1` is requested** — legacy (no version) calls are computed exactly as before and never include them, so v0 responses are byte-identical to what they were prior to this change:
-  - `holdingAssetValueChangeUSD24H` / `holdingAssetPercentChange24H` → `holdingAssetValueChangeUSD7D` / `holdingAssetPercentChange7D` (`GetPortfoliosSummary`'s `groupedAssets` rows only, not the deprecated `assets`).
-  - `totalPortfoliosValueChangeUSD24H` / `totalPortfoliosPercentChange24H` → `totalPortfoliosValueChangeUSD7D` / `totalPortfoliosPercentChange7D` (the shared `overall` object, all four endpoints).
-  - `portfolioWorthChangeUSD24H` / `portfolioWorthChangePercentage24H` → `portfolioWorthChangeUSD7D` / `portfolioWorthChangePercentage7D` (`GetPortfolios.portfolios[]`).
-  - `allPortfoliosWorthChangeUSD24H` / `allPortfoliosWorthChangePercentage24H` → `allPortfoliosWorthChangeUSD7D` / `allPortfoliosWorthChangePercentage7D` (`GetPortfolios.overallPortfoliosSummary`, deprecated, still only populated when `version: 1` is passed alongside it).
