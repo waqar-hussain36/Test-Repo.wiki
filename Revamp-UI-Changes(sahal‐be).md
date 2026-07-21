@@ -1,6 +1,6 @@
-# Re-Ramp UI — API Changes 
+# Revamp UI — API Changes 
 
-**Purpose:** This document lists every API contract change introduced by the new UI (re-ramp) work, module-wise. For each endpoint it shows the request payload, the **old (deprecated)** payload/response and the **new (versioned)** payload/response side by side, with every added, deprecated or replaced attribute called out.
+**Purpose:** This document lists every API contract change introduced by the new UI (revamp) work, module-wise. For each endpoint it shows the request payload, the **old (deprecated)** payload/response and the **new (versioned)** payload/response side by side, with every added, deprecated or replaced attribute called out.
 
 **Versioning convention used below:**
 
@@ -476,7 +476,7 @@ Real-time response:
 
 ## Get User Enabled Tokens *(response extended — Halal vs Other assets split, plus 7-day change)*
 
-Fetches user-enabled tokens with live balances, grouped by wallet. The re-ramp UI needs a **halal vs. other assets** worth breakdown and a **7-day value change**; the response now includes both, per token, per wallet and across all wallets. **The request payload is unchanged** and the old response attributes are all still present — these changes are purely **additive** (no version param needed).
+Fetches user-enabled tokens with live balances, grouped by wallet. The revamp UI needs a **halal vs. other assets** worth breakdown and a **7-day value change**; the response now includes both, per token, per wallet and across all wallets. **The request payload is unchanged** and the old response attributes are all still present — these changes are purely **additive** (no version param needed).
 
 API: `{{baseUrl}}/user/token/`
 
