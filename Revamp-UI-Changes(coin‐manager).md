@@ -1,6 +1,6 @@
-# Reramp UI Changes (Version 1)
+# Revamp UI Changes (Version 1)
 
-This document describes the payload changes introduced by the **reramp-ui-changes** branch (new UI re-ramp) for the portfolio endpoints of Coin Manager.
+This document describes the payload changes introduced by the **revamp-ui-changes** branch (new UI re-ramp) for the portfolio endpoints of Coin Manager.
 
 **Versioning strategy**
 
