@@ -45,6 +45,8 @@ One summary shape, returned **verbatim by all four endpoints** (`OverallPortfoli
   "assetsWithHoldings": 3,
   "totalPortfoliosValueChangeUSD24H": -54.21,
   "totalPortfoliosPercentChange24H": -1.02,
+  "totalPortfoliosValueChangeUSD7D": 80.99,
+  "totalPortfoliosPercentChange7D": 1.55,
   "approvedAsset":  { "worthUSD": 4184.14, "percent": 80.0, "count": 2 },
   "debatableAsset": { "worthUSD": 523.02,  "percent": 10.0, "count": 1 },
   "pendingAsset":   { "worthUSD": 523.02,  "percent": 10.0, "count": 1 },
@@ -177,6 +179,8 @@ query{GetPortfolios(type: custom, version: 1){
     updatedAt
     portfolioWorthChangeUSD24H
     portfolioWorthChangePercentage24H
+    portfolioWorthChangeUSD7D
+    portfolioWorthChangePercentage7D
     lastSyncedAt
     isSyncing
     totalPnlUSD
@@ -212,6 +216,8 @@ query{GetPortfolios(type: custom, version: 1){
     assetsWithHoldings
     totalPortfoliosValueChangeUSD24H
     totalPortfoliosPercentChange24H
+    totalPortfoliosValueChangeUSD7D
+    totalPortfoliosPercentChange7D
     approvedAsset
     debatableAsset
     pendingAsset
@@ -236,6 +242,8 @@ query{GetPortfolios(type: custom, version: 1){
           "updatedAt": "1772442136991",
           "portfolioWorthChangeUSD24H": -54.21,
           "portfolioWorthChangePercentage24H": -1.02,
+          "portfolioWorthChangeUSD7D": 80.99,
+          "portfolioWorthChangePercentage7D": 1.55,
           "lastSyncedAt": null,
           "isSyncing": false,
           "totalPnlUSD": 312.45,
@@ -274,6 +282,8 @@ query{GetPortfolios(type: custom, version: 1){
         "assetsWithHoldings": 3,
         "totalPortfoliosValueChangeUSD24H": -54.21,
         "totalPortfoliosPercentChange24H": -1.02,
+        "totalPortfoliosValueChangeUSD7D": 80.99,
+        "totalPortfoliosPercentChange7D": 1.55,
         "approvedAsset":  { "worthUSD": 4184.14, "percent": 80.0, "count": 2 },
         "debatableAsset": { "worthUSD": 523.02,  "percent": 10.0, "count": 1 },
         "pendingAsset":   { "worthUSD": 523.02,  "percent": 10.0, "count": 1 },
@@ -286,13 +296,15 @@ query{GetPortfolios(type: custom, version: 1){
 
 ### Attribute Changes — GetPortfolios
 
-| Attribute                                                                      | Change         | Comment                                                                                |
-| ------------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
-| `version`, `status` (args)                                                     | **New**        | See common arguments above.                                                             |
-| `overall`                                                                      | **New (v1)**   | Unified summary — same shape as the other 3 endpoints.                                  |
-| `overallPortfoliosSummary`                                                     | **Deprecated** | Replaced by `overall` to normalize responses; will be removed after FE migration.       |
-| `portfolios[].approvedAsset / debatableAsset / pendingAsset / rejectedAsset`   | **New (v1)**   | Per-portfolio halal-meter breakdown (`worthUSD` / `percent` / `count`).                 |
-| `portfolios[].portfolioAssets[].tokenMetadataId.status`                        | **New**        | Token's Shariah review status, exposed inline so the FE doesn't need a second lookup.   |
+| Attribute                                                                     | Change         | Comment                                                                                                                                                                                                             |
+| ----------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`, `status` (args)                                                    | **New**        | See common arguments above.                                                                                                                                                                                         |
+| `overall`                                                                     | **New (v1)**   | Unified summary — same shape as the other 3 endpoints.                                                                                                                                                              |
+| `overallPortfoliosSummary`                                                    | **Deprecated** | Replaced by `overall` to normalize responses; will be removed after FE migration.                                                                                                                                   |
+| `portfolios[].approvedAsset / debatableAsset / pendingAsset / rejectedAsset`  | **New (v1)**   | Per-portfolio halal-meter breakdown (`worthUSD` / `percent` / `count`).                                                                                                                                             |
+| `portfolios[].portfolioAssets[].tokenMetadataId.status`                       | **New**        | Token's Shariah review status, exposed inline so the FE doesn't need a second lookup.                                                                                                                               |
+| `portfolios[].portfolioWorthChangeUSD7D` / `portfolioWorthChangePercentage7D` | **New (v1)**   | 7-day equivalents of `portfolioWorthChangeUSD24H` / `portfolioWorthChangePercentage24H`. Only populated when `version: 1` is requested; omitted (not just `null`-valued but absent from the query) on legacy calls. |
+| `overall.totalPortfoliosValueChangeUSD7D` / `totalPortfoliosPercentChange7D`  | **New (v1)**   | 7-day equivalents of `totalPortfoliosValueChangeUSD24H` / `totalPortfoliosPercentChange24H`.                                                                                                                        |
 
 ---
 
@@ -314,6 +326,8 @@ allTimePnlUSD allTimePnlPercentage totalBuyQuantity totalSellQuantity transferIn
 transferOutQuantity totalBuyCostUSD totalBuyFeesUSD totalSellRevenueUSD totalSellFeesUSD
 holdingAssetValueChangeUSD24H holdingAssetPercentChange24H
 ```
+
+`groupedAssets` rows (`version: 1` only) additionally carry `holdingAssetValueChangeUSD7D` / `holdingAssetPercentChange7D` — the 7-day equivalents of the two fields above. Not present on the deprecated `assets` (v0) rows.
 
 ### Old Payload (v0) — ⚠️ Deprecated
 
@@ -522,7 +536,7 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
       costBasisUSD averageBuyPriceUSD averageBuyCostUSD realizedProfitUSD unrealizedProfitUSD
       allTimePnlUSD allTimePnlPercentage totalBuyQuantity totalSellQuantity transferInQuantity
       transferOutQuantity totalBuyCostUSD totalBuyFeesUSD totalSellRevenueUSD totalSellFeesUSD
-      holdingAssetValueChangeUSD24H holdingAssetPercentChange24H
+      holdingAssetValueChangeUSD24H holdingAssetPercentChange24H holdingAssetValueChangeUSD7D holdingAssetPercentChange7D
     }
     debatable{
       tokenMetadataId percentChange24H percentChange1H percentChange7D percentChange30D
@@ -532,7 +546,7 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
       costBasisUSD averageBuyPriceUSD averageBuyCostUSD realizedProfitUSD unrealizedProfitUSD
       allTimePnlUSD allTimePnlPercentage totalBuyQuantity totalSellQuantity transferInQuantity
       transferOutQuantity totalBuyCostUSD totalBuyFeesUSD totalSellRevenueUSD totalSellFeesUSD
-      holdingAssetValueChangeUSD24H holdingAssetPercentChange24H
+      holdingAssetValueChangeUSD24H holdingAssetPercentChange24H holdingAssetValueChangeUSD7D holdingAssetPercentChange7D
     }
     pending{
       tokenMetadataId percentChange24H percentChange1H percentChange7D percentChange30D
@@ -542,7 +556,7 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
       costBasisUSD averageBuyPriceUSD averageBuyCostUSD realizedProfitUSD unrealizedProfitUSD
       allTimePnlUSD allTimePnlPercentage totalBuyQuantity totalSellQuantity transferInQuantity
       transferOutQuantity totalBuyCostUSD totalBuyFeesUSD totalSellRevenueUSD totalSellFeesUSD
-      holdingAssetValueChangeUSD24H holdingAssetPercentChange24H
+      holdingAssetValueChangeUSD24H holdingAssetPercentChange24H holdingAssetValueChangeUSD7D holdingAssetPercentChange7D
     }
     rejected{
       tokenMetadataId percentChange24H percentChange1H percentChange7D percentChange30D
@@ -552,7 +566,7 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
       costBasisUSD averageBuyPriceUSD averageBuyCostUSD realizedProfitUSD unrealizedProfitUSD
       allTimePnlUSD allTimePnlPercentage totalBuyQuantity totalSellQuantity transferInQuantity
       transferOutQuantity totalBuyCostUSD totalBuyFeesUSD totalSellRevenueUSD totalSellFeesUSD
-      holdingAssetValueChangeUSD24H holdingAssetPercentChange24H
+      holdingAssetValueChangeUSD24H holdingAssetPercentChange24H holdingAssetValueChangeUSD7D holdingAssetPercentChange7D
     }
   }
   overall{
@@ -566,6 +580,8 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
     assetsWithHoldings
     totalPortfoliosValueChangeUSD24H
     totalPortfoliosPercentChange24H
+    totalPortfoliosValueChangeUSD7D
+    totalPortfoliosPercentChange7D
     approvedAsset
     debatableAsset
     pendingAsset
@@ -628,7 +644,9 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
             "totalSellRevenueUSD": 209.60,
             "totalSellFeesUSD": 0.90,
             "holdingAssetValueChangeUSD24H": -25.40,
-            "holdingAssetPercentChange24H": -1.2
+            "holdingAssetPercentChange24H": -1.2,
+            "holdingAssetValueChangeUSD7D": 71.05,
+            "holdingAssetPercentChange7D": 3.4
           }
         ],
         "debatable": [],
@@ -673,7 +691,9 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
             "totalSellRevenueUSD": 0,
             "totalSellFeesUSD": 0,
             "holdingAssetValueChangeUSD24H": 4.15,
-            "holdingAssetPercentChange24H": 0.8
+            "holdingAssetPercentChange24H": 0.8,
+            "holdingAssetValueChangeUSD7D": 9.94,
+            "holdingAssetPercentChange7D": 1.9
           }
         ],
         "rejected": []
@@ -689,6 +709,8 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
         "assetsWithHoldings": 3,
         "totalPortfoliosValueChangeUSD24H": -54.21,
         "totalPortfoliosPercentChange24H": -1.02,
+        "totalPortfoliosValueChangeUSD7D": 80.99,
+        "totalPortfoliosPercentChange7D": 1.55,
         "approvedAsset":  { "worthUSD": 4184.14, "percent": 80.0, "count": 2 },
         "debatableAsset": { "worthUSD": 523.02,  "percent": 10.0, "count": 1 },
         "pendingAsset":   { "worthUSD": 523.02,  "percent": 10.0, "count": 1 },
@@ -707,12 +729,14 @@ query{GetPortfoliosSummary(portfolioId: 101, version: 1){
 
 ### Attribute Changes — GetPortfoliosSummary
 
-| Attribute                  | Change         | Comment                                                                                  |
-| -------------------------- | -------------- | ----------------------------------------------------------------------------------------- |
-| `version`, `status` (args) | **New**        | See common arguments above.                                                               |
-| `assets`                   | **Deprecated** | Only populated when `version` is omitted; replaced by `groupedAssets`.                    |
-| `groupedAssets`            | **New (v1)**   | Same asset objects, grouped by review status. Empty statuses serialize as `[]` (never `null`). |
-| `overall.*Asset.count`     | **New**        | Asset count added to each status bucket.                                                  |
+| Attribute                                                                      | Change         | Comment                                                                                                                                  |
+| ------------------------------------------------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`, `status` (args)                                                     | **New**        | See common arguments above.                                                                                                              |
+| `assets`                                                                       | **Deprecated** | Only populated when `version` is omitted; replaced by `groupedAssets`.                                                                   |
+| `groupedAssets`                                                                | **New (v1)**   | Same asset objects, grouped by review status. Empty statuses serialize as `[]` (never `null`).                                           |
+| `overall.*Asset.count`                                                         | **New**        | Asset count added to each status bucket.                                                                                                 |
+| `groupedAssets[].holdingAssetValueChangeUSD7D` / `holdingAssetPercentChange7D` | **New (v1)**   | 7-day equivalents of `holdingAssetValueChangeUSD24H` / `holdingAssetPercentChange24H`. Not present on the deprecated `assets` (v0) rows. |
+| `overall.totalPortfoliosValueChangeUSD7D` / `totalPortfoliosPercentChange7D`   | **New (v1)**   | 7-day equivalents of `totalPortfoliosValueChangeUSD24H` / `totalPortfoliosPercentChange24H`.                                             |
 
 ---
 
@@ -906,6 +930,8 @@ query{GetPortfolioAssets(portfolioId: 101, version: 1){
     assetsWithHoldings
     totalPortfoliosValueChangeUSD24H
     totalPortfoliosPercentChange24H
+    totalPortfoliosValueChangeUSD7D
+    totalPortfoliosPercentChange7D
     approvedAsset
     debatableAsset
     pendingAsset
@@ -986,6 +1012,8 @@ query{GetPortfolioAssets(portfolioId: 101, version: 1){
         "assetsWithHoldings": 3,
         "totalPortfoliosValueChangeUSD24H": -54.21,
         "totalPortfoliosPercentChange24H": -1.02,
+        "totalPortfoliosValueChangeUSD7D": 80.99,
+        "totalPortfoliosPercentChange7D": 1.55,
         "approvedAsset":  { "worthUSD": 4184.14, "percent": 80.0, "count": 2 },
         "debatableAsset": { "worthUSD": 523.02,  "percent": 10.0, "count": 1 },
         "pendingAsset":   { "worthUSD": 523.02,  "percent": 10.0, "count": 1 },
@@ -998,12 +1026,13 @@ query{GetPortfolioAssets(portfolioId: 101, version: 1){
 
 ### Attribute Changes — GetPortfolioAssets
 
-| Attribute                  | Change         | Comment                                                                          |
-| -------------------------- | -------------- | --------------------------------------------------------------------------------- |
-| `version`, `status` (args) | **New**        | See common arguments above.                                                       |
-| `portfolioAssets`          | **Deprecated** | Only populated when `version` is omitted; replaced by `groupedAssets`.            |
-| `groupedAssets`            | **New (v1)**   | Same listing rows, grouped by review status; empty groups are `[]`.               |
-| `overall`                  | **New (v1)**   | Unified summary — identical to the other endpoints for the same filters.          |
+| Attribute                                                                    | Change         | Comment                                                                                      |
+| ---------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------- |
+| `version`, `status` (args)                                                   | **New**        | See common arguments above.                                                                  |
+| `portfolioAssets`                                                            | **Deprecated** | Only populated when `version` is omitted; replaced by `groupedAssets`.                       |
+| `groupedAssets`                                                              | **New (v1)**   | Same listing rows, grouped by review status; empty groups are `[]`.                          |
+| `overall`                                                                    | **New (v1)**   | Unified summary — identical to the other endpoints for the same filters.                     |
+| `overall.totalPortfoliosValueChangeUSD7D` / `totalPortfoliosPercentChange7D` | **New (v1)**   | 7-day equivalents of `totalPortfoliosValueChangeUSD24H` / `totalPortfoliosPercentChange24H`. |
 
 ---
 
@@ -1090,6 +1119,8 @@ query{GetPortfolioAccounts(portfolioId: 202, version: 1){
     assetsWithHoldings
     totalPortfoliosValueChangeUSD24H
     totalPortfoliosPercentChange24H
+    totalPortfoliosValueChangeUSD7D
+    totalPortfoliosPercentChange7D
     approvedAsset
     debatableAsset
     pendingAsset
@@ -1133,6 +1164,8 @@ query{GetPortfolioAccounts(portfolioId: 202, version: 1){
         "assetsWithHoldings": 4,
         "totalPortfoliosValueChangeUSD24H": 18.72,
         "totalPortfoliosPercentChange24H": 0.60,
+        "totalPortfoliosValueChangeUSD7D": 42.10,
+        "totalPortfoliosPercentChange7D": 1.35,
         "approvedAsset":  { "worthUSD": 2496.40, "percent": 80.0, "count": 3 },
         "debatableAsset": { "worthUSD": 0,       "percent": 0,    "count": 0 },
         "pendingAsset":   { "worthUSD": 624.10,  "percent": 20.0, "count": 1 },
@@ -1145,11 +1178,12 @@ query{GetPortfolioAccounts(portfolioId: 202, version: 1){
 
 ### Attribute Changes — GetPortfolioAccounts
 
-| Attribute                                                                        | Change       | Comment                                                                                                  |
-| -------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------- |
-| `version`, `status` (args)                                                       | **New**      | See common arguments above. With `status`, each account's `totalWorthUSD` is recomputed for that status only. |
-| `portfolioAccounts[].approvedAsset / debatableAsset / pendingAsset / rejectedAsset` | **New (v1)** | Per-account halal-meter breakdown (`worthUSD` / `percent` / `count`).                                     |
-| `overall`                                                                        | **New (v1)** | Unified summary, restricted to imported portfolios (the only type this endpoint serves).                  |
+| Attribute                                                                           | Change       | Comment                                                                                                       |
+| ----------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------- |
+| `version`, `status` (args)                                                          | **New**      | See common arguments above. With `status`, each account's `totalWorthUSD` is recomputed for that status only. |
+| `portfolioAccounts[].approvedAsset / debatableAsset / pendingAsset / rejectedAsset` | **New (v1)** | Per-account halal-meter breakdown (`worthUSD` / `percent` / `count`).                                         |
+| `overall`                                                                           | **New (v1)** | Unified summary, restricted to imported portfolios (the only type this endpoint serves).                      |
+| `overall.totalPortfoliosValueChangeUSD7D` / `totalPortfoliosPercentChange7D`        | **New (v1)** | 7-day equivalents of `totalPortfoliosValueChangeUSD24H` / `totalPortfoliosPercentChange24H`.                  |
 
 ---
 
@@ -1158,3 +1192,8 @@ query{GetPortfolioAccounts(portfolioId: 202, version: 1){
 - **Backward compatibility:** omitting `version` returns the exact pre-change response for every endpoint — nothing was removed in this release.
 - **Deprecation:** `GetPortfoliosSummary.assets`, `GetPortfolioAssets.portfolioAssets`, `GetPortfolios.overallPortfoliosSummary` and the count-less status-bucket shape are deprecated and will be removed once the FE is fully migrated to v1.
 - **Consistency guarantee:** for the same effective filters (`portfolioId` / `accountId` / `type` / `status` / `blockChain` / `tokenId`), all four endpoints return byte-identical `overall` values (imported-portfolio assets are de-duplicated globally, fixing prior double-counting across accounts).
+- **7D worth-change fields (v1 only):** every 24H worth-change metric now has a 7-day sibling, computed the same way (per-asset/portfolio worth × `percentChange7D`, summed and re-derived as a percentage). These are **only populated when `version: 1` is requested** — legacy (no version) calls are computed exactly as before and never include them, so v0 responses are byte-identical to what they were prior to this change:
+  - `holdingAssetValueChangeUSD24H` / `holdingAssetPercentChange24H` → `holdingAssetValueChangeUSD7D` / `holdingAssetPercentChange7D` (`GetPortfoliosSummary`'s `groupedAssets` rows only, not the deprecated `assets`).
+  - `totalPortfoliosValueChangeUSD24H` / `totalPortfoliosPercentChange24H` → `totalPortfoliosValueChangeUSD7D` / `totalPortfoliosPercentChange7D` (the shared `overall` object, all four endpoints).
+  - `portfolioWorthChangeUSD24H` / `portfolioWorthChangePercentage24H` → `portfolioWorthChangeUSD7D` / `portfolioWorthChangePercentage7D` (`GetPortfolios.portfolios[]`).
+  - `allPortfoliosWorthChangeUSD24H` / `allPortfoliosWorthChangePercentage24H` → `allPortfoliosWorthChangeUSD7D` / `allPortfoliosWorthChangePercentage7D` (`GetPortfolios.overallPortfoliosSummary`, deprecated, still only populated when `version: 1` is passed alongside it).
