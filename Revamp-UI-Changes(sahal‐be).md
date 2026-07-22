@@ -736,30 +736,32 @@ Real-time response:
 
 ```json
 {
-    "message": "Email verified",
-    "data": {
-        "userKyc": {
-            "id": 1,
-            "status": "PENDING",
-            "firstName": "John",
-            "lastName": "Doe",
-            "verifiedBy": null,
-            "verifiedAt": null,
-            "remarks": null,
-            "createdAt": "2026-05-29T08:24:50.927Z",
-            "userAccountId": {
-                "id": 1,
-                "referralCode": "abc123def456",
+        "message": "Email verified successfully",
+        "data": {
+            "userAccount": {
+                "id": 21,
+                "referralCode": "tgapiyndlh7g",
                 "customReferralCode": null,
-                "username": "my-username123",
-                "referralType": "SIMPLE",
+                "username": null,
                 "email": "investor@example.com",
-                "isEmailVerified": true
+                "isEmailVerified": false,
+                "referralExpiryTime": "1805245102603",
+                "referralType": "SIMPLE",
+                "referralLevels": {
+                    "level_1": 10,
+                    "level_2": 5,
+                    "level_3": 2
+                },
+                "ambassadorTier": null,
+                "orgId": null,
+                "lastActiveTimestamp": "1773709102608",
+                "isPortfolioCreated": false,
+                "createdAt": "2026-03-17T00:58:22.586Z",
+                "updatedAt": "2026-03-17T00:58:22.586Z"
             }
-        }
-    },
-    "status": 200
-}
+        },
+        "status": 200
+    }
 ```
 
 ---
