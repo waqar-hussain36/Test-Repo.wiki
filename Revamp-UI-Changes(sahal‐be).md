@@ -599,11 +599,188 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
 
 ---
 
+# 4. User Module — Email & Username
+
+`email` and `username` are new fields on `UserAccount`. Both can be added or updated at any time via a single combined endpoint. `username` must be unique platform-wide (checked against `referralCode` / `customReferralCode` / `username`). `email` does **not** need to be unique — multiple accounts may share the same email while it's unverified; verifying an email on one account clears it from every other account that shared it.     
+
+**`customReferralCode` is now deprecated in favor of `username`.** `username` is its full replacement — unique platform-wide, and (unlike `customReferralCode`) editable any number of times, not just once. `PUT /user/custom/referral/code` and the `customReferralCode` field are kept for backward compatibility only and **will be removed in a future release** once the FE fully migrates to `username`.
+
+## Update User Account (Email / Username) 🆕 *(new endpoint)*
+
+Adds or updates `email` and/or `username` on the caller's account in a single call — no need for separate endpoints per field.
+
+API: `{{baseUrl}}/user/account`
+
+Method: `PUT`
+
+### Payload
+
+```
+{
+  email: string       // optional. Not required to be unique while unverified — see note above. Resets isEmailVerified to false when changed and triggers a new verification code.
+  username: string    // optional. Must be unique platform-wide. Auto-populates customReferralCode if it isn't already set.
+}
+```
+
+At least one of `email` or `username` must be provided.
+
+Real-time request:
+
+```
+PUT {{baseUrl}}/user/account
+{ "email": "investor@example.com", "username": "my-username123" }
+```
+
+Real-time response:
+
+```json
+{
+    "message": "User account updated successfully",
+    "data": {
+        "userAccount": {
+            "id": 21,
+            "accountId": "uHdf9mh2coMR",
+            "referralCode": "tgapiyndlh7g",
+            "customReferralCode": null,
+            "username": "my-username123",
+            "email": "investor@example.com",
+            "isEmailVerified": false,
+            "referralExpiryTime": "1805245102603",
+            "referralType": "SIMPLE",
+            "referralLevels": { "level_1": 10, "level_2": 5, "level_3": 2 },
+            "ambassadorTier": null,
+            "orgId": null,
+            "lastActiveTimestamp": "1773709102608",
+            "isPortfolioCreated": false,
+            "createdAt": "2026-03-17T00:58:22.586Z",
+            "updatedAt": "2026-03-17T00:58:22.586Z"
+        }
+    },
+    "status": 200
+}
+```
+
+---
+
+## Resend Email Verification Code 🆕 *(new endpoint)*
+
+Resends the verification code for the account's current `email`. Rejected with `429` if the previous code hasn't yet expired (5-minute cooldown).
+
+API: `{{baseUrl}}/user/email/resend/verification`
+
+Method: `POST`
+
+### Payload — none (uses the account's current `email`)
+
+Real-time request:
+
+```
+POST {{baseUrl}}/user/email/resend/verification
+```
+
+Real-time response:
+
+```json
+{
+    "message": "Verification code sent successfully",
+    "data": {
+        "userAccount": {
+            "id": 21,
+            "accountId": "uHdf9mh2coMR",
+            "referralCode": "tgapiyndlh7g",
+            "customReferralCode": null,
+            "username": "my-username123",
+            "email": "investor@example.com",
+            "isEmailVerified": false,
+            "referralExpiryTime": "1805245102603",
+            "referralType": "SIMPLE",
+            "referralLevels": { "level_1": 10, "level_2": 5, "level_3": 2 },
+            "ambassadorTier": null,
+            "orgId": null,
+            "lastActiveTimestamp": "1773709102608",
+            "isPortfolioCreated": false,
+            "createdAt": "2026-03-17T00:58:22.586Z",
+            "updatedAt": "2026-03-17T00:58:22.586Z"
+        }
+    },
+    "status": 200
+}
+```
+
+---
+
+## Verify Email 🆕 *(new endpoint)*
+
+Validates the 6-digit code sent to the account's `email`. Codes are valid for 5 minutes. On success, `isEmailVerified` is set to `true` and the email is cleared (set to `null`) from every other account that shared it while unverified.
+
+API: `{{baseUrl}}/user/email/verify`
+
+Method: `PUT`
+
+### Payload
+
+```
+{
+  code: string    // required, the 6-digit verification code
+}
+```
+
+Real-time request:
+
+```
+PUT {{baseUrl}}/user/email/verify
+{ "code": "123456" }
+```
+
+Real-time response:
+
+```json
+{
+    "message": "Email verified",
+    "data": {
+        "userKyc": {
+            "id": 1,
+            "status": "PENDING",
+            "firstName": "John",
+            "lastName": "Doe",
+            "verifiedBy": null,
+            "verifiedAt": null,
+            "remarks": null,
+            "createdAt": "2026-05-29T08:24:50.927Z",
+            "userAccountId": {
+                "id": 1,
+                "referralCode": "abc123def456",
+                "customReferralCode": null,
+                "username": "my-username123",
+                "referralType": "SIMPLE",
+                "email": "investor@example.com",
+                "isEmailVerified": true
+            }
+        }
+    },
+    "status": 200
+}
+```
+
+---
+
+## Attribute changes summary — `UserAccount`
+
+| Attribute | Status | Comment |
+| --- | --- | --- |
+| `username` | 🆕 New | Unique platform-wide (checked against `referralCode` / `customReferralCode` / `username`). Editable at any time via `PUT /user/account`. Replaces `customReferralCode`. |
+| `customReferralCode` | ⚠️ Deprecated | Replaced by `username`. Settable once only, via `PUT /user/custom/referral/code`. Kept for backward compatibility — **will be removed in a future release**. |
+| `email` | 🆕 New | Editable at any time via `PUT /user/account`. Not required to be unique — see note above. |
+| `isEmailVerified` | 🆕 New | Resets to `false` whenever `email` changes; set to `true` via `PUT /user/email/verify`. |
+
+---
+
 ## Deprecation summary
 
 | Item | Status | Removal plan |
 | --- | --- | --- |
 | `GET /sahal/give/user/donation` legacy (no `version`) response | ⚠️ Deprecated | Removed once FE fully migrates to `version=1`; the `version` param itself is dropped at that point and v1 becomes the only response. |
 | `userDonations[].orgDonationTypeId` / `fundingInitiativeId` (flat rows) | ⚠️ Deprecated | Gone in v1 — implied by the cause grouping. |
+| `PUT /user/custom/referral/code` / `customReferralCode` field | ⚠️ Deprecated | Replaced by `username` (via `PUT /user/account`). Will be removed in a future release once FE fully migrates. |
 
 To view detailed schemas and live examples, please visit the Swagger documentation (both legacy and v1 examples are documented on the 200 response of the donation endpoint).
