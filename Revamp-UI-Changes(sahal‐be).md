@@ -744,7 +744,7 @@ Real-time response:
                 "customReferralCode": null,
                 "username": null,
                 "email": "investor@example.com",
-                "isEmailVerified": false,
+                "isEmailVerified": true,
                 "referralExpiryTime": "1805245102603",
                 "referralType": "SIMPLE",
                 "referralLevels": {
