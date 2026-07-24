@@ -554,13 +554,29 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
             {
                 "walletAddresses": {
                     "evm": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
-                    "svm": "68ZjUxpeDJ48CrJp87uvfPLC9LQnheXBrHrrP9mCF2Nw"
+                    "btc": "tb1qff7c0sqt87gvmye5uhxs6myxc0550f6y7fmflh",
+                    "svm": "4aFmp5khv6cxgFrSBDq1PfqvpUFGRR93JLs78zS2oko4",
+                    "cosmos": [
+                        {
+                            "blockChain": 118,
+                            "address": "cosmos1lhegxx37hfd7ymuwx5hgt7nqhyqya746td75vl"
+                        },
+                        {
+                            "blockChain": 17000118,
+                            "address": "akash1lhegxx37hfd7ymuwx5hgt7nqhyqya746xknn49"
+                        },
+                        {
+                            "blockChain": 18000118,
+                            "address": "osmo1lhegxx37hfd7ymuwx5hgt7nqhyqya746rkdy6d"
+                        }
+                    ]
                 },
                 "totalWorthInUsd": 54558.29039,
                 "halalAssets": { "worthUSD": 48158.35583, "percent": 88.27, "tokensCount": 4 },
                 "otherAssets": { "worthUSD": 6399.93456, "percent": 11.73, "tokensCount": 2 },
                 "holdingAssetValueChangeUSD7d": 1284.62,
                 "holdingAssetPercentChange7d": 2.35,
+                "lastActiveTimestamp": 1784871083873,
                 "userEnabledTokens": [
                     {
                         "…unchanged fields…": "id, name, symbol, blockChain, decimals, logoURI, address, tokenType, price, percentChange24h, bal, balance, usdValue",
@@ -592,6 +608,7 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
 | `userWalletsTokens[].holdingAssetPercentChange7d` | 🆕 This wallet's 7-day value change as a percent of its `totalWorthInUsd` 7 days ago. |
 | `allWalletsValueChangeUSD7d` | 🆕 Sum of `holdingAssetValueChangeUSD7d` across every requested wallet. |
 | `allWalletsPercentChange7d` | 🆕 All-wallets 7-day value change as a percent of the all-wallets worth 7 days ago. |
+| `lastActiveTimestamp` | 🆕 Updated whenever a transaction is performed using this walle. |
 
 `worthUSD` is rounded to 5 decimals; `percent` to 2 decimals (0 when total worth is 0 — no divide-by-zero). `halalAssets.percent + otherAssets.percent ≈ 100` per scope.
 
