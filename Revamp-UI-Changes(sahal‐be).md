@@ -554,29 +554,13 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
             {
                 "walletAddresses": {
                     "evm": "0x7746ccf58c633514cbbe6ca1302c180d1f2e2a5a",
-                    "btc": "tb1qff7c0sqt87gvmye5uhxs6myxc0550f6y7fmflh",
-                    "svm": "4aFmp5khv6cxgFrSBDq1PfqvpUFGRR93JLs78zS2oko4",
-                    "cosmos": [
-                        {
-                            "blockChain": 118,
-                            "address": "cosmos1lhegxx37hfd7ymuwx5hgt7nqhyqya746td75vl"
-                        },
-                        {
-                            "blockChain": 17000118,
-                            "address": "akash1lhegxx37hfd7ymuwx5hgt7nqhyqya746xknn49"
-                        },
-                        {
-                            "blockChain": 18000118,
-                            "address": "osmo1lhegxx37hfd7ymuwx5hgt7nqhyqya746rkdy6d"
-                        }
-                    ]
+                    "svm": "68ZjUxpeDJ48CrJp87uvfPLC9LQnheXBrHrrP9mCF2Nw"
                 },
                 "totalWorthInUsd": 54558.29039,
                 "halalAssets": { "worthUSD": 48158.35583, "percent": 88.27, "tokensCount": 4 },
                 "otherAssets": { "worthUSD": 6399.93456, "percent": 11.73, "tokensCount": 2 },
                 "holdingAssetValueChangeUSD7d": 1284.62,
                 "holdingAssetPercentChange7d": 2.35,
-                "lastActiveTimestamp": 1784871083873,
                 "userEnabledTokens": [
                     {
                         "…unchanged fields…": "id, name, symbol, blockChain, decimals, logoURI, address, tokenType, price, percentChange24h, bal, balance, usdValue",
@@ -608,7 +592,6 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
 | `userWalletsTokens[].holdingAssetPercentChange7d` | 🆕 This wallet's 7-day value change as a percent of its `totalWorthInUsd` 7 days ago. |
 | `allWalletsValueChangeUSD7d` | 🆕 Sum of `holdingAssetValueChangeUSD7d` across every requested wallet. |
 | `allWalletsPercentChange7d` | 🆕 All-wallets 7-day value change as a percent of the all-wallets worth 7 days ago. |
-| `lastActiveTimestamp` | 🆕 Updated whenever a transaction is performed using this walle. |
 
 `worthUSD` is rounded to 5 decimals; `percent` to 2 decimals (0 when total worth is 0 — no divide-by-zero). `halalAssets.percent + otherAssets.percent ≈ 100` per scope.
 
@@ -616,15 +599,17 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
 
 ---
 
-# 4. User Module — Email & Username
+# 4. User Module — Email & Username & Name
 
-`email` and `username` are new fields on `UserAccount`. Both can be added or updated at any time via a single combined endpoint. `username` must be unique platform-wide (checked against `referralCode` / `customReferralCode` / `username`). `email` does **not** need to be unique — multiple accounts may share the same email while it's unverified; verifying an email on one account clears it from every other account that shared it.     
+`email`, `username`, `firstName` and `lastName` are new fields on `UserAccount`. All four can be added or updated at any time via a single combined endpoint. `username` must be unique platform-wide (checked against `referralCode` / `customReferralCode` / `username`). `email` does **not** need to be unique — multiple accounts may share the same email while it's unverified; verifying an email on one account clears it from every other account that shared it. `firstName` / `lastName` are free-text display fields with **no uniqueness constraint**, and are independent of the `firstName`/`lastName` captured on `UserKyc` during KYC submission.
 
 **`customReferralCode` is now deprecated in favor of `username`.** `username` is its full replacement — unique platform-wide, and (unlike `customReferralCode`) editable any number of times, not just once. `PUT /user/custom/referral/code` and the `customReferralCode` field are kept for backward compatibility only and **will be removed in a future release** once the FE fully migrates to `username`.
 
-## Update User Account (Email / Username) 🆕 *(new endpoint)*
+**`PUT /user/account` is the only endpoint through which a user can add or update `email`, `username`, `firstName`, or `lastName` on their own `UserAccount`.** Every other endpoint only ever **returns** the `userAccount` object (itself or nested under a relation) — it never accepts these fields as input.
 
-Adds or updates `email` and/or `username` on the caller's account in a single call — no need for separate endpoints per field.
+## Update User Account (Email / Username / First Name / Last Name) 🆕 *(new endpoint)*
+
+Adds or updates `email`, `username`, `firstName`, and/or `lastName` on the caller's account in a single call — no need for separate endpoints per field.
 
 API: `{{baseUrl}}/user/account`
 
@@ -636,16 +621,18 @@ Method: `PUT`
 {
   email: string       // optional. Not required to be unique while unverified — see note above. Resets isEmailVerified to false when changed and triggers a new verification code.
   username: string    // optional. Must be unique platform-wide. Auto-populates customReferralCode if it isn't already set.
+  firstName: string   // optional, 🆕. Free-text, 1–50 chars. No uniqueness constraint.
+  lastName: string    // optional, 🆕. Free-text, 1–50 chars. No uniqueness constraint.
 }
 ```
 
-At least one of `email` or `username` must be provided.
+At least one of `email`, `username`, `firstName`, or `lastName` must be provided.
 
 Real-time request:
 
 ```
 PUT {{baseUrl}}/user/account
-{ "email": "investor@example.com", "username": "my-username123" }
+{ "email": "investor@example.com", "username": "my-username123", "firstName": "Zaigham", "lastName": "Javaid" }
 ```
 
 Real-time response:
@@ -658,9 +645,11 @@ Real-time response:
             "id": 21,
             "accountId": "uHdf9mh2coMR",
             "referralCode": "tgapiyndlh7g",
-            "customReferralCode": null,
-            "username": "my-username123",
-            "email": "investor@example.com",
+            "customReferralCode": "zaigham_javaid",
+            "username": "zaigham_javaid",
+            "firstName": "Zaigham",
+            "lastName": "Javaid",
+            "email": "zaigham.javaid@gmail.com",
             "isEmailVerified": false,
             "referralExpiryTime": "1805245102603",
             "referralType": "SIMPLE",
@@ -705,9 +694,11 @@ Real-time response:
             "id": 21,
             "accountId": "uHdf9mh2coMR",
             "referralCode": "tgapiyndlh7g",
-            "customReferralCode": null,
-            "username": "my-username123",
-            "email": "investor@example.com",
+            "customReferralCode": "zaigham_javaid",
+            "username": "zaigham_javaid",
+            "firstName": "Zaigham",
+            "lastName": "Javaid",
+            "email": "zaigham.javaid@gmail.com",
             "isEmailVerified": false,
             "referralExpiryTime": "1805245102603",
             "referralType": "SIMPLE",
@@ -753,32 +744,30 @@ Real-time response:
 
 ```json
 {
-        "message": "Email verified successfully",
-        "data": {
-            "userAccount": {
-                "id": 21,
-                "referralCode": "tgapiyndlh7g",
+    "message": "Email verified",
+    "data": {
+        "userKyc": {
+            "id": 1,
+            "status": "PENDING",
+            "firstName": "John",
+            "lastName": "Doe",
+            "verifiedBy": null,
+            "verifiedAt": null,
+            "remarks": null,
+            "createdAt": "2026-05-29T08:24:50.927Z",
+            "userAccountId": {
+                "id": 1,
+                "referralCode": "abc123def456",
                 "customReferralCode": null,
-                "username": null,
-                "email": "investor@example.com",
-                "isEmailVerified": true,
-                "referralExpiryTime": "1805245102603",
+                "username": "my-username123",
                 "referralType": "SIMPLE",
-                "referralLevels": {
-                    "level_1": 10,
-                    "level_2": 5,
-                    "level_3": 2
-                },
-                "ambassadorTier": null,
-                "orgId": null,
-                "lastActiveTimestamp": "1773709102608",
-                "isPortfolioCreated": false,
-                "createdAt": "2026-03-17T00:58:22.586Z",
-                "updatedAt": "2026-03-17T00:58:22.586Z"
+                "email": "investor@example.com",
+                "isEmailVerified": true
             }
-        },
-        "status": 200
-    }
+        }
+    },
+    "status": 200
+}
 ```
 
 ---
@@ -791,6 +780,8 @@ Real-time response:
 | `customReferralCode` | ⚠️ Deprecated | Replaced by `username`. Settable once only, via `PUT /user/custom/referral/code`. Kept for backward compatibility — **will be removed in a future release**. |
 | `email` | 🆕 New | Editable at any time via `PUT /user/account`. Not required to be unique — see note above. |
 | `isEmailVerified` | 🆕 New | Resets to `false` whenever `email` changes; set to `true` via `PUT /user/email/verify`. |
+| `firstName` | 🆕 New | Free-text display field, editable at any time via `PUT /user/account`. No uniqueness constraint. |
+| `lastName` | 🆕 New | Free-text display field, editable at any time via `PUT /user/account`. No uniqueness constraint. |
 
 ---
 
