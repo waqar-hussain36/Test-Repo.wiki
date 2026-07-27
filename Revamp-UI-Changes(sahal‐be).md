@@ -601,7 +601,7 @@ GET {{baseUrl}}/user/token/?walletsInfo=[{"evm":"0x7746ccf58c633514cbbe6ca1302c1
 
 # 4. User Module — Email & Username & Name
 
-`email`, `username`, `firstName` and `lastName` are new fields on `UserAccount`. All four can be added or updated at any time via a single combined endpoint. `username` must be unique platform-wide (checked against `referralCode` / `customReferralCode` / `username`). `email` does **not** need to be unique — multiple accounts may share the same email while it's unverified; verifying an email on one account clears it from every other account that shared it. `firstName` / `lastName` are free-text display fields with **no uniqueness constraint**, and are independent of the `firstName`/`lastName` captured on `UserKyc` during KYC submission.
+`email`, `username`, `firstName` and `lastName` are new fields on `UserAccount`. All four can be added or updated at any time via a single combined endpoint. `username` must be unique platform-wide (checked against `referralCode` / `customReferralCode` / `username`). `email` does **not** need to be unique — multiple accounts may share the same email while it's unverified; verifying an email on one account clears it from every other account that shared it. `firstName` / `lastName` are free-text display fields with **no uniqueness constraint**.
 
 **`customReferralCode` is now deprecated in favor of `username`.** `username` is its full replacement — unique platform-wide, and (unlike `customReferralCode`) editable any number of times, not just once. `PUT /user/custom/referral/code` and the `customReferralCode` field are kept for backward compatibility only and **will be removed in a future release** once the FE fully migrates to `username`.
 
