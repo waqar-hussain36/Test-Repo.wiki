@@ -643,7 +643,6 @@ Real-time response:
     "data": {
         "userAccount": {
             "id": 21,
-            "accountId": "uHdf9mh2coMR",
             "referralCode": "tgapiyndlh7g",
             "customReferralCode": "zaigham_javaid",
             "username": "zaigham_javaid",
@@ -692,7 +691,6 @@ Real-time response:
     "data": {
         "userAccount": {
             "id": 21,
-            "accountId": "uHdf9mh2coMR",
             "referralCode": "tgapiyndlh7g",
             "customReferralCode": "zaigham_javaid",
             "username": "zaigham_javaid",
