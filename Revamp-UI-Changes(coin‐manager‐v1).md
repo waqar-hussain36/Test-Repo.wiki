@@ -1,6 +1,6 @@
 # Revamp UI Changes (Version 1)
 
-This document describes the payload changes introduced by the **revamp-ui-changes** branch (new UI re-ramp) for the portfolio endpoints of Coin Manager.
+This document describes the payload changes introduced by the **revamp-ui-changes** branch (new UI re-ramp) for the portfolio endpoints of Coin Manager, as well as the `CryptoInsights` (crypto metrics) endpoint.
 
 **Versioning strategy**
 
@@ -19,6 +19,7 @@ This document describes the payload changes introduced by the **revamp-ui-change
 | `GetPortfoliosSummary` | `version`, `status` | `groupedAssets`, `count` inside each status bucket of `overall`                                                                            | `assets` (flat list → use `groupedAssets`)                      |
 | `GetPortfolioAssets`   | `version`, `status` | `groupedAssets`, `overall`                                                                                                                 | `portfolioAssets` (flat list → use `groupedAssets`)             |
 | `GetPortfolioAccounts` | `version`, `status` | `overall`, per-account `approvedAsset` / `debatableAsset` / `pendingAsset` / `rejectedAsset`                                               | —                                                               |
+| `CryptoInsights`       | — (unversioned)     | `overall.marketCapChangeBreakdown24H`, `overall.marketCap`                                                                                 | —                                                               |
 
 ## Common New Request Arguments
 
@@ -727,5 +728,91 @@ query{GetPortfolioAccounts(portfolioId: 202, version: 1){
 | `portfolioAccounts[].approvedAsset / debatableAsset / pendingAsset / rejectedAsset` | **New (v1)** | Per-account halal-meter breakdown (`worthUSD` / `percent` / `count`).                                         |
 | `overall`                                                                           | **New (v1)** | Unified summary, restricted to imported portfolios (the only type this endpoint serves).                      |
 | `overall.totalPortfoliosValueChangeUSD7D` / `totalPortfoliosPercentChange7D`        | **New (v1)** | 7-day equivalents of `totalPortfoliosValueChangeUSD24H` / `totalPortfoliosPercentChange24H`. Present whenever `overall` is (i.e. `version: 1`). |
+
+---
+
+## 5. CryptoInsights
+
+**Description:** Lists Shariah-reviewed crypto tokens (approved/debatable/pending/rejected) with pagination, filtering and sorting. The response now also returns an `overall` summary — a halal-meter breakdown of the token universe matched by the current filters, unaffected by pagination. Unlike the portfolio endpoints above, this addition is **unversioned** (no `version` arg): `overall` is always returned, on every request.
+**Request:** query
+**API:** `CryptoInsights(id, sortBy, orderBy, symbol, category, search, status, chainName, blockChain, pageSize, pageNum, interval, shariahTokenIds, portfolioIds, .......)`
+
+### Request Payload
+
+```
+query{CryptoInsights(pageNum: 0, pageSize: 10, sortBy: market_cap, orderBy: DESC, ....){
+  total
+  cryptoInsights{
+    id
+    name
+    symbol
+    price
+    market_cap
+    percent_change_24h
+    status
+    .....................
+  }
+  overall{
+    marketCapChangeBreakdown24H{
+          approved
+          debatable
+          pending
+          rejected
+        }
+    marketCap{
+          approved
+          debatable
+          pending
+          rejected
+        }
+  }
+}}
+```
+
+**Response:**
+
+```
+{
+  "data": {
+    "CryptoInsights": {
+      "total": 5,
+      "cryptoInsights": [
+        {
+          "id": 3366,
+          "name": "CoinZoom",
+          "symbol": "ZOOM",
+          "price": "0.0188451",
+          "market_cap": 7587340,
+          "percent_change_24h": -1.2,
+          "status": "APPROVED",
+          "category": "token"
+        }
+      ],
+      "overall": {
+        "marketCapChangeBreakdown24H": {
+          "approved":  { "worthUSD": 0,                 "percent": 0,   "count": 2 },
+          "debatable": { "worthUSD": 0,                 "percent": 0,   "count": 0 },
+          "pending":   { "worthUSD": -5168187.499851245, "percent": 100, "count": 3 },
+          "rejected":  { "worthUSD": 0,                 "percent": 0,   "count": 0 }
+        },
+        "marketCap": {
+          "approved": 72378936334,
+          "debatable": 0,
+          "pending": 73562887184,
+          "rejected": 0
+        }
+      }
+    }
+  }
+}
+```
+
+### Attribute Changes — CryptoInsights
+
+| Attribute                                   | Change  | Comment                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `overall`                                    | **New** | Unaffected by pagination — each bucket is computed once, at the DB level, over every token matching the request's filters (`symbol`/`shariahTokenIds`/`status`/`search`/`category`/`blockChain`/`chainName`/`portfolioIds`), not just the current page.                                                          |
+| `overall.marketCapChangeBreakdown24H`        | **New** | 24h market cap **change**, grouped by review status (`approved`/`debatable`/`pending`/`rejected`). Each bucket is `{ worthUSD, percent, count }`: `worthUSD` is the 24h change in that status's total market cap (not the current value), and `percent` is that bucket's share of the total 24h change across all four statuses — not a percentage of market cap. `count` is the number of tokens in the bucket. |
+| `overall.marketCap`                          | **New** | Current (not 24h-change) total market cap per review status — a flat `{ approved, debatable, pending, rejected }` map of numbers, not `{worthUSD,percent,count}` buckets. Computed in the same query as `marketCapChangeBreakdown24H` (no extra DB round-trip).                                                    |
 
 ---
