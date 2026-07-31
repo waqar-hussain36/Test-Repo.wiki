@@ -9,7 +9,7 @@ Scope: **only** metrics not already returned by `mrhbInvest` today (invested amo
 
 ---
 
-## — Yield, Profit/Loss & Earnings by Period
+## Yield, Profit/Loss & Earnings by Period
 
 | Provider | APY/APR/Yield | Profit/Loss = Total Earnings (All-Time) | Last 7 Days | Last 30 Days | Last 1 Year |
 |---|---|---|---|---|---|
