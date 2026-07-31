@@ -6,7 +6,6 @@ Scope: **only** metrics not already returned by `mrhbInvest` today (invested amo
 - **Profit/Loss = Total Earnings (All-Time):** current value − invested amount. Same figure.
 - **Period Earnings (7d/30d/1y):** the portion of that profit/loss attributable to a specific window, measured against what was invested.
 - **APY/APR/Yield:** forward-looking expected % return shown before investing. Not a guarantee.
-- **Portfolio/Holdings Value Change:** how much a position's market value moved over a window — not the same as earnings, since it ignores invested amount and can be skewed by deposits/withdrawals in that window.
 
 ---
 
