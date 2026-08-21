@@ -146,7 +146,8 @@ Sending zero or more than one of `evm`/`svm`/`cosmos` returns a `400`.
 
 - `message` (string) — the exact string the wallet must sign, unmodified.
 - `messageKey` (string, UUID) — single-use key; send back as the `messageKey` header on the follow-up request.
-- `expiresAt` (string, ISO timestamp) — when both `message` and `messageKey` stop being accepted.
+- `expiresIn` (number) — lifetime of the `message`/`messageKey` in **seconds** (default `300`).
+- `expiresAt` (number) — Unix timestamp in **milliseconds** for when both `message` and `messageKey` stop being accepted.
 
 **Complete response**
 
@@ -156,7 +157,8 @@ Sending zero or more than one of `evm`/`svm`/`cosmos` returns a `400`.
   "data": {
     "message": "{\"type\":\"SAHAL_AUTH_MESSAGE\",\"domain\":\"sahalwallet.com\",\"purpose\":\"registration\",\"address\":\"0x9b56f5ae39ac5677346ed03bf6f3cea44e7be489\",\"blockChain\":60,\"messageKey\":\"6f1c9d2a-9a0e-4f3b-9c1d-2f7a5b8e4c10\",\"issuedAt\":\"2026-08-11T09:15:00.000Z\",\"expiresAt\":\"2026-08-11T09:20:00.000Z\"}",
     "messageKey": "6f1c9d2a-9a0e-4f3b-9c1d-2f7a5b8e4c10",
-    "expiresAt": "2026-08-11T09:20:00.000Z"
+    "expiresIn": 300,
+    "expiresAt": 1786440000000
   },
   "status": 200
 }
@@ -273,7 +275,7 @@ Use this instead of `BulkRegister` when the device already has a registered acco
 - `refreshToken` (string) — opaque random string, only ever sent to `POST /auth/refresh`.
 - `tokenType` (string) — always `"Bearer"`.
 - `expiresIn` (number) — access-token lifetime in **seconds** (e.g. `1800` for the default 30m), not a duration string.
-- `expiredAt` (number) — the same expiry as an absolute Unix timestamp in **milliseconds**. Compare it against `Date.now()` directly; prefer it over `expiresIn`, which is only correct if you also record the instant the response arrived.
+- `expiresAt` (number) — the same expiry as an absolute Unix timestamp in **milliseconds**. Compare it against `Date.now()` directly; prefer it over `expiresIn`, which is only correct if you also record the instant the response arrived.
 
 **Complete response**
 
@@ -285,7 +287,7 @@ Use this instead of `BulkRegister` when the device already has a registered acco
     "refreshToken": "8f14e45fceea167a5a36dedd4bea25438f14e45fceea167a5a36dedd4bea2543",
     "tokenType": "Bearer",
     "expiresIn": 1800,
-    "expiredAt": 1762254169000
+    "expiresAt": 1762254169000
   },
   "status": 200
 }
@@ -303,7 +305,7 @@ Use this instead of `BulkRegister` when the device already has a registered acco
 **Method:** POST
 **API:** `{{baseUrl}}/v2/user/bulk/register`
 
-Same request body as v1. `signature`/`messageKey` headers required (message `purpose: "registration"`). Response adds `accessToken`/`refreshToken`/`tokenType`/`expiresIn`/`expiredAt` and omits `callSecret`.
+Same request body as v1. `signature`/`messageKey` headers required (message `purpose: "registration"`). Response adds `accessToken`/`refreshToken`/`tokenType`/`expiresIn`/`expiresAt` and omits `callSecret`.
 
 **The signing wallet must be one of the wallets in this payload.** The address the message was generated for has to appear in `usersWalletsInfo` on the matching chain field (`evm`/`svm`, or a `cosmos` entry with the same `blockChain`), otherwise the request is rejected with `AUTHORIZATION_WALLET_NOT_IN_BULK_PAYLOAD` (400).
 
@@ -445,7 +447,7 @@ the four token fields are added at the top level of `data` alongside `user`.
     "refreshToken": "8f14e45fceea167a5a36dedd4bea25438f14e45fceea167a5a36dedd4bea2543",
     "tokenType": "Bearer",
     "expiresIn": 1800,
-    "expiredAt": 1762254169000
+    "expiresAt": 1762254169000
   },
   "status": 200
 }
@@ -547,7 +549,7 @@ The wallet must already be registered to this account (via `POST /user/bulk/regi
 
 **Response — a fresh token pair plus the newly bound wallet.**
 
-- `accessToken`, `refreshToken`, `tokenType`, `expiresIn`, `expiredAt` — a **new** pair for this device. Replace whatever you were holding; the tokens you authenticated this call with are already dead.
+- `accessToken`, `refreshToken`, `tokenType`, `expiresIn`, `expiresAt` — a **new** pair for this device. Replace whatever you were holding; the tokens you authenticated this call with are already dead.
 - `authorizationWallet` — `{ id, masterPubKey, cosmosPubKey, addresses }` for the newly bound wallet, so no follow-up call is needed to render the new state.
 
 **Complete response**
@@ -560,7 +562,7 @@ The wallet must already be registered to this account (via `POST /user/bulk/regi
     "refreshToken": "8f14e45fceea167a5a36dedd4bea25438f14e45fceea167a5a36dedd4bea2543",
     "tokenType": "Bearer",
     "expiresIn": 1800,
-    "expiredAt": 1762254169000,
+    "expiresAt": 1762254169000,
     "authorizationWallet": {
       "id": 707,
       "masterPubKey": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
@@ -623,7 +625,7 @@ No `Authorization` header — the refresh token in the body is the credential.
 - `refreshToken` (string) — **a brand-new refresh token.** Store it and discard the one you just sent — do not reuse the old value.
 - `tokenType` (string) — always `"Bearer"`.
 - `expiresIn` (number) — the **access** token's lifetime in seconds, not the refresh token's.
-- `expiredAt` (number) — the **access** token's absolute expiry as a Unix timestamp in milliseconds. Rotation does not extend the session, so this moves forward on every refresh while the refresh token's own expiry stays put.
+- `expiresAt` (number) — the **access** token's absolute expiry as a Unix timestamp in milliseconds. Rotation does not extend the session, so this moves forward on every refresh while the refresh token's own expiry stays put.
 
 **Complete response**
 
@@ -635,7 +637,7 @@ No `Authorization` header — the refresh token in the body is the credential.
     "refreshToken": "3c9a1f7e52b84d06af13c5e8907b4d21ff6a8c3d15e79b024a6d8f31c507eb92",
     "tokenType": "Bearer",
     "expiresIn": 1800,
-    "expiredAt": 1762255969000
+    "expiresAt": 1762255969000
   },
   "status": 200
 }
