@@ -160,11 +160,9 @@ Every fiat endpoint answers in the same envelope:
 }
 ```
 
-> ✅ **Every successful fiat route returns HTTP `200`, including `POST` and `PUT`.** The `@MockOkResponses.sendOkResponse` decorator applies `@HttpCode(200)`, so a `POST` does **not** answer `201`. Branch on `status` in the body or on HTTP 200 — they always agree.
+> ✅ **Every successful fiat route returns HTTP `200`, including `POST` and `PUT`.**
 
 ### 3.3 List envelope
-
-A **genuine list** answers `{ "<resource>": [...], "totalCount": n }` — the array is named for what it lists (`currencies`, `accounts`, `transactions`, `beneficiaries`, …), never a generic `items`. This matches how every other module in `sahal_wallet_be` shapes a list response.
 
 ```jsonc
 {
@@ -173,8 +171,6 @@ A **genuine list** answers `{ "<resource>": [...], "totalCount": n }` — the ar
   "status": 200
 }
 ```
-
-> ⚠️ **Renamed from a generic `items` array.** An earlier revision of this guide (and, for a while, the API itself) answered every list with `{ "items": [...], "totalCount": n }`. Both now use the resource-specific key shown in each endpoint's own section below — check the field name for the exact endpoint you're integrating rather than assuming `items`.
 
 A view that logically returns **one row** — `GET /fiat/accounts?view=RAIL_INSTRUCTIONS`, `GET /fiat/kyc?view=REQUIREMENTS`, `view=STATUS`, `view=SESSION`, and `GET /fiat/transactions?view=DETAIL` — answers with that record **directly under `data`**, with no array wrapper and no `totalCount`. It is not a one-element list; nothing to page through, nothing to count.
 
@@ -778,8 +774,6 @@ Two failure modes, and the client's remedy differs:
 | `fiat_mint` | `POST /fiat/mint` |
 | `fiat_burn` | `POST /fiat/burn/execute`, `PUT /fiat/burn` — **not** `POST /fiat/burn/quote`, which needs no signature at all |
 | `fiat_beneficiary` | `POST /fiat/beneficiary`, `PUT /fiat/beneficiary/account`, `DELETE /fiat/beneficiary`, `POST /fiat/withdrawal/account`, `DELETE /fiat/withdrawal/account` — add, update **and** delete of a beneficiary all share this one purpose |
-
-> ⚠️ **Renamed:** `BENEFICIARY_ADD` (`'beneficiary_add'`) was replaced with `FIAT_BENEFICIARY` (`'fiat_beneficiary'`) in `auth_message_purpose.enum.ts`. The old value no longer exists — a message generated with `purpose: "beneficiary_add"` is not a valid request. The new value's scope is also wider: it now gates the two `DELETE` beneficiary routes as well, which previously required no signature.
 
 #### `ROLES` — admin surface
 | Value | Wire value | Owns |
@@ -4506,21 +4500,3 @@ Generated from the `fiat` module of `sahal_wallet_be`:
 | Response examples | `src/fiat/mock-responses/*.ts` (the Swagger contract) |
 | Enums | `src/utils/enums/fiat/*.enum.ts` (17), `src/utils/enums/roles_enum.ts`, `src/wallet-auth/types/auth_message_purpose.enum.ts`, `src/utils/enums/blockchains.enum.ts` |
 | Guards | `src/auth/jwt/jwt-auth.guard.ts`, `src/auth/signature-auth/jwt-signature-auth.guard.ts`, `src/auth/admin.auth.guard.ts` |
-
-> Keep this document in sync with those files. If a route's payload, response or enum changes, this guide is the contract the FE built against.
-
-### Changelog
-
-**2026-09-07 — List responses renamed off the generic `items` key; single-record views flattened.** Re-read every fiat controller/service that returns a list and brought the response envelope in line with the rest of the codebase's convention (`ListRevenueResponseType.revenues`, `PromoCodesListResType.promos`, `UserDonationListResType.userDonations`, etc. — never a generic `items`):
-
-- The shared list envelope (`src/fiat/response-types/fiat.type.ts`) is now `FiatListResType<K extends string, T> = { totalCount: number } & Record<K, T[]>` — the array's key is generic, named per endpoint, rather than a fixed `items` field. The type's own name is unchanged.
-- Every fiat list endpoint's array key was renamed to match its resource: catalog `currencies` / `assets` / `wallets` (§8.1), KYC `merchantGroups` / `tiers` (§8.2.1), accounts `accounts` (§8.3.2), beneficiaries `beneficiaries` and payout destinations `payoutAccounts` (§8.4.2), transactions `transactions` (view `LIST`, §8.8.1) and `entries` (view `MERGED`, §8.8.1), admin config `currencies` / `schemes` / `providers` / `licences` / `capabilities` / `tokenMappings` / `limitPolicies` (§9.1), admin ops `withdrawals` (§9.2.1) and `events` (§9.2.5).
-- A few "list" views were really a single record artificially wrapped in a one-element `items` array with no consumer ever reading more than `items[0]`. Those are now flattened: the record is returned directly under `data`, with no array or `totalCount` wrapper — KYC views `STATUS`, `REQUIREMENTS` and `SESSION` (§8.2.1), the account view `RAIL_INSTRUCTIONS` (§8.3.2), and the transaction view `DETAIL` (§8.8.1).
-- Fixed a runtime crash on `GET /fiat/transactions?view=LIST` (`TypeError: Cannot read properties of undefined (reading 'databaseName')`): `fiat_transaction_query.service.ts` was ordering by the raw DB column name `created_at` instead of the entity property `createdAt`.
-
-**2026-09-07 — Authentication audit and beneficiary-purpose rename.** Re-read every fiat controller's `@UseGuards`/`@SignatureMessagePurpose` against source and corrected this guide accordingly:
-
-- `AUTH_MESSAGE_PURPOSE.BENEFICIARY_ADD` (`'beneficiary_add'`) was renamed to `FIAT_BENEFICIARY` (`'fiat_beneficiary'`) in `auth_message_purpose.enum.ts`, and its scope widened from add/update to add, update **and** delete.
-- `DELETE /fiat/beneficiary` and `DELETE /fiat/withdrawal/account` are now signature-gated (`JwtSignatureAuth`, purpose `fiat_beneficiary`) — previously `JwtAuthGuard` only. Both now require `signature` + `messageKey` headers.
-- Corrected a pre-existing documentation error on the `fiat/burn` routes: `POST /fiat/burn/quote` requires **no signature** (`JwtAuthGuard` only); `POST /fiat/burn/execute` and `PUT /fiat/burn` both require `JwtSignatureAuth` with purpose `fiat_burn`. An earlier revision of this guide had the quote/execute guards reversed and listed the re-quote decision under `sensitive_operation`.
-- All other fiat controllers (`fiat_account`, `fiat_catalog`, `fiat_kyc`, `fiat_mint`, `fiat_transaction`, and both admin controllers) were re-checked against source and found to already match this guide — no further changes.
