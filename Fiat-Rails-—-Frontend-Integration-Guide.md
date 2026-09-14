@@ -87,7 +87,7 @@ Everything sits behind a **provider abstraction**. No response in this module ev
 
 > **The client never sends identity on a money route.** Verified legal name, address and account-holder fields are already held against the user from KYC. Re-sending verified identity is how two copies of it come to disagree — so account opening, beneficiary registration and payouts take only what the user genuinely chooses.
 
-> **Every identifier a client sends is OURS.** `accountRef`, `beneficiaryId`, `providerAssetId`, `merchantGroupId`, `tierId`, `countryId` are all internal ids. The provider's own references are resolved server-side at the moment the call is made.
+> **Every identifier a client sends is OURS.** `accountRef`, `beneficiaryRef`, `providerAssetId`, `merchantGroupId`, `tierId`, `countryId` are all internal ids. The provider's own references are resolved server-side at the moment the call is made.
 
 ---
 
@@ -225,7 +225,7 @@ Requests carry **human-decimal strings**, not minor/base units.
 | Id | Type on the wire | Source |
 |---|---|---|
 | `accountRef` | `string` (`"acc_7Kd92mQx"`) | `GET /fiat/accounts` |
-| `beneficiaryId` / `beneficiaryRef` | numeric `string` (`"1183"`) | `GET /fiat/beneficiary` |
+| `beneficiaryRef` | numeric `string` (`"1183"`), or a `ben_...` handle | `GET /fiat/beneficiary` |
 | `railId` | numeric `string` (`"4021"`) | `GET /fiat/accounts?view=WITH_RAILS` |
 | `transactionId` | numeric `string` (`"90412"`) | any money route |
 | `orderId` | numeric `string` (`"77401"`) | `POST /fiat/burn/execute` |
@@ -244,8 +244,8 @@ Two different paginators are in play — check the endpoint's own table:
 
 | Style | Params | Defaults | Used by |
 |---|---|---|---|
-| Page-based (`FiatPaginationDTO`) | `pageNum`, `pageSize` | `0`, `10` | `GET /fiat/transactions`, all `GET /admin/fiat/config/*` |
-| Offset-based | `index`, `limit` | `0`, `50` or `25` | `GET /fiat/beneficiary?asPayoutAccounts=true`, `GET /admin/fiat/ops/withdrawals`, `GET /admin/fiat/ops/events` |
+| Page-based (`PaginationDTO`) | `pageNum`, `pageSize` | `0`, `10` | `GET /fiat/transactions`, `GET /fiat/beneficiary` (including `asPayoutAccounts=true`), all `GET /admin/fiat/config/*` |
+| Offset-based | `index`, `limit` | `0`, `25` | `GET /admin/fiat/ops/withdrawals`, `GET /admin/fiat/ops/events` |
 
 ### 3.9 Chains
 
@@ -320,7 +320,7 @@ The message must have been generated with the **purpose** the route demands, or 
 | `POST /fiat/burn/execute` | `fiat_burn` |
 | `PUT /fiat/burn` | `fiat_burn` |
 
-> ⚠️ **`fiat_beneficiary` now gates add, update *and* delete.** It replaces the older `beneficiary_add` value and additionally covers `DELETE /fiat/beneficiary` and `DELETE /fiat/withdrawal/account`, which previously required no signature at all — both routes now need `signature` + `messageKey` headers like every other route in this table.
+> ⚠️ **`fiat_beneficiary` gates add, update *and* delete.** It covers `POST`/`PUT`/`DELETE /fiat/beneficiary` and `POST`/`DELETE /fiat/withdrawal/account` alike — every route that adds, corrects, removes or retires a counterparty needs `signature` + `messageKey` headers under this one purpose.
 
 ### 4.3 Layer 3 — Admin (`AdminAuthGuard` + `@Roles`)
 
@@ -393,7 +393,7 @@ Two failure modes, and the client's remedy differs:
 #### `FIAT_RESIDUAL_ACTION` — `residualInstruction.action`
 | Value | Description |
 |---|---|
-| `PAYOUT_TO_BENEFICIARY` | Pay the remainder to an already-registered, payable beneficiary. Requires `beneficiaryId` |
+| `PAYOUT_TO_BENEFICIARY` | Pay the remainder to an already-registered, payable beneficiary. Requires `beneficiaryRef` |
 | `BLOCK_UNTIL_ZERO` | Refuse closure while anything remains. **Default**, and the only one needing no destination |
 
 #### `FIAT_ACCOUNT_VIEW` — `GET /fiat/accounts?view=`
@@ -705,7 +705,7 @@ Two failure modes, and the client's remedy differs:
 | `MISSING_IN_LEDGER` | The provider has a movement we hold no transaction for |
 | `MISSING_AT_PROVIDER` | We hold a transaction the provider does not |
 | `AMOUNT_MISMATCH` | Same movement, different amount |
-| `STATUS_MISMATCH` | Same movement, different state |
+| `STATUS_MISMATCH` | The provider reports a movement settled, but our own transaction for it is still stuck non-terminal past the grace window — most often a webhook the event path should have applied but silently didn't. Raised only for a transaction reconciliation cannot conclude by itself (a deposit has no mint/burn order or payout to settle it against): **not auto-fixed**, since only the event path knows how to route a deposit's credit |
 | `IDENTITY_ASSERTION_FAILED` | The balance identity failed — money in our books twice, or attributed to nobody |
 | `TRANSIT_AGED` | Interprovider transit older than the expected settlement window |
 
@@ -752,7 +752,7 @@ Two failure modes, and the client's remedy differs:
 | `FIAT_LEDGER_DIRECTION` | `DEBIT`, `CREDIT` |
 | `FIAT_LEDGER_ENTRY_TYPE` | `PRINCIPAL`, `FEE` |
 | `FIAT_NORMAL_BALANCE` | `DEBIT`, `CREDIT` |
-| `FIAT_LEDGER_POSTING_REF` | `DEPOSIT_CREDIT`, `DEPOSIT_SUSPENSE`, `DEPOSIT_RETURN`, `MINT_DEBIT`, `MINT_SETTLE`, `MINT_REVERSE`, `BURN_SETTLE`, `WITHDRAWAL_DEBIT`, `WITHDRAWAL_SETTLE`, `WITHDRAWAL_REVERSE`, `INTERNAL_TRANSFER` |
+| `FIAT_LEDGER_POSTING_REF` | `DEPOSIT_CREDIT`, `DEPOSIT_SUSPENSE`, `DEPOSIT_RETURN`, `MINT_DEBIT`, `MINT_SETTLE`, `MINT_REVERSE`, `BURN_SETTLE`, `WITHDRAWAL_DEBIT`, `WITHDRAWAL_SETTLE`, `WITHDRAWAL_REVERSE`, `INTERNAL_TRANSFER`, `BALANCE_SYNC_CREDIT`, `BALANCE_SYNC_DEBIT` |
 | `FIAT_IDEMPOTENCY_STATUS` | `IN_PROGRESS`, `COMPLETED` |
 
 ### 5.8 Auth & Roles
@@ -824,6 +824,7 @@ Errors do **not** use the success envelope:
 | `FIAT_MERCHANT_TIER_NOT_FOUND` | `404` | `tierId` matches no active tier of that group | Re-read `view=TIERS` |
 | `FIAT_COUNTRY_NOT_FOUND` | `404` | `countryId` matches no `country` row | Re-read `GET /countries` |
 | `FIAT_CUSTOMER_EMAIL_IN_USE` | `409` | The email belongs to a different user's customer record at this provider | **Not a retry** — ask for a different address |
+| `FIAT_CUSTOMER_PHONE_IN_USE` | `409` | The phone number belongs to a different user's customer record at this provider | **Not a retry** — ask for a different number |
 | `FIAT_ACCOUNT_NOT_FOUND` | `404` | No account of yours matches. Same code whether unknown or somebody else's — distinguishing them lets anyone enumerate references | — |
 | `FIAT_ACCOUNT_NOT_ACTIVE` | `409` | Account is not `ACTIVE` | Show account status |
 | `FIAT_ACCOUNT_HAS_INFLIGHT` | `409` | Closure refused — something is in flight | Wait |
@@ -833,6 +834,7 @@ Errors do **not** use the success envelope:
 | `FIAT_BENEFICIARY_NOT_VERIFIED` | `422` | Destination is not yet payable | Show `verificationStatus` / `usableFrom` |
 | `FIAT_BENEFICIARY_IN_COOLDOWN` | `422` | Registered but still inside the cool-down | Show `usableFrom` |
 | `FIAT_COUNTERPARTY_RULE_VIOLATION` | `422` | The counterparty is not permitted under the account's effective rule | Show the effective rule |
+| `FIAT_BENEFICIARY_NOT_LINKED` | `422` | The beneficiary is not linked to the account the withdrawal is being made from | Link it first, or choose a linked account |
 | `FIAT_RECIPIENT_NOT_FOUND` | `404` | Internal-transfer recipient unknown | — |
 | `FIAT_RECIPIENT_NO_ACCOUNT` | `422` | Recipient has no account in that currency | Trigger an invite flow |
 | `FIAT_QUOTE_EXPIRED` | `422` | Quote window lapsed | Re-quote |
@@ -2096,7 +2098,7 @@ One update endpoint carrying every mutable attribute.
 | `accountRef` | `string` | ✅ | The account to close |
 | `residualInstruction` | `object` | ❌ | What to do with any residual balance. Defaults to `BLOCK_UNTIL_ZERO` |
 | `residualInstruction.action` | `FIAT_RESIDUAL_ACTION` | ✅ (within the object) | `PAYOUT_TO_BENEFICIARY` \| `BLOCK_UNTIL_ZERO` |
-| `residualInstruction.beneficiaryId` | `string` | conditional | **Required when `action` is `PAYOUT_TO_BENEFICIARY`.** Numeric string |
+| `residualInstruction.beneficiaryRef` | `string` | conditional | **Required when `action` is `PAYOUT_TO_BENEFICIARY`.** Numeric string |
 
 ##### Example Request
 ```jsonc
@@ -2104,7 +2106,7 @@ One update endpoint carrying every mutable attribute.
   "accountRef": "acc_7Kd92mQx",
   "residualInstruction": {
     "action": "PAYOUT_TO_BENEFICIARY",
-    "beneficiaryId": "1183"
+    "beneficiaryRef": "1183"
   }
 }
 ```
@@ -2169,7 +2171,7 @@ This controller owns the **counterparty**: who it is, whether the holder name ma
 One call covers both directions.
 
 - `allowedDirection: CREDIT_SOURCE` → nominates an account that may send deposits in. **Touches no provider.**
-- `DEBIT_DEST` or `BOTH` → **also registers it with the provider** as a payout destination against `linkedAccountId`, so a destination does not need a second call to become usable.
+- `DEBIT_DEST` or `BOTH` → **also registers it with the provider** as a payout destination against `linkedAccountRef`, so a destination does not need a second call to become usable.
 
 > Gated on the serving provider's KYC verdict **and** a verified legal name, the same as opening a virtual account: a counterparty registered for a user the provider has never verified is one that can never be paid.
 
@@ -2197,7 +2199,7 @@ One call covers both directions.
 | `holderName` | `string` | ✅ | Account holder name **exactly as the bank holds it**. Max **35** chars, restricted bank character set |
 | `nickname` | `string` | ❌ | User-facing label, 1–255 chars |
 | `bankName` | `string` | ❌ | Bank name for display, 1–255 chars |
-| `linkedAccountId` | `string` | ❌ | The virtual account this destination withdraws from — **our** `accountRef`. Defaults to your account in this currency; name it explicitly once there is more than one |
+| `linkedAccountRef` | `string` | ❌ | The virtual account this destination withdraws from — **our** `accountRef`. Defaults to your account in this currency; name it explicitly once there is more than one |
 
 ###### `identifiers` — `BeneficiaryIdentifiersDTO`
 Every field is optional at this layer; the **account scheme** decides what its corridor actually requires (validated server-side against `account_scheme.identifier_shape`).
@@ -2228,7 +2230,7 @@ Every field is optional at this layer; the **account scheme** decides what its c
   "holderName": "Jane Citizen",
   "nickname": "My Westpac",
   "bankName": "Westpac",
-  "linkedAccountId": "acc_7Kd92mQx"
+  "linkedAccountRef": "acc_7Kd92mQx"
 }
 ```
 
@@ -2237,7 +2239,7 @@ Every field is optional at this layer; the **account scheme** decides what its c
 {
   "message": "Success",
   "data": {
-    "beneficiaryId": "1183",
+    "beneficiaryRef": "1183",
     "currency": "AUD",
     "scheme": "AU_BSB",
     "relationship": "SELF",
@@ -2256,7 +2258,7 @@ Every field is optional at this layer; the **account scheme** decides what its c
 ##### Response Fields
 | Field | Type | Description |
 |---|---|---|
-| `beneficiaryId` | `string` | Numeric string. Feeds `beneficiaryRef` on a payout |
+| `beneficiaryRef` | `string` | Numeric string. Feeds `beneficiaryRef` on a payout |
 | `currency` | `string` | ISO-4217 |
 | `scheme` | `string` | Account scheme code |
 | `relationship` | `string` | `SELF_NOMINATED` \| `THIRD_PARTY` (rendered short in examples) |
@@ -2286,7 +2288,7 @@ Every field is optional at this layer; the **account scheme** decides what its c
 
 Masked. Two projections of the same underlying counterparty list — the default view answers `{ beneficiaries, totalCount }`, `asPayoutAccounts=true` answers `{ payoutAccounts, totalCount }`.
 
-> `asPayoutAccounts=true` switches to the payout-destination view — registration status at the provider, the cool-down, and which virtual account each draws from, narrowed to **payable directions only**. `index`, `limit` and `linkedAccountId` apply **only** in that view.
+> `asPayoutAccounts=true` switches to the payout-destination view — registration status at the provider, the cool-down, and which virtual account each draws from, narrowed to **payable directions only**. `pageNum`, `pageSize` and `linkedAccountRef` apply **only** in that view.
 
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20beneficiary/FiatBeneficiaryController_list)
 
@@ -2298,13 +2300,13 @@ Masked. Two projections of the same underlying counterparty list — the default
 ##### Query Parameters
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `beneficiaryId` | `string` | ❌ | Narrow to one row — no route of its own needed. Numeric string |
+| `beneficiaryRef` | `string` | ❌ | Narrow to one row — no route of its own needed. Numeric string |
 | `currency` | `string` | ❌ | Exactly 3 chars |
 | `direction` | `BENEFICIARY_DIRECTION` | ❌ | Filter to those usable for a given movement |
 | `asPayoutAccounts` | `boolean` | ❌ | `true` switches to the payout-destination view |
-| `index` | `string` | ❌ | Page offset. Default `0`. **Only with `asPayoutAccounts`** |
-| `limit` | `string` | ❌ | Page size 1–100. Default `50`. **Only with `asPayoutAccounts`** |
-| `linkedAccountId` | `string` | ❌ | Narrow to destinations drawing from one virtual account (our `accountRef`). **Only with `asPayoutAccounts`** |
+| `pageNum` | `number` | ❌ | Page number. Default `0`. **Only with `asPayoutAccounts`** |
+| `pageSize` | `number` | ❌ | Page size. Default `10`. **Only with `asPayoutAccounts`** |
+| `linkedAccountRef` | `string` | ❌ | Narrow to destinations drawing from one virtual account (our `accountRef`). **Only with `asPayoutAccounts`** |
 
 ---
 
@@ -2316,7 +2318,7 @@ Masked. Two projections of the same underlying counterparty list — the default
   "data": {
     "beneficiaries": [
       {
-        "beneficiaryId": "1183",
+        "beneficiaryRef": "1183",
         "currency": "AUD",
         "scheme": "AU_BSB",
         "relationship": "SELF",
@@ -2344,27 +2346,27 @@ Masked. Two projections of the same underlying counterparty list — the default
   "data": {
     "payoutAccounts": [
       {
-        "beneficiaryId": "1183",
+        "beneficiaryRef": "1183",
         "currency": "AUD",
         "scheme": "AU_BSB",
         "identifiersMasked": "BSB 062-••• · ••••5678",
         "holderName": "Jane Citizen",
         "nickname": "My Westpac",
         "bankName": "Westpac",
-        "linkedAccountId": "acc_7Kd92mQx",
+        "linkedAccountRef": "acc_7Kd92mQx",
         "status": "VERIFIED",
         "usableFrom": "2026-08-29T09:15:00.000Z",
         "registered": true
       },
       {
-        "beneficiaryId": "1207",
+        "beneficiaryRef": "1207",
         "currency": "AUD",
         "scheme": "AU_BSB",
         "identifiersMasked": "BSB 083-••• · ••••1122",
         "holderName": "Jane Citizen",
         "nickname": null,
         "bankName": "NAB",
-        "linkedAccountId": "acc_7Kd92mQx",
+        "linkedAccountRef": "acc_7Kd92mQx",
         "status": "PENDING",
         "usableFrom": null,
         "registered": false
@@ -2378,7 +2380,7 @@ Masked. Two projections of the same underlying counterparty list — the default
 
 | Field | Type | Description |
 |---|---|---|
-| `linkedAccountId` | `string \| null` | The virtual account this destination withdraws from — **the pair a payout names** |
+| `linkedAccountRef` | `string \| null` | The virtual account this destination withdraws from — **the pair a payout names** |
 | `status` | `string` | Registration standing (`BENEFICIARY_VERIFICATION_STATUS` vocabulary) |
 | `usableFrom` | `ISO date \| null` | Cool-down end. `null` = not payable yet |
 | `registered` | `boolean?` | Whether the provider holds it — without naming the provider |
@@ -2419,7 +2421,7 @@ Corrects a registered payout destination.
 ##### Request Body
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `beneficiaryId` | `string` | ✅ | The registered destination. Numeric string |
+| `beneficiaryRef` | `string` | ✅ | The registered destination. Numeric string |
 | `identifiers` | `object` | ❌ | New routing coordinates — same shape as 8.4.1 |
 | `holderName` | `string` | ❌ | New account holder name. Max **35** chars. Becomes the creditor name on outgoing payments |
 | `nickname` | `string` | ❌ | New label. Max **35** chars |
@@ -2430,7 +2432,7 @@ Corrects a registered payout destination.
 ##### Example Request
 ```jsonc
 {
-  "beneficiaryId": "1183",
+  "beneficiaryRef": "1183",
   "identifiers": { "bsb": "062-000", "accountNumber": "87654321" },
   "nickname": "Westpac Everyday"
 }
@@ -2441,14 +2443,14 @@ Corrects a registered payout destination.
 {
   "message": "Success",
   "data": {
-    "beneficiaryId": "1183",
+    "beneficiaryRef": "1183",
     "currency": "AUD",
     "scheme": "AU_BSB",
     "identifiersMasked": "BSB 062-••• · ••••5678",
     "holderName": "Jane Citizen",
     "nickname": "My Westpac",
     "bankName": "Westpac",
-    "linkedAccountId": "acc_7Kd92mQx",
+    "linkedAccountRef": "acc_7Kd92mQx",
     "status": "VERIFIED",
     "usableFrom": "2026-08-29T09:15:00.000Z",
     "registered": true
@@ -2481,9 +2483,9 @@ Removes the counterparty entirely, **retiring it at the provider first** so it s
 
 > To stop paying a counterparty while **keeping it as a deposit source**, use `DELETE /fiat/withdrawal/account` instead.
 
-> The id travels as a **query parameter**, not in the path — like every other route in this codebase.
+> `beneficiaryRef` travels as a **query parameter**, not in the path — like every other route in this codebase.
 
-> ⚠️ **Now signature-gated.** This route previously accepted `JwtAuthGuard` alone; it now requires `JwtSignatureAuth` with purpose `fiat_beneficiary`, the same as registering or updating one.
+> Requires the same `JwtSignatureAuth` (purpose `fiat_beneficiary`) as registering or updating a counterparty — removing one is as sensitive as adding or correcting it.
 
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20beneficiary/FiatBeneficiaryController_remove)
 
@@ -2497,11 +2499,11 @@ Removes the counterparty entirely, **retiring it at the provider first** so it s
 ##### Query Parameters
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `id` | `string` | ✅ | The beneficiary to remove. A bigint carried as a numeric string — e.g. `1183` |
+| `beneficiaryRef` | `string` | ✅ | The beneficiary to remove — the numeric id (e.g. `1183`) or a `ben_...` handle. 1–255 chars |
 
 ##### Example Request
 ```
-DELETE /fiat/beneficiary?id=1183
+DELETE /fiat/beneficiary?beneficiaryRef=1183
 ```
 
 ##### Success Response `200 OK`
@@ -2585,7 +2587,7 @@ Payouts, and registering where they may land. `preview` and `create` price and s
       "remaining": { "amount": "824900", "currency": "AUD", "scale": 2, "decimalAmount": "8249", "display": "A$8,249" }
     },
     "beneficiary": {
-      "beneficiaryId": "1183",
+      "beneficiaryRef": "1183",
       "holderName": "Jane Citizen",
       "identifiersMasked": "BSB 062-••• · ••••5678"
     }
@@ -2605,7 +2607,7 @@ Payouts, and registering where they may land. `preview` and `create` price and s
 | `settlementNetwork` | `string \| null` | Rail used, where known (e.g. `NPP`) |
 | `reviewRequired` | `boolean` | `true` = the payout will be **held in the ops queue** after request. Tell the user up front |
 | `limitAfter` | `{ remaining: MoneyType \| null }` | Headroom left after this payout |
-| `beneficiary` | `{beneficiaryId, holderName, identifiersMasked}` | Confirmation panel data |
+| `beneficiary` | `{beneficiaryRef, holderName, identifiersMasked}` | Confirmation panel data |
 
 ##### Error Responses
 | HTTP | `message` |
@@ -2666,7 +2668,7 @@ Identical to 8.5.1.
     "fee":              { "amount": "100",   "currency": "AUD", "scale": 2, "decimalAmount": "1",   "display": "A$1" },
     "totalDebit":       { "amount": "50100", "currency": "AUD", "scale": 2, "decimalAmount": "501", "display": "A$501" },
     "netToBeneficiary": { "amount": "50000", "currency": "AUD", "scale": 2, "decimalAmount": "500", "display": "A$500" },
-    "beneficiaryId": "1183",
+    "beneficiaryRef": "1183",
     "expectedSettlement": "2026-08-27T00:00:00.000Z",
     "balanceAfter": { "amount": "74900", "currency": "AUD", "scale": 2, "decimalAmount": "749", "display": "A$749" }
   },
@@ -2680,7 +2682,7 @@ Identical to 8.5.1.
 | `transactionId` | `string` | Poll it with `GET /fiat/transactions?transactionId=…` |
 | `status` | `FIAT_TRANSACTION_STATUS` | `PROCESSING`, or **`AWAITING_APPROVAL` when the payout is above the review threshold** |
 | `amount` / `fee` / `totalDebit` / `netToBeneficiary` | `MoneyType` | As previewed |
-| `beneficiaryId` | `string?` | Destination |
+| `beneficiaryRef` | `string?` | Destination |
 | `expectedSettlement` | `ISO date \| null` | Expected arrival |
 | `balanceAfter` | `MoneyType?` | Available balance after the debit |
 
@@ -2720,16 +2722,16 @@ Identical to 8.5.1.
 ##### Request Body
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `beneficiaryId` | `string` | ✅ | The counterparty to register. Numeric string |
-| `linkedAccountId` | `string` | ❌ | The virtual account the money leaves from — **our** `accountRef`. Defaults to your account in the beneficiary's currency. Name it explicitly once there is more than one, because the provider links the two at creation and a payout names the pair |
+| `beneficiaryRef` | `string` | ✅ | The counterparty to register. Numeric string |
+| `linkedAccountRef` | `string` | ❌ | The virtual account the money leaves from — **our** `accountRef`. Defaults to your account in the beneficiary's currency. Name it explicitly once there is more than one, because the provider links the two at creation and a payout names the pair |
 
 > The linked account must be **active and registered with the provider**; each of those failing is its own error rather than a destination that looks registered and can never be paid.
 
 ##### Example Request
 ```jsonc
 {
-  "beneficiaryId": "1183",
-  "linkedAccountId": "acc_7Kd92mQx"
+  "beneficiaryRef": "1183",
+  "linkedAccountRef": "acc_7Kd92mQx"
 }
 ```
 
@@ -2738,14 +2740,14 @@ Identical to 8.5.1.
 {
   "message": "Success",
   "data": {
-    "beneficiaryId": "1183",
+    "beneficiaryRef": "1183",
     "currency": "AUD",
     "scheme": "AU_BSB",
     "identifiersMasked": "BSB 062-••• · ••••5678",
     "holderName": "Jane Citizen",
     "nickname": "My Westpac",
     "bankName": "Westpac",
-    "linkedAccountId": "acc_7Kd92mQx",
+    "linkedAccountRef": "acc_7Kd92mQx",
     "status": "VERIFIED",
     "usableFrom": "2026-08-29T09:15:00.000Z",
     "registered": true
@@ -2777,7 +2779,7 @@ Retires the account at the provider so it stops being payable, and **narrows the
 
 > The **provider call runs first** — the reverse order would leave a destination we had failed to retire looking retired.
 
-> ⚠️ **Now signature-gated.** This route previously accepted `JwtAuthGuard` alone; it now requires `JwtSignatureAuth` with purpose `fiat_beneficiary`, the same as registering it.
+> Requires the same `JwtSignatureAuth` (purpose `fiat_beneficiary`) as registering a payout destination — retiring one is as sensitive as creating it.
 
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20withdrawal/FiatWithdrawalController_unlink)
 
@@ -2791,11 +2793,11 @@ Retires the account at the provider so it stops being payable, and **narrows the
 ##### Query Parameters
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `beneficiaryId` | `string` | ✅ | The registered destination to retire. Numeric string |
+| `beneficiaryRef` | `string` | ✅ | The registered destination to retire. Numeric string |
 
 ##### Example Request
 ```
-DELETE /fiat/withdrawal/account?beneficiaryId=1183
+DELETE /fiat/withdrawal/account?beneficiaryRef=1183
 ```
 
 ##### Success Response `200 OK`
@@ -3005,7 +3007,6 @@ Token → fiat. **Two calls, not three.** `quote` prices the burn *and* hands ba
 | 8.7.2 | `POST` | `/fiat/burn/execute` | `JwtSignatureAuth` — `fiat_burn` |
 | 8.7.3 | `PUT` | `/fiat/burn` | `JwtSignatureAuth` — `fiat_burn` |
 
-> ⚠️ **Corrected from an earlier revision of this guide**, which had the quote/execute guards reversed and listed the re-quote decision under `sensitive_operation`. The table above reflects the controller source as of the last sync.
 
 ---
 
@@ -4265,6 +4266,8 @@ The inbox's **dead letters**, as written by `sahal-transactions-consumer`.
         "attempts": 8,
         "lastError": "deadlock detected",
         "nextAttemptAt": null,
+        "correlatedTransaction": { "id": "5501", "reference": "TXN-20260830-5501" },
+        "correlatedUserAccountId": 812,
         "createdAt": "2026-08-30T04:00:00.000Z"
       }
     ],
@@ -4286,6 +4289,8 @@ The inbox's **dead letters**, as written by `sahal-transactions-consumer`.
 | `attempts` | `number` | Retry count. Max `8` |
 | `lastError` | `string` | Why it failed |
 | `nextAttemptAt` | `ISO date \| null` | **`null` once the retry budget is spent** — this event is waiting for a person, not for a clock |
+| `correlatedTransaction` | `{ id: string, reference: string } \| null` | The transaction this event is about, once the consumer has resolved one — quote `reference` rather than `id` in the UI, it's the one already shown in support conversations. `null` for an event that never got that far, or (for `BANK_ACCOUNT_UPDATE`) one that has no transaction at all |
+| `correlatedUserAccountId` | `number \| null` | The user this event is about — populated for transaction events and for KYC/account-status events alike |
 | `createdAt` | `ISO date` | When it arrived |
 
 ---
