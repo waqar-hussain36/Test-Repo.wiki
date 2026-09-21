@@ -19,7 +19,7 @@
    - [8.1 Fiat Catalog — `FiatCatalogController`](#81-fiat-catalog--fiatcatalogcontroller)
      - [8.1.1 List Currencies](#811-list-currencies)
      - [8.1.2 Limits & Headroom](#812-limits--headroom)
-     - [8.1.3 Provider Assets](#813-provider-assets)
+     - [8.1.3 Conversion Assets](#813-conversion-assets)
      - [8.1.4 Provider Wallets](#814-provider-wallets)
    - [8.2 Fiat KYC — `FiatKycController`](#82-fiat-kyc--fiatkyccontroller)
      - [8.2.1 Read KYC (5 views)](#821-read-kyc-5-views)
@@ -67,6 +67,9 @@
      - [9.2.5 Failed Provider Events](#925-failed-provider-events)
      - [9.2.6 Run the Sweep](#926-run-the-sweep)
      - [9.2.7 Run Reconciliation](#927-run-reconciliation)
+     - [9.2.8 Stuck Orders — List & Detail](#928-stuck-orders--list--detail)
+     - [9.2.9 Retry a Stuck Order](#929-retry-a-stuck-order)
+     - [9.2.10 Close a Stuck Order](#9210-close-a-stuck-order)
 10. [Appendix A — Route Index](#10-appendix-a--route-index)
 11. [Appendix B — Signature Message Flow](#11-appendix-b--signature-message-flow)
 
@@ -87,7 +90,7 @@ Everything sits behind a **provider abstraction**. No response in this module ev
 
 > **The client never sends identity on a money route.** Verified legal name, address and account-holder fields are already held against the user from KYC. Re-sending verified identity is how two copies of it come to disagree — so account opening, beneficiary registration and payouts take only what the user genuinely chooses.
 
-> **Every identifier a client sends is OURS.** `accountRef`, `beneficiaryRef`, `providerAssetId`, `merchantGroupId`, `tierId`, `countryId` are all internal ids. The provider's own references are resolved server-side at the moment the call is made.
+> **Every identifier a client sends is OURS.** `accountRef`, `beneficiaryRef`, `tokenId`, `merchantGroupId`, `tierId`, `countryId` are all internal ids. The provider's own references are resolved server-side at the moment the call is made.
 
 ---
 
@@ -215,8 +218,8 @@ Requests carry **human-decimal strings**, not minor/base units.
 
 | Field | Shape | Example | Rule |
 |---|---|---|---|
-| `amount` | `string` matching `^\d{1,20}(\.\d{1,18})?$` | `"10.50"` | Fiat, major units. More decimals than the currency's `scale` → `FIAT_AMOUNT_TOO_PRECISE` (**refused, never rounded**) |
-| `tokenAmount` | same pattern | `"10.5"` | Whole tokens, **not** base units. More decimals than the asset's `decimals` → `FIAT_AMOUNT_TOO_PRECISE` |
+| `amount` | `string` matching `^(?=\d*[1-9])\d{1,20}(\.\d{1,18})?$` | `"10.50"` | Fiat, major units. **Minimum 1 whole unit** — `"0"`, `"0.50"` and `"0.99"` are all a `400`. More decimals than the currency's `scale` → `FIAT_AMOUNT_TOO_PRECISE` (**refused, never rounded**). An amount that is well formed but still under the floor → `FIAT_AMOUNT_BELOW_MINIMUM` |
+| `tokenAmount` | same pattern | `"10.5"` | Whole tokens, **not** base units. **Minimum 1 whole token.** More decimals than the asset's `decimals` → `FIAT_AMOUNT_TOO_PRECISE`. An amount at or above the floor that still prices to less than one minor unit of the settlement currency → `FIAT_AMOUNT_BELOW_MINIMUM` |
 
 > ⚠️ Amounts are **refused rather than rounded**. Only the person who typed the amount can decide how it should round.
 
@@ -231,7 +234,7 @@ Requests carry **human-decimal strings**, not minor/base units.
 | `orderId` | numeric `string` (`"77401"`) | `POST /fiat/burn/execute` |
 | `quoteId` | numeric `string` (`"5581"`) | `POST /fiat/mint/quote`, `POST /fiat/burn/quote` |
 | `sessionId` | numeric `string` (`"77120"`) | `POST /fiat/kyc/session` |
-| `providerAssetId` | `number` (`12`) | `GET /fiat/provider/assets` |
+| `tokenId` | `number` (`42`) | `GET /fiat/conversion/assets` (the asset's `id`) |
 | `merchantGroupId` / `tierId` | `number` | `GET /fiat/kyc?view=MERCHANT_GROUPS` / `?view=TIERS` |
 | `countryId` | `number` | `GET /countries` (geo module) |
 | admin config `id` | `number` | `GET /admin/fiat/config/*` |
@@ -240,16 +243,22 @@ Requests carry **human-decimal strings**, not minor/base units.
 
 ### 3.8 Pagination
 
-Two different paginators are in play — check the endpoint's own table:
+One paginator across the whole fiat surface: `PaginationDTO`'s `pageNum` / `pageSize`.
 
-| Style | Params | Defaults | Used by |
+| Param | Type | Default | Constraints |
 |---|---|---|---|
-| Page-based (`PaginationDTO`) | `pageNum`, `pageSize` | `0`, `10` | `GET /fiat/transactions`, `GET /fiat/beneficiary` (including `asPayoutAccounts=true`), all `GET /admin/fiat/config/*` |
-| Offset-based | `index`, `limit` | `0`, `25` | `GET /admin/fiat/ops/withdrawals`, `GET /admin/fiat/ops/events` |
+| `pageNum` | `number` | `0` | Whole number, zero-based, `>= 0` |
+| `pageSize` | `number` | `10` | Whole number, `1`–`1000` |
+
+Both are validated before the query runs: a fractional value, a negative `pageNum`, or a `pageSize` above `1000` is rejected with `400 Bad Request` and never reaches the database.
+
+**Used by:** `GET /fiat/transactions`, `GET /fiat/beneficiary` (including `asPayoutAccounts=true`), all `GET /admin/fiat/config/*`, `GET /admin/fiat/ops/withdrawals`, `GET /admin/fiat/ops/events`, `GET /admin/fiat/ops/stuck/orders`.
+
+> Every list endpoint on this surface — user-facing and admin alike — paginates the same way. There is no offset-based paginator anywhere in the fiat module.
 
 ### 3.9 Chains
 
-The chain is **never a request input** anywhere on the fiat surface — it is always derived from `providerAssetId` or from the quote.
+The chain is **never a request input** anywhere on the fiat surface — it is always derived from `tokenId` or from the quote.
 
 | `blockChain` | Chain | `chainType` |
 |---|---|---|
@@ -331,16 +340,51 @@ The message must have been generated with the **purpose** the route demands, or 
 
 | Role | Owns |
 |---|---|
-| `FIAT-ADMIN` | `/admin/fiat/config/*` — what a corridor is *allowed* to do |
+| `FIAT-ADMIN` | `/admin/fiat/config/*` — what a corridor is *allowed* to do. **Also** the stuck-orders queue (§9.2.8–§9.2.10), as either role |
 | `FIAT-OPS` | `/admin/fiat/ops/*` — actioning live customer money |
 
 > The split is deliberate: raising a user's limit and approving their withdrawal must not sit in one pair of hands.
 
-### 4.4 `Idempotency-Key`
+#### 4.3.1 What the audit trail records about the operator
 
-Four routes **require** it. Send a client-generated UUID; re-send the *same* key on a retry of the *same* logical operation.
+> Every admin route that alters anything writes a `fiat_admin_action` row, and that row identifies the person who acted.
+>
+> `AdminAuthGuard` verifies the token against the admin service and gets back a record like:
+>
+> ```jsonc
+> { "id": 89, "name": "Zaigham", "email": "zaigham.javed@yopmail.com",
+>   "adminType": "SUB_ADMIN", "roles": ["SUPER"], "isAuthorized": true }
+> ```
+>
+> All of it except `isAuthorized` is stored, as a **JSON object** in `admin_ref`:
+>
+> | Field | Example | Note |
+> |---|---|---|
+> | `id` | `89` | The admin service's own id — the stable handle across everything this operator ever did |
+> | `name` | `"Zaigham"` | |
+> | `email` | `"zaigham.javed@yopmail.com"` | |
+> | `adminType` | `"SUB_ADMIN"` | |
+> | `roles` | `["SUPER"]` | The roles the **admin holds** |
+>
 
-| Route | Why |
+> To read "everything admin 89 did", filter `admin_ref->>'id'`. That wants an expression index — see Appendix C.
+
+---
+
+> ⚠️ **One deliberate exception.** The stuck-orders routes (§9.2.8–§9.2.10) — viewing, retrying and closing a burn/mint that's stuck on a wrong-wallet transfer, an amount mismatch, or no provider outcome — accept **either** `FIAT-OPS` or `FIAT-ADMIN`, because both teams need to see and act on stuck money. Every other route keeps the one-role-per-surface split above.
+
+### 4.4 `IdempotencyKey`
+
+Required on the four routes that take it. A request without a non-blank `IdempotencyKey` header is rejected with `400 IdempotencyKey header is required` before anything runs. Send a client-generated UUID, and re-send the *same* key on a retry of the *same* logical operation.
+
+**Why send one at all?**
+
+- **Safe retries.** A dropped connection, a timeout, or an app killed mid-request all look identical from the client: there's no way to tell "never arrived" from "arrived, succeeded, response lost." Resending the same request with the same key lets the server recognise the retry and hand back the original result instead of doing the work twice.
+- **No duplicate side effects.** On these four routes a duplicate write is never harmless — a second customer record at the provider, a second virtual account, a second payout, or a second mint debit. The key is what turns "accidentally fired twice" into a no-op.
+- **Unambiguous errors instead of silent duplication.** `IDEMPOTENCY_KEY_REUSED` (422) tells you the same key was sent with a *different* payload — almost always a client bug, not a legitimate retry. `IDEMPOTENCY_IN_PROGRESS` (409) tells you the first attempt hasn't finished yet, so back off instead of firing a third request.
+- **Matters most exactly where it's easiest to get wrong.** Slow connections, double-taps and app backgrounding are exactly the conditions most likely to send a request twice — and the ones where a user is least likely to notice until their balance looks wrong.
+
+| Route | Why it matters here |
 |---|---|
 | `POST /fiat/kyc/session` | Two attempts = two customer writes at the provider |
 | `POST /fiat/accounts` | Two provider calls; a retry could leave one user with two accounts in one currency |
@@ -349,7 +393,7 @@ Four routes **require** it. Send a client-generated UUID; re-send the *same* key
 
 | Header | Value |
 |---|---|
-| `Idempotency-Key` | `550e8400-e29b-41d4-a716-446655440000` |
+| `IdempotencyKey` | `550e8400-e29b-41d4-a716-446655440000` |
 
 Two failure modes, and the client's remedy differs:
 
@@ -527,14 +571,17 @@ Two failure modes, and the client's remedy differs:
 | `SUBMITTED` | MINT, BURN | Provider accepted and gave us a reference |
 | `MINTED` | MINT | Tokens are on-chain; the fiat leg has not settled |
 | `AWAITING_TRANSFER` | BURN | Address issued; waiting on the user's transfer |
-| `TRANSFER_SEEN` | BURN | A hash was submitted and matched on-chain |
+| `TRANSFER_SEEN` | BURN | A hash was submitted. Either matched on-chain and forwarded, **or** the transaction simply hasn't been mined yet — see the callout below, this is not itself a problem state |
 | `CONFIRMED` | BURN | Enough confirmations to hand to the provider |
 | `EXPIRED` | BURN | The transfer window lapsed with nothing received |
-| `NEEDS_REVIEW` | BURN | Amount or rate drifted — the user must answer a re-quote (`PUT /fiat/burn`) |
+| `TRANSFER_MISMATCH` | BURN | **Admin-only, not user-actionable.** The submitted transfer's on-chain sender, destination or amount did not match the order, or the transfer never appeared on chain within its retry window. Never returned to `POST /fiat/burn/execute` itself (which fails outright with `FIAT_BURN_TRANSFER_MISMATCH` in the real-mismatch case, or stays at `TRANSFER_SEEN` in the not-yet-on-chain case) — surfaces to the user later as a stalled transaction, and is resolved only through the admin stuck-orders queue (§9.2.8–§9.2.10) |
+| `NEEDS_REVIEW` | MINT, BURN | **Burn:** amount or rate drifted after submission — the user must answer a re-quote (`PUT /fiat/burn`). **Mint (new):** the provider never gave any outcome for the mint at all (no reference, and it cannot be looked up by idempotency key) — there is no user-facing action for this case; it is resolved only through the admin stuck-orders queue |
 | `COMPLETED` | MINT, BURN | Done |
 | `FAILED` | MINT, BURN | Failed |
 
 > `status` and `orderStatus` are **both** returned because no single value can say *"your tokens are in your wallet and the transaction is still open"* — a real state users will see.
+
+> **A hash submitted before it's mined is not an error.** `POST /fiat/burn/execute` verifies the transfer on-chain before forwarding it, but a receipt that simply doesn't exist yet ("not on chain yet") is treated as routine, not as a mismatch: the call returns `200` with `orderStatus: TRANSFER_SEEN`, and the backend re-checks it once a minute on its own, up to a per-order deadline (`orderExpiresAt`, an internal column — **not** returned in any response; see §8.7.2). Only a **genuine** mismatch (wrong sender, wrong destination, wrong amount, a reverted transaction) or a transfer that still hasn't appeared by that deadline moves the order to `TRANSFER_MISMATCH`. Don't build UI that treats every non-`COMPLETED` `execute` response as a failure — poll the order (§8.8.1) instead of assuming.
 
 #### `FIAT_ORDER_TYPE` / `FIAT_QUOTE_TYPE`
 | Value | Description |
@@ -845,15 +892,19 @@ Errors do **not** use the success envelope:
 | `FIAT_ADDRESS_REGISTRATION_PENDING` | `422` | Registered, still inside the provider's security hold. **A wait, not an error the user can fix** | Poll `GET /fiat/provider/wallets` |
 | `FIAT_ADDRESS_REGISTRATION_REJECTED` | `422` | Provider rejected or locked it | Needs support, **not** a retry |
 | `FIAT_TRUSTLINE_REQUIRED` | `422` | The chain needs a trustline to the asset first | User action in their wallet |
-| `FIAT_BURN_TRANSFER_MISMATCH` | `422` | The submitted transfer does not match the burn (token / amount / destination / sender) | Check the hash |
-| `FIAT_TX_HASH_INVALID_FORMAT` | `400` | Not a well-formed hash for the order's chain | Fix the hash |
+| `FIAT_BURN_TRANSFER_MISMATCH` | `422` | The submitted transfer's on-chain sender, destination or amount does not match the burn, or the transfer never appeared on chain within its retry window. **Not** returned for a hash that simply hasn't been mined yet within that window — see §5.4/§8.7.2 | Genuine mismatch: check the hash, do not resubmit the same one. Expired wait: nothing the user can do — the order is now in the admin queue |
+| `FIAT_TX_HASH_INVALID_FORMAT` | `406` | Not a well-formed hash for the order's chain | Fix the hash |
 | `FIAT_BURN_ALREADY_SUBMITTED` | `409` | Already handed to the provider, or being handed right now | **Never show a retry button** — show the order's state |
 | `FIAT_BURN_TX_ALREADY_USED` | `409` | This hash is already recorded against a *different* burn order | The hash belongs elsewhere — not transient |
-| `FIAT_AMOUNT_TOO_PRECISE` | `400` | More fractional digits than the currency/token supports | Refused, not rounded — let the user re-enter |
-| `FIAT_AMOUNT_BELOW_MINIMUM` | `422` | Converts to less than one cent of the settlement currency | Raise the amount |
-| `FIAT_CHAIN_NOT_SUPPORTED` | `400` | A real `BLOCKCHAINS` value, but not one our fiat integration accepts | Pick an EVM/SVM asset |
+| `FIAT_BURN_NOT_IN_MISMATCH` | `409` | **Admin-only** (`POST /admin/fiat/ops/stuck/orders/retry`). A burn `TRANSFER_MISMATCH` case actioned twice, or an order that isn't one | Refresh the stuck-orders queue |
+| `FIAT_STUCK_ORDER_NOT_OPEN` | `409` | **Admin-only** (`POST /admin/fiat/ops/stuck/orders/retry` or `/close`). The order is not currently `TRANSFER_MISMATCH`/`NEEDS_REVIEW` — actioned twice, or already resolved | Refresh the stuck-orders queue |
+| `FIAT_STUCK_ORDER_ALREADY_SETTLED` | `409` | **Admin-only** (`POST /admin/fiat/ops/stuck/orders/close`). A burn the provider has already released the fiat for (the case carries a `settledFiatAmount`) cannot be closed with no credit — the customer's tokens are gone *and* the money is in our settlement account | Use `/retry` instead, which settles at the provider's figure |
+| `FIAT_AMOUNT_TOO_PRECISE` | `422` | More fractional digits than the currency or the token supports. A burn is checked against **both**: the token's own `decimals`, and the settlement currency's `scale`, because nothing can pay out a fraction of a cent | Refused, not rounded — let the user re-enter |
+| `FIAT_AMOUNT_BELOW_MINIMUM` | `422` | Below the smallest amount a trade may name — **one whole unit** of the currency or token (1.00 AUD, 1 AUDD). This is the provider's floor, not ours: their trade endpoint refuses a sub-unit amount with `bank_account.invalid_amount` and a message that names no bound, so it is refused here instead. Raised on mint, burn and withdrawal **before** the provider is called, so no quote is issued and nothing is debited. Amounts below 1 usually never reach this — request validation refuses them with a `400` first | Raise the amount to at least 1 |
+| `FIAT_CHAIN_NOT_SUPPORTED` | `400` / `406` | A real `BLOCKCHAINS` value, but not one our fiat integration accepts. `400` when a request-body field carries it, `406` when it is reached through the asset the request names | Pick an EVM/SVM asset |
 | `FIAT_CORRIDOR_UNAVAILABLE` | `406` / `503` | No routable provider for this currency+country+operation. A paused provider is temporary | Show "coming soon", retry later |
 | `FIAT_WITHDRAWAL_NOT_IN_REVIEW` | `409` | A held withdrawal actioned twice, or by someone not permitted | Refresh the queue |
+| `FIAT_PAYOUT_DESTINATION_UNAVAILABLE` | `404` / `422` | **Admin-only** (`POST /admin/fiat/ops/withdrawals/approve`). The beneficiary a held withdrawal was debited against no longer qualifies for a payout — deleted, unlinked as a payout destination, unverified, or back in cool-down — discovered before anything is approved. Nothing changed: the review is still `PENDING` | Reject the review to refund the customer, or retry the approval once the destination is fixed |
 | `IDEMPOTENCY_IN_PROGRESS` | `409` | Same key executing right now | Poll — **do not re-fire** |
 | `IDEMPOTENCY_KEY_REUSED` | `409` | Same key already completed with a different payload | New key |
 | `FIAT_PROVIDER_VALIDATION_FAILED` | `422` | Provider rejected the payload on its own field validation. Their message is passed through **verbatim** | Show it as-is |
@@ -878,14 +929,14 @@ flowchart TD
     D -- NOT_STARTED / REJECTED --> E[GET /fiat/kyc?view=REQUIREMENTS&currency=AUD]
     E --> E2[GET /fiat/kyc?view=MERCHANT_GROUPS&currency=AUD]
     E2 --> E3[GET /fiat/kyc?view=TIERS&currency=AUD]
-    E3 --> F[POST /fiat/kyc/session<br/>Idempotency-Key]
+    E3 --> F[POST /fiat/kyc/session<br/>IdempotencyKey]
     F --> F1{redirectUrl returned?}
     F1 -- Yes --> F2[Open the hosted flow<br/>URL is served ONCE]
     F1 -- No --> F3[Provider returned 202<br/>poll instead]
     F2 --> G[Poll GET /fiat/kyc?view=SESSION&sessionId=...]
     F3 --> G
     G --> G1{status}
-    G1 -- APPROVED --> H[POST /fiat/accounts<br/>signature: fiat_account_open<br/>+ Idempotency-Key]
+    G1 -- APPROVED --> H[POST /fiat/accounts<br/>signature: fiat_account_open<br/>+ IdempotencyKey]
     G1 -- REJECTED --> G2[Show outcomeReason verbatim]
     G1 -- FAILED --> F
     H --> I[GET /fiat/accounts?view=RAIL_INSTRUCTIONS<br/>&accountRef=...&railId=...]
@@ -899,16 +950,16 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A([User wants AUDD]) --> B[GET /fiat/provider/assets?currency=AUD&operation=MINT]
+    A([User wants AUDD]) --> B[GET /fiat/conversion/assets?currency=AUD&operation=MINT]
     B --> C[GET /fiat/provider/wallets]
     C --> D{wallet status}
     D -- PENDING --> D1[Show 'not yet usable'<br/>provider security hold]
     D -- REJECTED / LOCKED --> D2[Show 'contact support']
-    D -- ACTIVE --> E[POST /fiat/mint/quote<br/>amount, currency, providerAssetId, walletInfo]
+    D -- ACTIVE --> E[POST /fiat/mint/quote<br/>amount, currency, tokenId, walletInfo]
     E --> F[Show rate, itemised fees,<br/>countdown from expiresInSeconds]
     F --> G[POST /user/auth/message<br/>purpose: fiat_mint]
     G --> H[Wallet signs message]
-    H --> I[POST /fiat/mint<br/>quoteId + signature + messageKey<br/>+ Idempotency-Key]
+    H --> I[POST /fiat/mint<br/>quoteId + signature + messageKey<br/>+ IdempotencyKey]
     I --> J[status: PROCESSING<br/>orderStatus: SUBMITTED]
     J --> K[Poll GET /fiat/transactions?transactionId=...]
     K --> L{orderStatus}
@@ -921,31 +972,41 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A([User wants AUD]) --> B[POST /fiat/burn/quote<br/>tokenAmount, providerAssetId, currency,<br/>walletInfo, accountRef<br/>— no signature required]
+    A([User wants AUD]) --> B[POST /fiat/burn/quote<br/>tokenAmount, tokenId, currency,<br/>walletInfo<br/>— no signature required]
     B --> C[Response carries quoteId,<br/>transfer.toAddress, tolerance,<br/>orderStatus: AWAITING_TRANSFER]
     C --> D[User broadcasts the transfer<br/>from their own wallet]
     D --> E[POST /user/auth/message<br/>purpose: fiat_burn]
     E --> F[Wallet signs message]
     F --> G[POST /fiat/burn/execute<br/>quoteId + txHash<br/>+ signature + messageKey]
-    G --> H[Backend verifies on-chain:<br/>token, amount, destination, sender]
-    H --> I{verified?}
-    I -- No --> I1[FIAT_BURN_TRANSFER_MISMATCH]
-    I -- Yes --> J[quote + transaction + order rows<br/>created in ONE transaction<br/>returns orderId]
-    J --> K[Poll GET /fiat/transactions?transactionId=...]
-    K --> L{orderStatus}
-    L -- COMPLETED --> M([Fiat credited])
-    L -- NEEDS_REVIEW --> N[Settled outside tolerance]
-    N --> O[POST /user/auth/message<br/>purpose: fiat_burn]
-    O --> P[Wallet signs message]
-    P --> Q[PUT /fiat/burn<br/>orderId + decision + requoteId<br/>+ signature + messageKey]
-    Q --> R{decision}
-    R -- ACCEPT --> M
-    R -- DECLINE --> S[Left for an operator]
+    G --> H[quote + transaction + order rows<br/>created in ONE transaction<br/>returns orderId, status TRANSFER_SEEN]
+    H --> I[Backend verifies the transfer on-chain:<br/>token, amount, destination, sender]
+    I --> J{verified?}
+    J -- Not on chain yet --> J1[200 OK — orderStatus stays<br/>TRANSFER_SEEN, NOT an error]
+    J1 --> J2[[Auto-retried every minute<br/>by the backend on its own]]
+    J2 --> J3{found before its<br/>orderExpiresAt deadline?}
+    J3 -- Yes --> K[Forwarded to the provider]
+    J3 -- No, deadline passed --> J4[orderStatus: TRANSFER_MISMATCH<br/>no further auto-retry]
+    J -- Genuine mismatch<br/>wrong sender/amount/destination, reverted --> J5[422 FIAT_BURN_TRANSFER_MISMATCH<br/>orderStatus: TRANSFER_MISMATCH]
+    J -- Yes --> K
+    J4 --> T[Left for admin —<br/>§9.2.8–§9.2.10 stuck-orders queue]
+    J5 --> T
+    K --> L[Poll GET /fiat/transactions?transactionId=...]
+    L --> M{orderStatus}
+    M -- COMPLETED --> N([Fiat credited])
+    M -- NEEDS_REVIEW --> O[Settled outside tolerance]
+    O --> P[POST /user/auth/message<br/>purpose: fiat_burn]
+    P --> Q[Wallet signs message]
+    Q --> R[PUT /fiat/burn<br/>orderId + decision + requoteId<br/>+ signature + messageKey]
+    R --> S{decision}
+    S -- ACCEPT --> N
+    S -- DECLINE --> U[Left for an operator —<br/>same stuck-orders queue as T]
 ```
 
 > ⚠️ **Only `quote` is unsigned.** `execute` and the re-quote decision (`PUT /fiat/burn`) both require a fresh `fiat_burn`-purpose signature — they are two separate signed calls, not one signature reused.
 
 > ⚠️ **A burn quote writes nothing to the database.** It returns a `quoteId` held in cache for the transfer window. A quote the user walks away from simply expires — there is no order to cancel.
+
+> ⚠️ **A `TRANSFER_SEEN` response from `execute` is not necessarily "in progress toward the provider."** It also covers "we haven't been able to confirm your transfer is on chain yet" — the backend keeps checking on its own, once a minute, up to an internal per-order deadline (default 15 minutes, not returned in any response). Do not show an error or ask the user to resubmit on this response; poll the order like any other in-flight state. Only a `422` (`FIAT_BURN_TRANSFER_MISMATCH`) or the order later showing `orderStatus: TRANSFER_MISMATCH` on a poll means something needs the user's or an operator's attention. See §5.4 and §8.7.2.
 
 ### 7.4 Withdrawal — fiat → bank
 
@@ -962,7 +1023,7 @@ flowchart TD
     G -- Yes --> H[POST /fiat/withdrawal/preview<br/>amount, currency, beneficiaryRef]
     H --> I[Show fee, totalDebit,<br/>netToBeneficiary, expectedSettlement,<br/>reviewRequired]
     I --> J[POST /user/auth/message<br/>purpose: fiat_withdrawal]
-    J --> K[POST /fiat/withdrawal<br/>+ signature + messageKey<br/>+ Idempotency-Key]
+    J --> K[POST /fiat/withdrawal<br/>+ signature + messageKey<br/>+ IdempotencyKey]
     K --> L{reviewRequired}
     L -- false --> M[status: PROCESSING<br/>debited immediately]
     L -- true --> N[status: AWAITING_APPROVAL<br/>parked in WITHDRAWAL_CLEARING]
@@ -991,7 +1052,7 @@ Discovery reads. Everything the app needs to decide *what to show* before the us
 |---|---|---|
 | 8.1.1 | `GET` | `/fiat/currencies` |
 | 8.1.2 | `GET` | `/fiat/limits` |
-| 8.1.3 | `GET` | `/fiat/provider/assets` |
+| 8.1.3 | `GET` | `/fiat/conversion/assets` |
 | 8.1.4 | `GET` | `/fiat/provider/wallets` |
 
 ---
@@ -1137,15 +1198,13 @@ Caps and remaining headroom for one currency.
 
 ---
 
-#### 8.1.3 Provider Assets
+#### 8.1.3 Conversion Assets
 
-**`GET /fiat/provider/assets`**
+**`GET /fiat/conversion/assets`**
 
-The `providerAssetId` a burn or mint quote takes, for a currency — optionally narrowed to one operation.
+The tokens a mint or burn quote accepts as `tokenId`, for a currency — optionally narrowed to one operation. Each entry carries the token's details (its `id` is the `tokenId`, and `decimals` is the scale `tokenAmount` is expressed in), the fiat `currency` it converts against, and its `mintEnabled` and `burnEnabled` flags. Which tokens appear depends on the corridor serving this user; provider details are never returned.
 
-> Replaces asking for a `supportedTokenId` **and** a `blockChain` separately: this one id resolves both, since `SupportedTokens` is our own platform-level configuration and not what the provider actually keys a trade by.
-
-> 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20catalog/FiatCatalogController_providerAssets)
+> 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20catalog/FiatCatalogController_conversionAssets)
 
 ##### Request Headers
 | Header | Value |
@@ -1165,24 +1224,38 @@ The `providerAssetId` a burn or mint quote takes, for a currency — optionally 
   "data": {
     "assets": [
       {
-        "providerAssetId": 12,
-        "supportedTokenId": 42,
+        "id": 42,
+        "name": "AUDD",
         "symbol": "AUDD",
         "blockChain": 60,
+        "decimals": 6,
+        "logoURI": "https://example.com/audd.png",
+        "address": "0x4cCb0BB02FCABA27e82a56646E81d8c5bC4119a5",
+        "isEnabled": true,
+        "shariahTokenId": 310,
+        "chainId": "1",
+        "price": 0.65,
         "chainType": "evm",
+        "currency": { "id": 1, "code": "AUD", "name": "Australian Dollar", "symbol": "A$", "minorUnits": 2 },
         "mintEnabled": true,
-        "burnEnabled": true,
-        "decimals": 6
+        "burnEnabled": true
       },
       {
-        "providerAssetId": 13,
-        "supportedTokenId": 43,
+        "id": 43,
+        "name": "AUDD",
         "symbol": "AUDD",
         "blockChain": 501,
+        "decimals": 6,
+        "logoURI": "https://example.com/audd.png",
+        "address": "AUDDttriLoBqDGxFSNBJ8t3ZXxZMXvqLN3eYRRoSSTf",
+        "isEnabled": true,
+        "shariahTokenId": 310,
+        "chainId": "101",
+        "price": 0.65,
         "chainType": "svm",
+        "currency": { "id": 1, "code": "AUD", "name": "Australian Dollar", "symbol": "A$", "minorUnits": 2 },
         "mintEnabled": true,
-        "burnEnabled": true,
-        "decimals": 6
+        "burnEnabled": true
       }
     ],
     "totalCount": 2
@@ -1194,14 +1267,21 @@ The `providerAssetId` a burn or mint quote takes, for a currency — optionally 
 ##### Response Fields
 | Field | Type | Description |
 |---|---|---|
-| `providerAssetId` | `number` | **The id to send** on `/fiat/mint/quote` and `/fiat/burn/quote` |
-| `supportedTokenId` | `number` | Our platform token row, for display/logo lookup |
+| `id` | `number` | **The `tokenId` to send** on `/fiat/mint/quote` and `/fiat/burn/quote` |
+| `name` | `string` | Token name |
 | `symbol` | `string` | Token symbol |
-| `blockChain` | `number` | `BLOCKCHAINS` value — `60` Ethereum, `501` Solana |
-| `chainType` | `string` | `evm` \| `svm` |
-| `mintEnabled` | `boolean` | Whether this asset can be minted |
-| `burnEnabled` | `boolean` | Whether this asset can be burned |
+| `blockChain` | `number` | `BLOCKCHAINS` value — `60` Ethereum, `501` Solana. Determines the chain; it is never a separate input |
 | `decimals` | `number` | Token scale. **Validate `tokenAmount` precision against this** |
+| `logoURI` | `string \| null` | Token logo |
+| `address` | `string \| null` | Token contract / mint address |
+| `isEnabled` | `boolean` | Whether the token is enabled on the platform |
+| `shariahTokenId` | `number \| null` | Shariah token reference |
+| `chainId` | `string \| null` | The chain's id, as a string |
+| `price` | `number \| null` | Current price; `null` when unavailable |
+| `chainType` | `string` | `evm` \| `svm` |
+| `currency` | `object` | The fiat currency this token converts against: `id`, `code`, `name`, `symbol`, `minorUnits` |
+| `mintEnabled` | `boolean` | Whether this token can be minted |
+| `burnEnabled` | `boolean` | Whether this token can be burned |
 
 ##### Error Responses
 | HTTP | `message` |
@@ -1479,7 +1559,7 @@ Runs the whole provider onboarding sequence server-side: validates `merchantGrou
 | Header | Value |
 |---|---|
 | `Authorization` | `Bearer <accessToken>` |
-| `Idempotency-Key` | ✅ Required — starting verification is a button users double-tap on a slow connection, and two attempts means two customer writes at the provider |
+| `IdempotencyKey` | Required (see §4.4) — starting verification is a button users double-tap on a slow connection, and two attempts means two customer writes at the provider |
 | `Content-Type` | `application/json` |
 
 ##### Request Body
@@ -1781,7 +1861,7 @@ Issues the account money is deposited into, **and its rails**, in one call.
 | `Authorization` | `Bearer <accessToken>` |
 | `signature` | Wallet signature over the auth message |
 | `messageKey` | From `POST /user/auth/message` with `purpose: "fiat_account_open"` |
-| `Idempotency-Key` | ✅ Required — this route makes **two** provider calls; a lost response followed by a retry would otherwise leave one user with two provider accounts in the same currency |
+| `IdempotencyKey` | Required (see §4.4) — this route makes **two** provider calls; a lost response followed by a retry would otherwise leave one user with two provider accounts in the same currency |
 | `Content-Type` | `application/json` |
 
 ##### Request Body
@@ -2286,9 +2366,11 @@ Every field is optional at this layer; the **account scheme** decides what its c
 
 **`GET /fiat/beneficiary`**
 
-Masked. Two projections of the same underlying counterparty list — the default view answers `{ beneficiaries, totalCount }`, `asPayoutAccounts=true` answers `{ payoutAccounts, totalCount }`.
+Masked by default. Three projections of the same underlying counterparty list — the default view answers `{ beneficiaries, totalCount }`, `asPayoutAccounts=true` answers `{ payoutAccounts, totalCount }`, and `view=DETAIL` answers **one counterparty record, unmasked**, not a list.
 
 > `asPayoutAccounts=true` switches to the payout-destination view — registration status at the provider, the cool-down, and which virtual account each draws from, narrowed to **payable directions only**. `pageNum`, `pageSize` and `linkedAccountRef` apply **only** in that view.
+
+> **`view=DETAIL` is the only projection that decrypts**, and it is served only to the owner. It requires `beneficiaryRef` (`400` without it, from request validation), returns that single record directly rather than wrapped in a one-element list, and adds the full `identifiers`, `bankName`, `linkedAccountRef`, `registered` and a ready-to-paste `shareText`. Use it for the account-detail screen: masking protects the list, not the account holder, and a user who can only see four digits cannot check the destination they are about to be paid at. Another user's `beneficiaryRef` is a `404`, never a decrypt.
 
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20beneficiary/FiatBeneficiaryController_list)
 
@@ -2300,12 +2382,13 @@ Masked. Two projections of the same underlying counterparty list — the default
 ##### Query Parameters
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `beneficiaryRef` | `string` | ❌ | Narrow to one row — no route of its own needed. Numeric string |
+| `beneficiaryRef` | `string` | ⚠️ | Narrow to one row — no route of its own needed. **Required when `view=DETAIL`** |
+| `view` | `SUMMARY \| DETAIL` | ❌ | Default `SUMMARY` (masked list). `DETAIL` returns one unmasked counterparty |
 | `currency` | `string` | ❌ | Exactly 3 chars |
 | `direction` | `BENEFICIARY_DIRECTION` | ❌ | Filter to those usable for a given movement |
 | `asPayoutAccounts` | `boolean` | ❌ | `true` switches to the payout-destination view |
 | `pageNum` | `number` | ❌ | Page number. Default `0`. **Only with `asPayoutAccounts`** |
-| `pageSize` | `number` | ❌ | Page size. Default `10`. **Only with `asPayoutAccounts`** |
+| `pageSize` | `number` | ❌ | Page size. Default `10`, max `1000`. **Only with `asPayoutAccounts`** |
 | `linkedAccountRef` | `string` | ❌ | Narrow to destinations drawing from one virtual account (our `accountRef`). **Only with `asPayoutAccounts`** |
 
 ---
@@ -2335,6 +2418,47 @@ Masked. Two projections of the same underlying counterparty list — the default
   "status": 200
 }
 ```
+
+---
+
+##### `view=DETAIL` — one counterparty, unmasked
+
+`GET /fiat/beneficiary?view=DETAIL&beneficiaryRef=ben_Kd92mQx7Lp3A`
+
+```jsonc
+{
+  "message": "Success",
+  "data": {
+    "beneficiaryRef": "ben_Kd92mQx7Lp3A",
+    "currency": "AUD",
+    "scheme": "AU_BSB",
+    "relationship": "SELF_NOMINATED",
+    "allowedDirection": "BOTH",
+    "identifiersMasked": "BSB 062-••• · ••••5678",
+    "identifiers": { "bsb": "062000", "accountNumber": "12345678" },
+    "holderName": "Jane Citizen",
+    "nickname": "My Westpac",
+    "bankName": "Westpac",
+    "linkedAccountRef": "acc_7Kd92mQx",
+    "registered": true,
+    "verificationStatus": "VERIFIED",
+    "usableFrom": "2026-08-27T10:11:00.000Z",
+    "shareText": "bsb 062000\naccountNumber 12345678\nName Jane Citizen"
+  },
+  "status": 200
+}
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `identifiers` | `object` | The full routing coordinates, in the terms the scheme uses. Present **only** in this view |
+| `identifiersMasked` | `string` | Still returned, so one component can render either form |
+| `bankName` | `string \| null` | Display only |
+| `linkedAccountRef` | `string \| null` | The virtual account this destination withdraws from. `null` for a counterparty nominated only to send money in |
+| `registered` | `boolean` | Whether the provider holds it as a payout destination |
+| `shareText` | `string` | The same coordinates as one newline-separated block, for copy or share |
+
+> Note the shape difference: `data` here is **the record itself**, not `{ beneficiaries: [...] }`. A client that always reads `data.beneficiaries` will find it `undefined` in this view.
 
 ---
 
@@ -2408,6 +2532,8 @@ Corrects a registered payout destination.
 
 > Changing the identifiers **re-runs the duplicate check**. Changing the name on a self-nominated account **re-runs the name match**.
 
+> **Changing where the money goes re-arms the controls that gate it.** Editing `identifiers` or `holderName` re-runs verification against the provider and restarts the cool-down, so the response comes back either `status: VERIFIED` with a **new `usableFrom` in the future** (they accepted the edited account) or `status: PENDING` with `usableFrom: null` (not adjudicated yet). Either way the destination is **not payable again until that time passes** — a payout attempted before then is refused with `FIAT_BENEFICIARY_IN_COOLDOWN`. Editing only `nickname` or `bankName` leaves `status` and `usableFrom` exactly as they were: a label is not a destination.
+
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20beneficiary/FiatBeneficiaryController_updateAccount)
 
 ##### Request Headers
@@ -2480,6 +2606,8 @@ Corrects a registered payout destination.
 Removes the counterparty entirely, **retiring it at the provider first** so it stops being payable — an account they still hold is one that can still be paid.
 
 > Ours is a **soft delete**: a payout six months ago must still be able to say where it went, so the row stays and only stops being selectable.
+
+> **Adding the same account back later works and returns the same `beneficiaryRef`.** The deleted row is re-used rather than a second one being created, so the handle a client cached still resolves and a payout made before the deletion still points at something. Treat the result as a fresh registration: it comes back `PENDING` with `usableFrom: null` until the destination is adjudicated, and the cool-down runs again before it is payable — re-adding is not a way to skip it.
 
 > To stop paying a counterparty while **keeping it as a deposit source**, use `DELETE /fiat/withdrawal/account` instead.
 
@@ -2626,7 +2754,7 @@ Payouts, and registering where they may land. `preview` and `create` price and s
 
 > **Debits at request time rather than at settlement** — which is why `pendingOut` exists on the account read. An app showing only `availableBalance` makes committed money look like it vanished.
 
-> Requires an `Idempotency-Key`: the provider's payout call carries no key of its own, so **a retried request is a second payment** unless we make it one.
+> Requires an `IdempotencyKey` header: the provider's payout call carries no key of its own, so **a retried request is a second payment** unless we make it one.
 
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20withdrawal/FiatWithdrawalController_create)
 
@@ -2636,7 +2764,7 @@ Payouts, and registering where they may land. `preview` and `create` price and s
 | `Authorization` | `Bearer <accessToken>` |
 | `signature` | Wallet signature |
 | `messageKey` | From `POST /user/auth/message` with `purpose: "fiat_withdrawal"` |
-| `Idempotency-Key` | ✅ Required |
+| `IdempotencyKey` | Required (see §4.4) |
 | `Content-Type` | `application/json` |
 
 ##### Request Body
@@ -2856,7 +2984,7 @@ Fiat → token.
 |---|---|---|---|
 | `amount` | `string` | ✅ | Fiat, human-decimal — e.g. `"100.00"` |
 | `currency` | `string` | ✅ | ISO-4217, exactly 3 chars |
-| `providerAssetId` | `number` | ✅ | From `GET /fiat/provider/assets`. **Resolves the token AND the chain** — the chain is never a separate input |
+| `tokenId` | `number` | ✅ | The token's `id` from `GET /fiat/conversion/assets`. **Resolves the token AND the chain** — the chain is never a separate input. Must be mintable for the currency, otherwise `406 FIAT_CORRIDOR_UNAVAILABLE` |
 | `walletInfo` | `object` | ✅ | Your destination wallet. **Exactly one** of `evm` / `svm` |
 
 ##### Example Request
@@ -2864,7 +2992,7 @@ Fiat → token.
 {
   "amount": "100.00",
   "currency": "AUD",
-  "providerAssetId": 12,
+  "tokenId": 42,
   "walletInfo": { "evm": "0x9b56f5ae39ac5677346ed03bf6f3cea44e7be489" }
 }
 ```
@@ -2903,6 +3031,7 @@ Fiat → token.
 | HTTP | `message` |
 |---|---|
 | `406` | `FIAT_CORRIDOR_UNAVAILABLE` |
+| `404` | `No AUD account for this user` (the funding account in that currency) |
 | `422` | `FIAT_ADDRESS_NOT_OWNED` / `FIAT_ADDRESS_REGISTRATION_PENDING` / `FIAT_ADDRESS_REGISTRATION_REJECTED` / `FIAT_TRUSTLINE_REQUIRED` / `FIAT_AMOUNT_TOO_PRECISE` / `FIAT_AMOUNT_BELOW_MINIMUM` |
 | `400` | `Invalid input data` |
 | `403` | `Forbidden resource` |
@@ -2922,6 +3051,8 @@ Fiat → token.
 
 > The chain is deliberately absent from this payload — it was resolved at quote time and the quote is what this consumes.
 
+> A mint can land in `orderStatus: NEEDS_REVIEW` if the provider never gives any outcome for it at all — no reference back, and it cannot be looked up later by idempotency key either. This is distinct from burn's `NEEDS_REVIEW` (settlement drifted outside tolerance): there is no user-facing decision for a stuck mint, and `PUT /fiat/burn` does not apply to it. It shows up only via polling (`GET /fiat/transactions`) and is resolved only by an operator through the admin stuck-orders queue (§9.2.8–§9.2.10) — treat it the same as `FAILED` in UI terms (nothing more to do here) rather than prompting the user for a decision.
+
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20mint/FiatMintController_execute)
 
 ##### Request Headers
@@ -2930,7 +3061,7 @@ Fiat → token.
 | `Authorization` | `Bearer <accessToken>` |
 | `signature` | Wallet signature |
 | `messageKey` | From `POST /user/auth/message` with `purpose: "fiat_mint"` |
-| `Idempotency-Key` | ✅ Required |
+| `IdempotencyKey` | Required (see §4.4) |
 | `Content-Type` | `application/json` |
 
 ##### Request Body
@@ -3018,7 +3149,7 @@ Returns the quote, the input/output amounts **and the address the tokens must be
 
 > ⚠️ **The address is scoped to the asset rather than to this quote and carries no memo**, so attribution rests entirely on the transaction hash submitted to `execute` afterwards — which is why the on-chain check on that hash is the control rather than a nicety.
 
-> `accountRef` is here rather than on execute because the burn address and the fiat account it will settle into are decided together, at the same moment the quote is struck.
+> **No account is sent.** A user holds one account per currency, so the proceeds settle into the user's account in `currency`.
 
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20burn/FiatBurnController_quote)
 
@@ -3034,19 +3165,17 @@ Returns the quote, the input/output amounts **and the address the tokens must be
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `tokenAmount` | `string` | ✅ | **Whole tokens**, human-decimal — e.g. `"100"` or `"10.5"`. Never base units. Validated against the asset's `decimals` |
-| `providerAssetId` | `number` | ✅ | From `GET /fiat/provider/assets`. Resolves the token **and** the chain |
+| `tokenId` | `number` | ✅ | The token's `id` from `GET /fiat/conversion/assets`. Resolves the token **and** the chain. Must be burnable for the currency, otherwise `406 FIAT_CORRIDOR_UNAVAILABLE` |
 | `currency` | `string` | ✅ | ISO-4217, exactly 3 chars — what the burn settles into |
 | `walletInfo` | `object` | ✅ | The wallet the tokens will be sent **from**. Exactly one of `evm` / `svm` |
-| `accountRef` | `string` | ✅ | The fiat account the proceeds settle into. 1–255 chars |
 
 ##### Example Request
 ```jsonc
 {
   "tokenAmount": "100",
-  "providerAssetId": 12,
+  "tokenId": 42,
   "currency": "AUD",
-  "walletInfo": { "evm": "0x9b56f5ae39ac5677346ed03bf6f3cea44e7be489" },
-  "accountRef": "acc_7Kd92mQx"
+  "walletInfo": { "evm": "0x9b56f5ae39ac5677346ed03bf6f3cea44e7be489" }
 }
 ```
 
@@ -3103,6 +3232,8 @@ Returns the quote, the input/output amounts **and the address the tokens must be
 | HTTP | `message` |
 |---|---|
 | `406` | `FIAT_CORRIDOR_UNAVAILABLE` |
+| `404` | `No AUD account for this user` (the account the proceeds settle into) |
+| `409` | `FIAT_ACCOUNT_NOT_ACTIVE` |
 | `422` | `FIAT_ADDRESS_NOT_OWNED` / `FIAT_AMOUNT_TOO_PRECISE` / `FIAT_AMOUNT_BELOW_MINIMUM` |
 | `400` | `Invalid input data` / `FIAT_CHAIN_NOT_SUPPORTED` |
 | `403` | `Forbidden resource` |
@@ -3121,6 +3252,10 @@ Called once the user has broadcast the transfer to the address the quote returne
 > A quote that has expired or already been used is **not looked for in the database, because it was never written there**. Request a new quote instead.
 
 > ⚠️ **The transfer is verified on-chain first — token, amount, destination and sender** — because the provider matches on the hash we give them and credits us for it, so an unverified submission would pay a user for tokens somebody else sent. Which blockchain to verify against comes from the quote; it is never asked for again here.
+
+> ⚠️ **A hash submitted before its transaction is mined is not treated as a mismatch.** The call still returns `200` with the order at `orderStatus: TRANSFER_SEEN` — the same status as a normal in-flight burn — and the backend keeps re-checking it once a minute on its own (`FiatSchedulerService.retryPendingBurnReceipts`, every minute, calling into `FiatBurnService.retryPendingBurnReceipts`) until either the transfer is found and forwarded, or a per-order deadline passes (default 15 minutes, server-configured via `FIAT_BURN_RECEIPT_WAIT_MINUTES`; not returned in any response). If that deadline passes with nothing found, the order moves to `TRANSFER_MISMATCH` on its own and is picked up from there only through the admin stuck-orders queue (§9.2.8–§9.2.10) — the user gets no further error and cannot resubmit their way out of it. A pass **skips** any order somebody else is currently submitting (the user's own `execute` still running, or an admin retry): the provider's sell endpoint takes no idempotency key, so two concurrent submissions would be two sells against one on-chain transfer. Only a **genuine** mismatch — wrong sender, wrong destination, wrong amount, a reverted transaction, or an unsupported/misconfigured chain — still fails this call outright with `422 FIAT_BURN_TRANSFER_MISMATCH`.
+>
+> Practically: do not treat a `200`/`TRANSFER_SEEN` response as "submitted, wait for settlement" and stop polling. Keep polling the transaction (§8.8.1) until `orderStatus` becomes `COMPLETED`, `NEEDS_REVIEW`, or — in the rare timed-out case — `TRANSFER_MISMATCH`.
 
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Fiat%20burn/FiatBurnController_execute)
 
@@ -3168,7 +3303,7 @@ Called once the user has broadcast the transfer to the address the quote returne
 |---|---|---|
 | `transactionId` | `string` | The fiat transaction created here |
 | `orderId` | `string?` | **The order this execution created** — the handle `PUT /fiat/burn` takes if the burn later settles outside tolerance. Absent on the *consent* response, which already names an order |
-| `orderStatus` | `FIAT_ORDER_STATUS` | `TRANSFER_SEEN` → `CONFIRMED` → `SUBMITTED` → `COMPLETED` |
+| `orderStatus` | `FIAT_ORDER_STATUS` | `TRANSFER_SEEN` → `CONFIRMED` → `SUBMITTED` → `COMPLETED`. `TRANSFER_SEEN` here covers **both** "verified and moving toward the provider" and "receipt not found yet, being auto-retried" — see the callout above |
 | `txHash` | `string?` | The verified hash |
 | `confirmations` | `number?` | Display only |
 | `settledFiat` | `string?` | Present on a consent response |
@@ -3178,7 +3313,7 @@ Called once the user has broadcast the transfer to the address the quote returne
 ##### Error Responses
 | HTTP | `message` |
 |---|---|
-| `422` | `FIAT_BURN_TRANSFER_MISMATCH \| FIAT_QUOTE_EXPIRED` |
+| `422` | `FIAT_BURN_TRANSFER_MISMATCH \| FIAT_QUOTE_EXPIRED` — a **genuine** mismatch only; a hash simply not yet on chain returns `200` instead, see above |
 | `409` | `FIAT_QUOTE_ALREADY_CONSUMED \| FIAT_BURN_TX_ALREADY_USED` |
 | `409` | `FIAT_BURN_ALREADY_SUBMITTED` — **never show a retry button**; show the order's current state |
 | `400` | `FIAT_TX_HASH_INVALID_FORMAT` / `Invalid input data` |
@@ -3287,7 +3422,7 @@ One read with filters. **`view=LIST` answers `{ transactions, totalCount }`, `vi
 | `type` | `FIAT_TRANSACTION_TYPE` | ❌ | Filter to one operation type |
 | `status` | `FIAT_TRANSACTION_STATUS` | ❌ | Filter to one lifecycle state |
 | `pageNum` | `number` | ❌ | Page number. Default `0` |
-| `pageSize` | `number` | ❌ | Page size. Default `10` |
+| `pageSize` | `number` | ❌ | Page size. Default `10`, max `1000` |
 
 ---
 
@@ -3414,7 +3549,7 @@ Fiat and on-chain legs interleaved, **linked rather than collapsed**.
 | HTTP | `message` |
 |---|---|
 | `404` | `Transaction not found` |
-| `406` | `transactionId is required when view is DETAIL` |
+| `400` | `transactionId is required when view is DETAIL` |
 | `400` | `Invalid input data` |
 | `403` | `Forbidden resource` |
 | `500` | Server error |
@@ -3445,14 +3580,16 @@ Admin CRUD for the fiat configuration registry — the rows a corridor cannot fu
 | Aspect | Rule |
 |---|---|
 | **Verbs** | `GET` lists **and** retrieves one record — pass `id` as a query param to narrow. There is no `GET /:id`. There is **no `DELETE`** on any config resource |
-| **`PUT` payload** | `id` is required; every other field is optional (partial update) |
+| **`PUT` payload** | `id` is required; every other field is optional (partial update) — **except `reason`, which is required on both `POST` and `PUT`** |
+| **`reason`** | **Required on every create and update.** 3–500 characters. Not stored on the config row itself: it goes to the `fiat_admin_action` audit row written in the same transaction as the change. `GET` never takes it |
 | **List response** | Always `{ "<resource>": [...], "totalCount": n }` — the array named for the resource (`currencies`, `schemes`, `providers`, `licences`, `capabilities`, `tokenMappings`, `limitPolicies`) — even when `id` narrows it to one |
 | **List filters** | Every creatable field is also an optional query filter, plus `id`, `pageNum`, `pageSize` |
-| **Pagination** | `pageNum` (default `0`), `pageSize` (default `10`) |
+| **Pagination** | `pageNum` (default `0`), `pageSize` (default `10`, max `1000`) |
 | **Ordering** | `id ASC` |
 | **Message** | Always `"Success"` |
 | **Booleans in query** | Accepted as `true`/`false` strings and coerced |
 | **Referential integrity** | Foreign keys must already exist. This surface **never creates** a `country`, a `supported_tokens` row, or anything else outside the fiat module |
+| **Auditing** | Every create and update writes a `fiat_admin_action` row inside the **same transaction** as the change — so the two commit together or not at all. If the audit row cannot be written, the configuration change is rolled back and the call fails |
 
 ##### Common Request Headers
 | Header | Value |
@@ -3460,10 +3597,26 @@ Admin CRUD for the fiat configuration registry — the rows a corridor cannot fu
 | `Authorization` | Admin token with role `FIAT-ADMIN` |
 | `Content-Type` | `application/json` |
 
+> ##### `reason` is required on all 14 write routes
+>
+> Every `POST` and `PUT` under `/admin/fiat/config` — currencies, account schemes, providers, provider licences, provider capabilities, token mappings, limit policies — takes a `reason` alongside its existing fields. A request without one is refused with `400`.
+>
+> ```jsonc
+> // POST /admin/fiat/config/currencies
+> {
+>   "code": "AUD",
+>   "name": "Australian Dollar",
+>   "minorUnits": 2,
+>   "reason": "Opening the AUD corridor for launch; ticket OPS-4821."   // <- new, required
+> }
+> ```
+>
+> These rows decide what a corridor is *allowed* to do — which currencies route, what a tier's daily cap is, whether a provider is live. "Who raised this limit, and why" is the same question as "who approved this withdrawal", asked of a rule instead of a payment, and until this revision the configuration surface recorded **nothing at all**. The audit row carries the operator's full record (§4.3.1), the `reason`, and a `before`/`after` of the row itself, with relations collapsed to their ids.
+
 ##### Common Error Responses
 | HTTP | Description |
 |---|---|
-| `400` | `Invalid input data` |
+| `400` | `Invalid input data` — **includes a missing or too-short `reason`** |
 | `403` | Missing/invalid admin token, or wrong role |
 | `404` | A referenced row does not exist — message names it, e.g. `fiat_currency 1 not found` |
 | `409` | Uniqueness violation — message names it, e.g. `fiat_currency with code AUD already exists` |
@@ -3967,7 +4120,7 @@ The rulebook a tier's caps are read from.
 
 ### 9.2 Admin Fiat Ops — `AdminFiatOpsController`
 
-**Swagger tag:** `Admin Fiat Ops` · **Controller prefix:** `admin/fiat/ops` · **Role:** `FIAT-OPS`
+**Swagger tag:** `Admin Fiat Ops` · **Controller prefix:** `admin/fiat/ops` · **Role:** `FIAT-OPS` (§9.2.8–§9.2.10 also accept `FIAT-ADMIN` — see the callout there)
 
 > **Every route here writes `fiat_admin_action` inside the same transaction as the change it describes, and every state-changing one requires a reason.** In a regulated money product the question is never whether an operator *can* do this — it is **who did, when, and why**.
 
@@ -3976,7 +4129,7 @@ The rulebook a tier's caps are read from.
 ##### Common Request Headers
 | Header | Value |
 |---|---|
-| `Authorization` | Admin token with role `FIAT-OPS` |
+| `Authorization` | Admin token with role `FIAT-OPS` (or `FIAT-ADMIN` for §9.2.8–§9.2.10) |
 | `Content-Type` | `application/json` (on `POST`) |
 
 | # | Method | Path |
@@ -3988,6 +4141,9 @@ The rulebook a tier's caps are read from.
 | 9.2.5 | `GET` | `/admin/fiat/ops/events` |
 | 9.2.6 | `POST` | `/admin/fiat/ops/sweep` |
 | 9.2.7 | `POST` | `/admin/fiat/ops/reconcile` |
+| 9.2.8 | `GET` | `/admin/fiat/ops/stuck/orders` |
+| 9.2.9 | `POST` | `/admin/fiat/ops/stuck/orders/retry` |
+| 9.2.10 | `POST` | `/admin/fiat/ops/stuck/orders/close` |
 
 ---
 
@@ -4006,8 +4162,10 @@ The queue, **oldest first**.
 |---|---|---|---|
 | `reviewStatus` | `FIAT_WITHDRAWAL_REVIEW_STATUS` | ❌ | **Defaults to `PENDING`** — the queue, rather than its history. Pass another value to read the history |
 | `currency` | `string` | ❌ | ISO-4217, exactly 3 chars |
-| `index` | `string` | ❌ | Page offset. Default `0` |
-| `limit` | `string` | ❌ | Page size 1–100. Default `25` |
+| `pageNum` | `number` | ❌ | Default `0` (see §3.8) |
+| `pageSize` | `number` | ❌ | Page size. Default `10`, max `1000` |
+
+> Paginated with `pageNum` / `pageSize`, like every other list endpoint on this surface (§3).
 
 ##### Success Response `200 OK`
 ```jsonc
@@ -4071,6 +4229,8 @@ Approves the review **and sends the payout**.
 
 > ⚠️ **If the provider call does not come back, the approval still stands and the withdrawal stays `PROCESSING` for reconciliation — never reversed on a timeout**, because the payout may well have landed.
 
+> ⚠️ **Refused outright, before anything changes, if the beneficiary this withdrawal was debited against is no longer payable** — deleted, or retired as a payout destination (`DELETE /fiat/withdrawal/account`), since it was submitted (§2858). That is known for certain rather than merely unanswered, so it is never left to look like the success above: the review stays `PENDING` and the transaction stays `AWAITING_APPROVAL`, exactly as they were. Reject the review to refund the customer, or approve again once the destination is fixed.
+
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Fiat%20Ops/AdminFiatOpsController_approve)
 
 ##### Request Body
@@ -4112,6 +4272,7 @@ Approves the review **and sends the payout**.
 ##### Error Responses
 | HTTP | `message` |
 |---|---|
+| `422` | `FIAT_PAYOUT_DESTINATION_UNAVAILABLE` — the beneficiary no longer exists, is no longer registered for payouts, is unverified, or is back in cool-down. The review is untouched; reject it to refund, or retry once the destination is fixed |
 | `409` | `FIAT_WITHDRAWAL_NOT_IN_REVIEW` |
 | `404` | `No withdrawal with that transaction id` |
 | `400` | `Invalid input data` |
@@ -4195,7 +4356,16 @@ Reads the provider's own catalogue and fills in the references our configuration
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Fiat%20Ops/AdminFiatOpsController_syncProviderCatalogue)
 
 ##### Request Body
-_None._
+
+> **Body is optional.** The route works with no body at all. It records a `fiat_admin_action` naming the operator who fired it, and accepts an optional `reason` to go on that row; when omitted, a fixed sentence naming the pass is recorded instead.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `reason` | `string` | ❌ | Why this pass is being run now. 3–500 chars. Recorded against the operator either way |
+
+```jsonc
+{ "reason": "Customer waiting on a mint that timed out 20 minutes ago." }
+```
 
 ##### Success Response `200 OK`
 ```jsonc
@@ -4246,9 +4416,10 @@ The inbox's **dead letters**, as written by `sahal-transactions-consumer`.
 |---|---|---|---|
 | `eventId` | `string` | ❌ | Narrow to one event. Numeric string |
 | `status` | `FIAT_PROVIDER_EVENT_STATUS` | ❌ | **Defaults to `FAILED`** — the dead letters, not the whole log |
-| `index` | `string` | ❌ | Page offset. Default `0` |
-| `limit` | `string` | ❌ | Page size 1–100. Default `25` |
-| `reason` | `string` | ❌ | 3–500 chars. Recorded against the operator in the audit trail |
+| `pageNum` | `number` | ❌ | Default `0` (see §3.8) |
+| `pageSize` | `number` | ❌ | Page size. Default `10`, max `1000` |
+
+> Paginated with `pageNum` / `pageSize`, like every other list endpoint on this surface (§3).
 
 ##### Success Response `200 OK`
 ```jsonc
@@ -4307,19 +4478,44 @@ Asks the provider what became of **every operation we started and never received
 
 > ✅ **Safe to call repeatedly:** every posting it causes is idempotent on `(transaction, posting_ref)`.
 
+> The response reports what each leg (mints, withdrawals, burns) actually found and did, so a caller can tell "ran and found nothing to do" from "ran and fixed 3 things" from "one leg failed."
+
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Fiat%20Ops/AdminFiatOpsController_runSweep)
 
 ##### Request Body
-_None._
+
+> **Body is optional.** The route works with no body at all. It records a `fiat_admin_action` naming the operator who fired it, and accepts an optional `reason` to go on that row; when omitted, a fixed sentence naming the pass is recorded instead.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `reason` | `string` | ❌ | Why this pass is being run now. 3–500 chars. Recorded against the operator either way |
+
+```jsonc
+{ "reason": "Customer waiting on a mint that timed out 20 minutes ago." }
+```
 
 ##### Success Response `200 OK`
 ```jsonc
 {
   "message": "Success",
-  "data": { "swept": true },
+  "data": {
+    "mints": { "inspected": 3, "completed": 2, "reversed": 1, "stillPending": 0, "unresolvable": 0 },
+    "withdrawals": { "inspected": 0, "completed": 0, "reversed": 0, "stillPending": 0, "unresolvable": 0 },
+    "burns": { "inspected": 1, "completed": 0, "reversed": 0, "stillPending": 0, "unresolvable": 1 }
+  },
   "status": 200
 }
 ```
+
+##### Response Fields
+| Field | Type | Description |
+|---|---|---|
+| `mints` / `withdrawals` / `burns` | `object \| { error: string }` | One result per leg. Each result carries `inspected`, `completed`, `reversed`, `stillPending`, `unresolvable` (all `number`) — or, if that one leg's pass itself threw, just `{ "error": "<message>" }`. One leg failing never fails the other two |
+| `inspected` | `number` | Rows this leg examined |
+| `completed` | `number` | Resolved to a successful outcome |
+| `reversed` | `number` | Resolved to a definitive failure and reversed |
+| `stillPending` | `number` | Asked the provider, no definitive answer yet — left alone, tried again next pass |
+| `unresolvable` | `number` | Nothing usable to ask the provider with — surfaced for an operator (mint/burn: this is what feeds `NEEDS_REVIEW`/the stuck-orders queue rather than being silently retried forever) |
 
 ---
 
@@ -4336,7 +4532,16 @@ Re-reads the provider's own records and **repairs what the event path missed**.
 > 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Fiat%20Ops/AdminFiatOpsController_runReconciliation)
 
 ##### Request Body
-_None._
+
+> **Body is optional.** The route works with no body at all. It records a `fiat_admin_action` naming the operator who fired it, and accepts an optional `reason` to go on that row; when omitted, a fixed sentence naming the pass is recorded instead.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `reason` | `string` | ❌ | Why this pass is being run now. 3–500 chars. Recorded against the operator either way |
+
+```jsonc
+{ "reason": "Customer waiting on a mint that timed out 20 minutes ago." }
+```
 
 ##### Success Response `200 OK`
 ```jsonc
@@ -4358,21 +4563,348 @@ _None._
 
 ---
 
+#### 9.2.8 Stuck Orders — List & Detail
+
+**`GET /admin/fiat/ops/stuck/orders`**
+
+> Burn and mint together, one queue. A burn whose submitted transfer didn't match the order (wrong sender, destination or amount) is refused before it ever reaches the provider and parked at `TRANSFER_MISMATCH` — which now also covers a transfer that simply never appeared on chain within its auto-retry window (§8.7.2). A burn the provider settled at a different fiat amount than quoted, or a mint the provider never answered at all, both land at `NEEDS_REVIEW`. This is that combined queue.
+
+> **Doubles as the detail view.** Pass `orderId` to narrow to exactly one order (any status — a closed or retried case's history is still readable) and the response for that one case includes its full `fiat_admin_action` journey. There is no separate detail route.
+
+> ⚠️ **Role.** Unlike every other route on this controller, this one and the two below accept **either** `FIAT-OPS` or `FIAT-ADMIN` — a deliberate exception to the one-role-per-surface pattern described in §4.3, made because both teams need to see and act on stuck money.
+
+> 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Fiat%20Ops/AdminFiatOpsController_listStuckOrders)
+
+##### Request Headers
+| Header | Value |
+|---|---|
+| `Authorization` | Admin token with role `FIAT-OPS` or `FIAT-ADMIN` |
+
+##### Query Parameters
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `orderId` | `string` (numeric) | ❌ | A single order, by our own order id. When set, the response is that one case plus its journey and every other filter below is ignored |
+| `type` | `FIAT_ORDER_TYPE` | ❌ | `MINT` or `BURN`. Defaults to both |
+| `status` | `FIAT_ORDER_STATUS` | ❌ | Defaults to the open queue — `TRANSFER_MISMATCH` **and** `NEEDS_REVIEW` together. Pass a terminal status (`COMPLETED`, `FAILED`) to read the history of what was retried or closed instead |
+| `pageNum` | `number` | ❌ | Default `0` (see §3.8) |
+| `pageSize` | `number` | ❌ | Page size. Default `10`, max `1000` |
+
+##### Example Request
+```
+GET /admin/fiat/ops/stuck/orders?type=BURN&pageNum=0&pageSize=10
+```
+
+##### Success Response `200 OK` — list
+```jsonc
+{
+  "message": "Success",
+  "data": {
+    "cases": [
+      {
+        "orderId": "9931",
+        "type": "BURN",
+        "transactionId": "9931",
+        "userAccountId": 512,
+        "status": "TRANSFER_MISMATCH",
+        "currency": "AUD",
+        "tokenAmount": "150000000",
+        "tokenSymbol": "AUDD",
+        "agreedFiatAmount": "150000",
+        "settledFiatAmount": null,
+        "txHash": "0x8f2c...e91a",
+        "expectedProviderWalletAddress": "0xburn...pool",
+        "expectedFromAddress": "0xa1b2...c3d4",
+        "resolutionReason": "sender 0x99aa...bbcc does not match the registered address for this order",
+        "mismatchDetectedAt": "2026-09-10T02:14:00.000Z",
+        "createdAt": "2026-09-10T02:10:00.000Z"
+      },
+      {
+        "orderId": "10442",
+        "type": "MINT",
+        "transactionId": "10442",
+        "userAccountId": 618,
+        "status": "NEEDS_REVIEW",
+        "currency": "AUD",
+        "tokenAmount": "75000000",
+        "tokenSymbol": "AUDD",
+        "agreedFiatAmount": "75000",
+        "settledFiatAmount": null,
+        "txHash": null,
+        "expectedProviderWalletAddress": null,
+        "expectedFromAddress": null,
+        "resolutionReason": "No provider reference and AUDD_DIGITAL cannot be queried by idempotency key",
+        "mismatchDetectedAt": null,
+        "createdAt": "2026-09-12T08:30:00.000Z"
+      }
+    ],
+    "totalCount": 2
+  },
+  "status": 200
+}
+```
+
+##### Success Response `200 OK` — detail (`?orderId=9931`)
+```jsonc
+{
+  "message": "Success",
+  "data": {
+    "cases": [
+      {
+        "orderId": "9931",
+        "type": "BURN",
+        "status": "TRANSFER_MISMATCH",
+        "...": "same fields as the list row above",
+        "journey": [
+          {
+            "action": "RETRY_BURN",
+            "reason": "Customer confirmed the corrected wallet is theirs; re-verifying against it.",
+            "admin": {
+              "id": 89,
+              "name": "Zaigham",
+              "email": "zaigham.javed@yopmail.com",
+              "adminType": "SUB_ADMIN",
+              "roles": ["SUPER"]
+            },
+            "before": { "status": "TRANSFER_MISMATCH", "supportedAddressId": 4021 },
+            "after": { "status": "TRANSFER_SEEN", "supportedAddressId": 4099 },
+            "createdAt": "2026-09-11T09:00:00.000Z"
+          }
+        ]
+      }
+    ],
+    "totalCount": 1
+  },
+  "status": 200
+}
+```
+
+##### Response Fields
+| Field | Type | Description |
+|---|---|---|
+| `orderId` | `string` | The order this case is about — the id `retry`/`close` below take |
+| `type` | `FIAT_ORDER_TYPE` | `BURN` or `MINT` |
+| `transactionId` | `string` | The parent `fiat_transaction` |
+| `userAccountId` | `number` | Whose order this is |
+| `status` | `FIAT_ORDER_STATUS` | `TRANSFER_MISMATCH` or `NEEDS_REVIEW` for an open case; `TRANSFER_SEEN`/`COMPLETED`/`FAILED` etc. once retried or closed |
+| `currency` | `string` | Settlement currency code |
+| `tokenAmount` | `TokenAmountType` | Base units |
+| `tokenSymbol` | `string` | Display symbol |
+| `agreedFiatAmount` | `string` | What was quoted |
+| `settledFiatAmount` | `string \| null` | What the provider actually settled, where it differs (burn `NEEDS_REVIEW` only) |
+| `txHash` | `string \| null` | The on-chain transfer, for a burn. `null` for a stuck mint |
+| `expectedProviderWalletAddress` | `string \| null` | Burn only — the address the transfer should have gone to |
+| `expectedFromAddress` | `string \| null` | Burn only — the registered sender address |
+| `resolutionReason` | `string \| null` | Why it broke, verbatim from the on-chain check or the provider |
+| `mismatchDetectedAt` | `ISO date \| null` | When the break was first recorded. Set once — a retry that fails again does not move it |
+| `createdAt` | `ISO date` | Order creation time |
+| `journey` | `array` | **Detail response only.** Every admin action taken on this case, oldest first, straight from the audit trail |
+| `journey[].admin` | `object \| null` | The operator's whole record as the admin service described them at the time: `{ id, name, email, adminType, roles }`. `null` only when the admin service returned nothing usable. See §4.3.1 |
+| `totalCount` | `number` | Total matching rows (list), or `1` (detail) |
+
+##### Error Responses
+| HTTP | `message` |
+|---|---|
+| `404` | `No order with that id` — only when `orderId` was supplied and matched nothing |
+| `400` | `Invalid input data` |
+| `403` | `Forbidden resource` |
+| `500` | Server error |
+
+---
+
+#### 9.2.9 Retry a Stuck Order
+
+**`POST /admin/fiat/ops/stuck/orders/retry`**
+
+> What "retry" does follows from the order's own type and status, not from anything the caller chooses:
+> - A burn at `TRANSFER_MISMATCH` — wrong wallet, wrong amount, or a transfer that never appeared on chain in time — is **re-verified on-chain**, optionally against `correctedAddress` and/or `correctedAmount`, and forwarded to the provider on success.
+> - A burn at `NEEDS_REVIEW` (provider settled a different fiat amount than quoted) is **settled at the provider's figure** — the same outcome the customer's own `ACCEPT` decision would produce via `PUT /fiat/burn`.
+> - A mint at `NEEDS_REVIEW` (provider never answered, and can't be asked by idempotency key) is **asked again**, through the same lookup the scheduled sweep uses, and whatever it now says is applied.
+
+> `correctedAddress` and `correctedAmount` only apply to the first case (a burn stuck on a wrong-wallet or wrong-amount transfer). Either, both or neither may be sent, depending on which part of the transfer was wrong; supplying either for a `NEEDS_REVIEW` case (burn or mint) is **refused with `409`**, not silently ignored. `correctedAddress` must already be registered to the **same user account** as the order — never a bare string.
+
+> ##### ⚠️ How `correctedAmount` moves the money figures
+>
+> `correctedAmount` is **human-decimal whole tokens** (`"10.5"`), the same convention as `tokenAmount` on the original `POST /fiat/burn/quote` — never base units. It is the amount the customer *actually sent*, not a delta. Three things move together when it is accepted:
+>
+> | Column | Becomes |
+> |---|---|
+> | `fiat_order.token_amount` | `correctedAmount` in the order's own token base units |
+> | `fiat_order.agreed_fiat_amount` | **Re-priced by the provider**, for the corrected token amount |
+> | `fiat_transaction.gross_amount` / `net_amount` | The same re-priced figure, kept in lockstep |
+>
+> **`agreedFiatAmount` comes from the same source the burn API prices from.** It is produced by handing the corrected token amount back to the provider's own quote call — the one function `POST /fiat/burn/quote` gets `agreed_fiat_amount` from — so a corrected order carries **exactly the figure a fresh quote for the amount actually sent would have carried**. The order's `rate` and fee breakdown are re-snapshotted from the same quote, so the row cannot carry an output amount from one pricing beside a rate from another. Every one of these moves is recorded `before`/`after` in the order's `journey` (§9.2.8).
+>
+> Two refusals mirror the ones a fresh quote enforces: `FIAT_AMOUNT_TOO_PRECISE` (`422`) if `correctedAmount` carries more decimal places than the token supports — refused, never rounded — and `FIAT_AMOUNT_BELOW_MINIMUM` (`422`) if it prices to less than one cent of the settlement currency.
+
+> **Retrying resets the wait, it doesn't inherit the expired one.** A case that reached `TRANSFER_MISMATCH` because its receipt window closed gets a **fresh** window on retry (`resolutionReason` and the internal `orderExpiresAt` are both cleared), so the chain has the full re-check period to answer instead of the order being re-escalated by the next minute's sweep.
+
+> Claimed under a row lock, so two operators retrying the same order at once produce one attempt, not two. The retry also takes the order's **submission lease** for the duration of the provider call, so the every-minute receipt sweep cannot submit the same transfer alongside it — the provider's sell endpoint carries no idempotency key, so two concurrent submissions would be two sells against one transfer.
+
+> 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Fiat%20Ops/AdminFiatOpsController_retryStuckOrder)
+
+##### Request Headers
+| Header | Value |
+|---|---|
+| `Authorization` | Admin token with role `FIAT-OPS` or `FIAT-ADMIN` |
+| `Content-Type` | `application/json` |
+
+##### Request Body
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `orderId` | `string` (numeric) | ✅ | The stuck order, by our own order id |
+| `reason` | `string` | ✅ | Why this is being retried now. 3–500 chars. Recorded against the operator in the audit trail |
+| `correctedAddress` | `object` | ❌ | `{ "evm": "0x..." }` (or the SVM equivalent) — only meaningful for a burn stuck on a wrong-wallet transfer. Must already be registered to the same user account |
+| `correctedAmount` | `string` | ❌ | Human-decimal whole tokens (`"10.5"`), same convention as `tokenAmount` on the original quote — **never base units**, and never a delta. Only meaningful for a burn stuck on a wrong-**amount** transfer. Re-prices `agreedFiatAmount` through the provider, as described above |
+
+##### Example Request
+```jsonc
+{
+  "orderId": "9931",
+  "reason": "Customer confirmed the corrected wallet is theirs; re-verifying against it.",
+  "correctedAddress": { "evm": "0x1234567890abcdef1234567890abcdef12345678" }
+}
+```
+
+Correcting the amount instead — the customer sent 105.5 tokens, not the 100 the order was quoted for:
+
+```jsonc
+{
+  "orderId": "9931",
+  "reason": "Chain shows 105.5 AUDD from the registered wallet; the order was quoted at 100.",
+  "correctedAmount": "105.5"
+}
+```
+
+##### Success Response `200 OK`
+```jsonc
+{
+  "message": "Success",
+  "data": { "transactionId": "9931", "orderId": "9931", "orderStatus": "TRANSFER_SEEN", "txHash": "0x8f2c...e91a" },
+  "status": 200
+}
+```
+
+##### Response Fields
+| Field | Type | Description |
+|---|---|---|
+| `transactionId` | `string` | The parent transaction |
+| `orderId` | `string` | The order retried |
+| `orderStatus` | `FIAT_ORDER_STATUS` | Where it landed — `TRANSFER_SEEN` (forwarded, now in the normal burn pipeline), `SUBMITTED`/`COMPLETED` (settled/re-asked successfully), or back at `TRANSFER_MISMATCH`/`NEEDS_REVIEW` if the retry didn't resolve it |
+| `txHash` | `string?` | Present for a burn retry |
+
+##### Error Responses
+| HTTP | `message` |
+|---|---|
+| `409` | `FIAT_STUCK_ORDER_NOT_OPEN` — actioned twice, or the order isn't currently `TRANSFER_MISMATCH`/`NEEDS_REVIEW` |
+| `409` | `FIAT_BURN_NOT_IN_MISMATCH` — the burn left `TRANSFER_MISMATCH` between the queue read and this call, or it already carries a provider reference (submitted once already — that needs reconciliation, not a retry) |
+| `409` | `correctedAddress`/`correctedAmount` supplied for a case they don't apply to (any `NEEDS_REVIEW` order, burn or mint) |
+| `422` | `FIAT_AMOUNT_TOO_PRECISE` — `correctedAmount` has more decimal places than the token supports |
+| `422` | `FIAT_AMOUNT_BELOW_MINIMUM` — `correctedAmount` prices to less than one cent of the settlement currency |
+| `422` | `FIAT_BURN_TRANSFER_MISMATCH` — the retry re-verified on chain and **still** didn't match. The order goes back to `TRANSFER_MISMATCH` with the new reason; the original `mismatchDetectedAt` is preserved |
+| `404` | `No order with that id` |
+| `400` | `Invalid input data` |
+| `403` | `Forbidden resource` |
+| `500` | Server error |
+
+---
+
+#### 9.2.10 Close a Stuck Order
+
+**`POST /admin/fiat/ops/stuck/orders/close`**
+
+> Ends the case. Terminal either way, with `reason` recorded against the order and in the audit trail — but **what it does to the money depends on the order type**, because a burn and a mint have not moved the same money by the time they get stuck.
+
+> ##### A burn close and a mint close are not the same operation
+>
+> | Order type | What has already happened | What `close` does |
+> |---|---|---|
+> | `BURN` | Nothing is posted until the burn completes, so the ledger is untouched | Order and transaction → `FAILED`. No posting |
+> | `MINT` | The customer was **debited when they executed the mint** — their fiat is sitting in the mint clearing account, waiting for the provider | The debit is **reversed**: the fiat is returned to the account it came from and the limit allowance the attempt consumed is given back. Order → `FAILED`, transaction → `REVERSED`, with a reversal transaction recorded against the original |
+>
+> The mint refund is not a discretionary credit — it is our own debit being undone, and it happens in the same transaction as the closure, so the two commit together or not at all. The customer sees the money back in the account they minted from.
+
+> ⚠️ **There is no discretionary-credit path here by design.** Closing returns a mint's own debit and nothing more; it never issues a credit that was not already taken from the customer. If money is owed beyond that, it is a separate, deliberate decision outside this endpoint.
+
+> ##### One `NEEDS_REVIEW` case cannot be closed
+>
+> `NEEDS_REVIEW` covers two different situations for a burn, and only one of them is safe to walk away from. (This table is about burns only — a mint at `NEEDS_REVIEW` is always closable, because closing it refunds the debit rather than walking away from it.)
+>
+> | The case | `settledFiatAmount` | Closable? |
+> |---|---|---|
+> | The provider **failed** the burn | `null` | ✅ Yes — nothing was released, nothing is owed |
+> | The provider **settled** it outside the quoted tolerance | set | ❌ Refused with `409 FIAT_STUCK_ORDER_ALREADY_SETTLED` |
+>
+> "Nothing is posted at `NEEDS_REVIEW`, so there's no reversal to make" is true of the ledger and false of the world: an order held there by a settlement carries `settledFiatAmount` **because the provider already released the fiat**. Closing it `FAILED` would end the case with the customer's tokens gone, their money sitting in our settlement account, and an order that reads as a failure. Settle that one with `POST /admin/fiat/ops/stuck/orders/retry` (which posts the provider's own figure), or let the customer answer the re-quote with `PUT /fiat/burn`. The list already tells you which you have — `settledFiatAmount` is on every row (§9.2.8), so an admin UI can hide or disable **Close** on those cases rather than surfacing the refusal.
+
+> 🔗 [View on Swagger](https://api-sahal-v2-staging.mrhb.network/api#/Admin%20Fiat%20Ops/AdminFiatOpsController_closeStuckOrder)
+
+##### Request Headers
+| Header | Value |
+|---|---|
+| `Authorization` | Admin token with role `FIAT-OPS` or `FIAT-ADMIN` |
+| `Content-Type` | `application/json` |
+
+##### Request Body
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `orderId` | `string` (numeric) | ✅ | The stuck order, by our own order id |
+| `reason` | `string` | ✅ | Why this case is being closed. 3–500 chars. Recorded against the operator in the audit trail, and surfaced as the order's `resolutionReason` |
+
+##### Example Request
+```jsonc
+{
+  "orderId": "9931",
+  "reason": "Customer could not produce a wallet we can verify ownership of; advised to re-quote."
+}
+```
+
+##### Success Response `200 OK`
+```jsonc
+{
+  "message": "Success",
+  "data": {
+    "orderId": "9931",
+    "orderStatus": "FAILED",
+    "reason": "Customer could not produce a wallet we can verify ownership of; advised to re-quote."
+  },
+  "status": 200
+}
+```
+
+##### Response Fields
+| Field | Type | Description |
+|---|---|---|
+| `orderId` | `string` | The order closed |
+| `orderStatus` | `FIAT_ORDER_STATUS` | Always `FAILED` |
+| `reason` | `string` | Echoed back |
+
+##### Error Responses
+| HTTP | `message` |
+|---|---|
+| `409` | `FIAT_STUCK_ORDER_NOT_OPEN` — actioned twice, or the order isn't currently `TRANSFER_MISMATCH`/`NEEDS_REVIEW` |
+| `409` | `FIAT_STUCK_ORDER_ALREADY_SETTLED` — a burn the provider already released fiat for. Retry it instead |
+| `404` | `No order with that id` |
+| `400` | `Invalid input data` |
+| `403` | `Forbidden resource` |
+| `500` | Server error |
+
+---
+
 ## 10. Appendix A — Route Index
 
 ### 10.1 User routes
 
-| # | Method | Path | Auth | Idempotency-Key |
+| # | Method | Path | Auth | IdempotencyKey |
 |---|---|---|---|---|
 | 8.1.1 | `GET` | `/fiat/currencies` | JWT | — |
 | 8.1.2 | `GET` | `/fiat/limits` | JWT | — |
-| 8.1.3 | `GET` | `/fiat/provider/assets` | JWT | — |
+| 8.1.3 | `GET` | `/fiat/conversion/assets` | JWT | — |
 | 8.1.4 | `GET` | `/fiat/provider/wallets` | JWT | — |
 | 8.2.1 | `GET` | `/fiat/kyc` | JWT | — |
-| 8.2.2 | `POST` | `/fiat/kyc/session` | JWT | ✅ |
+| 8.2.2 | `POST` | `/fiat/kyc/session` | JWT | Required |
 | 8.2.3 | `PUT` | `/fiat/kyc/profile` | JWT | — |
 | 8.2.4 | `PUT` | `/fiat/kyc/session` | JWT | — |
-| 8.3.1 | `POST` | `/fiat/accounts` | JWT + sig (`fiat_account_open`) | ✅ |
+| 8.3.1 | `POST` | `/fiat/accounts` | JWT + sig (`fiat_account_open`) | Required |
 | 8.3.2 | `GET` | `/fiat/accounts` | JWT | — |
 | 8.3.3 | `PUT` | `/fiat/accounts` | JWT + sig (`fiat_account_policy`) | — |
 | 8.3.4 | `PUT` | `/fiat/accounts/close` | JWT + sig (`fiat_account_close`) | — |
@@ -4381,11 +4913,11 @@ _None._
 | 8.4.3 | `PUT` | `/fiat/beneficiary/account` | JWT + sig (`fiat_beneficiary`) | — |
 | 8.4.4 | `DELETE` | `/fiat/beneficiary` | JWT + sig (`fiat_beneficiary`) | — |
 | 8.5.1 | `POST` | `/fiat/withdrawal/preview` | JWT | — |
-| 8.5.2 | `POST` | `/fiat/withdrawal` | JWT + sig (`fiat_withdrawal`) | ✅ |
+| 8.5.2 | `POST` | `/fiat/withdrawal` | JWT + sig (`fiat_withdrawal`) | Required |
 | 8.5.3 | `POST` | `/fiat/withdrawal/account` | JWT + sig (`fiat_beneficiary`) | — |
 | 8.5.4 | `DELETE` | `/fiat/withdrawal/account` | JWT + sig (`fiat_beneficiary`) | — |
 | 8.6.1 | `POST` | `/fiat/mint/quote` | JWT | — |
-| 8.6.2 | `POST` | `/fiat/mint` | JWT + sig (`fiat_mint`) | ✅ |
+| 8.6.2 | `POST` | `/fiat/mint` | JWT + sig (`fiat_mint`) | Required |
 | 8.7.1 | `POST` | `/fiat/burn/quote` | JWT | — |
 | 8.7.2 | `POST` | `/fiat/burn/execute` | JWT + sig (`fiat_burn`) | — |
 | 8.7.3 | `PUT` | `/fiat/burn` | JWT + sig (`fiat_burn`) | — |
@@ -4409,6 +4941,9 @@ _None._
 | 9.2.5 | `GET` | `/admin/fiat/ops/events` | `FIAT-OPS` |
 | 9.2.6 | `POST` | `/admin/fiat/ops/sweep` | `FIAT-OPS` |
 | 9.2.7 | `POST` | `/admin/fiat/ops/reconcile` | `FIAT-OPS` |
+| 9.2.8 | `GET` | `/admin/fiat/ops/stuck/orders` | `FIAT-OPS` or `FIAT-ADMIN` |
+| 9.2.9 | `POST` | `/admin/fiat/ops/stuck/orders/retry` | `FIAT-OPS` or `FIAT-ADMIN` |
+| 9.2.10 | `POST` | `/admin/fiat/ops/stuck/orders/close` | `FIAT-OPS` or `FIAT-ADMIN` |
 
 ---
 
@@ -4426,7 +4961,7 @@ sequenceDiagram
     BE-->>FE: { message, messageKey, expiresIn, expiresAt }
     FE->>W: signMessage(message) — EXACT string, unmodified
     W-->>FE: signature
-    FE->>BE: POST /fiat/withdrawal<br/>headers: signature, messageKey, Idempotency-Key<br/>body: { amount, currency, beneficiaryRef }
+    FE->>BE: POST /fiat/withdrawal<br/>headers: signature, messageKey, IdempotencyKey<br/>body: { amount, currency, beneficiaryRef }
     BE->>BE: consume(messageKey) — single use
     BE->>BE: assert purpose === "fiat_withdrawal"
     BE->>BE: verify signature against the bound authorization wallet
@@ -4483,13 +5018,30 @@ Put the signature in the `signature` header and the key in the `messageKey` head
 | **Purpose-bound** | A message generated for `fiat_withdrawal` is rejected by `/fiat/mint`. Generate per-flow |
 | **Short TTL** (~300s) | Generate the message **immediately before** the signing prompt, not at screen load |
 | **Wallet-bound** | The signature must come from an address belonging to the account's bound authorization wallet |
-| **`Idempotency-Key` is separate** | On a retry: **new** `messageKey`, **same** `Idempotency-Key` |
+| **`IdempotencyKey` is separate** | On a retry: **new** `messageKey`, **same** `IdempotencyKey` |
 
 ##### Error Responses on a signed route
 | HTTP | Cause |
 |---|---|
 | `400` | `signature` or `messageKey` header missing |
 | `401` | Message not found or expired · purpose mismatch · address mismatch · invalid signature · authorization wallet not bound |
+
+---
+
+## Appendix C — Indexes worth adding by hand
+
+"Everything admin 89 ever did" filters `admin_ref->>'id'` on `fiat_admin_action`, and Postgres will not use a plain index for a JSON expression. TypeORM does not generate expression indexes, so add this alongside the schema:
+
+```sql
+CREATE INDEX idx_fiat_admin_action_admin_id ON fiat_admin_action ((admin_ref->>'id'));
+```
+
+Also worth having if you query by operator over a window, which is the usual investigation shape:
+
+```sql
+CREATE INDEX idx_fiat_admin_action_admin_created
+  ON fiat_admin_action ((admin_ref->>'id'), created_at DESC);
+```
 
 ---
 
@@ -4500,7 +5052,7 @@ Generated from the `fiat` module of `sahal_wallet_be`:
 | Source | Files |
 |---|---|
 | Controllers | `src/fiat/controllers/*.controller.ts` (10) |
-| Request DTOs | `src/fiat/dtos/**/*.dto.ts` (20) |
+| Request DTOs | `src/fiat/dtos/**/*.dto.ts` (21) |
 | Response types | `src/fiat/response-types/fiat.type.ts`, `src/fiat/types/money.type.ts` |
 | Response examples | `src/fiat/mock-responses/*.ts` (the Swagger contract) |
 | Enums | `src/utils/enums/fiat/*.enum.ts` (17), `src/utils/enums/roles_enum.ts`, `src/wallet-auth/types/auth_message_purpose.enum.ts`, `src/utils/enums/blockchains.enum.ts` |
