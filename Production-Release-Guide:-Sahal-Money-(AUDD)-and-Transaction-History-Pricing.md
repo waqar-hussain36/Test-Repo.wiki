@@ -36,6 +36,7 @@ Every item must be done before the first merge.
 | 3 | The execution role `ecsTaskExecutionRole` can read the new parameters: `ssm:GetParameters` on `arn:aws:ssm:eu-west-2:293923300115:parameter/*`, plus `kms:Decrypt` if they use a customer-managed KMS key. | DevOps | ☐ |
 | 4 | **audd.digital production access is ready:** API keys issued, the mTLS client certificate is registered with AUDD, and the Backend's static egress IP is on AUDD's allow-list. | DevOps / Business | ☐ |
 | 5 | **AUDD webhook path is live:** the webhook relay is deployed and the FIFO queue `audd-digital-event-listener-prod-audd-digital-events-queue.fifo` exists. The prod webhook URL is registered with AUDD. Only the relay may send to the queue (queue policy). The Consumer task role has `sqs:ReceiveMessage` and `sqs:DeleteMessage` on it. | DevOps | ☐ |
+| 5a | **AUDD webhook token is brand new:** the relay checks a freshly generated prod token stored in SSM, and the same value is registered with AUDD ([Section 2.4](#24-audd-webhook-token-read-by-the-webhook-relay)). It is **not** any value that has ever been committed or used in another environment. | DevOps | ☐ |
 | 6 | **Admin roles** `FIAT-ADMIN` (configuration) and `FIAT-OPS` (operations) exist in the admin service and are assigned to the people doing Section 6. The backfill in Section 7 uses the normal Sahal admin role. | Admin service | ☐ |
 | 7 | **Backend task count:** `sahal-wallet-be-v2-svc` runs **1 task**, or the load balancer has sticky sessions enabled. Redis runs inside each Backend container, so signed auth messages and fiat quotes exist only on the task that issued them. | DevOps | ☐ |
 | 8 | **Reference data:** the AUDD (Ethereum mainnet) row exists in `supported_tokens`, Australia exists in `country`, and an `aud` rate exists in the Coin Manager `fiat` table (filled by the hourly OpenExchange cron). | Data | ☐ |
@@ -108,6 +109,28 @@ aws ssm get-parameters --region eu-west-2 --query 'InvalidParameters' --names \
 ```
 
 Expected output: `[]`. Any name printed is missing.
+
+### 2.4 AUDD webhook token (read by the webhook relay)
+
+AUDD authenticates every webhook with one static shared token, sent as `Authorization: Secret <token>` or `X-API-KEY: <token>`. Anyone holding that token can send the relay fake deposit and withdrawal events. This parameter is read by the webhook relay (`audd-digital-event-listener`), not by the three task definitions above.
+
+1. Generate a **brand-new** value for production only:
+
+   ```bash
+   openssl rand -hex 32
+   ```
+
+   Never reuse a value that has been committed to any repository, written in a config file, or used in staging or development.
+2. Store it as a SecureString in the parameter the **prod** relay reads for its webhook token (overwrite the existing value if there is one):
+
+   ```bash
+   aws ssm put-parameter --region eu-west-2 --type SecureString --overwrite \
+     --name <prod relay webhook-token parameter> --value '<new token>'
+   ```
+
+3. Register the same value with AUDD as the token for the prod webhook URL.
+4. Redeploy or restart the relay so that it reads the new value.
+5. Check: an AUDD test webhook reaches the queue, and a request with a wrong or missing token is rejected by the relay and does not reach the queue.
 
 ---
 
@@ -381,6 +404,12 @@ WHERE chain_id IS NULL AND created_at > '<backend deploy time>';
 | Consumer | `transaction history not saved (database failure)` | Database unavailable or a migration is missing. SQS messages are kept and retried. Check Section 5. |
 | Consumer | `token price recovery done:` | Summary every 8 hours. Watch `rateLimited` and `coinManagerUnavailable`. |
 | Consumer | `ACTION REQUIRED` | A deposit is held in suspense or expired uncredited. Ops action needed. |
+| Consumer | `PAYOUT_REVERSAL_REFUSED` | A withdrawal FAILED/REFUNDED webhook arrived, but AUDD reports the payout as paid, so nothing was credited back. Treat it as a possibly forged webhook: check the relay's logs and the webhook token (2.4). The Backend sweeper settles the withdrawal from AUDD's own status. |
+| Consumer | `PAYOUT_REVERSAL_UNCONFIRMED` | AUDD did not confirm a withdrawal failure within about 5 minutes, so nothing was credited back yet. The Backend sweeper reverses it once AUDD reports it failed. To resolve it straight away, run `POST /admin/fiat/ops/sweep` (FIAT-OPS), which asks AUDD now. |
+| Consumer | `MINT_REVERSAL_REFUSED` | A MINT failure webhook arrived, but AUDD reports the mint as completed, so the AUD was not returned. Treat it as a possibly forged webhook, as above. The Backend sweeper completes the mint from AUDD's own status. |
+| Consumer | `MINT_REVERSAL_UNCONFIRMED` | AUDD did not confirm a mint failure within about 5 minutes, so the AUD was not returned yet. The Backend sweeper reverses it once AUDD reports it failed; `POST /admin/fiat/ops/sweep` (FIAT-OPS) does it now. |
+| Consumer | `UNRECOGNISED_AUDD_STATUS` | AUDD sent a webhook status this release has no meaning for. Nothing was applied; the event is in the failed-events inbox (`GET /admin/fiat/ops/events`, FIAT-OPS) with the raw status. Pass it to the Backend team. |
+| Backend | `UNRECOGNISED_PROVIDER_STATUS` | The sweeper or reconciliation got a status from AUDD that this release has no meaning for. Nothing was moved and the operation is asked about again on the next pass. Pass the logged status to the Backend team. |
 | Backend | `Scheduled .* failed` | A fiat background job failed. |
 | Backend | `SES send failed` | An email was not delivered. |
 | Backend | `Address replacement skipped` | An admin address replacement was not applied. |
