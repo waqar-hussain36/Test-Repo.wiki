@@ -43,8 +43,7 @@ Every item must be done before the first merge.
 | 9 | **RDS snapshots** of `sahal_db` and `coins_manager_db` taken just before step 2 of the runbook. | DevOps | ☐ |
 | 10 | **Change freeze announced:** no Shariah-token edits in the admin panel from the Coin Manager deploy (runbook step 3) until the Backend deploy finishes (runbook step 5). | Product | ☐ |
 | 11 | The database steps in [Section 5](#5-database-steps) have been rehearsed on pre-prod. | Backend | ☐ |
-| 12 | **Backend task definition survives the merge:** the check in [Section 3.5](#35-backend-task-definition-merge-check) passes on the head branch of PR #2913. Without it, the Backend deploys with no `AUDD_*` / `FIAT_*` / `TX_HISTORY_*` entries and `APP_AUTH` still on `app_auth`. | Backend | ☐ |
-| 13 | **Manual migration setup is ready:** a machine that can reach the production RDS instance, the `sahal_wallet_be` release code (head of PR #2913) checked out with `npm ci` done, and `config/production.env` filled with the production `DB_*` values ([Section 5](#5-database-steps)). A `psql` session to `sahal_db` and `coins_manager_db` is open for the SQL steps. | Backend / DevOps | ☐ |
+| 12 | **Manual migration setup is ready:** a machine that can reach the production RDS instance, the `sahal_wallet_be` release code (head of PR #2913) checked out with `npm ci` done, and `config/production.env` filled with the production `DB_*` values ([Section 5](#5-database-steps)). A `psql` session to `sahal_db` and `coins_manager_db` is open for the SQL steps. | Backend / DevOps | ☐ |
 
 ---
 
@@ -138,7 +137,7 @@ AUDD authenticates every webhook with one static shared token, sent as `Authoriz
 
 ## 3. Task definition values (reference)
 
-Every value below is set in the prod task definitions on the `staging` branches. For the Coin Manager and the Consumer, the merge into `main` keeps them as they are. For the Backend, `main` contains a commit that removes these entries from `task_definitions/prod/task_definition.json`, so a plain merge of `staging` into `main` removes them too: run the check in [Section 3.5](#35-backend-task-definition-merge-check) before merging. Use this section to recognise the new entries and to check values after the deploy (ECS console → task definition → latest revision).
+Every value below is set in the prod task definitions in the release branches. Use this section to recognise the new entries and to check values after the deploy (ECS console → task definition → latest revision, or the command in [Section 3.5](#35-check-the-deployed-backend-task-definition)).
 
 ### 3.1 Values shared between services
 
@@ -199,30 +198,7 @@ These optional variables are not in the task definition and use their code defau
 
 The Coin Manager cron task definition only changes `APP_AUTH`, which now points to `APP_AUTH_PROD`. The API task definition no longer has `UPDATE_SAHAL_SUPPORTED_TOKENS_URL`; the new code does not read it.
 
-### 3.5 Backend task definition merge check
-
-Run this in `sahal_wallet_be` before merging PR #2913. Replace `staging` with the PR's head branch if it is a different branch.
-
-```bash
-git fetch origin main staging
-T=$(git merge-tree --write-tree origin/main origin/staging | head -1)
-git show "${T}:task_definitions/prod/task_definition.json" | grep -c -E '"(AUDD_|FIAT_|TX_HISTORY_|TOKEN_PRICE_)'
-git show "${T}:task_definitions/prod/task_definition.json" | grep -A1 '"APP_AUTH"'
-```
-
-Expected: `36`, and `APP_AUTH` reads `parameter/APP_AUTH_PROD`.
-
-If the result is `0` and `app_auth`, bring `main` into the head branch and keep the release task definitions:
-
-```bash
-git checkout staging && git pull origin staging
-git merge origin/main
-git checkout ORIG_HEAD -- task_definitions/prod/task_definition.json task_definitions/staging/task_definition.json
-git commit -m "Keep release task definitions after merging main"
-git push origin staging
-```
-
-Run the check again; it must return `36` and `APP_AUTH_PROD`. Then confirm in the PR's **Files changed** tab that `task_definitions/prod/task_definition.json` adds the `AUDD_*`, `FIAT_*` and `TX_HISTORY_*` entries.
+### 3.5 Check the deployed Backend task definition
 
 After the Backend deploy, confirm the running revision:
 
@@ -247,7 +223,7 @@ Follow the steps in order. Do not start a step until the check in the right-hand
 | 2 | **Database, before any deploy (run by hand):** `sahal_db` Steps 1–4 and `coins_manager_db` Step 1 ([Section 5](#5-database-steps)). | The check queries in Section 5 return the expected results |
 | 3 | **Merge Coin Manager #791.** Wait until `coins-manager-svc`, `coins-manager-api-svc` and `tijarx-streams-consumer-svc` finish rolling out. | `GET <coin manager API>/fiat/price?currency=AUD` with header `Authorization: <coins_manager_access_secret_prod>` returns `isStale: false`. No errors in the API logs. |
 | 4 | **Coin Manager data steps on the new code (run by hand):** `coins_manager_db` Steps 2–4 ([Section 5.2](#52-coins_manager_db)). | Merge results reviewed; both unique indexes created and valid |
-| 5 | **Merge Backend #2913** (only after the check in [3.5](#35-backend-task-definition-merge-check) passes). Wait until `sahal-wallet-be-v2-svc` finishes rolling out. | The running task definition check in 3.5 passes; health endpoint OK; no startup errors in the logs; `GET /user/token` and `POST /user/assets` work for a test user. End the change freeze. |
+| 5 | **Merge Backend #2913.** Wait until `sahal-wallet-be-v2-svc` finishes rolling out. | The running task definition check in [3.5](#35-check-the-deployed-backend-task-definition) passes; health endpoint OK; no startup errors in the logs; `GET /user/token` and `POST /user/assets` work for a test user. End the change freeze. |
 | 6 | **Run the supported-token sync once by hand:** `POST /supported/tokens/sync` with body `{}` and an admin token. The same job runs every night at 00:00. | The `chain_id` query in [8.2](#82-existing-features-still-working) returns no rows |
 | 7 | **Configure Sahal Money:** [Section 6](#6-configure-sahal-money), steps 1–10. | The provider sync (step 9) succeeds |
 | 8 | **Merge Consumer #565.** Wait until `moralis-streams-consumer-svc` finishes rolling out. | Consumer log shows `AUDD.Digital reference data primed`; no repeating SQS errors; checks in [8.2](#82-existing-features-still-working) pass |
