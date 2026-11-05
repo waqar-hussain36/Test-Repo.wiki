@@ -250,7 +250,7 @@ What the app should do:
 
 - Do **not** add `chainsVersion` to any other query or mutation. It is not declared there and fails the request.
 - `GetPortfolios`, `GetPortfolioAccounts`, `GetPortfoliosSummary`, assets and transactions return whatever
-  accounts the portfolio has. A portfolio has Base accounts only if a Base-aware build created them (section 6).
+  accounts the portfolio has. A portfolio has Base accounts only if a Base-aware build created them.
 - `Blockchain`, `EvmBlockchain` and `BLOCKCHAIN_NAMES` already contain `BASE` / `Base`. `CryptoInsights` may list
   Base in a token's `supported_chains` (market data), a field the app does not read today.
 
