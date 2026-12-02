@@ -3,7 +3,7 @@
 This guide covers two changes:
 
 - **Gas relayer fee tokens.** Admins now choose which tokens can pay the Solana gas relayer fee.
-- **Solana fiat minting.** A Solana wallet must have a token account (ATA) for the token before fiat can be minted into it, or before it can be set as the default wallet.
+- **Solana fiat minting.** A Solana wallet must have a token account (ATA) for the token before a fiat mint into it is executed.
 
 Section 1 covers the app and admin calls to Sahal BE. Section 2 covers the coin manager admin panel (GraphQL).
 
@@ -11,10 +11,9 @@ Section 1 covers the app and admin calls to Sahal BE. Section 2 covers the coin 
 
 | # | Who | What to do | Required? |
 |---|-----|------------|-----------|
-| 1 | App | Before a Solana fiat mint, check the wallet's token account (ATA), create it if missing, then quote and mint ([1.3](#13-solana-fiat-minting-the-wallet-needs-a-token-account)) | **Yes** |
-| 2 | App | Handle the new errors `FIAT_TOKEN_ACCOUNT_MISSING` (422) and `FIAT_TOKEN_ACCOUNT_CHECK_UNAVAILABLE` (503) on the mint and default-wallet endpoints ([errors](#new-errors)) | **Yes** |
-| 3 | App | Before setting a Solana default wallet (`PUT /fiat/accounts/defaults`, or `POST /fiat/accounts` with a default wallet), create its token account. The backend now refuses the wallet without one ([default wallet](#default-wallet-put-fiataccountsdefaults-and-post-fiataccounts)). | **Yes** |
-| 3a | App | For users who already have a Solana default wallet, create its token account if it's missing. These defaults were saved before the check existed. | **Yes** |
+| 1 | App | Before executing a Solana fiat mint, check the wallet's token account (ATA) and create it if missing ([1.3](#13-solana-fiat-minting-the-wallet-needs-a-token-account)) | **Yes** |
+| 2 | App | Handle the new errors `FIAT_TOKEN_ACCOUNT_MISSING` (422) and `FIAT_TOKEN_ACCOUNT_CHECK_UNAVAILABLE` (503) on `POST /fiat/mint` ([errors](#new-errors-on-post-fiatmint)) | **Yes** |
+| 3 | App | When the user sets a Solana default wallet, create its token account. The backend doesn't check it there, but automatic conversions to that wallet can't happen without it ([default wallet](#default-wallet-for-automatic-conversion)). | **Yes** |
 | 4 | App | Offer only allowed fee tokens in the gas relayer, then send `validateGasRelayerToken: true` ([1.1](#11-gas-relayer-post-solanagasrelayertx)) | Yes, after admins enable fee tokens |
 | 5 | App / Admin | Read the new `isEnabledForSolanaGasRelayer` field and filter on supported tokens ([1.2](#12-supported-tokens-new-field-and-filter)) | As needed |
 | 6 | Admin panel | Add a "Solana gas relayer" toggle on Solana chain rows ([2](#2-coin-manager-admin-panel-graphql)) | **Yes** |
@@ -103,13 +102,13 @@ GET /supported/tokens?blockChain=501&isEnabledForSolanaGasRelayer=true
 
 ### 1.3 Solana fiat minting: the wallet needs a token account
 
-**What changed.** A Solana wallet can only receive an SPL token (such as AUDD) if it has an associated token account (ATA) for that token. The backend now checks this:
+**What changed.** A Solana wallet can only receive an SPL token (such as AUDD) if it has an associated token account (ATA) for that token. The backend now checks this when the mint is **executed** (`POST /fiat/mint`), before the user's balance is debited.
 
-- when quoting (`POST /fiat/mint/quote`);
-- again when minting (`POST /fiat/mint`), because the account can be closed after the quote;
-- when a Solana wallet is set as the default wallet ([see below](#default-wallet-put-fiataccountsdefaults-and-post-fiataccounts)).
+These endpoints do **not** check it:
 
-A wallet without the account is refused before anything is charged or saved.
+- the mint quote (`POST /fiat/mint/quote`);
+- setting the default wallet (`PUT /fiat/accounts/defaults`);
+- opening an account (`POST /fiat/accounts`).
 
 EVM wallets and native tokens are not affected.
 
@@ -120,8 +119,10 @@ EVM wallets and native tokens are not affected.
 2. Create:  if not, create it (the user's wallet signs and pays)
 3. Wait:    until that transaction is confirmed
 4. Quote:   POST /fiat/mint/quote
-5. Mint:    POST /fiat/mint
+5. Mint:    POST /fiat/mint        <- the backend checks the token account here
 ```
+
+Since the quote doesn't check, steps 1–3 can also run after the quote, as long as they finish before step 5. Doing them first is simpler: creating the account takes a few seconds, and the quote expires (`expiresAt` / `expiresInSeconds` in the quote response).
 
 **Where the values come from**
 
@@ -149,7 +150,7 @@ export async function ensureTokenAccount(
 
   // 2. Check the wallet's associated token account
   const ata = getAssociatedTokenAddressSync(mint, owner, false, tokenProgramId)
-  if (await connection.getAccountInfo(ata, 'confirmed')) return ata // exists: go straight to the quote
+  if (await connection.getAccountInfo(ata, 'confirmed')) return ata // exists: nothing to do
 
   // 3. Create it. The wallet pays the rent and the fee. "Idempotent" means a retry can't fail because it already exists.
   const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash('confirmed')
@@ -159,7 +160,7 @@ export async function ensureTokenAccount(
   const signed = await signTransaction(tx)
   const signature = await connection.sendRawTransaction(signed.serialize())
 
-  // 4. Wait for "confirmed". The backend reads at "confirmed", so the quote sees the new account.
+  // 4. Wait for "confirmed". The backend reads at "confirmed", so the mint sees the new account.
   await connection.confirmTransaction({ signature, blockhash, lastValidBlockHeight }, 'confirmed')
   return ata
 }
@@ -170,16 +171,17 @@ export async function ensureTokenAccount(
 - **Always derive the account with the mint's own token program,** as in step 1 above. A Token-2022 mint has a different account address from a classic SPL mint.
 - **The user pays for the account.** Creating it costs about 0.0021 SOL in rent (kept in the account) plus a small network fee. If the wallet's SOL balance is too low, ask the user to add SOL first.
 - **The gas relayer can't pay for this.** It only pays for a token account that receives a transfer in the same transaction, so it can't create a wallet's own account on its own.
+- **The account doesn't expire.** Once created it stays until the user closes it, so create it once. It never needs recreating on a schedule.
 - **Use the same Solana network as the backend:** devnet on staging and pre-prod, mainnet on production.
 
-#### New errors
+#### New errors on `POST /fiat/mint`
 
-These come from `POST /fiat/mint/quote`, `POST /fiat/mint`, `PUT /fiat/accounts/defaults` and `POST /fiat/accounts`. Each message starts with its error code, so match on that prefix.
+Each message starts with its error code, so match on that prefix. Both are returned before any money moves.
 
 | Status | Code | Meaning | What the app should do |
 |--------|------|---------|------------------------|
-| 422 | `FIAT_TOKEN_ACCOUNT_MISSING` | The wallet has no token account for this token | Run the create step above, then request a **new** quote, or send the defaults again |
-| 503 | `FIAT_TOKEN_ACCOUNT_CHECK_UNAVAILABLE` | The backend couldn't check the account (Solana RPC or setup issue) | Not the user's fault. Show "please try again shortly" and allow a retry. Don't ask the user to create anything. |
+| 422 | `FIAT_TOKEN_ACCOUNT_MISSING` | The wallet has no token account for this token | Create it (steps 1–3), then call `POST /fiat/mint` again with the **same `quoteId`** and the same `IdempotencyKey`, while the quote is still valid. Only request a new quote if it has expired. |
+| 503 | `FIAT_TOKEN_ACCOUNT_CHECK_UNAVAILABLE` | The backend couldn't check the account (Solana RPC or setup issue) | Not the user's fault. Show "please try again shortly" and allow a retry with the same quote. Don't ask the user to create anything. |
 
 ```json
 {
@@ -197,46 +199,28 @@ These come from `POST /fiat/mint/quote`, `POST /fiat/mint`, `PUT /fiat/accounts/
 }
 ```
 
-#### Default wallet: `PUT /fiat/accounts/defaults` and `POST /fiat/accounts`
+**Example: recovering from a 422**
 
-The default wallet is where a held AUD balance is converted to automatically. Setting a Solana wallet as the default (`defaultWalletInfo.svm` with `defaultTokenId`) now runs the same check. This applies when updating the defaults and when opening an account with a default wallet.
-
-| Request | Result |
-|---------|--------|
-| Solana wallet with its token account | Saved as before |
-| Solana wallet without it | 422 `FIAT_TOKEN_ACCOUNT_MISSING`. Nothing is saved, and an account being opened is not created. |
-| The check can't be made | 503 `FIAT_TOKEN_ACCOUNT_CHECK_UNAVAILABLE`. Nothing is saved. |
-| Only `defaultTokenId` changes | The stored wallet is checked against the new token |
-| Only `defaultBeneficiaryRef` changes | No check |
-| EVM wallet | No check, unchanged |
-
-**Examples**
-
-```json
-PUT /fiat/accounts/defaults
-{
-  "accountRef": "acc_7Kd92mQx",
-  "defaultWalletInfo": { "svm": "DAdmbuHd5Viw7bhtpLCYHxq2pf655GHAkaU3AS5JwJff" },
-  "defaultTokenId": 43
-}
+```
+POST /fiat/mint   IdempotencyKey: 7c1e…   { "quoteId": "5581" }   ->  422 FIAT_TOKEN_ACCOUNT_MISSING
+ensureTokenAccount(connection, wallet, mint, signTransaction)
+POST /fiat/mint   IdempotencyKey: 7c1e…   { "quoteId": "5581" }   ->  200, mint executed
 ```
 
-```json
-POST /fiat/accounts        (with the IdempotencyKey header, as before)
-{
-  "currency": "AUD",
-  "defaultWalletInfo": { "svm": "DAdmbuHd5Viw7bhtpLCYHxq2pf655GHAkaU3AS5JwJff" },
-  "defaultTokenId": 43
-}
-```
+#### Default wallet for automatic conversion
+
+The default wallet is where a held AUD balance is converted to automatically. It is set with `PUT /fiat/accounts/defaults`, or with `POST /fiat/accounts` when opening an account (`defaultWalletInfo.svm` with `defaultTokenId`).
+
+**The backend doesn't check the token account when the default wallet is set,** so a Solana wallet without one is saved. The automatic conversion is a mint, so it is checked when it runs, and no tokens are minted to a wallet without the account. In that case:
+
+1. The user gets a notification (`HOLDING_ACTION_NEEDED`) titled "Your wallet can't receive AUDD yet". It names the wallet and says how long they have.
+2. The backend checks again every few minutes. If the user creates the token account in that time, the conversion goes ahead.
+3. Otherwise the balance is withdrawn to the default bank account. With no bank account, it stays in the fiat account, usable as normal.
 
 **What the app should do**
 
-1. When the user picks a Solana wallet as the default, first run `ensureTokenAccount` for that wallet and the default token's mint. The mint is the `address` of the asset in `GET /fiat/conversion/assets` whose `id` equals `defaultTokenId`.
-2. Then send the request. On a 422 or 503, handle it as in [New errors](#new-errors).
-3. **Defaults saved before this release were not checked.** The account's `defaults` block from `GET /fiat/accounts` shows a Solana default as `defaults.wallet.blockChain: 501`. In that case, run `ensureTokenAccount` with `defaults.wallet.address` as the owner and `defaults.token.address` as the mint. A good time is when the user opens the fiat screen. Without the token account, their automatic conversions fail.
-
-The automatic conversion checks again when it mints. If the token account is missing at that point, the conversion fails and is retried. Once the retries run out, the balance goes to the default bank account.
+1. **When the user picks a Solana wallet as the default,** run `ensureTokenAccount` for that wallet and the default token's mint. The mint is the `address` of the asset in `GET /fiat/conversion/assets` whose `id` equals `defaultTokenId`.
+2. **For users who already have a Solana default wallet,** run the same check. Their `defaults` block from `GET /fiat/accounts` shows it as `defaults.wallet.blockChain: 501`. Use `defaults.wallet.address` as the owner and `defaults.token.address` as the mint. A good time is when the user opens the fiat screen.
 
 ---
 
@@ -272,7 +256,8 @@ To read the current value, query `ShariahTokensListingForAdmin(id: <tokenId>)` a
 1. Show a "Can pay Solana gas relayer fee" toggle on **Solana chain rows only**.
 2. Load its value from `supportedChains[].isEnabledForSolanaGasRelayer`.
 3. Send `isEnabledForSolanaGasRelayer` in that chain entry on create or update. Leave it out on rows of other chains, or send `false`.
-4. Show `errors[0].message` if the save is refused.
+4. Keep sending the **whole chain entry**, as the form does today. An update sets the chain's other flags (`isEnabledForMrhbStore`, `enabledForScreening`, `isEnabledForSahalGive`, `screeningDiscount`) to off when they are left out. Only `isEnabledForSolanaGasRelayer` keeps its stored value when it is left out.
+5. Show `errors[0].message` if the save is refused.
 
 **Example: update**
 
@@ -282,7 +267,13 @@ mutation {
     args: {
       id: 310
       sahalSupportedChains: [
-        { chainId: 501, address: "AUDDttiEpCydTm7joUMbYddm72jAWXZnCpPZtDoxqBSw", decimals: 6, isEnabledForSolanaGasRelayer: true }
+        {
+          chainId: 501
+          address: "AUDDttiEpCydTm7joUMbYddm72jAWXZnCpPZtDoxqBSw"
+          decimals: 6
+          # ...the chain's other fields, as the form already sends them...
+          isEnabledForSolanaGasRelayer: true
+        }
       ]
     }
   ) {
